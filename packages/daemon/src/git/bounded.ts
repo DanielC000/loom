@@ -5,7 +5,7 @@ import childProcessModule, { spawn } from "node:child_process";
 import { syncBuiltinESMExports } from "node:module";
 import { PassThrough } from "node:stream";
 import { performance } from "node:perf_hooks";
-import { simpleGit, type SimpleGit, type SimpleGitOptions } from "simple-git";
+import { simpleGit, GitError, type SimpleGit, type SimpleGitOptions } from "simple-git";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { assertRepoNotQuarantined } from "./merge-quarantine.js";
 import { RepoQuarantinedError, findExistingAncestorRealpath, resolveGitDirsSync, readGitPointerFileSync, GIT_POINTER_FILE_MAX_BYTES } from "./repo-lock.js";
@@ -714,6 +714,119 @@ function logCanonicalGitAbnormalOutcome(repoPath: string, args: readonly string[
 }
 
 /**
+ * The most one git call may print, stdout and stderr together. Decoding more than 2 GiB at once aborts the
+ * process inside V8, and no `catch` sees it.
+ *
+ * @decision 7080d68c — never lower this until every caller that decides something treats
+ * {@link GitOutputTooLargeError} as a failed read (some read a failed `diff` as an empty one), and never
+ * raise it to the engine's string limit (about 512 MiB).
+ */
+export const GIT_OUTPUT_LIMIT_BYTES = 500 * 1024 * 1024;
+/** A call that prints more than this is logged once, so that the next oversized one names itself. */
+export const GIT_OUTPUT_LOG_BYTES = 64 * 1024 * 1024;
+
+let gitOutputBounds = { limitBytes: GIT_OUTPUT_LIMIT_BYTES, logBytes: GIT_OUTPUT_LOG_BYTES };
+
+/** TEST-ONLY: small bounds, so that no test has to print gigabytes. No argument restores the real ones. */
+export function setGitOutputBoundsForTest(bounds?: { limitBytes: number; logBytes: number }): void {
+  gitOutputBounds = bounds ?? { limitBytes: GIT_OUTPUT_LIMIT_BYTES, logBytes: GIT_OUTPUT_LOG_BYTES };
+}
+
+/** A git call printed more than the limit. It is a FAILED call, never a shorter answer: a mutating command
+ *  may have done all, part or none of its work, as after a timeout kill. */
+export class GitOutputTooLargeError extends GitError {
+  constructor(readonly command: string, readonly limitBytes: number, readonly bytes: number) {
+    // A GitError subclass, or simple-git replaces it with a plain GitError that nobody can recognise.
+    super(undefined, `git output larger than ${limitBytes} bytes (at least ${bytes}): git ${command}`);
+    this.name = "GitOutputTooLargeError";
+  }
+}
+
+/** Counts one call's output. `add` answers true once the call is over the limit. */
+function gitOutputMeter(repoPath: string, args: readonly string[]): { add(length: number): boolean; tooLarge(): GitOutputTooLargeError } {
+  const startedAt = performance.now();
+  const { limitBytes, logBytes } = gitOutputBounds;
+  let bytes = 0;
+  let logged = false;
+  return {
+    add(length) {
+      bytes += length;
+      if (!logged && bytes > logBytes) {
+        logged = true;
+        // Written when the mark is passed, not at the end: the line must survive a daemon that dies later.
+        // Subcommand, folder, size and time only — never the arguments or any output.
+        // eslint-disable-next-line no-console
+        console.log(`[git] large output: git ${gitSubcommand(args) ?? "?"} in ${repoPath} passed ${bytes} bytes after ${Math.round(performance.now() - startedAt)}ms`);
+      }
+      return bytes > limitBytes;
+    },
+    // From the subcommand on: the summary is cut at 300 characters, and a long `-c` prefix would fill it.
+    tooLarge: () => new GitOutputTooLargeError(summarizeGitArgsForLog(args.slice(walkGitGlobalPrefix(args).subcommandIndex)), limitBytes, bytes),
+  };
+}
+
+/** The stdout/stderr collector of the two direct-spawn paths. Past the limit it drops what it holds and
+ *  calls `kill`, which must be the caller's own abort, so that the tree is killed and confirmed as for a timeout. */
+export function collectGitOutput(child: ReturnType<typeof spawn>, repoPath: string, args: readonly string[], kill: () => void) {
+  const meter = gitOutputMeter(repoPath, args);
+  const out = { stdout: "", stderr: "", tooLarge: undefined as GitOutputTooLargeError | undefined };
+  const take = (stream: "stdout" | "stderr", d: Buffer): void => {
+    if (out.tooLarge) return;
+    if (!meter.add(d.length)) { out[stream] += d; return; }
+    out.tooLarge = meter.tooLarge();
+    out.stdout = "";
+    out.stderr = "";
+    kill();
+  };
+  child.stdout?.on("data", (d: Buffer) => take("stdout", d));
+  child.stderr?.on("data", (d: Buffer) => take("stderr", d));
+  return out;
+}
+
+/**
+ * The same limit for a simple-git instance, which collects a child's whole output itself and decodes it in
+ * one step. Past the limit the collecting STOPS, the rest is read and thrown away, and `errors` fails the
+ * call. The child is not killed here: it ends as it would have, or the `block` timer, no longer reset, ends it.
+ *
+ * @decision 7080d68c — never close these pipes or count on killing this child: a `pre-commit` hook died on
+ * closed pipes and git COMMITTED anyway, and a kill reaches only the `cmd\git.exe` wrapper (measured).
+ */
+function boundSimpleGitOutput(repoPath: string): {
+  errors: NonNullable<SimpleGitOptions["errors"]>;
+  outputHandler: Parameters<SimpleGit["outputHandler"]>[0];
+} {
+  // `errors` is not told which call it judges, so the chunk that passed the limit carries the answer.
+  const overLimit = new WeakMap<Buffer, GitOutputTooLargeError>();
+  return {
+    errors(error, result) {
+      let bytes = 0;
+      for (const chunk of [...result.stdOut, ...result.stdErr]) {
+        const tooLarge = overLimit.get(chunk);
+        if (tooLarge) return tooLarge;
+        bytes += chunk.length;
+      }
+      // Reached only if a caller replaced the output handler.
+      const { limitBytes } = gitOutputBounds;
+      return bytes > limitBytes ? new GitOutputTooLargeError("(unknown)", limitBytes, bytes) : error;
+    },
+    outputHandler(_command, stdout, stderr, args) {
+      const meter = gitOutputMeter(repoPath, args);
+      const take = (d: Buffer): void => {
+        if (!meter.add(d.length)) return;
+        overLimit.set(d, meter.tooLarge());
+        for (const stream of [stdout, stderr]) {
+          // Every listener, simple-git's collector and its timer reset among them; from here only drain.
+          stream.removeAllListeners("data");
+          stream.on("data", () => {});
+        }
+      };
+      stdout.on("data", take);
+      stderr.on("data", take);
+    },
+  };
+}
+
+/**
  * {@link killableCanonicalRaw}'s tree-kill spawn primitive. Bypasses simple-git entirely so an abort kills
  * the WHOLE process tree, not just git's own direct child: simple-git's `abortPlugin` only ever sends
  * `spawned.kill("SIGINT")` to that ONE process (verified on Windows 11 and Linux/WSL — a hook's own
@@ -840,13 +953,10 @@ function rawViaDirectSpawn(
       windowsHide: true,
       detached: process.platform !== "win32",
     });
-    let stdout = "";
-    let stderr = "";
     let settled = false;
     let aborted = false;
     let killIssued: Promise<void> | undefined;
-    child.stdout?.on("data", (d: Buffer) => { stdout += d; });
-    child.stderr?.on("data", (d: Buffer) => { stderr += d; });
+    const output = collectGitOutput(child, repoPath, args, () => onAbort());
     const onAbort = () => {
       if (settled || aborted) return;
       aborted = true;
@@ -864,6 +974,7 @@ function rawViaDirectSpawn(
     });
     child.on("close", (code) => {
       if (settled) return;
+      const { stdout, stderr, tooLarge } = output;
       if (!aborted) {
         settled = true;
         signal.removeEventListener("abort", onAbort);
@@ -884,12 +995,12 @@ function rawViaDirectSpawn(
           // pipe open indefinitely instead — `close` then never fires at all, and the OUTER
           // `withTimeoutKillingChild` give-up timer (itself now tagged unconfirmed) is what catches it.
           invokeTreeDeathSettledSafely(onTreeDeathSettled, true);
-          reject(markConfirmedKill(new Error("Abort signal received")));
+          reject(markConfirmedKill(tooLarge ?? new Error("Abort signal received")));
           return;
         }
         const confirmed = await confirmProcessGroupDead(pid, killGraceMs);
         invokeTreeDeathSettledSafely(onTreeDeathSettled, confirmed);
-        const e = new Error(confirmed ? "Abort signal received" : "Abort signal received (process tree not fully confirmed dead)");
+        const e = tooLarge ?? new Error(confirmed ? "Abort signal received" : "Abort signal received (process tree not fully confirmed dead)");
         if (confirmed) markConfirmedKill(e); else markUnconfirmedKill(e);
         reject(e);
       })();
@@ -944,15 +1055,12 @@ function rawViaWinJobLauncher(
       })();
       return;
     }
-    let stdout = "";
-    let stderr = "";
     let settled = false;
     let aborted = false;
     let spawnedOk = false; // round 3, MAJOR-A — see the "error" handler below for why this matters.
     let killIssued: Promise<void> | undefined;
     child.on("spawn", () => { spawnedOk = true; });
-    child.stdout?.on("data", (d: Buffer) => { stdout += d; });
-    child.stderr?.on("data", (d: Buffer) => { stderr += d; });
+    const output = collectGitOutput(child, repoPath, rawArgs, () => onAbort());
     const onAbort = () => {
       if (settled || aborted) return;
       aborted = true;
@@ -1007,6 +1115,7 @@ function rawViaWinJobLauncher(
         })();
         return;
       }
+      const { stdout, stderr, tooLarge } = output;
       if (!aborted) {
         // We did not request a kill — every exit code passes through as git's OWN, exactly like the
         // direct-spawn path. Never infer "confirmed" from LAUNCHER_EXIT_CONFIRMED_KILLED here (round 3
@@ -1020,7 +1129,7 @@ function rawViaWinJobLauncher(
         if (killIssued) await killIssued;
         const confirmed = code === LAUNCHER_EXIT_CONFIRMED_KILLED;
         invokeTreeDeathSettledSafely(onTreeDeathSettled, confirmed);
-        const e = new Error(confirmed ? "Abort signal received" : "Abort signal received (process tree not fully confirmed dead)");
+        const e = tooLarge ?? new Error(confirmed ? "Abort signal received" : "Abort signal received (process tree not fully confirmed dead)");
         if (confirmed) markConfirmedKill(e); else markUnconfirmedKill(e);
         reject(e);
       })();
@@ -1209,7 +1318,8 @@ export async function killableCanonicalRaw(
   args: string[],
   timeoutMs: number,
   label: string,
-  gitFactory?: (repoPath: string, blockTimeoutMs: number) => Pick<SimpleGit, "raw">,
+  /** The test seam. It is told the call's extra config, so that a stand-in can pass it on to a real git. */
+  gitFactory?: (repoPath: string, blockTimeoutMs: number, extraConfigArgs?: string[]) => Pick<SimpleGit, "raw">,
   env?: Record<string, string | undefined>,
   onTreeDeathSettled?: (confirmed: boolean) => void,
   quarantineRepoPath: string = repoPath,
@@ -1220,7 +1330,7 @@ export async function killableCanonicalRaw(
   const quarantineCheck = assertRepoNotQuarantined(quarantineRepoPath);
   if (!quarantineCheck.ok) throw new RepoQuarantinedError(quarantineCheck.reason);
   assertNoWorkingTreeNameListingDiff(args); // also covers the injected-gitFactory path, which never reaches canonicalRaw
-  if (gitFactory) return withTimeout(gitFactory(repoPath, timeoutMs).raw(args), timeoutMs, label);
+  if (gitFactory) return withTimeout(gitFactory(repoPath, timeoutMs, extraConfigArgs).raw(args), timeoutMs, label);
   const controller = new AbortController();
   return withTimeoutKillingChild(
     canonicalRaw(spawnCanonicalGitTree(repoPath, env, controller.signal, timeoutMs, onTreeDeathSettled, undefined, extraConfigArgs), args, repoPath, trustedMainRoot, undefined, commondirOpts),
@@ -1447,7 +1557,9 @@ export function boundedSimpleGit(
     ...(binary ? { allowUnsafeCustomBinary: true } : {}),
     ...extraUnsafe,
   };
+  const bound = boundSimpleGitOutput(repoPath);
   const buildGit = () => simpleGit(repoPath, {
+    errors: bound.errors,
     timeout: { block: blockTimeoutMs },
     ...(abortSignal ? { abort: abortSignal } : {}),
     ...(hasEnv || extraUnsafe || binary ? { unsafe } : {}),
@@ -1457,6 +1569,7 @@ export function boundedSimpleGit(
   // @decision 5b50eede (round 3) — simple-git still console.warns on a regex-failing `binary` even WITH
   // allowUnsafeCustomBinary; suppressed (synchronous construction only) as benign, expected noise.
   const git = binary ? withConsoleWarnSuppressed(buildGit) : buildGit();
+  git.outputHandler(bound.outputHandler);
   const final = hasEnv ? git.env(scrubbedEnv as Record<string, string | undefined>) : git;
   // @decision 293beb47 — unconditional, every instance: this is the ONE construction chokepoint, so it
   // is the only place that can attach the EMFILE/ENFILE classification to every caller's method calls.
@@ -1493,6 +1606,21 @@ function withConsoleWarnSuppressed<T>(fn: () => T): T {
 }
 
 /**
+ * What would otherwise let repository or user config choose the result of a merge, a preview or a cherry-pick.
+ * Part of {@link CANONICAL_GIT_CONFIG}, so the call that previews and the call that writes read the same
+ * values. The strategy and `branch.<b>.mergeoptions` are per call (git/merge-args.ts).
+ *
+ * @decision cb762c4b — never drop a key: each one let a landing put something on main that nobody reviewed,
+ * or refused every landing. A low `merge.renameLimit` turns a delete-against-rename conflict into a clean merge.
+ */
+export const LANDING_CONFIG = [
+  "merge.default=text", "merge.autoStash=false", "merge.ff=true", "merge.renames=true",
+  "merge.directoryRenames=conflict", "merge.renameLimit=7000", "rerere.enabled=false", "merge.renormalize=false",
+  // `attr.tree` would take the attributes, merge rules included, from a tree of its choosing.
+  "attr.tree=",
+] as const;
+
+/**
  * The ONE factory every CANONICAL merge-path git call uses (`git/worktrees.ts`, `git/batch-merge.ts`): ignores replace refs on every
  * command, neutralizes a worker-planted `info/grafts`/`.git/shallow` (via {@link prepareCanonicalEnv}'s sentinel env vars), and fails
  * closed on worker-set merge drivers in the shared `.git`. Deny-by-default: an unrecognised subcommand is exec-capable.
@@ -1509,7 +1637,7 @@ function withConsoleWarnSuppressed<T>(fn: () => T): T {
  * @decision 4f7dbb6f — never drop `submodule.recurse=false`: recursing, a `reset --hard` follows a submodule's own `core.worktree` and
  * overwrites that folder. It stops writes only; `status`/`diff` still start a git in each submodule.
  */
-export const CANONICAL_GIT_CONFIG = ["core.useReplaceRefs=false", "core.commitGraph=false", "diff.autoRefreshIndex=false", "submodule.recurse=false"] as const;
+export const CANONICAL_GIT_CONFIG = ["core.useReplaceRefs=false", "core.commitGraph=false", "diff.autoRefreshIndex=false", "submodule.recurse=false", ...LANDING_CONFIG] as const;
 /** The `-c` argv equivalent of {@link CANONICAL_GIT_CONFIG}, for a raw `spawn("git", …)` site that cannot use {@link canonicalGit}. */
 export const CANONICAL_GIT_CONFIG_ARGS: readonly string[] = CANONICAL_GIT_CONFIG.flatMap((c) => ["-c", c]);
 

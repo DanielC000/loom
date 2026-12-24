@@ -21,12 +21,9 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //       shape, on a project with NO gateCommand configured at all (the `if (gate)` block that normally
 //       derives `expectAlreadyLanded` never runs). Asserts the no-gate-call-site derivation still catches
 //       it — `confirm.landedContentDiverged === true`, content stays absent, zero gate calls.
-//   (D) RESIDUE-POSSIBLE DETAILTEXT — card fc7827e7 item 1: `merge-prelanded-content-diverged.mjs`'s own
-//       scenario (5) pins `mergeBranch`'s raw `reason` for a pre-existing-canonical-dirt residue, but
-//       nothing drove that same shape through the real confirm wiring to pin `confirmWorkerMerge`'s own
-//       `detailText` (service.ts's `merge.residuePossible ?` ternary) — flipping that ternary stayed
-//       green with no confirm-level test touching it. Asserts `confirm.detailText` names the
-//       `git diff --cached` remedy and never claims the canonical repo is "untouched".
+//   (D) PRE-EXISTING CANONICAL DIRT — card fc7827e7 item 1, changed by card cb762c4b: the refusal comes
+//       before anything is written, so there is no residue to report. Asserts the canonical checkout is byte
+//       for byte as before and `detailText` names no residue to inspect.
 //
 // MANUAL MUTATION PROOFS (not re-run automatically here — a single-assignment source mutation isn't
 // expressible as a test case in this same file, same posture as emit-compare-gate-scope-reclassify.mjs's
@@ -37,11 +34,6 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //   - removing `"landed-content-diverged"` from `NEVER_CACHED_OUTCOMES` (pending-ops.ts) turns scenario
 //     (B) RED (op 2 comes back with a `cacheHit`, and the fake gate's call count does not increment).
 //   - commenting out the `if (!gate && !owedBase) { ... }` derivation (service.ts) turns scenario (C) RED.
-//   - flipping `merge.residuePossible ?` (service.ts, the `landedContentDiverged` branch's own
-//     `detailText` ternary) turns scenario (D) RED — `detailText` then claims "canonical repo untouched"
-//     on exactly the run where the pre-existing canonical dirt left it anything but. RED/GREEN proof:
-//     `pnpm --filter @loom/daemon negative-control --file packages/daemon/src/sessions/service.ts --test
-//     packages/daemon/test/merge-prelanded-content-diverged-wiring.mjs`.
 //
 // Run: 1) build daemon (pnpm build), 2) node test/merge-prelanded-content-diverged-wiring.mjs
 import fs from "node:fs";
@@ -93,6 +85,11 @@ function headSha(repo) {
 function revert(repo, sha) {
   execFileSync("git", [...ID_ARGS, "revert", "--no-edit", sha], { cwd: repo });
 }
+/** HEAD, the index, the status and every file's bytes of a checkout. */
+const checkoutState = (repo) => JSON.stringify([
+  headSha(repo), execFileSync("git", ["ls-files", "-s"], { cwd: repo }).toString(), execFileSync("git", ["status", "--porcelain", "--untracked-files=all"], { cwd: repo }).toString(),
+  fs.readdirSync(repo).filter((n) => n !== ".git").sort().map((n) => [n, fs.statSync(path.join(repo, n)).isFile() ? fs.readFileSync(path.join(repo, n), "base64") : "dir"]),
+]);
 
 // A worktree dirty for the WHOLE confirm trips `@decision 975c774b`'s own "already dirty before the gate
 // spawns" refusal (`gateWorktreeDirty`) outright — measured (card afa80698 round 2, first attempt at this
@@ -277,7 +274,7 @@ try {
   //        driven through the REAL confirmWorkerMerge wiring instead of calling mergeBranch directly, so
   //        it exercises `detailText` (service.ts), not just `reason` (worktrees.ts). ──────────────────────
   {
-    console.log("\n— (D) confirm-level detailText: pre-existing canonical unstaged dirt sets residuePossible —");
+    console.log("\n— (D) confirm-level: pre-existing canonical unstaged dirt, and nothing is written there —");
     const P = mk("d");
     const repo = makeRepo("d");
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
@@ -295,8 +292,7 @@ try {
     check("(D) precondition: the revert landed, feature-d.txt is gone again", !fs.existsSync(path.join(repo, "feature-d.txt")));
 
     // Pre-existing UNSTAGED dirt in the CANONICAL repo (not the worktree), on a path totally unrelated to
-    // the branch — makes `hadUnstagedDirtAtEntry` true, so `resetOrSkip` SKIPS the cleanup and
-    // `residuePossible` is set on the raw `mergeBranch` result this confirm wraps.
+    // the branch.
     fs.appendFileSync(path.join(repo, "README.md"), "a human's own in-progress edit\n");
 
     let gateCalls = 0;
@@ -309,16 +305,18 @@ try {
     // dirty check (see (A)'s own comment) — the CANONICAL dirt above is independent of this worktree race.
     stageDirtClearedBeforeGateSpawns(sessions, branch, worktreePath);
 
+    const before = checkoutState(repo);
     const confirm = await sessions.confirmWorkerMerge(P.mgrId, P.workerId);
     check("(D) refused via confirmWorkerMerge, not silently re-landed", confirm.merged === false && confirm.landedContentDiverged === true);
-    check("(D) THE ASSERTION THIS CARD ADDS: detailText names the git diff --cached remedy", /git diff --cached/.test(confirm.detailText ?? ""));
-    check("(D) THE ASSERTION THIS CARD ADDS: detailText does NOT claim the canonical repo is untouched", !/untouched/i.test(confirm.detailText ?? ""));
-    check("(D) the pre-existing README.md edit survives (resetOrSkip correctly declined to discard it)", fs.readFileSync(path.join(repo, "README.md"), "utf8").includes("a human's own in-progress edit"));
+    check("(D) nothing was written: HEAD, index, status and every file byte for byte as before", checkoutState(repo) === before);
+    check("(D) detailText says so, and names no residue to inspect", /nothing was changed/.test(confirm.detailText ?? "") && !/git diff --cached/.test(confirm.detailText ?? ""));
+    check("(D) detailText claims no attempt and no reset: nothing was written", !/squash was attempted|reset before/.test(confirm.detailText ?? ""));
+    check("(D) the pre-existing README.md edit survives", fs.readFileSync(path.join(repo, "README.md"), "utf8").includes("a human's own in-progress edit"));
     check("(D) worktree retained for a retry", fs.existsSync(worktreePath) === true);
   }
 
   console.log(failures === 0
-    ? "\n✅ ALL PASS — a real SessionService.confirmWorkerMerge call on a dirty-preLanded, reverted-before-the-gate branch refuses via landedContentDiverged (A); a re-confirm on the same op genuinely re-derives rather than replaying a cached verdict (B); the same protection reaches a project with NO gateCommand configured at all (C); and when the canonical repo's own pre-existing dirt blocks the cleanup, confirmWorkerMerge's own detailText names the residue and never claims the repo is untouched (D)."
+    ? "\n✅ ALL PASS — a real SessionService.confirmWorkerMerge call on a dirty-preLanded, reverted-before-the-gate branch refuses via landedContentDiverged (A); a re-confirm on the same op genuinely re-derives rather than replaying a cached verdict (B); the same protection reaches a project with NO gateCommand configured at all (C); and with pre-existing dirt in the canonical repo the refusal still writes nothing there (D)."
     : `\n❌ ${failures} FAILURE(S).`);
 } finally {
   for (const db of dbs) { try { db.close(); } catch { /* ignore */ } }

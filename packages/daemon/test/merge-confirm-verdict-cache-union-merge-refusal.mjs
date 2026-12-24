@@ -76,6 +76,9 @@ const now = new Date().toISOString();
 const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() { return { delivered: true }; }, getPid() { return undefined; } };
 const openDbs = [];
 const noReap = async () => ({ killedPids: [] });
+// The root a batch stand-in git passes `canonicalGit` for a call at `p`: the landed repository, except for the
+// rule check's own throwaway repository, which production trusts as itself.
+const trustedFor = (p, mainRoot) => (path.basename(p).startsWith("loom-rules-") ? p : mainRoot);
 const sfxOf = (tag) => `${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const confirmTracked = (sessions, mgrId, workerId) => settleTracked(() => sessions.confirmWorkerMergeTracked(mgrId, workerId), { label: "confirmWorkerMergeTracked", timeoutMs: 240_000 });
 
@@ -480,11 +483,11 @@ try {
       async raw(args) {
         const a = Array.isArray(args) ? args : [args];
         const isCanonicalRepoCall = p === repo;
-        const isTargetReadShape = isCanonicalRepoCall && a[0] === "rev-parse" && a.includes("--symbolic-full-name");
+        const isTargetReadShape = isCanonicalRepoCall && a[0] === "rev-parse" && a[1] === "HEAD" && a[2] === "--symbolic-full-name";
         if (isTargetReadShape) state.preFfReadAttempts++;
         lookupArmed = isTargetReadShape && state.refused && state.preFfReadAttempts >= 2;
         try {
-          const real = canonicalGit(p, ms, undefined, undefined, undefined, repo);
+          const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, repo));
           return await real.raw(args);
         } finally {
           lookupArmed = false;
@@ -531,7 +534,7 @@ try {
     const { db, mgrId, workerId1, workerId2, repo } = await setupBatchProject("b2");
     const state = { ffAttempts: 0, refused: true };
     const factory = (p, ms) => {
-      const real = canonicalGit(p, ms, undefined, undefined, undefined, repo);
+      const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, repo));
       return {
         async raw(args) {
           const a = Array.isArray(args) ? args : [args];

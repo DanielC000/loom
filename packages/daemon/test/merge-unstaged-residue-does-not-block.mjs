@@ -24,10 +24,9 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //       edit is untouched afterward.
 //   (2) A repo whose only dirt is a submodule GITLINK (real submodule, mode 160000, checked-out commit
 //       ahead of the recorded pointer — not staged) merges normally, and the gitlink is untouched.
-//   (3) The property the ORIGINAL broad check protected — a human's unstaged edit is NEVER discarded by
-//       a `reset --hard` cleanup path — still holds under the narrowed guard: forcing a REAL squash
-//       conflict (which drives the "conflict cleanup" reset --hard) with an unrelated unstaged edit
-//       present proves the edit survives the refusal untouched.
+//   (3) The property the ORIGINAL broad check protected — a human's unstaged edit is NEVER discarded:
+//       a REAL conflict with an unrelated unstaged edit present is refused with the checkout byte for byte
+//       as before (card cb762c4b: it is found before anything is written there).
 //
 // Run: 1) build daemon (pnpm build), 2) node test/merge-unstaged-residue-does-not-block.mjs
 import fs from "node:fs";
@@ -157,12 +156,18 @@ try {
     fs.writeFileSync(path.join(repo, "human-wip.txt"), "MY-UNSAVED-WORK\n");
     check("setup: human-wip.txt is unstaged-dirty going into the conflicting merge", git(repo, "diff --cached --name-only") === "" && git(repo, "diff --name-only").includes("human-wip.txt"));
 
+    const checkoutState = () => JSON.stringify([
+      git(repo, "rev-parse HEAD"), git(repo, "ls-files -s"), git(repo, "status --porcelain --untracked-files=all"),
+      fs.readdirSync(repo).filter((n) => n !== ".git").sort().map((n) => [n, fs.readFileSync(path.join(repo, n), "base64")]),
+    ]);
+    const before = checkoutState();
     const resB = await mergeBranch(repo, "loom/branch-b", "Card B title");
     check("op B refuses due to the real conflict (ok:false, conflict:true)", resB.ok === false && resB.conflict === true);
-    check("op B's reason explains cleanup was SKIPPED to protect the unstaged edit", typeof resB.reason === "string" && /skip/i.test(resB.reason) && /unstaged/i.test(resB.reason));
+    // @decision cb762c4b — the conflict is found before anything is written, so there is no cleanup to skip.
+    check("op B wrote nothing: HEAD, index, status and every file byte for byte as before", checkoutState() === before && !resB.residuePossible);
 
     const wip = fs.readFileSync(path.join(repo, "human-wip.txt"), "utf8");
-    check("the unstaged edit survives the conflict-cleanup path COMPLETELY UNTOUCHED — never discarded by reset --hard", wip === "MY-UNSAVED-WORK\n");
+    check("the unstaged edit survives the refused landing COMPLETELY UNTOUCHED", wip === "MY-UNSAVED-WORK\n");
 
     void wtA; void wtB;
   }

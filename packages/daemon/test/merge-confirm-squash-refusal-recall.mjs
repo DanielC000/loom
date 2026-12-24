@@ -134,7 +134,8 @@ async function setupWorkerProject(sfx, reposDir, gateCommand = "pnpm gate") {
   const src = fs.readFileSync(new URL("../src/sessions/service.ts", import.meta.url), "utf8");
   const literalSites = (src.match(/rejectNotify\("canonical_(staged_dirt|dirty_overlap)"/g) ?? []).length;
   const wrapped = (src.match(/return squashRefusedResult\(\{ merged: false/g) ?? []).length;
-  check(`(structural) 3 admission canonical_* refusals + the 1 squash-time refusal all wrapped (literal sites=${literalSites}, wrapped=${wrapped}; scope: service.ts)`, literalSites === 3 && wrapped === 4);
+  // 3 squash-time sites: the generic one, signatureRefused and ownerFilesInTheWay (card cb762c4b).
+  check(`(structural) 3 admission canonical_* refusals + the 3 squash-time refusals all wrapped (literal sites=${literalSites}, wrapped=${wrapped}; scope: service.ts)`, literalSites === 3 && wrapped === 6);
   check("(structural) classifyOutcome reads the single marker", /outcome\.value\.squashRefused \? "squash-refused"/.test(src));
   const po = fs.readFileSync(new URL("../src/orchestration/pending-ops.ts", import.meta.url), "utf8");
   check("(structural) squash-refused is in NEVER_CACHED_OUTCOMES", /NEVER_CACHED_OUTCOMES[^\n]*"squash-refused"/.test(po));

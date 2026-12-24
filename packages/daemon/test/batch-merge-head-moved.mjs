@@ -235,6 +235,8 @@ try {
     check("(A2) reason names the tracked edit and the untracked leftover with porcelain status codes",
       (value2.reason ?? "").includes("[ M] c.txt") && (value2.reason ?? "").includes("[??] gate-left-behind.txt"));
     check("(A2) reason carries no file content", !(value2.reason ?? "").includes("SECRET-CONTENT-MARKER"));
+    // HEAD was verified here, only files differ: no candidate is told HEAD could not be.
+    check("(A2) no candidate's reason says HEAD could not be verified", (value2.fallback ?? []).length > 0 && value2.fallback.every((f) => !/could not be verified as this batch's own commit/.test(f.reason)), value2.fallback);
     const a2Events = d2.db.listEventsSince(0, 100000).filter((e) => e.kind === "batch_merge_head_moved" && e.detail?.projectId === P.projId);
     // (A)'s own HEAD-swap event can also carry entries (the swapped tree reads dirty), so select THIS case's by its leftover file.
     const a2Dirty = a2Events.map((e) => e.detail?.dirtyEntries).find((x) => x?.entries?.some((en) => en.path === "gate-left-behind.txt"));

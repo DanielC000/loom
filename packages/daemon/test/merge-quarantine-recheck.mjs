@@ -228,7 +228,11 @@ try {
     // otherwise the NEXT solo merge attempt would itself refuse at the entry-time dirty-tree check with no
     // visible link back to why.
     check("(S4) refusal names the STAGED squash residue by branch", result.reason?.includes(`${branch}'s STAGED squash residue`));
-    check("(S4) refusal names the required reset remedy, which does not recurse into submodules", result.reason?.includes("`git -c submodule.recurse=false reset --hard`"));
+    // The owner decides what becomes of it: nobody is told to clear their index.
+    const tellsToClear = /clear it( first)?\b/i;
+    check("(S4) (control) the pattern for \"clear it\" matches the old wording", tellsToClear.test("in the canonical repo and clear it FIRST (never with a hard reset"));
+    check("(S4) refusal asks a person to look and tell the owner, and tells nobody to clear it",
+      !!result.reason?.includes("tell the owner what is there; the owner decides what becomes of it") && !tellsToClear.test(result.reason) && !result.reason.includes("reset --hard"));
 
     // NO CLEANUP: resetOrSkip's "commit-failure cleanup" would reset --hard the canonical repo, clearing
     // the squash's staged diff. Since the refusal skipped it, the staged diff must still be there.

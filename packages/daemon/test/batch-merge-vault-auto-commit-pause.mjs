@@ -41,6 +41,7 @@ requireHermeticEnv();
 const { createWorktree } = await import("../dist/git/worktrees.js");
 const { fastForwardCanonicalMain } = await import("../dist/git/batch-merge.js");
 const { withCanonicalIndexLock } = await import("../dist/git/repo-lock.js");
+const { canonicalGit } = await import("../dist/git/bounded.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -132,10 +133,15 @@ async function scenarioAdmissionGatedThrowStillResumes(tag) {
   // should exist yet even though the call has already been made (fires below).
   const holdPromise = withCanonicalIndexLock(repo, () => new Promise((r) => setTimeout(r, LOCK_HOLD_MS)));
 
-  // A fake gitFactory whose very FIRST call throws synchronously — see this scenario's own header for why
-  // this genuinely escapes fastForwardCanonicalMain as a real rejection, not a returned {ok:false}.
-  function throwingGitFactory() {
-    throw new Error("INJECTED_SYNC_THROW (card 6e6b342d round 2, Minor 1)");
+  // A fake gitFactory that throws synchronously once the open-operation look is over — see this scenario's own
+  // header for why that genuinely escapes fastForwardCanonicalMain as a real rejection, not a returned
+  // {ok:false}. Card cb762c4b: the fast-forward first looks for an open operation, and that look catches a throw
+  // and answers with a refusal; its last call is `ls-files --unmerged`.
+  let looked = false;
+  function throwingGitFactory(p, ms) {
+    if (looked) throw new Error("INJECTED_SYNC_THROW (card 6e6b342d round 2, Minor 1)");
+    const real = canonicalGit(p, ms);
+    return { raw: (args) => { if (args[0] === "ls-files") looked = true; return real.raw(args); } };
   }
   const ffPromise = fastForwardCanonicalMain(repo, baseMainSha, targetSha, { gitFactory: throwingGitFactory });
 

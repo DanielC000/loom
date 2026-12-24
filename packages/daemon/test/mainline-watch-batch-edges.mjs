@@ -125,7 +125,8 @@ try {
       const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
       return {
         raw: async (args) => {
-          if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+          // The COMBINED read only: card cb762c4b added a branch-name-only `--symbolic-full-name` read.
+          if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
             combinedCalls++;
             if (combinedCalls === 2) bypass(k); // raw move lands inside the end-of-gate forfeit check's own read, before it resolves
           }

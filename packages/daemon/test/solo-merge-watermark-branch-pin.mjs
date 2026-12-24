@@ -181,7 +181,7 @@ const rejectedEvents = (db, workerId, reason) => db.listEventsForWorker(workerId
     const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
     return {
       raw: async (args) => {
-        if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+        if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
           combinedCalls++;
           if (combinedCalls === 1) throw new Error("git rev-parse timed out after 10000ms");
         }
@@ -293,7 +293,7 @@ const rejectedEvents = (db, workerId, reason) => db.listEventsForWorker(workerId
     return {
       raw: async (args) => {
         const out = await real.raw(args);
-        if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+        if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
           combinedCalls++;
           if (combinedCalls === 2) { const sha = out.trim().split("\n")[0]; return `${sha}\nrefs/heads/fake-stray-e\n`; }
         }
@@ -338,7 +338,7 @@ const rejectedEvents = (db, workerId, reason) => db.listEventsForWorker(workerId
     const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
     return {
       raw: async (args) => {
-        if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+        if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
           combinedCalls++;
           if (combinedCalls === 2) throw new Error("git rev-parse timed out after 10000ms");
         }

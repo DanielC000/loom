@@ -154,7 +154,7 @@ try {
       const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
       return {
         raw: async (args) => {
-          if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+          if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
             combinedCalls++;
             if (combinedCalls > 2) throw new Error("git rev-parse timed out after 10000ms");
           }
@@ -247,7 +247,7 @@ try {
       const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
       return {
         raw: async (args) => {
-          if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+          if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
             combinedCalls++;
             // Card 627b38c7: THREE occurrences now reach this read via mergeBatchTracked — call 1 = its
             // own NEW admission-time forfeit check, call 2 = the pre-ff forfeit-check read (both must be

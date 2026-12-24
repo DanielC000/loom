@@ -17,6 +17,12 @@ import { isDoctrineArtifactPath, isDoctrineSettingsPath, isDoctrineSkillsPath } 
 import { isCodexDoctrinePath, CODEX_DOCTRINE_BEGIN } from "../pty/codex-doctrine.js";
 import { plannedChanges, resetChanges, findInTheWay, hiddenIndexEntries, submodulesChangedInside, submodulesKeptByReset, ignoredInLoomPlaces, findAtTracked, indexModes, presentOnDisk, mergeSupport, describeForwardBlock, formatPaths, handMerge, LINK_CHECK_FACT, type ForwardBlock, type PlannedChange, type RawGit } from "./forward-preflight.js";
 import { classifyDirty, dirtyRemedy, type DirtyPaths } from "./dirty-paths.js";
+import { noteBeforeLanding, takeBackLanding, landingWrites, STAGED_RESIDUE_ADVICE, type LandingNote } from "./landing-undo.js";
+import { findOwnerBlocks, describeOwnerBlocks } from "./landing-preflight.js";
+import { uncommittedMergeRule, autoMergedFromMessages, autoMergedFromText } from "./landing-merge-rules.js";
+import { prepareLandingCommit, mergeInThrowawayTree } from "./landing-tree.js";
+import { checkedOutBranch, emptiedMergeOptions, mergeStrategy, squashMergeArgs, worktreeMergeArgs, type MergeStrategy } from "./merge-args.js";
+import { signatureRule, signatureRefusal, type SignatureRule } from "./signatures.js";
 import { lookForUnprotected, safeStepsText, managerStepsText, awayFromBranchTexts, showName, type AwayFromBranch, type Unprotected } from "./reuse-look.js";
 import { bashName, MOVE_HOW, SHELL_NAME_FACT } from "./shell-name.js";
 import { lookAtOperation, operationCommits, ownWorkTexts, bisectCommitsTexts, type OperationLook } from "./reuse-operation.js";
@@ -1155,6 +1161,33 @@ async function readWorktreeGitDir(git: Pick<SimpleGit, "raw">, timeoutMs: number
   const dir = (await withTimeout(git.raw(["rev-parse", "--absolute-git-dir"]), timeoutMs, "git rev-parse --absolute-git-dir")).trim();
   if (!path.isAbsolute(dir) || !(await fs.promises.lstat(dir)).isDirectory()) throw new Error(`git named no usable git dir for this worktree`);
   return dir;
+}
+
+/**
+ * Why the owner's checkout may not be touched: a git operation or unmerged files there, or that neither can be
+ * ruled out. `undefined` = free. Read-only.
+ *
+ * @decision cb762c4b — refuse and clean NOTHING: a hand-made resolution not yet added exists only on disk, and
+ * a `reset` of any kind over the operation destroys it. No text here gives a command.
+ */
+export async function canonicalOpenOperation(repoPath: string, deps: BoundedGitDeps = {}): Promise<{ reason: string; trustRefusal?: true; unreadable?: true } | undefined> {
+  const owner = "nothing was changed there. It is the owner's to finish or end; ask the owner, and re-confirm once they have.";
+  const op = await readInProgressGitOp(repoPath, repoPath, deps);
+  if (op?.state === "unreadable") {
+    return { reason: `whether a git operation is open in the main checkout could not be read (${op.error}) — nothing was changed`, ...(op.trustRefusal ? { trustRefusal: true as const } : { unreadable: true as const }) };
+  }
+  if (op) {
+    const bisect = op.ops.includes("bisect") ? " A bisect stays open until it is ended, also after switching back to the branch." : "";
+    return { reason: `the main checkout has ${inProgressOpName(op)} — ${owner}${bisect}` };
+  }
+  try {
+    const { git, timeoutMs } = boundedMergeGit(repoPath, deps);
+    const unmerged = (await withTimeout(git.raw(["ls-files", "--unmerged"]), timeoutMs, "git ls-files --unmerged (canonical, open-operation check)")).trim();
+    return unmerged === "" ? undefined : { reason: "the main checkout has unmerged files — they are the owner's, or left by an earlier interrupted landing; Loom cannot tell. Nothing was changed there. Ask the owner, and do not touch them yourself; re-confirm once the owner has resolved them." };
+  } catch (e) {
+    const d = describeGitFailure(e);
+    return { reason: `whether the main checkout has unmerged files could not be read (${canonicalFailureMessage(d, d.text)}) — nothing was changed`, ...(d.refusal ? { trustRefusal: true as const } : { unreadable: true as const }) };
+  }
 }
 
 /** Git's own C-locale refusals when some OTHER operation or unmerged index was already there. */
@@ -4985,24 +5018,22 @@ export async function detectCanonicalDirtyOverlap(
   const branchRef = `refs/heads/${branch}`;
   try {
     const statusRaw = await withTimeout(
-      git.raw(["-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=no"]),
+      git.raw(["status", "--porcelain", "-z", "--untracked-files=no"]),
       timeoutMs, "git status --porcelain (canonical, dirty-overlap preflight)",
     );
-    // XY<space>path (a rename/copy is "R  old -> new" / "C  old -> new"): Y (index 1) is the WORKTREE
+    // `-z`, since git quotes a name with a space otherwise. XY<space>path, and a rename/copy is followed by its
+    // old path as one more field: Y (index 1) is the WORKTREE
     // status. Narrowing (ii): only Y === "M" (a real unstaged MODIFICATION) is a candidate — see this
     // function's own doc for why an unstaged DELETE (Y === "D") is deliberately excluded here. Untracked
     // files never appear (--untracked-files=no), so every surviving line is a TRACKED path.
     const dirtyUnstaged = new Set<string>();
-    for (const line of statusRaw.split("\n")) {
+    const fields = statusRaw.split("\0");
+    for (let i = 0; i < fields.length; i++) {
+      const line = fields[i]!;
       if (line.length < 4) continue;
-      if (line[1] !== "M") continue;
-      const rawPath = line.slice(3);
-      // Only a REAL rename/copy line (X === "R"/"C") is "old -> new" — gate on the STATUS CHAR, not a
-      // naive `" -> "` substring search, which would mis-split an ordinary path that legitimately
-      // contains that literal substring (CR follow-up nitpick).
-      const isRenameOrCopy = line[0] === "R" || line[0] === "C";
-      const p = isRenameOrCopy && rawPath.includes(" -> ") ? rawPath.split(" -> ").pop()! : rawPath;
-      dirtyUnstaged.add(p);
+      // Step over the old path of a rename/copy: it is not an entry of its own.
+      if (line[0] === "R" || line[0] === "C") i++;
+      if (line[1] === "M") dirtyUnstaged.add(line.slice(3));
     }
     if (dirtyUnstaged.size === 0) return { overlap: false };
 
@@ -5073,7 +5104,7 @@ export async function detectCanonicalUntrackedOverlap(
   const branchRef = `refs/heads/${branch}`;
   try {
     const statusRaw = await withTimeout(
-      git.raw(["-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=all"]),
+      git.raw(["status", "--porcelain", "-z", "--untracked-files=all"]),
       timeoutMs, "git status --porcelain (canonical, untracked-overlap preflight)",
     );
     // "?? path" — `--untracked-files=all` (NOT the default "normal") lists individual files rather than
@@ -5081,7 +5112,7 @@ export async function detectCanonicalUntrackedOverlap(
     // one real untracked FILE, matching what `changedPathsBetween` below also returns (individual file
     // paths, never a directory).
     const untracked = new Set<string>();
-    for (const line of statusRaw.split("\n")) {
+    for (const line of statusRaw.split("\0")) {
       if (line.length < 4) continue;
       if (line[0] !== "?" || line[1] !== "?") continue;
       untracked.add(line.slice(3));
@@ -5170,19 +5201,48 @@ export async function detectCanonicalStagedDirt(repoPath: string, deps: BoundedG
   }
 }
 
+/** What every refusal says about content in the MAIN checkout that may be somebody's. */
+export const ASK_THE_OWNER = "It may be the owner's work, or what an interrupted landing left, and git cannot tell the two apart. Ask the owner what becomes of it, and do not touch those files yourself.";
+
 /**
- * Shared wording for the STAGED-canonical-dirt refusal (card `9e77050f`/`06b5c47f`'s original text; card
- * `4b7ff996` extracted it into one function so {@link mergeBranchLocked}'s own entry check and
- * {@link detectCanonicalStagedDirt}'s new admission-time caller can never drift apart on the identical
- * condition — see both call sites).
+ * Git's refusal text without its advice ("commit your changes or stash them", "move or remove them"), which on
+ * the main checkout destroys or lands work, and with {@link ASK_THE_OWNER} instead. Other text is unchanged.
+ *
+ * @decision cb762c4b — never pass git's "Please …" lines on from a landing: a manager acts on what it reads.
  */
-export function stagedCanonicalDirtRefusalMessage(branch: string, stagedPaths: string): string {
-  // The text below is the ONLY part of this refusal a caller (a manager, mid-fleet, who has never read
-  // card 9e77050f/06b5c47f) actually sees — so it has to make the required action unmistakable on its
-  // own, not rely on this comment. It must say, explicitly: this is not the branch's fault (retrying
-  // does nothing); a HUMAN has to act on the canonical checkout, their call how; and the refusal itself
-  // is deliberate, not a bug — auto-clearing was rejected precisely because it could destroy real work.
-  return `MERGE REFUSED — the canonical repo has STAGED, uncommitted changes that predate this merge and are unrelated to branch '${branch}'. This is NOT a problem with '${branch}' or its code: retrying this merge (or any other) against this repo will refuse again identically until a HUMAN resolves the canonical checkout by hand — inspect \`git status\`/\`git diff --cached\` there, then commit, unstage, or discard whatever is staged (your call which). This refusal is DELIBERATE, not a bug: the staged state may be a daemon-restart-interrupted squash (a \`--squash\` commits the INDEX, which is exactly what can corrupt a merge), or it may be someone's real staged work, and Loom cannot tell the two apart from git state alone — auto-clearing it (e.g. \`git reset --hard\`) risks silently destroying that work, so it refuses instead. (Unstaged tracked changes elsewhere in the checkout — ordinary WIP, or a submodule whose checked-out commit differs from its recorded pointer — do NOT block a merge; only staged content does.) Once the canonical repo's index is clean, merges resume normally with no further action needed. Staged state:\n${stagedPaths}`;
+export function withoutGitAdvice(message: string): string {
+  const stripped = message.replace(/\s*Please (?:commit|move|stash|remove)[^.]*\./g, "");
+  return stripped === message ? message : `${stripped.trimEnd()} ${ASK_THE_OWNER}`;
+}
+
+/** The staged paths that `branch` changes too; `undefined` = could not be read, which is never "none". */
+export async function stagedPathsOfBranch(repoPath: string, branch: string, deps: BoundedGitDeps = {}): Promise<string[] | undefined> {
+  try {
+    const { git, timeoutMs } = boundedMergeGit(repoPath, deps);
+    const label = "git diff (canonical, staged paths of the branch)";
+    const changed = new Set((await withTimeout(git.raw(["diff", "--name-only", "--no-renames", "--ignore-submodules=none", "-z", "--end-of-options", `HEAD...${branch}`]), timeoutMs, label)).split("\0").filter(Boolean));
+    const staged = await withTimeout(git.raw(["diff", "--name-only", "--no-renames", "--ignore-submodules=none", "-z", "--cached"]), timeoutMs, label);
+    return staged.split("\0").filter((p) => changed.has(p));
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Shared wording for the STAGED-canonical-dirt refusal, for {@link mergeBranchLocked}'s entry check and the
+ * admission-time one. `ofBranch` = {@link stagedPathsOfBranch}.
+ *
+ * @decision cb762c4b — name no command, and never call staged paths unrelated unless that was read: committing
+ * the branch's own paths lands it by hand, without its trailers.
+ */
+export function stagedCanonicalDirtRefusalMessage(branch: string, stagedPaths: string, ofBranch: readonly string[] | undefined, batch = false): string {
+  const named = batch ? branch : `'${branch}'`;
+  const about = ofBranch === undefined
+    ? `Whether any of them are paths ${named} changes could not be read, so do not take them for unrelated: committing them could land the branch by hand, without its trailers.`
+    : ofBranch.length === 0
+      ? `None of them is a path ${named} changes.`
+      : `Some of them are paths ${named} changes (${formatPaths(ofBranch)}): an interrupted landing may have left them. Committing them would land that part by hand, without its trailers, so tell the owner that before they decide.`;
+  return `MERGE REFUSED — the canonical repo has STAGED, uncommitted changes that predate this merge. This is NOT a problem with ${named} or its code: retrying this merge (or any other) against this repo refuses again until the owner has resolved the canonical checkout. ${about} This refusal is deliberate, not a bug, and only a human resolves it. Nothing was changed there, and Loom does not clear it: it may be somebody's real work or what an interrupted landing left, and git cannot tell the two apart. Ask the owner what becomes of it, and do not touch those files yourself. (Changes that are not staged do not block a merge.) Staged state:\n${stagedPaths}`;
 }
 
 /**
@@ -7437,6 +7497,8 @@ export const ASSET_READING_TEST_REPO_PATHS = [
  *  already establish, so an addition or removal here needs no matching edit there.
  */
 export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
+  // Card cb762c4b: its argv check regex-scans every src .ts TEXT for a writing merge or cherry-pick built by hand.
+  "packages/daemon/test/canonical-landing-steering.mjs",
   "packages/daemon/test/agent-runs-keys.mjs",
   // Card 4b43a21c: its wiring block regex-scans real src/pty/host.ts TEXT for the crossSessionLockdown(...) /
   // opts.humanInteractive call-site arguments (whitespace-tolerant; a comment spliced between the args would flip it).
@@ -11288,14 +11350,16 @@ function isTransientSpawnErrorCode(e: unknown): boolean {
  */
 export async function mergeTreeVerdict(
   cwd: string, args: string[], timeoutMs: number, label: string,
-  opts: { repoPath: string; gitFactory?: BoundedGitDeps["gitFactory"]; trustedMainRoot?: string },
-): Promise<{ tree: string; conflict: boolean }> {
-  const treeLines = (out: string) => out.trim().split(/\r?\n/);
+  opts: { repoPath: string; gitFactory?: BoundedGitDeps["gitFactory"]; trustedMainRoot?: string; env?: Record<string, string | undefined> },
+): Promise<{ tree: string; conflict: boolean; conflicts: Array<{ mode: string; path: string }> }> {
+  // With `-z` a path comes as it is; without it git quotes one that is not plain ASCII.
+  const nul = args.includes("-z");
+  const treeLines = (out: string) => (nul ? out.replace(/\0+$/, "").split("\0") : out.trim().split(/\r?\n/));
   const isTree = (line: string) => /^[0-9a-f]{40,64}$/.test(line);
   let out: string;
   let conflict = false;
   try {
-    out = await killableCanonicalRaw(cwd, args, timeoutMs, label, opts.gitFactory, nonInteractiveEnv(), undefined, opts.repoPath, undefined, opts.trustedMainRoot ?? defaultTrustedMainRoot(opts.repoPath));
+    out = await killableCanonicalRaw(cwd, args, timeoutMs, label, opts.gitFactory, opts.env ?? nonInteractiveEnv(), undefined, opts.repoPath, undefined, opts.trustedMainRoot ?? defaultTrustedMainRoot(opts.repoPath));
   } catch (e) {
     const exit = gitExitOf(e);
     if (!exit) throw e; // a kill, quarantine or refusal keeps its own identity
@@ -11305,7 +11369,13 @@ export async function mergeTreeVerdict(
   }
   const lines = treeLines(out);
   if (!isTree(lines[0]!)) throw new Error(`git merge-tree printed no tree: ${out.trim().replace(/\s+/g, " ") || "(nothing)"}`);
-  return { tree: lines[0]!, conflict: conflict || lines.length > 1 };
+  // The conflicted entries follow the tree, up to the first empty line: `<mode> <oid> <stage>\t<path>`.
+  const conflicts: Array<{ mode: string; path: string }> = [];
+  for (let i = 1; i < lines.length && lines[i] !== ""; i++) {
+    const m = /^(\d{6}) [0-9a-f]+ [123]\t(.*)$/.exec(lines[i]!);
+    if (m) conflicts.push({ mode: m[1]!, path: m[2]! });
+  }
+  return { tree: lines[0]!, conflict: conflict || lines.length > 1, conflicts };
 }
 
 export async function mergeMainIntoWorktree(
@@ -11559,14 +11629,10 @@ export async function mergeMainIntoWorktree(
   const branchName = headRef.slice("refs/heads/".length);
   // The strategy and the emptied `mergeoptions` are load-bearing: `branch.<b>.mergeoptions = -s ours` (tried before
   // any `-s` on the command line) or `pull.twohead = ours` would record main as merged without its content.
-  const noBranchOptions = ["-c", `branch.${branchName}.mergeoptions=`];
   // `recursive` without a preview: `ort` ignores `merge.renames=false` and follows the rename anyway (git 2.47).
-  const strategy = ["-s", support.preview ? "ort" : "recursive"];
   // Without a preview git must not follow a rename: it writes where main changed nothing, through a junction too.
   // `-c merge.autoStash=false` there, since `--no-autostash` is newer than some of the gits it serves.
-  const mergeOptions = support.preview
-    ? [...noBranchOptions, "merge", "--no-autostash"]
-    : [...noBranchOptions, "-c", "merge.renames=false", "-c", "merge.directoryRenames=false", "-c", "merge.autoStash=false", "merge"];
+  const { command: mergeOptions, strategy } = worktreeMergeArgs(branchName, support.preview);
   const ffArgs = (commit: string) => [...mergeOptions, "--ff-only", "--no-squash", "--commit", ...strategy, commit];
 
   if (owedBase) {
@@ -12127,7 +12193,7 @@ export async function mergeBranch(
   // what excludes `undefined` — TS1016 forbids a bare required param after these optional ones): an
   // omitting caller now gets the SAME logged legacy/grandfathered path as explicit `null`, never a silent skip.
   expectAlreadyLanded?: boolean, cutBaseSha: string | null = null,
-): Promise<{ ok: boolean; conflict?: boolean; sha?: string; subject?: string; noop?: boolean; reason?: string; emptyKind?: MergeEmptyKind; gateBaseInvalidated?: boolean; dirtyOverlap?: boolean; branchTipMoved?: { live: string | null }; landedTip?: string; landedBase?: string; landedBranch?: string; landedVerify?: "verified" | "rejected" | "uncaptured"; trailerAdvisory?: "displaced" | "unreadable"; branchDiverted?: boolean; observedBranch?: string | null; unverified?: boolean; divertedSha?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; landedContentDiverged?: boolean; indexLockPresent?: boolean; forkPointDiverged?: boolean; forkPointUnverified?: boolean; branchTipUnresolvable?: boolean; canonicalRepoShallow?: boolean; canonicalTrustRefusal?: boolean; preSquashResidueUnclearable?: boolean; headMovedUnverified?: boolean; squashLandedUnread?: boolean }> {
+): Promise<{ ok: boolean; conflict?: boolean; sha?: string; subject?: string; noop?: boolean; reason?: string; emptyKind?: MergeEmptyKind; gateBaseInvalidated?: boolean; dirtyOverlap?: boolean; branchTipMoved?: { live: string | null }; landedTip?: string; landedBase?: string; landedBranch?: string; landedVerify?: "verified" | "rejected" | "uncaptured"; trailerAdvisory?: "displaced" | "unreadable"; branchDiverted?: boolean; observedBranch?: string | null; unverified?: boolean; divertedSha?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; movedAside?: string; landedContentDiverged?: boolean; indexLockPresent?: boolean; forkPointDiverged?: boolean; forkPointUnverified?: boolean; branchTipUnresolvable?: boolean; canonicalRepoShallow?: boolean; canonicalTrustRefusal?: boolean; preSquashResidueUnclearable?: boolean; headMovedUnverified?: boolean; squashLandedUnread?: boolean; landingMismatch?: boolean; signatureRefused?: boolean; ownerFilesInTheWay?: boolean }> {
   // MUTEX (card e076d2a2, widened to GitWriter by e41dbb58): the whole residue-clear→squash→conflict-check
   // →commit sequence below reads and writes the CANONICAL repo's shared git index — serialize it per
   // canonical repo path so a concurrent merge for a DIFFERENT branch of the SAME repo, or a concurrent
@@ -12537,14 +12603,15 @@ function trustRefusalResult(e: unknown): { ok: false; canonicalTrustRefusal: tru
   return { ok: false, canonicalTrustRefusal: true, reason: canonicalFailureMessage(detail, detail.text) };
 }
 
-// @decision c395b4fb — the ONE shared flag-deriver for every `resetOrSkip` result, replacing 9 hand-
-// patched spreads. Non-null but neither quarantined nor transient covers BOTH a skipped reset AND an
-// ordinary reset failure — both leave the squash's staged diff in the canonical index.
-function cleanupResidueFlags(cleanup: { message: string; quarantined?: boolean; transient?: boolean } | null): { quarantined?: boolean; transient?: boolean; residuePossible?: boolean } {
+// @decision c395b4fb — the ONE shared flag-deriver for every landing cleanup result, replacing 9 hand-
+// patched spreads. A skipped cleanup, a path left behind, and a moved file that is not the landing's version
+// all leave residue; a cleanup that put everything back does not.
+function cleanupResidueFlags(cleanup: { residue: boolean; quarantined?: boolean; transient?: boolean; movedAside?: string } | null): { quarantined?: boolean; transient?: boolean; residuePossible?: boolean; movedAside?: string } {
   if (!cleanup) return {};
-  if (cleanup.quarantined) return { quarantined: true };
-  if (cleanup.transient) return { transient: true, residuePossible: true };
-  return { residuePossible: true };
+  const moved = cleanup.movedAside ? { movedAside: cleanup.movedAside } : {};
+  if (cleanup.quarantined) return { quarantined: true, ...moved };
+  if (cleanup.transient) return { transient: true, residuePossible: true, ...moved };
+  return cleanup.residue || cleanup.movedAside ? { residuePossible: true, ...moved } : {};
 }
 
 /** Diagnostic-only tail of a failed `git merge --squash`'s error text for the refusal `reason`: control chars stripped, whitespace collapsed, the canonical repo path replaced by `<repo>` (and `\` normalized so the match works on Windows), capped to the LAST {@link SQUASH_FAILURE_TAIL_MAX} chars. Never consulted for any decision — only appended to a reason string. */
@@ -12568,7 +12635,7 @@ async function mergeBranchLocked(
   // @decision 0eaaa693 (round 5) — same required-`string | null` posture as {@link mergeBranch}'s own
   // param; see that signature's comment for why `= null` (not a bare `?`) is what achieves it here.
   expectAlreadyLanded?: boolean, cutBaseSha: string | null = null,
-): Promise<{ ok: boolean; conflict?: boolean; sha?: string; subject?: string; noop?: boolean; reason?: string; emptyKind?: MergeEmptyKind; gateBaseInvalidated?: boolean; dirtyOverlap?: boolean; branchTipMoved?: { live: string | null }; landedTip?: string; landedBase?: string; landedBranch?: string; landedVerify?: "verified" | "rejected" | "uncaptured"; trailerAdvisory?: "displaced" | "unreadable"; branchDiverted?: boolean; observedBranch?: string | null; unverified?: boolean; divertedSha?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; landedContentDiverged?: boolean; forkPointDiverged?: boolean; forkPointUnverified?: boolean; branchTipUnresolvable?: boolean; canonicalTrustRefusal?: boolean; preSquashResidueUnclearable?: boolean; headMovedUnverified?: boolean; squashLandedUnread?: boolean }> {
+): Promise<{ ok: boolean; conflict?: boolean; sha?: string; subject?: string; noop?: boolean; reason?: string; emptyKind?: MergeEmptyKind; gateBaseInvalidated?: boolean; dirtyOverlap?: boolean; branchTipMoved?: { live: string | null }; landedTip?: string; landedBase?: string; landedBranch?: string; landedVerify?: "verified" | "rejected" | "uncaptured"; trailerAdvisory?: "displaced" | "unreadable"; branchDiverted?: boolean; observedBranch?: string | null; unverified?: boolean; divertedSha?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; movedAside?: string; landedContentDiverged?: boolean; forkPointDiverged?: boolean; forkPointUnverified?: boolean; branchTipUnresolvable?: boolean; canonicalTrustRefusal?: boolean; preSquashResidueUnclearable?: boolean; headMovedUnverified?: boolean; squashLandedUnread?: boolean; landingMismatch?: boolean; signatureRefused?: boolean; ownerFilesInTheWay?: boolean }> {
   // QUARANTINE CHECK moved to the TRUE convergence point, `withCanonicalIndexLock` (git/repo-lock.ts) —
   // this function only ever runs INSIDE that lock (see `mergeBranch` above), so a check re-derived here
   // would be unreachable dead code: a quarantined repo now never gets this far.
@@ -12730,58 +12797,15 @@ async function mergeBranchLocked(
     if (confirmed && raisedToken) clearMergeQuarantineByToken(repoPath, raisedToken);
   };
 
-  // @decision 2eddf573 — clear any AFFIRMATIVE in-progress-merge residue (stale MERGE_HEAD/unmerged) via
-  // `reset --merge`, never `--hard` — an affirmative merge signal licenses clearing only that state, never
-  // unrelated unstaged work elsewhere in the tree. Two independent probes, each in its own try/catch.
-  try {
-    const unmerged = (await withTimeout(git.raw(["ls-files", "--unmerged"]), timeoutMs, "git ls-files --unmerged (canonical, pre-check)")).trim() !== "";
-    let inProgressMerge = false;
-    try {
-      inProgressMerge = (await withTimeout(git.raw(["rev-parse", "-q", "--verify", "MERGE_HEAD"]), timeoutMs, "git rev-parse MERGE_HEAD (canonical)")).trim() !== "";
-    } catch { /* no MERGE_HEAD ⇒ that signal is simply false */ }
-    if (inProgressMerge || unmerged) {
-      try {
-        // @decision 24c0bdba — kill-confirmed (not a bare withTimeout race): this mutates the canonical
-        // index/tree while withCanonicalIndexLock is held, so an orphaned child must never outlive release.
-        await killableCanonicalRaw(repoPath, ["reset", "--merge", "HEAD"], timeoutMs, "git reset --merge (canonical, residue clear)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled);
-      } catch (e) {
-        // @decision c395b4fb — classify a structural trust refusal first, before the quarantine/kill
-        // checks below (disjoint error types, so order here can't shadow either of them).
-        const trustRefusal = trustRefusalResult(e);
-        if (trustRefusal) return trustRefusal;
-        // @decision bde5d1fe — re-checked AND already quarantined (never THIS call's own kill) — refuse,
-        // never re-raise (no kill happened here to auto-clear later).
-        // @decision 8d8fa497 — set `quarantined:true` on both branches below, never just the reason text.
-        if (e instanceof RepoQuarantinedError) return { ok: false, reason: e.message, quarantined: true };
-        // @decision 24c0bdba (round 4) — fail CLOSED + QUARANTINE on an unconfirmed tree-kill here too.
-        if (treeDeathUnconfirmed(e)) {
-          raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("in-progress-merge residue clear could not be confirmed dead after a kill"), opId);
-          return { ok: false, reason: `in-progress-merge residue clear's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: ${(e as Error).message}`, quarantined: true };
-        }
-        // @decision c395b4fb — no squash was attempted; affirmative residue WAS detected and its clear
-        // failed, so residue is present — never "canonical repo untouched" for this refusal.
-        return {
-          ok: false,
-          preSquashResidueUnclearable: true,
-          residuePossible: true,
-          reason: `no squash was attempted; pre-existing in-progress-merge residue in the canonical checkout could not be cleared, so residue is present; a human must clear it (\`git -c submodule.recurse=false merge --abort\` / inspect \`git status\`) before any merge on this repo; a rebase will not help: ${(e as Error).message}`,
-        };
-      }
-    }
-  } catch (e) {
-    // @decision c395b4fb — narrowed from a catch-all: a structural trust refusal must refuse, never be
-    // swallowed; any OTHER unclassified failure fails closed too, never silently "no residue".
-    const trustRefusal = trustRefusalResult(e);
-    if (trustRefusal) return trustRefusal;
-    if (!isNotAGitRepositoryError(e)) {
-      return { ok: false, residuePossible: true, reason: `failed to inspect canonical repo for in-progress-merge residue before squashing: ${(e as Error).message}` };
-    }
-    /* genuinely no git repository here ⇒ no residue to clear */
-  }
+  // Before anything in the owner's checkout: an open operation or unmerged files are not Loom's to clear
+  // (this daemon leaves neither behind; what an older one left is a human's to judge).
+  const open = await canonicalOpenOperation(repoPath, deps);
+  // @decision c395b4fb — a look that FAILED is not an open operation: residue is possible, never "none".
+  if (open) return { ok: false, reason: open.reason, ...(open.trustRefusal ? { canonicalTrustRefusal: true as const } : open.unreadable ? { residuePossible: true } : { preSquashResidueUnclearable: true }) };
 
   // @decision 2eddf573 — staged-but-not-unmerged residue is a SECOND, non-concurrent trigger for the same
   // corruption (outlives the process, invisible to the clear above) — refuse loudly on ANY staged tracked
-  // state, scoped to the INDEX only; a wider `reset --hard` guard handles unstaged dirt separately.
+  // state, scoped to the INDEX only; the cleanup's `reset --merge` keeps unstaged edits.
   let stagedAtEntry: string;
   try {
     stagedAtEntry = (await withTimeout(git.raw(["diff", "--cached", "--name-only"]), timeoutMs, "git diff --cached (canonical, entry check)")).trim();
@@ -12794,94 +12818,82 @@ async function mergeBranchLocked(
     // Card 4b7ff996: this wording now lives in ONE shared function, `stagedCanonicalDirtRefusalMessage`
     // (above `detectCanonicalDirtyOverlap`), so this entry check and the new admission-time preflight that
     // hoists this same condition earlier can never say different things about the identical condition.
-    return { ok: false, reason: stagedCanonicalDirtRefusalMessage(branch, stagedAtEntry) };
+    return { ok: false, reason: stagedCanonicalDirtRefusalMessage(branch, stagedAtEntry, await stagedPathsOfBranch(repoPath, branch, deps)) };
   }
-  // Broad probe (staged AND unstaged tracked state — untracked files excluded, same rationale as always:
-  // `reset --hard` never touches them, so they're not at risk). This does NOT gate the merge — only
-  // `hadUnstagedDirtAtEntry` derived from it, which every `reset --hard` cleanup call below consults via
-  // `resetOrSkip` before running, so a human's pre-existing unstaged edits (or a submodule gitlink) are
-  // never silently discarded by a cleanup path this merge attempt triggers.
-  let statusAtEntry: string;
-  try {
-    statusAtEntry = (await withTimeout(git.raw(["status", "--porcelain", "--untracked-files=no"]), timeoutMs, "git status (canonical, entry check)")).trim();
-  } catch (e) {
-    const trustRefusal = trustRefusalResult(e);
-    if (trustRefusal) return trustRefusal;
-    return { ok: false, reason: `failed to inspect canonical repo working-tree state before merge: ${(e as Error).message}` };
-  }
-  const hadUnstagedDirtAtEntry = statusAtEntry !== "";
-  // @decision 06b5c47f — resetOrSkip SKIPS the reset (never a mixed `git reset HEAD`) when unstaged dirt
-  // predated this merge attempt — a mixed reset only unstages the squash's diff, leaving it as silent
-  // unstaged noise the NEXT merge would proceed onto instead of refusing.
-  // @decision 8d8fa497 — returns `{message, quarantined}`, not a bare string: every caller below must be
-  // able to tell "ordinary cleanup failure" apart from "this cleanup itself just found/raised a
-  // quarantine" without string-matching `message`.
-  // @decision 9f5ae011 — ALSO returns `transient`: set when this cleanup's own reset was CONFIRMED
-  // killed and either couldn't safely retry or retried and failed anyway — never when quarantined, its
-  // own separate, already-terminal signal.
-  async function resetOrSkip(context: string): Promise<{ message: string; quarantined?: boolean; transient?: boolean } | null> {
-    if (hadUnstagedDirtAtEntry) {
-      return { message: `skipped automatic cleanup (${context}) because the canonical repo already had unstaged tracked changes before this merge attempt — resetting would risk discarding them; a human must resolve the canonical checkout by hand, and the next merge attempt will refuse loudly on any staged residue this left behind` };
-    }
-    // @decision 9f5ae011 — this cleanup failing leaves the CANONICAL repo staged-dirty, refusing every
-    // later merge until a human intervenes — give it a floor independent of the caller's own (possibly
-    // small) `timeoutMs`. Narrows, never eliminates, the window where this call itself starves under load.
-    const resetTimeoutMs = Math.max(timeoutMs, GIT_OP_TIMEOUT_MS);
-    const attemptReset = async (isRetry: boolean): Promise<{ message: string; quarantined?: boolean; transient?: boolean } | null> => {
-      const attemptStartedAt = Date.now();
-      try {
-        // @decision 24c0bdba — kill-confirmed: this cleanup mutates the same canonical index/tree a later
-        // op (or another merge, once the lock releases) will touch — never abandon it on a bare timeout.
-        await killableCanonicalRaw(repoPath, ["reset", "--hard", "HEAD"], resetTimeoutMs, `git reset --hard (canonical, ${context}${isRetry ? ", retry" : ""})`, deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled);
-        return null;
-      } catch (e) {
-        // @decision bde5d1fe — re-checked AND already quarantined (never THIS call's own kill) — refuse,
-        // never re-raise.
-        if (e instanceof RepoQuarantinedError) return { message: `reset --hard (${context}) refused — canonical repo is quarantined: ${e.message}`, quarantined: true };
-        // @decision 24c0bdba (round 4) — this IS itself a mutating canonical call; an unconfirmed kill of
-        // ITS OWN child quarantines the repo too, the same as every other mutating call on this path.
-        if (treeDeathUnconfirmed(e)) {
-          raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`reset --hard (${context}) could not be confirmed dead after a kill`), opId);
-          return { message: `reset --hard (${context})'s process tree could not be confirmed dead after a kill — quarantining the repo; canonical repo may need manual inspection: ${(e as Error).message}`, quarantined: true };
-        }
-        // @decision 9f5ae011 (round 2) — gated on `treeDeathConfirmed` (a TYPED positive signal), never on
-        // "any non-quarantine, non-unconfirmed error" — that over-broad gate also retried an UNRELATED git
-        // failure, and even a genuine confirmed kill's retry fails at once against its own leaked lock.
-        if (!isRetry && treeDeathConfirmed(e)) {
-          // @decision 9f5ae011 (round 3) — captured FIRST, before any stat call: the instant OUR OWN kill
-          // was confirmed dead, the upper bound a leaked lock's own mtime must not exceed (see
-          // removeLeakedCanonicalIndexLockIfSafe's own doc, guard (b)).
-          const killConfirmedAt = Date.now();
-          const removal = await removeLeakedCanonicalIndexLockIfSafe(repoPath, attemptStartedAt, killConfirmedAt);
-          if (removal.removed) {
-            // eslint-disable-next-line no-console
-            console.log(`[git] mergeBranchLocked: ${context}'s reset --hard was confirmed-killed — removed its leaked ${removal.lockPath} (${removal.reason}) — retrying once at ${resetTimeoutMs}ms: ${(e as Error).message}`);
-            return attemptReset(true);
-          }
-          // @decision 9f5ae011 (round 3) — "no-lock" is not a failed guard: nothing to remove, and the
-          // retried reset takes its own lock, so it's safe to retry anyway.
-          if (removal.reasonCode === "no-lock") {
-            // eslint-disable-next-line no-console
-            console.log(`[git] mergeBranchLocked: ${context}'s reset --hard was confirmed-killed, but left no leaked .git/index.lock — retrying once at ${resetTimeoutMs}ms: ${(e as Error).message}`);
-            return attemptReset(true);
-          }
-          // eslint-disable-next-line no-console
-          console.log(`[git] mergeBranchLocked: ${context}'s reset --hard was confirmed-killed, but its leaked .git/index.lock was not safely removable (${removal.reason}) — giving up rather than retrying into a guaranteed-repeat failure: ${(e as Error).message}`);
-          return {
-            message: `reset --hard (${context}) was confirmed-killed and ${describeLockGiveUp(removal)} — canonical repo may have STAGED residue; run \`git diff --cached\` in the canonical checkout to inspect it — later merges on this repo will refuse at the staged-dirt entry check until a human cleans up: ${(e as Error).message}`,
-            transient: true,
-          };
-        }
-        if (isRetry) {
-          return {
-            message: `reset --hard (${context}) failed after a confirmed-killed retry — canonical repo may have STAGED residue; run \`git diff --cached\` in the canonical checkout to inspect it, and check for a leaked .git/index.lock too — later merges on this repo will refuse at the staged-dirt entry check until a human cleans up: ${(e as Error).message}`,
-            transient: true,
-          };
-        }
-        return { message: `reset --hard (${context}) failed — canonical repo may have residue: ${(e as Error).message}` };
-      }
+  // @decision cb762c4b — the ONE cleanup (git/landing-undo.ts): never `reset --merge` or `--hard` in the
+  // owner's checkout, and nothing is cleaned beside an open operation or staged content that is not ours.
+  // @decision 8d8fa497 — `quarantined` is its own field: no caller string-matches `message`.
+  // @decision 9f5ae011 — `transient` when a cleanup write was CONFIRMED killed and could not be completed.
+  /** `residue` = something may still differ because of the landing. */
+  type Cleanup = { message: string; residue: boolean; quarantined?: boolean; transient?: boolean; movedAside?: string };
+  /** The squash did not produce what was previewed: say so, and what state the checkout is in. */
+  function treeMismatch(what: string, cleanup: Cleanup | null) {
+    return {
+      ok: false, landingMismatch: true,
+      reason: `landing refused: the squash is not what the preview said this merge would produce (${what}); nothing was committed`
+        + (cleanup ? ` — ${cleanup.message}` : ", and the canonical checkout is back to its state before the merge"),
+      ...cleanupResidueFlags(cleanup),
     };
-    return attemptReset(false);
+  }
+  /**
+   * A cleanup write. A confirmed kill leaves its own `index.lock` behind, so remove that one and try once more.
+   * @decision 9f5ae011 — retried only on `treeDeathConfirmed`, never on any other git failure, and given a
+   * floor of its own whatever the caller's `timeoutMs` is: a failed cleanup blocks every later landing.
+   */
+  async function cleanupWrite(args: string[], config: string[], isRetry = false): Promise<unknown> {
+    const writeTimeoutMs = Math.max(timeoutMs, GIT_OP_TIMEOUT_MS);
+    const startedAt = Date.now();
+    try {
+      // @decision 24c0bdba — kill-confirmed: it writes the index and tree a later op will touch.
+      return await killableCanonicalRaw(root, args, writeTimeoutMs, `git ${args[0]} (canonical, landing cleanup${isRetry ? ", retry" : ""})`, deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, config);
+    } catch (e) {
+      if (isRetry || !treeDeathConfirmed(e)) throw e;
+      // @decision 9f5ae011 (round 3) — captured FIRST: the upper bound a leaked lock's mtime must not exceed.
+      const removal = await removeLeakedCanonicalIndexLockIfSafe(repoPath, startedAt, Date.now());
+      // "no-lock" is not a failed guard: there is nothing to remove, and the retry takes its own.
+      if (!removal.removed && removal.reasonCode !== "no-lock") {
+        throw Object.assign(e as Error, { message: `${(e as Error).message} — ${describeLockGiveUp(removal)}`, afterConfirmedKill: true });
+      }
+      // eslint-disable-next-line no-console
+      console.log(`[git] mergeBranchLocked: a cleanup ${args[0]} was confirmed-killed — retrying once at ${writeTimeoutMs}ms: ${(e as Error).message}`);
+      // @decision 9f5ae011 — a failed retry is still the killed write's residue, however it failed.
+      return cleanupWrite(args, config, true).catch((retryError: unknown) => { throw Object.assign(retryError as Error, { afterConfirmedKill: true }); });
+    }
+  }
+  /** Take a failed landing back out (git/landing-undo.ts). `afterSquash` = git's squash itself had finished. */
+  async function cleanUp(context: string, afterSquash: boolean): Promise<Cleanup | null> {
+    const open = await canonicalOpenOperation(repoPath, deps);
+    if (open) return { message: `not cleaned (${context}): ${open.reason}`, residue: true };
+    let result: Awaited<ReturnType<typeof takeBackLanding>>;
+    try {
+      const openOperation = async () => (await canonicalOpenOperation(repoPath, deps))?.reason;
+      result = await takeBackLanding({ read: readAtRoot, root, write: cleanupWrite, names: formatPaths, openOperation }, note, afterSquash);
+      // git's squash leaves its message behind, which the owner's next commit would offer.
+      if (result.left.length === 0 && result.stopped === undefined) removeSquashMessage((await readAtRoot(["rev-parse", "--git-path", "SQUASH_MSG"])).trim());
+    } catch (e) {
+      return { message: `the cleanup (${context}) could not finish, and any file it had already moved is in loom-undone in the repository's git folder: ${(e as Error).message}`, residue: true };
+    }
+    const { stopped } = result;
+    // A name that could not be read is a path nobody looked at.
+    const residue = result.left.length > 0 || stopped !== undefined || note.unreadableName;
+    const moved = result.movedAside ? { movedAside: result.movedAside } : {};
+    if (stopped === undefined) return result.said ? { message: `${context}: ${result.said}`, residue, ...moved } : null;
+    const message = (why: string) => `${context}: ${why}: ${(stopped as Error).message}${result.said ? `; ${result.said}` : ""}`;
+    // @decision bde5d1fe — already quarantined (never this call's own kill): refuse, never re-raise.
+    if (stopped instanceof RepoQuarantinedError) return { message: message("the cleanup was refused, the canonical repo is quarantined"), residue, quarantined: true, ...moved };
+    // @decision 24c0bdba (round 4) — an unconfirmed kill of the cleanup's own child quarantines the repo too.
+    if (treeDeathUnconfirmed(stopped)) {
+      const writes = landingWrites(note, formatPaths);
+      raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`the landing cleanup (${context}) could not be confirmed dead after a kill; ${writes}`), opId);
+      return { message: message(`the cleanup's process tree could not be confirmed dead after a kill — quarantining the repo; ${writes}`), residue, quarantined: true, ...moved };
+    }
+    return { message: `${message("the index could not be put back, so the canonical checkout may still have the landing staged")}; ${STAGED_RESIDUE_ADVICE}`, residue, ...moved, ...(treeDeathConfirmed(stopped) || (stopped as { afterConfirmedKill?: true }).afterConfirmedKill ? { transient: true } : {}) };
+  }
+  /** Delete this landing's own SQUASH_MSG; one that does not name the prepared commit is somebody else's. */
+  function removeSquashMessage(gitPath: string): void {
+    const file = path.resolve(root, gitPath);
+    try { if (fs.readFileSync(file, "utf8").includes(prepared)) fs.unlinkSync(file); }
+    catch { /* none written, or already gone */ }
   }
 
   // @decision d69d4858 — re-verify the landed branch too: a commit may already exist by this point, so
@@ -12951,6 +12963,126 @@ async function mergeBranchLocked(
     };
   }
 
+  // Everything that needs no squash is decided here, before the canonical checkout is touched.
+  let strategy: MergeStrategy;
+  let mergeOptionArgs: string[];
+  let signatures: SignatureRule | undefined;
+  /** What the squash must stage, and the commit of it that the checkout moves to. */
+  let preview: { tree: string; head: string; headTree: string };
+  try {
+    const read = (args: string[]) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (canonical, landing preview)`);
+    const support = await mergeSupport(read, !deps.gitFactory);
+    strategy = mergeStrategy(support);
+    const current = await checkedOutBranch(read);
+    const blanked = await emptiedMergeOptions(read, current);
+    if (!blanked.ok) return { ok: false, reason: `${blanked.reason}; nothing was changed` };
+    mergeOptionArgs = blanked.args;
+    signatures = await signatureRule(read, current);
+    const head = (await read(["rev-parse", "HEAD"])).trim();
+    const headTree = (await read(["rev-parse", "--verify", "--end-of-options", `${head}^{tree}`])).trim();
+    const landing = { repoPath, timeoutMs, gitFactory: deps.gitFactory };
+    const verdict = support.preview
+      ? await mergeTreeVerdict(repoPath, ["merge-tree", "--write-tree", head, squashTarget], timeoutMs,
+        "git merge-tree (canonical, landing preview)", { repoPath, gitFactory: deps.gitFactory, trustedMainRoot: deps.trustedMainRoot })
+      : await mergeInThrowawayTree(landing, head, squashTarget, strategy);
+    if (verdict.conflict) return { ok: false, conflict: true };
+    // No merge rule nobody committed may change that result (git/landing-merge-rules.ts).
+    const root = defaultTrustedMainRoot(repoPath);
+    const rule = await uncommittedMergeRule({
+      ...landing, head, theirs: squashTarget, tree: verdict.tree,
+      raw: (args) => read(["-C", root, ...args]),
+      preview: (cwd, args, env) => mergeTreeVerdict(cwd, args, timeoutMs, "git merge-tree (landing rule check)", { repoPath, gitFactory: deps.gitFactory, trustedMainRoot: cwd, env }),
+      autoMerged: async () => support.preview
+        ? autoMergedFromMessages(await read(["merge-tree", "--write-tree", "-z", "--messages", head, squashTarget]))
+        : autoMergedFromText((verdict as { said?: string }).said ?? ""),
+    });
+    if (rule) return { ok: false, landingMismatch: true, reason: `landing refused, nothing was changed: ${rule}` };
+    preview = { tree: verdict.tree, head, headTree };
+  } catch (e) {
+    const trustRefusal = trustRefusalResult(e);
+    if (trustRefusal) return trustRefusal;
+    if (e instanceof RepoQuarantinedError) return { ok: false, reason: e.message, quarantined: true };
+    return { ok: false, reason: `could not preview the merge, so nothing was changed: ${(e as Error).message}` };
+  }
+  // Nothing to land: classify so the caller can tell "already merged" from "no diff to merge". The branch's
+  // commits are "already in main" iff a prior squash carrying its trailer is reachable AND verified to hold the
+  // branch's content (findLandedSquashCommit; trailer presence alone is not proof).
+  const nothingToLand = async () => {
+    // @decision d69d4858 — scan the MAINLINE ref (expectedMainlineRef), not bare HEAD, when pinned.
+    const landed = await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", deps);
+    // `sha` rides along on ALREADY_MERGED (card 1eebc46a): `landed` IS the commit's sha, so the caller
+    // (finalizeMerge) persists ship-state without a second lookup.
+    return { ok: true, noop: true, emptyKind: (landed ? "ALREADY_MERGED" : "STAGE_EMPTY_RETRY") as MergeEmptyKind, sha: landed ?? undefined, landedTip: resolvedBranchHead };
+  };
+  // @decision 24c22912 — EXPECT-ALREADY-LANDED: the preLanded producer proved this content is already on main,
+  // so the squash must stage NOTHING; anything else means main no longer carries it (most often a revert).
+  const landedContentDiverged = "this branch's previously-landed content is no longer on main (most likely reverted "
+    + "by a human) — Loom will not silently re-land it; a human must decide: abandon this worker/card, "
+    + "or re-cut the branch if re-landing the content is actually intended";
+  if (preview.tree === preview.headTree) return nothingToLand();
+  if (expectAlreadyLanded) return { ok: false, landedContentDiverged: true, reason: `${landedContentDiverged}; nothing was changed` };
+  // What git's own merge of the branch would check, on the tip that is about to land.
+  if (signatures) {
+    try {
+      const refusal = await signatureRefusal(
+        (args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (canonical, signature check)`),
+        (args) => killableCanonicalRaw(repoPath, args, timeoutMs, "git verify-commit (canonical)", deps.gitFactory, nonInteractiveEnv()),
+        squashTarget, signatures);
+      if (refusal) return { ok: false, signatureRefused: true, reason: `${refusal}; nothing was changed` };
+    } catch (e) {
+      const trustRefusal = trustRefusalResult(e);
+      if (trustRefusal) return trustRefusal;
+      return { ok: false, reason: `could not check the branch's signature, so nothing was changed: ${(e as Error).message}` };
+    }
+  }
+  // Card 7a1a76e9 DoD-3: the task title wins when a task exists; a taskless worker derives its subject from its
+  // own branch tip commit; the branch name is the last resort (see deriveTasklessSubject).
+  const taskSubject = taskTitle ? taskTitle.trim().split(/\r?\n/)[0]!.trim() : undefined;
+  const rawSubject = taskSubject || (await deriveTasklessSubject(repoPath, branch, deps)) || branch;
+  const subject = toConventionalSubject(rawSubject);
+  // @decision f324e8fa — the AUTHORITATIVE entity-check enforcement point, not merely a copy of the pre-gate
+  // check (a title SNAPSHOT the human REST edit route can rewrite during the gate's multi-minute run).
+  const subjectGuard = checkTitleHtmlEntities(subject, false);
+  if (subjectGuard) {
+    return {
+      ok: false,
+      reason: `squash subject contains an HTML entity ("${subjectGuard.match}") — would become a PERMANENT, ` +
+        `unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the ` +
+        `card (tasks_update) to a clean subject, then re-confirm. Nothing was changed.`,
+    };
+  }
+
+  /** The repository's top folder, and a git that reads paths from there (a project may be bound to a subfolder). */
+  const root = defaultTrustedMainRoot(repoPath);
+  const readAtRoot = (args: string[]) => withTimeout(git.raw(["-C", root, ...args]), timeoutMs, `git ${args[0]} (canonical, landing note)`);
+  // Nothing of the owner's may stand where the landing writes (git/landing-preflight.ts).
+  try {
+    const blocks = await findOwnerBlocks(readAtRoot, root, preview.head, preview.tree);
+    if (blocks.length > 0) return { ok: false, ownerFilesInTheWay: true, reason: describeOwnerBlocks(blocks) };
+  } catch (e) {
+    const trustRefusal = trustRefusalResult(e);
+    if (trustRefusal) return trustRefusal;
+    return { ok: false, reason: `could not look at what stands where this landing writes, so nothing was changed: ${(e as Error).message}` };
+  }
+
+  let prepared: string;
+  try {
+    prepared = await prepareLandingCommit({ repoPath, timeoutMs, gitFactory: deps.gitFactory }, preview.tree, preview.head);
+  } catch (e) {
+    const trustRefusal = trustRefusalResult(e);
+    if (trustRefusal) return trustRefusal;
+    return { ok: false, reason: `could not prepare the landing commit, so nothing was changed: ${(e as Error).message}` };
+  }
+
+  let note: LandingNote;
+  try {
+    note = await noteBeforeLanding(readAtRoot, root, preview.head, preview.tree);
+  } catch (e) {
+    const trustRefusal = trustRefusalResult(e);
+    if (trustRefusal) return trustRefusal;
+    return { ok: false, reason: `could not note how the files this landing writes look, so nothing was changed: ${(e as Error).message}` };
+  }
+
   // Danger-window tracking (board card 5a7692a4): from HERE — right before `git merge --squash` (NOT
   // literally the attempt's first mutating git call — see merge-danger-window.ts's own doc on
   // enterMergeDangerWindow) — through every exit below (success, or a handled
@@ -12968,7 +13100,7 @@ async function mergeBranchLocked(
     try {
       // @decision 24c0bdba — kill-confirmed: stages into the same canonical index the commit below lands
       // from; an orphaned squash child must never survive past the lock releasing.
-      await killableCanonicalRaw(repoPath, ["merge", "--squash", squashTarget], timeoutMs, "git merge --squash (canonical)", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, onTreeDeathSettled);
+      await killableCanonicalRaw(repoPath, squashMergeArgs(strategy, prepared), timeoutMs, "git merge --squash (canonical)", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, onTreeDeathSettled, repoPath, mergeOptionArgs);
     } catch (e) {
       rawError = true; // a conflict OR a real failure — the explicit checks below decide
       // Card 4b7ff996: captured (not just flagged) so the rawError branch below can tell git's own
@@ -12990,20 +13122,13 @@ async function mergeBranchLocked(
     // guarantee as the identity-probe site's own flag.
     if (squashRefusalDetail !== undefined) return { ok: false, canonicalTrustRefusal: true, reason: canonicalFailureMessage(squashRefusalDetail, squashRefusalDetail.text) };
     // Conflict? Unmerged index entries are the reliable signal. Under --squash there is no MERGE_HEAD, so
-    // `git reset --hard HEAD` (NOT `merge --abort`) restores the canonical repo to its pre-merge state.
-    // This probe used to be bare/uncaught (card 9e77050f): a throw here rejected mergeBranchLocked with no
-    // cleanup, leaving the squash staged — exactly the residue class the entry check above now exists to
-    // catch on a LATER call, but there is no reason to manufacture that gap when we can just close it here.
-    // The reset --hard on catch is safe for a SCOPE reason, not just a timing one: the entry check above
-    // observed the whole tracked working tree (`git status`, staged + unstaged) clean before this squash
-    // began, and `reset --hard`'s own blast radius is exactly that same tracked working tree — no wider. A
-    // precondition only licenses the operation over the state it actually observed; because the two match
-    // here, whatever is dirty now is provably ours (this squash's own output) to discard.
+    // `git reset --merge HEAD` (NOT `merge --abort`) takes the squash back out. A throwing probe (card 9e77050f)
+    // must run the same cleanup, or the squash stays staged.
     let conflicted: boolean;
     try {
       conflicted = (await withTimeout(git.raw(["ls-files", "--unmerged"]), timeoutMs, "git ls-files --unmerged (canonical, post-squash)")).trim() !== "";
     } catch (e) {
-      const cleanup = await resetOrSkip("post-squash-probe-failure cleanup");
+      const cleanup = await cleanUp("post-squash-probe-failure cleanup", true);
       return { ok: false, reason: `failed to inspect canonical index for conflicts after squash: ${(e as Error).message}${cleanup ? ` (${cleanup.message})` : ""}`, ...cleanupResidueFlags(cleanup) };
     }
     if (conflicted) {
@@ -13011,7 +13136,7 @@ async function mergeBranchLocked(
       // read-only tree); swallowing it would assert a clean "conflict" while the repo is left with unmerged/
       // partial-index residue. SURFACE it via `reason` so the caller knows the canonical repo needs recovery
       // rather than trusting the (now false) "untouched" guarantee.
-      const cleanup = await resetOrSkip("conflict cleanup");
+      const cleanup = await cleanUp("conflict cleanup", false);
       if (cleanup) return { ok: false, conflict: true, reason: cleanup.message, ...cleanupResidueFlags(cleanup) };
       return { ok: false, conflict: true };
     }
@@ -13031,16 +13156,22 @@ async function mergeBranchLocked(
         return { ok: false, reason: `git merge --squash refused — canonical repo is quarantined: ${rawErrorMessage}`, quarantined: true };
       }
       // @decision 24c0bdba — fail CLOSED + QUARANTINE on an unconfirmed tree-kill: resetOrSkip's own
-      // reset --hard would race whatever might still be alive, never touch the repo further in that case.
+      // reset would race whatever might still be alive, never touch the repo further in that case.
       if (treeDeathUnconfirmed(rawErrorObject)) {
-        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("git merge --squash could not be confirmed dead after a kill"), opId);
+        const writes = landingWrites(note, formatPaths);
+        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`git merge --squash could not be confirmed dead after a kill; ${writes}`), opId);
         return {
           ok: false,
-          reason: `git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: ${rawErrorMessage}`,
+          reason: `git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: ${rawErrorMessage}; ${writes}`,
           quarantined: true,
         };
       }
-      const cleanup = await resetOrSkip("rawError cleanup");
+      // HEAD moved after the preview: the prepared commit is no fast-forward any more, and nothing was written.
+      if (/Not possible to fast-forward|Diverging branches can't be fast-forwarded/.test(rawErrorMessage ?? "")) {
+        return { ok: false, gateBaseInvalidated: true, reason: "canonical HEAD moved while this merge was being prepared — nothing was changed; re-confirm" };
+      }
+      // A two-way checkout that stops part-way leaves files written, mostly with nothing staged.
+      const cleanup = await cleanUp("rawError cleanup", false);
       // @decision 4b7ff996 — squash-time backstop for the race window between this admission preflight and
       // this squash: classify a matching rawError as dirtyOverlap:true, never a generic failure — and always
       // include rawErrorMessage regardless of cleanup, the only place the overwritten path is named.
@@ -13049,84 +13180,30 @@ async function mergeBranchLocked(
         return {
           ok: false,
           dirtyOverlap: true,
-          reason: `canonical repo has local content that would be overwritten by this merge (git refuses to clobber it): ${rawErrorMessage}${cleanup ? ` (${cleanup.message})` : ""}`,
+          reason: `canonical repo has local content that would be overwritten by this merge (git refuses to clobber it): ${withoutGitAdvice(rawErrorMessage!)}${cleanup ? ` (${cleanup.message})` : ""}`,
           ...cleanupResidueFlags(cleanup),
         };
       }
       // The failing step + a bounded, redacted tail of git's own error, so a manager can tell a real
       // environment failure from a conflict (the bare text used to hide it). Reason text only.
-      const squashTail = boundedSquashFailureTail(rawErrorMessage, repoPath);
+      const squashTail = boundedSquashFailureTail(rawErrorMessage === undefined ? undefined : withoutGitAdvice(rawErrorMessage), repoPath);
       const squashHead = squashTail ? `git merge --squash failed: ${squashTail}` : "git merge --squash failed";
       return { ok: false, reason: cleanup ? `${squashHead} (${cleanup.message})` : squashHead, ...cleanupResidueFlags(cleanup) };
     }
     // No conflict, no rawError. Did --squash stage anything? (Output-based, NOT exit-code: raw's exit-code
     // handling is unreliable — see isBranchMerged.) Empty after the residue-clear above is a GENUINE empty index.
-    // Also previously bare/uncaught (card 9e77050f) — same reasoning as the conflict probe above: wrap it so a
-    // throw can't reject with a staged index left behind, and the reset --hard on catch is safe for the same
-    // SCOPE reason (the entry check's `git status` probe covers exactly what `reset --hard` touches, so a
-    // precondition observed there licenses this operation too — see that check's own comment).
+    // Same as the conflict probe above (card 9e77050f): a throw must not leave the squash staged.
     let staged: boolean;
     try {
       staged = (await withTimeout(git.raw(["diff", "--cached", "--name-only"]), timeoutMs, "git diff --cached (canonical, staged check)")).trim() !== "";
     } catch (e) {
-      const cleanup = await resetOrSkip("staged-probe-failure cleanup");
+      const cleanup = await cleanUp("staged-probe-failure cleanup", true);
       return { ok: false, reason: `failed to inspect canonical index staged diff after squash: ${(e as Error).message}${cleanup ? ` (${cleanup.message})` : ""}`, ...cleanupResidueFlags(cleanup) };
     }
     if (!staged) {
-      // Clean no-op: classify so the caller can distinguish "already merged" from "no diff to merge". The
-      // branch's commits are "already in main" iff a prior squash carrying its trailer is reachable from HEAD
-      // AND that commit's content is verified to actually contain the branch's own changes (see
-      // findLandedSquashCommit's content-reachability check — trailer presence alone is not proof).
-      // @decision d69d4858 — scan the MAINLINE ref (expectedMainlineBranch), not bare HEAD, when pinned:
-      // the pre-check above has already refused by this point on a real divert, so this is defense in
-      // depth, not load-bearing on its own — unset (no watermark yet) falls back to "HEAD", unchanged.
-      const landed = await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", deps);
-      // `sha` rides along on the ALREADY_MERGED case (card 1eebc46a) — `landed` IS the commit's sha,
-      // already resolved by the lookup just above; surfacing it costs no extra git call, just returning
-      // data this function already computed, so the caller (finalizeMerge) can persist ship-state without
-      // a redundant lookup of its own.
-      return { ok: true, noop: true, emptyKind: landed ? "ALREADY_MERGED" : "STAGE_EMPTY_RETRY", sha: landed ?? undefined, landedTip: resolvedBranchHead };
-    }
-    // @decision 24c22912 — EXPECT-ALREADY-LANDED: the preLanded producer proved this content is already on
-    // main, so the squash must stage NOTHING; a non-empty stage means main no longer carries it (most
-    // often a revert) — reset, land no commit, refuse. Full reasoning in that decision's own record.
-    if (expectAlreadyLanded) {
-      const cleanup = await resetOrSkip("landed-content-diverged cleanup");
-      const reason = "this branch's previously-landed content is no longer on main (most likely reverted "
-        + "by a human) — Loom will not silently re-land it; a human must decide: abandon this worker/card, "
-        + `or re-cut the branch if re-landing the content is actually intended${cleanup ? ` (${cleanup.message})` : "; canonical repo restored to its pre-merge state"}`;
-      return {
-        ok: false, landedContentDiverged: true, reason,
-        ...cleanupResidueFlags(cleanup),
-      };
+      return treeMismatch("git staged nothing", await cleanUp("empty-stage cleanup", true));
     }
     // Land the staged diff as ONE plain commit (repo-config identity; clean subject + deterministic trailer).
-    // Card 7a1a76e9 DoD-3: the task title still wins unconditionally when a task exists (⛔ do not regress
-    // the tasked path) — a taskless worker now derives a real subject from its own branch tip commit instead
-    // of falling back straight to the branch name; see deriveTasklessSubject's own doc for the tip-vs-first
-    // decision. The branch name stays the LAST-RESORT fallback (an empty/unreadable branch, or the derive
-    // call itself failing).
-    const taskSubject = taskTitle ? taskTitle.trim().split(/\r?\n/)[0]!.trim() : undefined;
-    const rawSubject = taskSubject || (await deriveTasklessSubject(repoPath, branch, deps)) || branch;
-    const subject = toConventionalSubject(rawSubject);
-    // @decision f324e8fa — the AUTHORITATIVE entity-check enforcement point, not merely a copy of the
-    // pre-gate check (a title SNAPSHOT the human REST edit route can rewrite during the gate's multi-minute
-    // run) — never rely on the pre-gate check alone; reuse checkTitleHtmlEntities, never a second pattern.
-    const subjectGuard = checkTitleHtmlEntities(subject, false);
-    if (subjectGuard) {
-      const cleanup = await resetOrSkip("title-html-entity cleanup");
-      return {
-        ok: false,
-        // @decision 9f5ae011 (round 2) — "restored to its pre-merge state" used to be stated
-        // unconditionally even when `cleanup` was truthy (skipped/quarantined/transient/failed, i.e. NOT
-        // restored); the content cause (the HTML entity) stays the lead reason either way.
-        reason: `squash subject contains an HTML entity ("${subjectGuard.match}") — would become a PERMANENT, ` +
-          `unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the ` +
-          `card (tasks_update) to a clean subject, then re-confirm. Squash phase aborted before landing` +
-          (cleanup ? `: ${cleanup.message}` : `; canonical repo restored to its pre-merge state.`),
-        ...cleanupResidueFlags(cleanup),
-      };
-    }
     // The worker-commit-log body (card 8b7b81e0 DoD-3) needs the branch's OWN pre-landing commit range —
     // merge-base(HEAD, branch)..branch, the worker's real authored history — computed HERE, before the
     // squash lands. Deliberately UNRELATED to the PathSet/Base stamp below, which captures the STAGED
@@ -13190,6 +13267,14 @@ async function mergeBranchLocked(
       console.warn(`[git] mergeBranchLocked: Loom-Worker-Base/PathSet/tree capture failed for ${branch} — commit lands ` +
         `without the trailers, and this landing will be treated as UNVERIFIED for ledger/trust purposes: ${(e as Error).message}`);
     }
+    // @decision cb762c4b — keep no commit whose tree is not the previewed one. This catches a steered strategy
+    // or option (and a hook or a moved HEAD), not config or attributes that the preview reads too.
+    if (stagedTree !== preview.tree) {
+      const cleanup = await cleanUp("preview-mismatch cleanup", true);
+      return treeMismatch(stagedTree === undefined
+        ? "what git staged could not be read"
+        : `git staged tree ${stagedTree.slice(0, 12)}, the preview said ${preview.tree.slice(0, 12)}${preCommitHead !== preview.head ? " (canonical HEAD moved after the preview)" : ""}`, cleanup);
+    }
     // @decision 2a6a292a round 21 (card aa7677fa round 3) — never trust a bare post-commit `rev-parse
     // HEAD` as "the commit we just made": verify its parent is `preCommitHead` AND its tree is
     // `stagedTree` first (either alone is forgeable), returning the ledger base only when both hold.
@@ -13242,7 +13327,7 @@ async function mergeBranchLocked(
     try {
       messageFile = await writeCommitMessageFile(message, "loom-squash-commit-");
     } catch (e) {
-      const cleanup = await resetOrSkip("commit-message-write-failure cleanup");
+      const cleanup = await cleanUp("commit-message-write-failure cleanup", true);
       return {
         ok: false,
         reason: `failed to write the squash commit message to a temp file: ${(e as Error).message}` +
@@ -13260,23 +13345,24 @@ async function mergeBranchLocked(
       } catch (e) {
         // @decision bde5d1fe — already quarantined at the re-check; refuse directly, never re-raise. Name
         // the real staged residue the squash already left behind (Code Review of b4315b52, item 4) so a
-        // human knows a `git reset --hard` is needed once cleared, or the NEXT merge refuses at entry too.
+        // human knows it has to be cleared once the quarantine lifts, or the NEXT merge refuses at entry too.
         // @decision 8d8fa497 — set `quarantined:true` on this and the following branch too.
         if (e instanceof RepoQuarantinedError) {
           return {
             ok: false,
             reason: `squash commit refused — canonical repo is quarantined: ${e.message} — canonical now ` +
               `holds ${branch}'s STAGED squash residue (the squash itself already landed in the index before ` +
-              `this refusal); once the quarantine clears, run \`git -c submodule.recurse=false reset --hard\` in the canonical repo FIRST, ` +
-              `or every later solo merge attempt will itself refuse at the staged-dirty-tree entry check`,
+              `this refusal); once the quarantine clears, look at \`git status\` and \`git diff --cached\` in the canonical repo and tell the owner what is there; the owner decides what becomes of it, and nobody else changes it. ` +
+              `Until then every later solo merge attempt will itself refuse at the staged-dirty-tree entry check`,
             quarantined: true,
           };
         }
         // Code Review (card 24c0bdba, finding B1 residual): the tree-kill's OWN confirmation can itself come
         // back unconfirmed (a descendant not reaped within grace) — fail CLOSED + QUARANTINE, never touch
-        // the repo further, since resetOrSkip's `reset --hard` would race whatever might still be alive.
+        // the repo further, since resetOrSkip's reset would race whatever might still be alive.
         if (treeDeathUnconfirmed(e)) {
-          raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("squash commit could not be confirmed dead after a kill"), opId);
+          const writes = landingWrites(note, formatPaths);
+          raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`squash commit could not be confirmed dead after a kill; ${writes}`), opId);
           // @decision e8d4fdc3 — this catch runs BEFORE recordMainlineLedgerEntryIfRepoUnchanged ever could
           // (it needs mergeBranchLocked to return ok:true, which this branch never does), so e8d4fdc3's own
           // ledger fallback never has a row to find here either — only the wording below is corrected.
@@ -13290,7 +13376,7 @@ async function mergeBranchLocked(
               "without creating a duplicate commit";
           return {
             ok: false,
-            reason: `squash commit's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message} — the commit may have already landed despite this failure (the real git child's own commit may have completed before or after the kill could be confirmed); canonical repo may need manual inspection, but once a human clears the quarantine, ${retryOutcome}`,
+            reason: `squash commit's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message} — the commit may have already landed despite this failure (the real git child's own commit may have completed before or after the kill could be confirmed); canonical repo may need manual inspection, but once a human clears the quarantine, ${retryOutcome}; ${writes}`,
             quarantined: true,
           };
         }
@@ -13328,7 +13414,7 @@ async function mergeBranchLocked(
             };
           }
         }
-        const cleanup = await resetOrSkip("commit-failure cleanup");
+        const cleanup = await cleanUp("commit-failure cleanup", true);
         return { ok: false, reason: cleanup ? `squash commit failed: ${(e as Error).message} (${cleanup.message})` : `squash commit failed: ${(e as Error).message}`, ...cleanupResidueFlags(cleanup) };
       }
       // Re-read HEAD after a successful commit. NOT "unconditionally reached from both branches": a failure

@@ -69,7 +69,7 @@ function mainlineAdvancesPostFfGitFactory(repoPath, blockTimeoutMs) {
   const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
   return {
     raw: async (args) => {
-      if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+      if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
         combinedCalls++;
         if (combinedCalls > 2) {
           execFileSync("git", ["commit", "--allow-empty", "-m", "external advance (simulated bypass of the canonical lock)"], { cwd: repoPath, env: { ...process.env, ...IDENT }, stdio: ["ignore", "pipe", "pipe"] });

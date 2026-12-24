@@ -153,7 +153,7 @@ async function setupWorkerProject(sfx, reposDir) {
   return { db, mgrId, projId, taskId, workerId, repo, worktreePath, branch };
 }
 
-/** `resetHandler({repoPath, attemptNumber})` decides what the FAKE factory's "reset --hard" call does on
+/** `resetHandler({repoPath, attemptNumber, rawArgs})` decides what the FAKE factory's cleanup `reset` call does on
  *  each attempt (1 = original, 2 = retry, if a retry ever happens) — everything else (the squash's own
  *  "commit" call, and any other raw call) is REAL-git-backed passthrough or the fixed confirmed-kill-
  *  shaped commit failure that drives every scenario into `resetOrSkip` in the first place. */
@@ -165,10 +165,11 @@ function makeScenarioFactory(resetHandler, state) {
         state.commitCalls++;
         throw new Error("git commit (canonical, squash-merge) exceeded 500ms (git child killed): Abort signal received");
       }
-      if (rawArgs[0] === "reset" && rawArgs[1] === "--hard") {
+      // The cleanup's index write (card cb762c4b): `reset -q HEAD -- <the landing's paths>`.
+      if (rawArgs[0] === "reset" && rawArgs.includes("HEAD")) {
         state.resetCalls++;
         state.resetTimeoutsSeen.push(blockTimeoutMs);
-        return resetHandler({ repoPath, attemptNumber: state.resetCalls });
+        return resetHandler({ repoPath, attemptNumber: state.resetCalls, rawArgs });
       }
       return execFileSync("git", rawArgs, { cwd: repoPath, encoding: "utf8" });
     },
@@ -193,8 +194,8 @@ async function runScenario(name, resetHandler) {
 }
 
 const dbs = [];
-const CONFIRMED = "git reset --hard (canonical, commit-failure cleanup) exceeded 500ms (git child killed): Abort signal received";
-const UNCONFIRMED = "git reset --hard (canonical, commit-failure cleanup) exceeded 500ms (git child killed): Abort signal received (process tree not fully confirmed dead)";
+const CONFIRMED = "git reset (canonical, commit-failure cleanup) exceeded 500ms (git child killed): Abort signal received";
+const UNCONFIRMED = "git reset (canonical, commit-failure cleanup) exceeded 500ms (git child killed): Abort signal received (process tree not fully confirmed dead)";
 
 // ===== [POSITIVE] confirmed-kill + a FRESH leaked lock -> removed, retried, retry succeeds for real =====
 {
@@ -204,12 +205,12 @@ const UNCONFIRMED = "git reset --hard (canonical, commit-failure cleanup) exceed
   const capturedLogs = [];
   const originalLog = console.log;
   console.log = (...args) => { capturedLogs.push(args.map(String).join(" ")); originalLog(...args); };
-  const { db, repo, lockPath, state, r1 } = await runScenario("positive", async ({ repoPath, attemptNumber }) => {
+  const { db, repo, lockPath, state, r1 } = await runScenario("positive", async ({ repoPath, attemptNumber, rawArgs }) => {
     if (attemptNumber === 1) {
       fs.writeFileSync(path.join(repoPath, ".git", "index.lock"), ""); // the confirmed-killed reset's own leaked lock
       throw new Error(CONFIRMED);
     }
-    return execFileSync("git", ["reset", "--hard", "HEAD"], { cwd: repoPath, encoding: "utf8" }); // real retry
+    return execFileSync("git", rawArgs, { cwd: repoPath, encoding: "utf8" }); // real retry
   });
   console.log = originalLog;
   dbs.push(db);
@@ -234,11 +235,11 @@ const UNCONFIRMED = "git reset --hard (canonical, commit-failure cleanup) exceed
 // (round 3 ruling, card 9f5ae011: a confirmed kill with no lock present MAY retry once — nothing to
 // remove, and the retried reset takes its own lock) =====
 {
-  const { db, repo, lockPath, state, r1 } = await runScenario("no-lock", async ({ repoPath, attemptNumber }) => {
+  const { db, repo, lockPath, state, r1 } = await runScenario("no-lock", async ({ repoPath, attemptNumber, rawArgs }) => {
     if (attemptNumber === 1) {
       throw new Error(CONFIRMED); // confirmed-kill-shaped, but this attempt never wrote a lock at all
     }
-    return execFileSync("git", ["reset", "--hard", "HEAD"], { cwd: repoPath, encoding: "utf8" }); // real retry
+    return execFileSync("git", rawArgs, { cwd: repoPath, encoding: "utf8" }); // real retry
   });
   dbs.push(db);
   check("[no-lock] settled, not merged", r1.settled === true && r1.ok && r1.value.merged === false);

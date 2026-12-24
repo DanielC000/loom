@@ -73,7 +73,7 @@ A conflict in a file main renamed can be listed as work the operation did not wr
 - An ignored file in Loom's places can be overwritten without being named (card `f7572502`).
 - The re-cut still deletes an intent-to-add file; both names are listed (card `9a5fdcae`).
 - The canonical-repo quarantine text still advises a whole-tree reset of the main checkout (card `65fce85e`).
-- The landing overwrites ignored files and writes through links in the main checkout, and a batch and the confirm's squash read merge options from git config (card `cb762c4b`).
+- The landing in the main checkout has its own rules (card `cb762c4b`).
 - A daemon that dies part-way through a forward leaves no record (card `ed3eb292`).
 - `computeOwedLanding` reads its own `merge-tree` through simple-git, so a conflict with stderr throws; nothing lands.
 - On git 2.50 and later `recursive` is `ort`; the fallback serves only gits older than 2.38.

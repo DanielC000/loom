@@ -638,22 +638,23 @@ export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: st
   }
 }
 
-/** What this git can do: `preview` = `merge-tree --write-tree` (2.38). */
-export interface MergeSupport { preview: boolean }
+/** What this git can do: `preview` = `merge-tree --write-tree` (2.38), `ort` = that merge strategy (2.33). */
+export interface MergeSupport { preview: boolean; ort: boolean }
 
 let supportCache: MergeSupport | undefined;
 let warnedNoPreview = false;
 /**
  * `cache` keeps a FULL answer for the process. An older git is asked again every time, so an upgrade takes effect
- * without a restart. An unreadable version line counts as current: `merge-tree` itself then decides.
+ * without a restart. An unreadable version line counts as current for that call only and is never kept:
+ * `merge-tree` itself then decides.
  */
 export async function mergeSupport(raw: RawGit, cache: boolean): Promise<MergeSupport> {
   if (cache && supportCache) return supportCache;
   const version = (await raw(["version"])).trim();
   const m = /(\d+)\.(\d+)/.exec(version);
   const atLeast = (minor: number) => !m || Number(m[1]) > 2 || (Number(m[1]) === 2 && Number(m[2]) >= minor);
-  const result = { preview: atLeast(38) };
-  if (cache && result.preview) supportCache = result;
+  const result = { preview: atLeast(38), ort: atLeast(33) };
+  if (cache && m && result.preview) supportCache = result;
   if (!result.preview && !warnedNoPreview) {
     warnedNoPreview = true;
     console.warn(`[union-merge] ${neutraliseOneLineText(version)} is older than 2.38: Loom cannot preview a merge, so it checks every path main changed and overwrites no ignored file`);

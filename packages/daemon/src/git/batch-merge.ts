@@ -2,12 +2,18 @@ import type { SimpleGit } from "simple-git";
 import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, quoteUntrustedText } from "./bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError } from "./repo-lock.js";
-import { findLandedSquashCommit, mergeTreeVerdict, changedPathSetDigest,parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
+import { findLandedSquashCommit, canonicalOpenOperation, stagedCanonicalDirtRefusalMessage, withoutGitAdvice,mergeTreeVerdict, changedPathSetDigest,parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit } from "../vault/versioner.js";
 import { mergeCommitBlocksLinearization, MAX_MERGE_COMMITS_CHECKED } from "./merge-linearization.js";
 import { isMergeGateRed } from "../orchestration/gate-semaphore.js";
+import { noteBeforeLanding, takeBackLanding, landingWrites, STAGED_RESIDUE_ADVICE, type LandingNote } from "./landing-undo.js";
+import { findOwnerBlocks, describeOwnerBlocks } from "./landing-preflight.js";
+import { uncommittedMergeRule, autoMergedFromText, inMainCheckout, refusedInMainCheckout } from "./landing-merge-rules.js";
+import { mergeSupport, formatPaths } from "./forward-preflight.js";
+import { checkedOutBranch, emptiedMergeOptions, mergeStrategy, cherryPickArgs, fastForwardArgs, type MergeStrategy } from "./merge-args.js";
+import { signatureRule, signatureRefusal } from "./signatures.js";
 
 /**
  * Card dbc6f660 — batch the merge gate: gate K ready branches ONCE, land each on main. Canonical main is
@@ -215,6 +221,11 @@ export interface BatchAssembleResult {
    *  `baseMainSha` check (assembly's own top) or the per-candidate `expectedHeadBefore` check (inside
    *  {@link landBranchCommitsIndividually}). */
   headMovedReason?: string;
+  /** @decision cb762c4b — assembly stopped early: the safety check refused a call in the CANONICAL repository.
+   *  The caller must end the batch: no gate, no per-candidate fallback. */
+  canonicalTrustRefusal?: boolean;
+  /** Set alongside {@link canonicalTrustRefusal}: the refused candidate's reason. That candidate is not in `dropped`. */
+  canonicalTrustReason?: string;
   /** The batch worktree's tip, as THIS LOOP's own landing results computed it — starts at `initialHead`,
    *  advances to a real (non-noop) candidate's own `sha` as it lands, unchanged across a `noop`. See
    *  {@link assembleBatchBranches}'s own header doc for the full reasoning (never a late re-read).
@@ -257,6 +268,9 @@ interface LandResult {
    *  range (or an earlier candidate's) may still be unconfirmed-alive, so nothing already landed in this
    *  batch worktree can be trusted to gate/fast-forward safely. */
   quarantined?: boolean;
+  /** @decision cb762c4b — `ok:false` because git's safety check refused a call made in the CANONICAL repository:
+   *  that ends the whole batch, ahead of `rollbackUnverified` and behind `quarantined`. */
+  canonicalTrustRefusal?: boolean;
   /** True iff `ok:false` because a FAILED rollback left the batch worktree unverified (not provably back at
    *  `batchHeadBefore`) for a reason short of a tree-kill. {@link assembleBatchBranches} still aborts the
    *  whole batch on this, but — unlike `quarantined` — the mess is confined to a discarded worktree, never
@@ -513,6 +527,29 @@ async function landBranchCommitsIndividually(
       : { ok: true, noop: true, emptyKind: "STAGE_EMPTY_RETRY", branchTip };
   }
 
+  let strategy: MergeStrategy;
+  try {
+    strategy = mergeStrategy(await mergeSupport((args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (batch land)`), !deps.gitFactory));
+  } catch (e) {
+    const versionFailure = describeGitFailure(e);
+    return { ok: false, reason: `failed to read the git version: ${canonicalFailureMessage(versionFailure, versionFailure.text)}` };
+  }
+
+  // @decision cb762c4b — every candidate's TIP gets git's own signature check before its commits are picked: the
+  // fast-forward that later moves canonical main has the check off, for Loom's own assembled commit.
+  try {
+    const read = (args: string[]) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (batch land, signature check)`);
+    const canonical = await inMainCheckout(() => boundedGit(repoPath, deps));
+    const current = await inMainCheckout(() => checkedOutBranch((args) => withTimeout(canonical.git.raw(args), canonical.timeoutMs, `git ${args[0]} (canonical, batch signature check)`)));
+    const rule = await signatureRule(read, current);
+    const verify = (args: string[]) => inMainCheckout(() => killableCanonicalRaw(repoPath, args, canonical.timeoutMs, "git verify-commit (batch land)", deps.gitFactory, nonInteractiveEnv()));
+    const refusal = rule ? await signatureRefusal(read, verify, branchTip, rule) : undefined;
+    if (refusal) return { ok: false, reason: `${branch}: ${refusal}` };
+  } catch (e) {
+    const signatureFailure = describeGitFailure(e);
+    return { ok: false, ...(refusedInMainCheckout(e) ? { canonicalTrustRefusal: true } : {}), reason: `${branch}: could not check the branch's signature: ${canonicalFailureMessage(signatureFailure, signatureFailure.text)}` };
+  }
+
   let commitShas: string[];
   try {
     // @decision 4b559feb — `--end-of-options` right before the range: both sides are resolved shas, but
@@ -716,11 +753,12 @@ async function landBranchCommitsIndividually(
     // EVERY commit cherry-picks with `--no-commit` (never auto-commits) so its message passes through
     // `stripClaudeSessionTrailer` before the one manual `git commit` that lands it — see this function's
     // own doc for why that can't be limited to just the tip.
+    let cherryPickSaid = "";
     try {
       // @decision 24c0bdba — kill-confirmed: mutates the same worktree index the commit below (and any
       // later candidate in this loop) will also touch.
-      await killableCanonicalRaw(
-        batchWorktreePath, ["cherry-pick", "--no-commit", sha],
+      cherryPickSaid = await killableCanonicalRaw(
+        batchWorktreePath, cherryPickArgs(strategy, sha),
         timeoutMs, "git cherry-pick (batch land)", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, onTreeDeathSettled, repoPath,
       );
     } catch (e) {
@@ -780,6 +818,26 @@ async function landBranchCommitsIndividually(
       // with an honest reason instead of a misleading one.
       await rollback();
       return fail({ ok: false, reason: `${branch}: cherry-pick of ${sha.slice(0, 7)} produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit` });
+    }
+    // @decision cb762c4b — per picked commit: what was just staged must be what the same pick gives under the
+    // committed merge rules alone (git/landing-merge-rules.ts).
+    try {
+      const inTree = (args: string[]) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (batch land, merge rule check)`);
+      const rule = await uncommittedMergeRule({
+        repoPath, timeoutMs, gitFactory: deps.gitFactory, raw: inTree,
+        preview: (cwd, args, env) => mergeTreeVerdict(cwd, args, timeoutMs, "git merge-tree (batch rule check)", { repoPath, gitFactory: deps.gitFactory, trustedMainRoot: cwd, env }),
+        head: expectedParentForThisCommit, theirs: sha, base: (await inTree(["rev-parse", "--verify", "--end-of-options", `${sha}^`])).trim(),
+        tree: (await inTree(["write-tree"])).trim(),
+        autoMerged: async () => autoMergedFromText(cherryPickSaid),
+      });
+      if (rule) {
+        await rollback();
+        return fail({ ok: false, reason: `${branch}: cherry-pick of ${sha.slice(0, 7)} refused: ${rule}` });
+      }
+    } catch (e) {
+      await rollback();
+      const ruleFailure = describeGitFailure(e);
+      return fail({ ok: false, ...(refusedInMainCheckout(e) ? { canonicalTrustRefusal: true } : {}), reason: `${branch}: could not check the merge rules of ${sha.slice(0, 7)}: ${canonicalFailureMessage(ruleFailure, ruleFailure.text)}` });
     }
     // Read the ORIGINAL message + author identity (name/email/date), then commit manually — preserving
     // authorship explicitly, since a bare `git commit` here would otherwise stamp the CURRENT committer
@@ -1311,6 +1369,9 @@ export async function assembleBatchBranches(
       // about this candidate's own content, must never read as a per-candidate drop (the caller would
       // file a `batch_merge_dropped` event for a candidate never handed to a solo confirm).
       if (r.headMoved) return { landed, dropped, headMoved: true, headMovedReason: r.reason, assembledTipSha };
+      // @decision cb762c4b — behind `quarantined`, ahead of `rollbackUnverified`: a rollback the same refusal
+      // blocked must not start per-candidate fallbacks. Not a drop: it is no fact about this candidate.
+      if (r.canonicalTrustRefusal && !r.quarantined) return { landed, dropped, canonicalTrustRefusal: true, canonicalTrustReason: r.reason, assembledTipSha };
       dropped.push({ ...c, reason: r.reason ?? "batch land failed", conflict: !!r.conflict });
       // A quarantining candidate STOPS assembly outright, never just a per-candidate drop: an unconfirmed
       // tree-kill means the canonical repo itself may still be under mutation, so nothing already landed
@@ -1393,12 +1454,18 @@ export interface FastForwardResult {
    *  that's the only safe way to resolve it later, for the exact reason `unverified` was already excluded
    *  (see docs/decisions/b4080777-batch-ff-refused-terminal-event.md). */
   mayHaveLanded?: boolean;
+  /** @decision cb762c4b — a fast-forward that failed and left something not as it was: a path left behind or
+   *  never looked at, or a moved file that is not the landing's version (`reason` says which). */
+  residuePossible?: boolean;
   /** @decision 62c4953a — same posture as `quarantined`: a real `.git/index.lock` was already present,
    *  nothing ran, never a "fall back to per-branch re-gate" case. */
   indexLockPresent?: boolean;
   /** @decision 57f9cdd9 — the `--ff-only` call threw a structural `CanonicalGitRefusal`; same no-fallback
    *  posture as `quarantined`/`indexLockPresent`, caller classifies it never-cached. */
   canonicalTrustRefusal?: boolean;
+  /** @decision cb762c4b — the owner has a git operation or unmerged files open in the canonical checkout:
+   *  nothing ran, never a per-branch fallback. */
+  operationOpen?: boolean;
 }
 
 /**
@@ -1427,6 +1494,9 @@ export async function fastForwardCanonicalMain(
     return await withCanonicalIndexLock(repoPath, async () => {
       const pauseToken = pauseVaultAutoCommit(repoPath);
       try {
+        // @decision cb762c4b — FIRST: an operation the owner has open there refuses the whole fast-forward.
+        const open = await canonicalOpenOperation(repoPath, { timeoutMs: deps.timeoutMs, gitFactory: deps.gitFactory });
+        if (open) return { ok: false, mayHaveLanded: false, ...(open.trustRefusal ? { canonicalTrustRefusal: true } : { operationOpen: true }), reason: open.reason };
         const { git, timeoutMs } = boundedGit(repoPath, deps);
         // @decision b801bad0 — ONE spawn for BOTH the forfeit sha-check and (when pinned) the branch divert
         // pre-check: `readHeadShaAndBranch` (git/mainline-watch.ts), not two separate rev-parse/symbolic-ref
@@ -1470,6 +1540,41 @@ export async function fastForwardCanonicalMain(
           };
         }
         if (targetSha === expectedBaseSha) return { ok: true }; // nothing landed on top — no-op fast-forward
+        const read = (args: string[]) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (canonical, batch fast-forward)`);
+        // `--no-renames`: a staged rename would otherwise list only its new name.
+        // `-z`: without it git quotes a name like `ä.txt`, which then matches no path it is compared with.
+        const stagedNow = async () => (await read(["diff", "--cached", "--name-only", "--no-renames", "-z", "--end-of-options", "HEAD"])).split("\0").filter(Boolean);
+        let strategy: MergeStrategy;
+        let mergeOptionArgs: string[];
+        /** The owner's own staged files: a fast-forward keeps them, so only NEW ones count afterwards. */
+        let stagedBefore: Set<string>;
+        /** The repository's top folder, and a git that reads paths from there. */
+        const root = defaultTrustedMainRoot(repoPath);
+        const readAtRoot = (args: string[]) => read(["-C", root, ...args]);
+        let note: LandingNote;
+        try {
+          strategy = mergeStrategy(await mergeSupport(read, !deps.gitFactory));
+          const current = entry.branch ?? await checkedOutBranch(read);
+          const blanked = await emptiedMergeOptions(read, current);
+          if (!blanked.ok) return { ok: false, mayHaveLanded: false, reason: `${blanked.reason}; nothing was changed` };
+          mergeOptionArgs = blanked.args;
+          stagedBefore = new Set(await stagedNow());
+          const blocks = await findOwnerBlocks(readAtRoot, root, expectedBaseSha, targetSha, stagedBefore);
+          if (blocks.length > 0) {
+            // A staged path may be what a crashed landing of Loom's own left: the solo refusal's words, never "the owner has".
+            const staged = blocks.filter((b) => b.kind === "staged").map((b) => b.path);
+            const others = blocks.filter((b) => b.kind !== "staged");
+            const reason = [
+              ...(staged.length > 0 ? [stagedCanonicalDirtRefusalMessage("this batch", formatPaths(staged), staged, true)] : []),
+              ...(others.length > 0 ? [describeOwnerBlocks(others)] : []),
+            ].join(" ");
+            return { ok: false, mayHaveLanded: false, reason };
+          }
+          note =await noteBeforeLanding(readAtRoot, root, expectedBaseSha, targetSha, stagedBefore);
+        } catch (e) {
+          const failure = describeGitFailure(e);
+          return { ok: false, mayHaveLanded: false, ...(failure.refusal ? { canonicalTrustRefusal: true } : {}), reason: `could not read the canonical checkout before the fast-forward, so nothing was changed: ${canonicalFailureMessage(failure, failure.text)}` };
+        }
         // @decision bde5d1fe (item 2) — kill-confirmed, same helper + quarantine treatment as the solo
         // squash commit (mergeBranchLocked): a bare withTimeout here abandoned an orphaned ff-only/post-merge
         // hook child on timeout, exactly the race 24c0bdba closed everywhere else on this path.
@@ -1478,42 +1583,52 @@ export async function fastForwardCanonicalMain(
           if (confirmed && raisedToken) clearMergeQuarantineByToken(repoPath, raisedToken);
         };
         // @decision b801bad0 — verify the LANDED RESULT after an apparently-successful ff-only (ONE spawn,
-        // same helper as above); refuse on a mismatch rather than report ok:true. Gated ENTIRELY on
-        // `expectedBaseBranch` — unset pays nothing extra here, mirroring `expectedBranchTip`'s contract.
+        // same helper as above); refuse on a mismatch rather than report ok:true. Only the branch comparison
+        // needs `expectedBaseBranch`.
+        // @decision cb762c4b — ALWAYS check where the fast-forward ended and what it left staged: an option or
+        // hook can make it write something else and still exit 0. Nothing is reset here: say what is there.
         const verifyLanded = async (): Promise<FastForwardResult> => {
-          if (deps.expectedBaseBranch === undefined) return { ok: true };
           const post = await readHeadShaAndBranch(git, timeoutMs, "git rev-parse HEAD + symbolic-full-name HEAD (canonical, post-ff verify)");
           // Card b801bad0 (fix round, Code Review MINOR 2) — a failed RE-READ is NOT a confirmed divert: the
           // `--ff-only` call above did not throw, so the landing most likely happened and this is only a
           // verification failure. Typed distinctly (`unverified`, never `branchDiverted`) so the caller can
           // treat it as "probably landed, could not confirm" rather than a security-relevant divert.
           if (!post) return { ok: false, unverified: true, mayHaveLanded: true, reason: "fast-forward appeared to succeed but canonical HEAD (and checked-out branch) could not be re-read to verify — the landing likely happened but could not be confirmed" };
+          let staged: string[];
+          try {
+            staged = (await stagedNow()).filter((p) => !stagedBefore.has(p));
+          } catch (e) {
+            return { ok: false, unverified: true, mayHaveLanded: true, reason: `fast-forward appeared to succeed but what it left staged in the canonical checkout could not be read: ${(e as Error).message}` };
+          }
+          const stagedText = staged.length === 0 ? "nothing new is staged there" : `newly staged there and left as it is: ${formatPaths(staged)}`;
           if (post.sha !== targetSha) {
             // Card b4080777 (Round 2) — `mayHaveLanded:true`: the `--ff-only` call itself did not throw, so OUR content
             // was placed on main at that instant; this mismatch means something ELSE advanced main further
             // before this re-read, not that our own landing never happened.
-            return { ok: false, branchDiverted: true, observedBranch: post.branch, mayHaveLanded: true, reason: `fast-forward appeared to succeed but canonical HEAD reads ${post.sha}, not the expected ${targetSha} — refusing to report success` };
+            return { ok: false, branchDiverted: true, observedBranch: post.branch, mayHaveLanded: true, reason: `fast-forward appeared to succeed but canonical HEAD reads ${post.sha}, not the expected ${targetSha} — refusing to report success; ${stagedText}` };
           }
-          if (post.branch !== deps.expectedBaseBranch) {
+          if (deps.expectedBaseBranch !== undefined && post.branch !== deps.expectedBaseBranch) {
             // Card ba663984 — same two-remedy wording as the pre-ff refusal above.
             return { ok: false, branchDiverted: true, observedBranch: post.branch, reason: `fast-forward landed on "${post.branch ?? "(detached)"}", not the expected mainline branch "${deps.expectedBaseBranch}" — refusing to report success. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, restore the canonical checkout to "${deps.expectedBaseBranch}" (with \`git -c submodule.recurse=false\`) before any worker_merge_confirm; if "${post.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline via POST /api/projects/:id/mainline-watermark/reset (loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo) first.` };
           }
+          if (staged.length > 0) return { ok: false, unverified: true, mayHaveLanded: true, reason: `fast-forward moved canonical main to ${targetSha} but left the checkout not clean: ${stagedText}` };
           return { ok: true };
         };
         try {
           await killableCanonicalRaw(
-            repoPath, ["merge", "--ff-only", targetSha], timeoutMs, "git merge --ff-only (canonical, batch fast-forward)",
-            deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled,
+            repoPath, fastForwardArgs(strategy, targetSha), timeoutMs, "git merge --ff-only (canonical, batch fast-forward)",
+            deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, mergeOptionArgs,
           );
         } catch (e) {
           if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: `fast-forward refused — canonical repo is quarantined: ${e.message}` };
           if (treeDeathUnconfirmed(e)) {
-            raisedToken = enterMergeQuarantine(repoPath, "(batch fast-forward)", unconfirmedKillReason("fast-forward merge could not be confirmed dead after a kill"), deps.raisingOpId);
+            const writes = landingWrites(note, formatPaths);
+            raisedToken = enterMergeQuarantine(repoPath, "(batch fast-forward)", unconfirmedKillReason(`fast-forward merge could not be confirmed dead after a kill; ${writes}`), deps.raisingOpId);
             // @decision d8bb2074 — no HEAD re-read here (an unconfirmed kill means "touch nothing else");
             // name the already-known target sha so a reader knows main may already be there, not just stalled.
             // @decision b4080777 — `mayHaveLanded:true`: main may already be at `targetSha` if it landed
             // before the kill — never a confirmed non-landing.
-            return { ok: false, quarantined: true, mayHaveLanded: true, reason: `fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at ${targetSha} if the merge itself landed before the kill); canonical repo may need manual inspection: ${(e as Error).message}` };
+            return { ok: false, quarantined: true, mayHaveLanded: true, reason: `fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at ${targetSha} if the merge itself landed before the kill); canonical repo may need manual inspection: ${(e as Error).message}; ${writes}` };
           }
           // @decision 3a5c5d4a — a CanonicalGitRefusal is thrown BEFORE any git process runs: nothing
           // was mutated and a HEAD re-read would be refused the identical way (same repoPath, same
@@ -1535,7 +1650,39 @@ export async function fastForwardCanonicalMain(
           // @decision b4080777 — `mayHaveLanded:true` ONLY when the re-read itself failed (`headReadFailed`):
           // a successful re-read that simply disagrees with `targetSha` IS a confirmed non-landing; a failed
           // re-read proves nothing either way, the same typing gap `unverified` exists to cover.
-          return { ok: false, mayHaveLanded: headReadFailed, reason: `fast-forward failed: ${(e as Error).message}` };
+          // A fast-forward that stops part-way leaves files written with HEAD unmoved: take them back, with the
+          // one cleanup (git/landing-undo.ts).
+          let undone = "";
+          let quarantinedByCleanup = false;
+          let residuePossible = false;
+          if (headAfterFailure === expectedBaseSha) {
+            const open = await canonicalOpenOperation(repoPath, { timeoutMs: deps.timeoutMs, gitFactory: deps.gitFactory });
+            if (open) { undone = `not cleaned: ${open.reason}`; residuePossible = true; }
+            else {
+              try {
+                const write = (args: string[], config: string[]) => killableCanonicalRaw(root, args, Math.max(timeoutMs, GIT_OP_TIMEOUT_MS), `git ${args[0]} (canonical, landing cleanup)`, deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, config);
+                const openOperation = async () => (await canonicalOpenOperation(repoPath, { timeoutMs: deps.timeoutMs, gitFactory: deps.gitFactory }))?.reason;
+                const result = await takeBackLanding({ read: readAtRoot, root, write, names: formatPaths, openOperation }, note, false);
+                undone = result.movedAside ? `${result.said}; ${result.movedAside}` : result.said;
+                residuePossible = result.left.length > 0 || result.stopped !== undefined || note.unreadableName || !!result.movedAside;
+                if (result.stopped !== undefined) {
+                  undone = `the cleanup stopped: ${(result.stopped as Error).message}${undone ? `; ${undone}` : ""}`;
+                  quarantinedByCleanup = result.stopped instanceof RepoQuarantinedError;
+                  if (!quarantinedByCleanup && !treeDeathUnconfirmed(result.stopped)) undone = `${undone}; ${STAGED_RESIDUE_ADVICE}`;
+                  if (treeDeathUnconfirmed(result.stopped)) {
+                    const writes = landingWrites(note, formatPaths);
+                    raisedToken = enterMergeQuarantine(repoPath, "(batch fast-forward)", unconfirmedKillReason(`the landing cleanup could not be confirmed dead after a kill; ${writes}`), deps.raisingOpId);
+                    undone = `${undone}; ${writes}`;
+                    quarantinedByCleanup = true;
+                  }
+                }
+              } catch (cleanupError) {
+                residuePossible = true;
+                undone = `the cleanup could not finish, and any file it had already moved is in loom-undone in the repository's git folder: ${(cleanupError as Error).message}`;
+              }
+            }
+          }
+          return { ok: false, mayHaveLanded: headReadFailed, ...(quarantinedByCleanup ? { quarantined: true } : {}), ...(residuePossible ? { residuePossible: true } : {}), reason: `fast-forward failed: ${withoutGitAdvice((e as Error).message)}${undone ? ` (${undone})` : ""}` };
         }
         return await verifyLanded();
       } finally {
@@ -1665,6 +1812,8 @@ export interface RunBatchedMergeResult {
    *  cannot rule out that canonical main actually advanced. The caller must exclude a `mayHaveLanded:true`
    *  outcome from the terminal "aborted" write (see docs/decisions/b4080777-batch-ff-refused-terminal-event.md). */
   mayHaveLanded?: boolean;
+  /** Mirrors {@link FastForwardResult.residuePossible}. */
+  residuePossible?: boolean;
   /** @decision 356538ef (card 7ebb4acf, item 13) — the canonical repo is shallow (found at this function's
    *  own early check). Same no-fallback treatment as `quarantined`/`indexLockPresent` — the caller
    *  (`mergeBatchTracked`) must map it before the generic `!ok` fallthrough, never a per-candidate retry. */
@@ -1675,10 +1824,17 @@ export interface RunBatchedMergeResult {
    *  @decision 043d83d2 — never retry a per-candidate fallback on this outcome; it is a fact about the
    *  worker-writable worktree ref, not the resolved candidates. */
   batchHeadMoved?: boolean;
+  /** With `batchHeadMoved`: HEAD was read and is the assembled tip; only files differ. */
+  headVerified?: boolean;
   /** Bounded, content-free dirty-entry listing (status + path) when a `batchHeadMoved` refusal was driven by the worktree's uncommitted state. */
   dirtyEntries?: GateDirtyEntries;
+  /** @decision cb762c4b — mirrors {@link FastForwardResult.operationOpen}. */
+  operationOpen?: boolean;
   /** @decision 57f9cdd9 — mirrors {@link FastForwardResult.canonicalTrustRefusal}. */
   canonicalTrustRefusal?: boolean;
+  /** @decision cb762c4b — set with `canonicalTrustRefusal` when assembly raised it, so no gate ran:
+   *  `picked` = the branches picked into the batch worktree until then. */
+  assemblyTrustRefusal?: { picked: number };
 }
 
 /**
@@ -1723,12 +1879,18 @@ export async function runBatchedMerge(
     return { ok: false, landed: [], dropped: [], baseMainSha, quarantined: true, reason: quarantineCheck.reason };
   }
   const assembleStartMs = Date.now();
-  const { landed, dropped, quarantined, rollbackUnverified, headMoved, headMovedReason, assembledTipSha } = await assembleBatchBranches(repoPath, batchWorktreePath, candidates, deps, baseMainSha);
+  const { landed, dropped, quarantined, canonicalTrustRefusal, canonicalTrustReason, rollbackUnverified, headMoved, headMovedReason, assembledTipSha } = await assembleBatchBranches(repoPath, batchWorktreePath, candidates, deps, baseMainSha);
   const assemblyMs = Date.now() - assembleStartMs;
   // A candidate quarantining the repo mid-assembly ABORTS THE WHOLE BATCH (round 4, ruling 1c): no gate,
   // no fast-forward, no per-candidate fallback — the caller must also skip worktree removal on this flag.
   if (quarantined) {
     return { ok: false, landed, dropped, baseMainSha, assemblyMs, quarantined: true, reason: "a candidate's own unconfirmed tree-kill quarantined the canonical repo mid-assembly — aborting the whole batch" };
+  }
+  // @decision cb762c4b — before the gate and with no per-candidate fallback, as at admission and fast-forward.
+  if (canonicalTrustRefusal) {
+    const waiting = landed.filter((l) => l.noop).map((l) => l.branch);
+    const reason = `${canonicalTrustReason ?? "a canonical-git trust refusal during assembly"}${waiting.length ? ` (${waiting.join(", ")}: already on main, finalized by the next merge_batch or a solo worker_merge_confirm)` : ""}`;
+    return { ok: false, landed, dropped, baseMainSha, assemblyMs, canonicalTrustRefusal: true, assemblyTrustRefusal: { picked: landed.length - waiting.length }, reason };
   }
   // @decision 0d372516 — checked BEFORE `landed.length === 0` (fires even when something already landed);
   // deliberately NOT `quarantined:true` — the caller's ordinary per-candidate solo fallback still applies.
@@ -1762,8 +1924,11 @@ export async function runBatchedMerge(
     return {
       ok: false, landed, dropped, baseMainSha, assemblyMs, batchHeadMoved: true,
       ...(preGateStamp.dirty && preGateStamp.dirtyEntries ? { dirtyEntries: preGateStamp.dirtyEntries } : {}),
-      reason: preGateStamp.dirty
-        ? `the batch worktree carries uncommitted changes before the gate even runs (tip ${assembledTipSha.slice(0, 7)})${preDirtyList ? ` [dirty: ${preDirtyList}]` : ""} — refusing; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`
+      ...(preGateStamp.head === assembledTipSha ? { headVerified: true } : {}),
+      // Say what was found. HEAD still on the assembled tip with files that differ is what a filter of the
+      // repository's does with nobody tampering; a moved HEAD keeps its own warning, dirty or not.
+      reason: preGateStamp.head === assembledTipSha
+        ? `the batch worktree carries uncommitted changes before the gate even runs (tip ${assembledTipSha.slice(0, 7)})${preDirtyList ? ` [dirty: ${preDirtyList}]` : ""} — refusing: a file's content on disk differs from what was committed. A clean or smudge filter of the repository's can do that, and so can anything else that writes in that worktree`
         : `the batch worktree's HEAD (${preGateStamp.head ?? "unreadable"}) no longer matches the tip assembly just built (${assembledTipSha.slice(0, 7)}) — refusing before the gate even runs; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
     };
   }
@@ -1816,6 +1981,7 @@ export async function runBatchedMerge(
     return {
       ok: false, landed, dropped, baseMainSha, assemblyMs, gatePassed: true, gateDetail: gate, batchHeadMoved: true,
       ...(postGateStamp.dirty && postGateStamp.dirtyEntries ? { dirtyEntries: postGateStamp.dirtyEntries } : {}),
+      ...(postGateStamp.head === assembledTipSha ? { headVerified: true } : {}),
       reason: `the batch worktree changed during the gate — HEAD now reads ${postGateStamp.head ?? "unreadable"}, expected the gated tip ${assembledTipSha.slice(0, 7)} (or its uncommitted state changed)${postDirtyList ? ` [dirty: ${postDirtyList}]` : ""} — refusing to fast-forward; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
     };
   }
@@ -1829,11 +1995,11 @@ export async function runBatchedMerge(
     return {
       ok: false, landed, dropped, baseMainSha, batchHeadSha: assembledTipSha, assemblyMs, fastForwardMs, gatePassed: true, gateDetail: gate,
       forfeited: !!ff.forfeited, reason: ff.reason, currentMainSha: ff.currentMainSha, landingStarted: true,
-      ...(ff.quarantined ? { quarantined: true } : {}), ...(ff.indexLockPresent ? { indexLockPresent: true } : {}),
+      ...(ff.quarantined ? { quarantined: true } : {}), ...(ff.indexLockPresent ? { indexLockPresent: true } : {}), ...(ff.operationOpen ? { operationOpen: true } : {}),
       ...(ff.canonicalTrustRefusal ? { canonicalTrustRefusal: true } : {}),
       ...(ff.branchDiverted ? { branchDiverted: true } : {}),
       ...(ff.unverified ? { unverified: true } : {}), ...(ff.observedBranch !== undefined ? { observedBranch: ff.observedBranch } : {}),
-      ...(ff.mayHaveLanded ? { mayHaveLanded: true } : {}),
+      ...(ff.mayHaveLanded ? { mayHaveLanded: true } : {}), ...(ff.residuePossible ? { residuePossible: true } : {}),
     };
   }
   return { ok: true, landed, dropped, baseMainSha, batchHeadSha: assembledTipSha, assemblyMs, fastForwardMs, gatePassed: true, gateDetail: gate, landingStarted: true };

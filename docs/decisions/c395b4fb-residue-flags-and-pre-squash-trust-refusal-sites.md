@@ -5,27 +5,11 @@ Follow-up to `08c36dae` (`fix(sessions): flag trust-refused and unverified squas
 by worker `f708b0ae` during that card's own investigation. Reuses 08c36dae's own vocabulary
 (`canonicalTrustRefusal`, `NEVER_CACHED_OUTCOMES`) rather than duplicating it — read that record first.
 
-## Part 1 — `cleanupResidueFlags`: `resetOrSkip` has TWO unflagged paths, not one
+## Part 1 — `cleanupResidueFlags`: a refusal claims "untouched" only when that is so
 
-The card's own premise was that a **skipped** `resetOrSkip` cleanup (pre-existing unstaged dirt,
-`hadUnstagedDirtAtEntry`) silently dropped `residuePossible`. Confirmed at source: `resetOrSkip`'s skip
-branch returns `{message}` with no `quarantined`/`transient`, and its own message says the next merge
-"will refuse loudly on any staged residue this left behind" — i.e. the squash's staged diff is left in
-the canonical index.
+Every cleanup site in `mergeBranchLocked` spreads the one helper `cleanupResidueFlags(cleanup)`; a hand-patched `quarantined`/`transient`-only spread once dropped `residuePossible`, and the manager then read "canonical repo untouched" over a staged squash.
 
-**But `resetOrSkip` has a SECOND unflagged path**: its `attemptReset`'s final, first-attempt, ordinary
-failure (neither `RepoQuarantinedError`, nor a confirmed/unconfirmed kill) ALSO returns `{message}` with
-no `quarantined`/`transient` — and its own message also says "canonical repo may have residue". The
-existing (pre-fix) spread `...(cleanup?.transient ? {transient:true, residuePossible:true} : {})` missed
-this exactly like it missed skip.
-
-The correct predicate isn't "detect skip specifically" — it's exactly what `landedContentDiverged`
-(decision `24c22912` round 2) already used: `cleanup && !cleanup.quarantined && !cleanup.transient ⇒
-residuePossible:true`. Every `resetOrSkip` branch that returns a non-null, non-quarantined, non-transient
-result is a case where the reset either never ran (skip) or failed ordinarily — never a case where
-cleanup silently succeeded (that's the `null` return). Extracted as the shared `cleanupResidueFlags`
-helper and applied at all 9 spreads (the 8 that were missing it, plus `landedContentDiverged` itself, for
-one single source of this logic instead of two).
+The cleanup is `takeBackLanding` (card `cb762c4b`; the earlier `reset --hard` helper `resetOrSkip`, which skipped itself over the owner's unstaged edits, is gone). It returns `residue` = whether anything may still differ, judged by looking at the disk and the index. So a cleanup that worked beside the owner's edits returns a message and `residue: false`, and `residuePossible` is not set. It is set when a path is still different, when a cleanup write failed, when nothing was cleaned (an open operation, foreign staged content), and always for a `transient` result.
 
 ## Part 2 (fold-in 2) — `preSquashResidueUnclearable`
 
@@ -184,32 +168,14 @@ wording at that layer.
 
 ### `merge-cleanup-residue-flags.mjs` (Part 1 — `cleanupResidueFlags`)
 
-Three site-classes (per the checkpoint's own grouping, approved by the manager), one SKIP scenario each,
-plus one ORDINARY-FAILURE scenario proving `resetOrSkip`'s SECOND unflagged path is fixed too, not just
-skip:
-
-- (A) probe-failure class — the post-squash staged-diff probe itself throws (a counter-based `gitFactory`
-  that lets the FIRST occurrence of `diff --cached --name-only` — the pre-squash entry check — succeed,
-  and throws on the SECOND — the post-squash check).
-- (B) conflict/rawError class — a genuine squash conflict (the worker branch and canonical main both edit
-  the same file differently).
-- (C) subject/commit class — a title containing an HTML entity (`&lt;...&gt;`), driving a clean,
-  non-conflicting squash into the `title-html-entity` cleanup site.
-- (D) ORDINARY FAILURE — the SAME conflict site as (B), but with NO pre-existing unstaged dirt (so
-  `resetOrSkip` actually ATTEMPTS the reset rather than skipping): a `gitFactory` makes the FIRST
-  `reset --hard` call throw a plain ordinary `Error`.
-
-Every SKIP scenario also asserts the pre-existing unstaged edit (a DIFFERENT, unrelated tracked file for
-(B)/(D); the same file being merged for (A)/(C), since those sites have no conflicting content of their
-own) survives byte-for-byte — mirroring `merge-prelanded-content-diverged.mjs`'s own scenario (5)
-assertion style.
+Two halves. A cleanup that works, beside the owner's unstaged edits, must leave the checkout PROVEN as before (HEAD, index, status, staged diff, every file's bytes) and claim no residue: (A) a failing post-squash probe, (B) and (D) a conflict and (C) an HTML-entity title (all three now refused before anything is written), (E) a failing commit through `confirmWorkerMerge`. Then each cleanup site meets a cleanup that really fails, injected into the `reset` it runs: probe failure, conflict (the unmerged answer is stood in for, since a fast-forward squash cannot conflict), failed squash, and failed commit (E) with the manager-facing text.
 
 ## Do not
 
-- Do not re-derive `cleanupResidueFlags`'s predicate as "detect skip specifically" — it is
-  `cleanup && !quarantined && !transient`, which also covers `resetOrSkip`'s own ordinary first-attempt
-  reset failure (see Part 1). A test that only exercises the skip path does not prove the second path.
-- Do not add a SEVENTH hand-patched spread at a future cleanup site — call `cleanupResidueFlags(cleanup)`.
+- Do not set `residuePossible` from which path the cleanup took: set it from what may still differ, and never claim "untouched" without that look.
+- Do not test this with a fault in a command the cleanup no longer runs: a row that no longer meets a failing cleanup proves nothing.
+- Do not add a hand-patched spread at a future cleanup site — call `cleanupResidueFlags(cleanup)`.
+- Do not tell anyone to clear the owner's index: look, tell the owner what is there, the owner decides.
 - Do not classify a canonical-git trust refusal by matching `reason`/message text at any of the six sites
   this card touched — always `trustRefusalResult(e)`, called first in the catch, which itself is
   `instanceof CanonicalGitRefusal`-gated (never a message match).

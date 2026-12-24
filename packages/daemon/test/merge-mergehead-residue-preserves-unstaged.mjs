@@ -1,28 +1,14 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
 // P3 fast-follow (board card c78cbf5f, correcting a gap 9e77050f/06b5c47f left unguarded).
 //
-// THE BUG: mergeBranchLocked's very FIRST act is to clear any AFFIRMATIVE in-progress-merge residue (a
-// stale MERGE_HEAD, or unmerged index entries with no MERGE_HEAD — the `--squash` case, which never sets
-// it) so a leftover conflict state can't make the next `--squash` stage nothing. That clear ran BEFORE the
-// dirty-tree entry checks 9e77050f/06b5c47f added (which only protect the SQUASH itself), and used a
-// blanket `git reset --hard HEAD` — discarding BOTH the conflict state AND any unrelated unstaged edit to a
-// DIFFERENT tracked file that happened to be sitting in the canonical checkout at the same time (a human
-// mid-conflict-resolution who also has unrelated WIP). THE FIX narrows that clear to `git reset --merge
-// HEAD` — the mechanism `git merge --abort` itself uses, generalized to run whether or not MERGE_HEAD is
-// actually set. Verified empirically (see the scratch probes in the task session, not just from docs):
-// because this always resets to the CURRENT HEAD (never a different commit), every unmerged/conflicted path
-// is unconditionally resettable, while a file with only an unstaged edit outside the conflict is never part
-// of the HEAD→HEAD delta and is left untouched.
+// THE BUG: mergeBranchLocked's first act was to clear any in-progress-merge residue, with a `reset --hard`
+// and later a `reset --merge`, which destroys the owner's own resolution in progress (and, with `--hard`,
+// unrelated unstaged work). Since card cb762c4b nothing is cleared: the landing refuses.
 //
-// This test proves, for BOTH residue signals the block probes:
-//   (A) MERGE_HEAD-positive (a genuine real, non-squash conflict) — an unrelated unstaged edit present in
-//       the canonical checkout survives `mergeBranch`, MERGE_HEAD is cleared, and the loom branch's own
-//       squash still lands normally afterward (the residue-clear's whole original purpose).
-//   (B) bare-unmerged-without-MERGE_HEAD (a `--squash` conflict, which never sets MERGE_HEAD) — same
-//       three properties.
-//
-// Toggle RESET_MODE=hard below (or run against a pre-fix build) to see this go RED: `git reset --hard`
-// destroys the unrelated edit in both scenarios.
+// This test proves, for BOTH residue signals:
+//   (A) MERGE_HEAD-positive (a genuine real, non-squash conflict) — refused, the checkout byte for byte as
+//       before (the unrelated unstaged edit included), and the branch lands once the owner ends the merge.
+//   (B) bare-unmerged-without-MERGE_HEAD (a `--squash` conflict, which never sets MERGE_HEAD) — the same.
 //
 // Run: 1) build daemon (pnpm build), 2) node test/merge-mergehead-residue-preserves-unstaged.mjs
 import fs from "node:fs";
@@ -50,6 +36,12 @@ const gitMaybe = (cwd, args) => { try { return execSync(`git ${args}`, { cwd, st
 
 const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const tmpDirs = [];
+/** HEAD, the index, the status, the open-merge marker and every file's bytes of a checkout. */
+const checkoutState = (repo) => JSON.stringify([
+  git(repo, "rev-parse HEAD"), git(repo, "ls-files -s"), git(repo, "status --porcelain --untracked-files=all"),
+  gitMaybe(repo, "rev-parse -q --verify MERGE_HEAD"),
+  fs.readdirSync(repo).filter((n) => n !== ".git").sort().map((n) => [n, fs.statSync(path.join(repo, n)).isFile() ? fs.readFileSync(path.join(repo, n), "base64") : "dir"]),
+]);
 
 function makeRepo(label) {
   const repo = path.join(os.tmpdir(), `loom-mhr-repo-${label}-${sfx}`);
@@ -101,13 +93,16 @@ try {
     // A normal loom branch to merge — its own squash should still land after the residue-clear runs.
     makeWorktree(repo, "loom/branch-mh", baseRef, "file-mh.txt", `mh-content-${sfx}\n`);
 
+    const before = checkoutState(repo);
     const res = await mergeBranch(repo, "loom/branch-mh", "Card MH title");
-    check("(A) the loom branch's squash still lands normally after the residue-clear (ok:true)", res.ok === true && !!res.sha);
-    check("(A) MERGE_HEAD is cleared by the residue-clear", gitMaybe(repo, "rev-parse -q --verify MERGE_HEAD") === "");
-    check("(A) no unmerged entries remain", git(repo, "ls-files --unmerged") === "");
+    check("(A) refused, and the reason names the open merge", res.ok === false && /main checkout has .*merge/i.test(res.reason ?? ""));
+    check("(A) the owner's merge, the conflict and the unrelated edit are byte for byte as before", checkoutState(repo) === before);
 
+    execSync(`git merge --abort`, { cwd: repo }); // the OWNER ends it
+    const again = await mergeBranch(repo, "loom/branch-mh", "Card MH title");
+    check("(A) once the owner ended it, the branch lands", again.ok === true && !!again.sha);
     const unrelated = fs.readFileSync(path.join(repo, "unrelated.txt"), "utf8");
-    check("(A) the unrelated unstaged edit survives the residue-clear COMPLETELY UNTOUCHED", unrelated === "MY-UNSAVED-WORK\n");
+    check("(A) the unrelated unstaged edit is still there after the landing", unrelated === "MY-UNSAVED-WORK\n");
   }
 
   // ── (B) bare-unmerged-without-MERGE_HEAD, produced by a `git merge --squash` conflict directly in the
@@ -137,12 +132,16 @@ try {
 
     makeWorktree(repo, "loom/branch-bu", baseRef, "file-bu.txt", `bu-content-${sfx}\n`);
 
+    const before = checkoutState(repo);
     const res = await mergeBranch(repo, "loom/branch-bu", "Card BU title");
-    check("(B) the loom branch's squash still lands normally after the residue-clear (ok:true)", res.ok === true && !!res.sha);
-    check("(B) no unmerged entries remain", git(repo, "ls-files --unmerged") === "");
+    check("(B) refused, and the reason names the unmerged files", res.ok === false && /unmerged files/.test(res.reason ?? ""));
+    check("(B) the unmerged entries and the unrelated edit are byte for byte as before", checkoutState(repo) === before);
 
+    execSync(`git reset -q --merge`, { cwd: repo }); // the OWNER clears it
+    const again = await mergeBranch(repo, "loom/branch-bu", "Card BU title");
+    check("(B) once the owner cleared it, the branch lands", again.ok === true && !!again.sha);
     const unrelated = fs.readFileSync(path.join(repo, "unrelated.txt"), "utf8");
-    check("(B) the unrelated unstaged edit survives the residue-clear COMPLETELY UNTOUCHED", unrelated === "MY-OTHER-UNSAVED-WORK\n");
+    check("(B) the unrelated unstaged edit is still there after the landing", unrelated === "MY-OTHER-UNSAVED-WORK\n");
   }
 } finally {
   for (const d of tmpDirs) {
@@ -151,6 +150,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — the upstream MERGE_HEAD/unmerged residue-clear no longer discards unrelated unstaged work, for both the MERGE_HEAD-positive and bare-unmerged signals, and still clears the residue it exists to clear."
+  ? "\n✅ ALL PASS — an open merge or unmerged files refuse the landing and nothing is touched, and the branch lands once the owner has ended it."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

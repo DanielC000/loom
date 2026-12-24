@@ -3307,7 +3307,9 @@ export interface PendingGateOpVerdict {
    *  Card 043d83d2 (S4): a `merge_batch` op whose BATCH gate never ran because a PRE-gate `batchHeadMoved`
    *  refusal fired (a worker-writable worktree-ref tamper, or the `!assembledTipSha` refusal) settles the
    *  SAME `outcome:"skipped"` way with `skipReason:"batch-head-moved"` — never reached for the POST-gate
-   *  shape of `batchHeadMoved`, where the gate genuinely ran and this row already carries a real verdict. */
+   *  shape of `batchHeadMoved`, where the gate genuinely ran and this row already carries a real verdict.
+   *  @decision cb762c4b — a `merge_batch` op refused over the canonical repo's trust DURING assembly settles the
+   *  same way with `skipReason:"canonical-trust-refusal-at-assembly"`; no candidate got a fallback. */
   skipReason?: string;
   /** Card 7a1a76e9 DoD-2: the landed squash subject (`ConfirmMergeResult.commitSubject`, card b88704bb) —
    *  the `gate_status(opId)` half of the same fix DoD-1 applied to the `[loom:merge-done]` nudge text.

@@ -5,8 +5,8 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // exactly what the revert removed. THE FIX (`expectAlreadyLanded`, threaded explicitly from the preLanded
 // producer in service.ts, never inferred from `gateBaseBranchHead` being set): the preLanded producer's
 // own premise is that this branch's content is ALREADY on main, so the eventual squash MUST stage
-// nothing. A non-empty stage proves that premise no longer holds — `mergeBranchLocked` resets the staged
-// squash, lands no commit, and refuses with a distinct `landedContentDiverged` flag.
+// nothing. A preview that would change main proves that premise no longer holds — `mergeBranchLocked` writes
+// nothing, lands no commit, and refuses with a distinct `landedContentDiverged` flag.
 //
 // FOUR real-git scenarios, each calling `mergeBranch` directly (the same function-level scope as
 // merge-squash-target-toctou.mjs, this file's template) with exactly the params service.ts's preLanded
@@ -240,11 +240,8 @@ async function makeWorktree(repo, projId, taskId) {
   check("(4) CONTROL: the unrelated main edit survives untouched", fs.existsSync(path.join(repo, "unrelated.txt")));
 }
 
-// ── (5) ROUND 2, ITEM 1 (BLOCKING, closed) — `resetOrSkip` SKIPS the reset because the canonical repo
-//        has pre-existing UNSTAGED dirt on an UNRELATED path before this merge attempt even starts —
-//        reproduces the Code Reviewer's own observation (the reverted content and the pre-existing dirt
-//        BOTH survive, uncommitted, side by side). The refusal's own wording must name the residue,
-//        never falsely claim "canonical repo untouched". ─────────────────────────────────────────────
+// ── (5) The canonical repo has pre-existing UNSTAGED dirt on an UNRELATED path. The refusal writes
+//        nothing there (card cb762c4b), so the dirt survives and no residue is claimed. ───────────────
 {
   console.log("\n— (5) the dirt-skip path: resetOrSkip cannot run because of pre-existing unrelated unstaged dirt —");
   const repo = makeRepo("dirtskip");
@@ -271,25 +268,19 @@ async function makeWorktree(repo, projId, taskId) {
   fs.appendFileSync(path.join(repo, "README.md"), "a human's own in-progress edit\n");
   check("(5) precondition: canonical repo genuinely carries pre-existing unstaged dirt", statusPorcelain(repo) !== "");
 
+  const checkoutState = () => JSON.stringify([
+    headSha(repo), execFileSync("git", ["ls-files", "-s"], { cwd: repo }).toString(), statusPorcelain(repo),
+    fs.readdirSync(repo).filter((n) => n !== ".git").sort().map((n) => [n, fs.statSync(path.join(repo, n)).isFile() ? fs.readFileSync(path.join(repo, n), "base64") : "dir"]),
+  ]);
+  const before = checkoutState();
   const result = await mergeBranch(repo, branch, "re-confirm after revert", {}, gateBaseMainHead, gateBaseBranchHead, undefined, undefined, undefined, undefined, true);
 
   check("(5) still REFUSED with landedContentDiverged", result.ok === false && result.landedContentDiverged === true);
-  check("(5) THE FIX: residuePossible is set — the cleanup could not run", result.residuePossible === true);
-  check("(5) the pre-existing unstaged README.md edit survives untouched (resetOrSkip correctly declined to discard it)", fs.readFileSync(path.join(repo, "README.md"), "utf8").includes("a human's own in-progress edit"));
-  check("(5) THE BUG THIS CLOSES: the refusal's own reason names the residue, never claims the repo was restored", /residue/i.test(result.reason) && !/restored to its pre-merge state/.test(result.reason));
-  // Reproduces the Code Reviewer's own observation: the reverted branch content (feature.txt) sits
-  // ADDED next to the pre-existing dirt (README.md), simultaneously — BOTH survive this refusal
-  // uncommitted. MEASURED (not the naive mental model this comment previously asserted): `git merge
-  // --squash` only stages the paths the BRANCH itself changed (feature.txt, a clean STAGED add — index
-  // and worktree agree, "A  feature.txt"); it never touches README.md at all, so the pre-existing dirt
-  // there is left exactly as `resetOrSkip` found it — UNSTAGED, " M README.md" (index column clean,
-  // worktree column modified). The pattern below anchors the INDEX (first porcelain) column to pin that
-  // precisely — `git status --porcelain` is `XY<space>path`: a staged-only mod reads "M  README.md" (M
-  // at column 0), an unstaged-only one reads " M README.md" (M at column 1) — an unanchored
-  // `/M\s+README\.md/` matches both equally and proves nothing about which column actually fired; it's
-  // what let this comment's own prior (wrong) "staged" claim go unnoticed.
-  const status = statusPorcelain(repo);
-  check("(5) reproduces the Code Reviewer's observation: feature.txt added + README.md modified, BOTH present at once (uncommitted)", /^A\s+feature\.txt$/m.test(status) && /^ M\sREADME\.md$/m.test(status));
+  // @decision cb762c4b — the refusal comes before anything is written, so there is no residue to report.
+  check("(5) nothing was written: HEAD, index, status and every file byte for byte as before", checkoutState() === before);
+  check("(5) no residue is claimed, and the reason says nothing was changed", !result.residuePossible && /nothing was changed/.test(result.reason ?? ""));
+  check("(5) the pre-existing unstaged README.md edit survives untouched", fs.readFileSync(path.join(repo, "README.md"), "utf8").includes("a human's own in-progress edit"));
+  check("(5) the reverted file did not come back", !fs.existsSync(path.join(repo, "feature.txt")));
 }
 
 console.log(failures === 0

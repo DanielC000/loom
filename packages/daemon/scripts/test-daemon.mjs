@@ -1005,6 +1005,19 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  // card cb762c4b: many real-git landings, four at a time; solo 133s once, one host
+  "canonical-landing-steering": 330_000,
+  // same card; solo once, one host: 62s, 60s, 77s (held files and repeated landings)
+  "canonical-landing-half-written": 160_000,
+  "canonical-landing-open-op": 150_000,
+  "canonical-landing-owner-files": 180_000,
+  // same card; solo maxima, one host: cleanup 169s, in-the-way 93s, refusals-not-cached 107s, known-states 110s
+  "canonical-landing-cleanup": 380_000,
+  "canonical-landing-known-states": 250_000,
+  "canonical-landing-in-the-way": 220_000,
+  "canonical-landing-refusals-not-cached": 250_000,
+  // same card: a fresh two-worker fleet per case (rows A-L); 188s once, one host with one other test lane, 2026-12-24
+  "batch-merge-admission-trust-refusal": 450_000,
   // card 20ddf9da: two-boot fleets with real-git worktree cuts. 70 s solo (timed, one win32 host at ~50-60% CPU,
   // 2026-12-24); ~4x that.
   "transcript-unreadable-keeps-sessions": 300_000,

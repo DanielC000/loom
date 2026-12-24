@@ -1,4 +1,6 @@
-# 06b5c47f — `resetOrSkip`: skip the cleanup entirely rather than risk a quieter, more ambiguous reset
+# 06b5c47f — `resetOrSkip`: never a mixed reset
+
+**Superseded in part by card `cb762c4b`:** the cleanup is now `reset --merge`, which keeps unstaged edits, so it no longer skips on pre-existing dirt. The narrative below describes the `--hard` cleanup it replaced; the mixed-reset prohibition still stands.
 
 ## Narrative
 

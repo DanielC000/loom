@@ -1,13 +1,12 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
-// @decision c395b4fb — the residue-clear block's reset-merge failure must never say "squash was
-// attempted … Re-task a rebase"; it has its own honest flag, distinct from a trust refusal at the SAME
-// call site.
+// @decision c395b4fb — a refusal before the squash must never say "squash was attempted … Re-task a rebase";
+// it has its own honest flags. Since card cb762c4b nothing there is cleared: the landing only looks.
 //
-// PROVES: (1) an ORDINARY clear failure ⇒ preSquashResidueUnclearable + residuePossible, residue left
-// unchanged; (2) a REAL CanonicalGitRefusal at the SAME site ⇒ canonicalTrustRefusal instead; (3)
-// confirmWorkerMerge's own new branch never reaches the generic fallthrough; (4) NEVER_CACHED_OUTCOMES
+// PROVES: (1) an open merge ⇒ preSquashResidueUnclearable, the checkout byte for byte; (1b) the look failing
+// ⇒ residuePossible; (2) a REAL CanonicalGitRefusal at that look ⇒ canonicalTrustRefusal instead; (3)
+// confirmWorkerMerge's own branch never reaches the generic fallthrough; (4) NEVER_CACHED_OUTCOMES
 // membership is load-bearing here (pre-squash, HEAD never moves ⇒ op2's identity equals op1's): op1
-// refuses, the real residue clears, op2 genuinely RE-ATTEMPTS and LANDS, never replaying op1's
+// refuses, the owner ends the merge, op2 genuinely RE-ATTEMPTS and LANDS, never replaying op1's
 // rejection. Narrative: docs/decisions/c395b4fb-residue-flags-and-pre-squash-trust-refusal-sites.md
 // ("Test design").
 //
@@ -80,25 +79,46 @@ function makeConflictedRepo(tag) {
   return repo;
 }
 
-/** Delegates every call to the REAL canonicalGit, except the targeted `git reset --merge HEAD` call,
- *  which throws a PLAIN ordinary Error — never shaped like a confirmed/unconfirmed kill, never a
- *  RepoQuarantinedError, never a CanonicalGitRefusal. */
-function ordinaryResetMergeFailureFactory() {
+/** A repository with nothing open and a branch to land: a look before the squash is then reached. */
+function makeFreeRepo(tag) {
+  const repo = freshDir(`repo-${tag}`);
+  execFileSync("git", ["init", "-q"], { cwd: repo });
+  execFileSync("git", ["config", "user.email", "psru@loom"], { cwd: repo });
+  execFileSync("git", ["config", "user.name", "psru"], { cwd: repo });
+  fs.writeFileSync(path.join(repo, "conflict.txt"), "base\n");
+  commitAll(repo, "base", GIT_ID);
+  execFileSync("git", ["checkout", "-qb", "loom/psru-target"], { cwd: repo });
+  fs.writeFileSync(path.join(repo, "landed.txt"), "branch work\n");
+  commitAll(repo, "work", GIT_ID);
+  execFileSync("git", ["checkout", "-q", "-"], { cwd: repo });
+  return repo;
+}
+/** HEAD, the index, the status and every file's bytes of a checkout. */
+const checkoutState = (repo) => JSON.stringify([
+  gitMaybe(repo, ["rev-parse", "HEAD"]), gitMaybe(repo, ["ls-files", "-s"]), gitMaybe(repo, ["status", "--porcelain", "--untracked-files=all"]),
+  gitMaybe(repo, ["rev-parse", "-q", "--verify", "MERGE_HEAD"]),
+  fs.readdirSync(repo).filter((n) => n !== ".git").sort().map((n) => [n, fs.statSync(path.join(repo, n)).isFile() ? fs.readFileSync(path.join(repo, n), "base64") : "dir"]),
+]);
+
+/** The look for unmerged files before the squash, the call every fault here goes to. */
+const isUnmergedLook = (argv) => argv[0] === "ls-files" && argv.includes("--unmerged");
+
+/** Delegates every call to the REAL canonicalGit, except that look, which throws a PLAIN ordinary Error —
+ *  never shaped like a confirmed/unconfirmed kill, never a RepoQuarantinedError, never a CanonicalGitRefusal. */
+function failingLookFactory() {
   return (repoPath, blockTimeoutMs) => ({
     raw: async (args) => {
       const argv = Array.isArray(args) ? args : [args];
-      if (argv[0] === "reset" && argv.includes("--merge")) {
-        throw new Error("simulated ordinary git failure: reset --merge HEAD");
-      }
+      if (isUnmergedLook(argv)) throw new Error("simulated ordinary git failure: ls-files --unmerged");
       const real = canonicalGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
       return real.raw(args);
     },
   });
 }
 
-/** Flips `untrusted` the first time the targeted `reset --merge HEAD` call is seen, delegating every
- *  call (including that one) to the real canonicalGit, which re-checks trust fresh each time. */
-function trustFlipOnResetMergeFactory() {
+/** Flips `untrusted` the first time that look is made, delegating every call (including that one) to the real
+ *  canonicalGit, which re-checks trust fresh each time. */
+function trustFlipOnLookFactory() {
   let untrusted = false;
   registerCommondirTrustPinLookup((_p) => (untrusted
     ? { toplevel: "C:\\fake\\pinned", pinnedAt: "2026-01-01T00:00:00.000Z", source: "bind", projectId: "p", repoKey: "r" }
@@ -106,7 +126,7 @@ function trustFlipOnResetMergeFactory() {
   return (repoPath, blockTimeoutMs) => ({
     raw: async (args) => {
       const argv = Array.isArray(args) ? args : [args];
-      if (!untrusted && argv[0] === "reset" && argv.includes("--merge")) untrusted = true;
+      if (!untrusted && isUnmergedLook(argv)) untrusted = true;
       const real = canonicalGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
       return real.raw(args);
     },
@@ -114,32 +134,40 @@ function trustFlipOnResetMergeFactory() {
 }
 
 try {
-  // ── (1) ORDINARY FAILURE — preSquashResidueUnclearable + residuePossible ──────────────────────────
+  // ── (1) AN OPEN MERGE REFUSES, AND NOTHING IS CLEANED ─────────────────────────────────────────────
   {
-    console.log("\n— (1) the residue-clear call fails ordinarily: preSquashResidueUnclearable + residuePossible —");
+    console.log("\n— (1) an open merge in the canonical checkout: refused, nothing cleaned —");
     const repo = makeConflictedRepo("1");
-    const result = await mergeBranch(repo, "loom/psru-target", "Fix 1", { gitFactory: ordinaryResetMergeFailureFactory() });
+    const before = checkoutState(repo);
+    const result = await mergeBranch(repo, "loom/psru-target", "Fix 1");
     check("(1) refused, never merged", result.ok === false);
     check("(1) carries preSquashResidueUnclearable:true", result.preSquashResidueUnclearable === true);
-    check("(1) carries residuePossible:true (residue IS present — no squash attempted does not mean nothing changed)", result.residuePossible === true);
-    check("(1) is NOT quarantined/transient (an ordinary failure, not a kill/quarantine)", !result.quarantined && !result.transient);
-    check("(1) is NOT the structural canonicalTrustRefusal (a different cause)", result.canonicalTrustRefusal !== true);
-    check("(1) reason says no squash was attempted", /no squash was attempted/.test(result.reason ?? ""));
-    check("(1) reason says residue is present", /residue is present/.test(result.reason ?? ""));
-    check("(1) reason names the human remedy (git merge --abort / git status)", (result.reason ?? "").includes("`git -c submodule.recurse=false merge --abort`") && /git status/.test(result.reason ?? ""));
-    check("(1) reason says a rebase will not help", /a rebase will not help/.test(result.reason ?? ""));
-    check("(1) never says 'squash was attempted' in the OLD misleading sense (no 'but never committed')", !/squash was attempted but never committed/.test(result.reason ?? ""));
-    // The real conflict residue is genuinely unchanged — the fake factory's throw means the real `git
-    // reset --merge HEAD` never ran against this repo at all.
-    check("(1) MERGE_HEAD is still set (the clear genuinely never ran)", gitMaybe(repo, ["rev-parse", "-q", "--verify", "MERGE_HEAD"]) !== "");
-    check("(1) unmerged entries still present", execFileSync("git", ["ls-files", "--unmerged"], { cwd: repo }).toString() !== "");
+    check("(1) says no residue of a landing: none was attempted", !result.residuePossible);
+    check("(1) is NOT quarantined/transient, nor a trust refusal", !result.quarantined && !result.transient && result.canonicalTrustRefusal !== true);
+    check("(1) reason names the open operation, the owner, and that nothing was changed", /main checkout has .*merge/i.test(result.reason ?? "") && /owner/.test(result.reason ?? "") && /nothing was changed/.test(result.reason ?? ""));
+    check("(1) reason gives no command", !/`git /.test(result.reason ?? ""));
+    check("(1) never says a squash was attempted", !/squash was attempted/.test(result.reason ?? ""));
+    check("(1) the checkout is byte for byte as before, MERGE_HEAD and unmerged entries included", checkoutState(repo) === before);
   }
 
-  // ── (2) TRUST REFUSAL AT THE SAME SITE — canonicalTrustRefusal, never preSquashResidueUnclearable ──
+  // ── (1b) A LOOK THAT CANNOT BE MADE ───────────────────────────────────────────────────────────────
   {
-    console.log("\n— (2) the SAME residue-clear call instead hits a real structural trust refusal —");
-    const repo = makeConflictedRepo("2");
-    const result = await mergeBranch(repo, "loom/psru-target", "Fix 2", { gitFactory: trustFlipOnResetMergeFactory() });
+    console.log("\n— (1b) the look before the squash fails ordinarily: residue cannot be ruled out —");
+    const repo = makeFreeRepo("1b");
+    const before = checkoutState(repo);
+    const result = await mergeBranch(repo, "loom/psru-target", "Fix 1b", { gitFactory: failingLookFactory() });
+    check("(1b) refused, never merged", result.ok === false);
+    check("(1b) carries residuePossible:true", result.residuePossible === true);
+    check("(1b) is NOT quarantined/transient, nor a trust refusal", !result.quarantined && !result.transient && result.canonicalTrustRefusal !== true);
+    check("(1b) reason says it could not be read, and that nothing was changed", /could not be read/.test(result.reason ?? "") && /nothing was changed/.test(result.reason ?? ""));
+    check("(1b) the checkout is byte for byte as before", checkoutState(repo) === before);
+  }
+
+  // ── (2) TRUST REFUSAL AT THE SAME SITE — canonicalTrustRefusal, never a residue flag ──────────────
+  {
+    console.log("\n— (2) the SAME look instead hits a real structural trust refusal —");
+    const repo = makeFreeRepo("2");
+    const result = await mergeBranch(repo, "loom/psru-target", "Fix 2", { gitFactory: trustFlipOnLookFactory() });
     check("(2) refused, never merged", result.ok === false);
     check("(2) carries canonicalTrustRefusal:true", result.canonicalTrustRefusal === true);
     check("(2) is NOT preSquashResidueUnclearable (a different cause at the same call site)", result.preSquashResidueUnclearable !== true);
@@ -169,13 +197,14 @@ try {
     db.insertTask({ id: taskId, projectId: projId, title: "PSRU-TASK", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
     db.insertSession({ id: workerId, projectId: projId, agentId: `agent-psru-w-${sfx}`, engineSessionId: null, title: null, cwd: wt.worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId, worktreePath: wt.worktreePath, branch: wt.branch });
 
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, reapWorktreeProcesses: noReap, soloMergeGitFactory: ordinaryResetMergeFailureFactory() });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, reapWorktreeProcesses: noReap });
+    const before = checkoutState(repo);
     const confirm = await sessions.confirmWorkerMerge(mgrId, workerId);
     check("(3) refused, never merged", confirm.merged === false);
     check("(3) carries preSquashResidueUnclearable:true", confirm.preSquashResidueUnclearable === true);
     check("(3) detailText never says 'squash was attempted ... Re-task a rebase' (the generic fallthrough)", !/squash was attempted but never committed/.test(confirm.detailText ?? "") && !/Re-task a rebase/.test(confirm.detailText ?? ""));
-    check("(3) detailText says residue is present (never 'canonical repo untouched')", /residue is present/.test(confirm.detailText ?? ""));
-    check("(3) detailText says worktree retained", /worktree retained/.test(confirm.detailText ?? ""));
+    check("(3) detailText names the open operation and the owner", /main checkout has .*merge/i.test(confirm.detailText ?? "") && /owner/.test(confirm.detailText ?? ""));
+    check("(3) the checkout is byte for byte as before", checkoutState(repo) === before);
   }
 
   // ── (4) NEVER_CACHED_OUTCOMES — op1 refuses, residue clears for real, op2 re-attempts and lands ────
@@ -202,20 +231,18 @@ try {
     db.insertTask({ id: taskId, projectId: projId, title: "PSRU4-TASK", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
     db.insertSession({ id: workerId, projectId: projId, agentId: `agent-psru4-w-${sfx}`, engineSessionId: null, title: null, cwd: wt.worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId, worktreePath: wt.worktreePath, branch: wt.branch });
 
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, reapWorktreeProcesses: noReap, soloMergeGitFactory: ordinaryResetMergeFailureFactory() });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, reapWorktreeProcesses: noReap });
 
     const r1 = await confirmTracked(sessions, mgrId, workerId);
     check("(4) op1: refused via preSquashResidueUnclearable (a genuine fresh mint)", r1.ok === true && r1.value?.merged === false && r1.value?.preSquashResidueUnclearable === true);
-    check("(4) op1: the real residue is still present (the fake factory never ran the real clear)", gitMaybe(repo, ["rev-parse", "-q", "--verify", "MERGE_HEAD"]) !== "");
+    check("(4) op1: the owner's open merge is still there", gitMaybe(repo, ["rev-parse", "-q", "--verify", "MERGE_HEAD"]) !== "");
 
-    // Clear the fault — the actual remedy: the FACTORY override comes off, so the next attempt's
-    // `git reset --merge HEAD` is the REAL one, genuinely clearing the real conflict residue.
-    sessions.soloMergeGitFactory = undefined;
+    // The OWNER ends their own merge; HEAD does not move.
+    execFileSync("git", ["merge", "--abort"], { cwd: repo });
     const r2 = await confirmTracked(sessions, mgrId, workerId);
     check("(4) op2: genuinely re-attempted and LANDED (not a replayed rejection)", r2.ok === true && r2.value?.merged === true);
     check("(4) THE NEVER-CACHED PROOF (structural): op2 carries NO cacheHit — pre-squash-residue-unclearable is excluded from the until-superseded cache", r2.cacheHit === undefined);
     check("(4) the real content actually landed in the canonical repo", fs.existsSync(path.join(repo, "feature4.txt")));
-    check("(4) the residue genuinely cleared (MERGE_HEAD gone)", gitMaybe(repo, ["rev-parse", "-q", "--verify", "MERGE_HEAD"]) === "");
   }
 } finally {
   registerCommondirTrustPinLookup(undefined);
@@ -223,6 +250,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — the residue-clear call's ordinary failure classifies as preSquashResidueUnclearable with honest wording, a trust refusal at the same site classifies separately as canonicalTrustRefusal, and confirmWorkerMerge's own new branch never reaches the generic merge_failed/\"Re-task a rebase\" fallthrough."
+  ? "\n✅ ALL PASS — an open merge refuses and nothing is cleaned, a look that fails says residue is possible, a trust refusal at the same look classifies separately, and confirmWorkerMerge never reaches the generic merge_failed/\"Re-task a rebase\" fallthrough."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

@@ -96,6 +96,10 @@ const { CanonicalGitPinMismatchRefusal, CanonicalGitCommondirRefusal, describeGi
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
 const git = (cwd, args) => execFileSync("git", args, { cwd }).toString().trim();
+// The root a stand-in git passes `canonicalGit` for a call at `p`: the landed repository, except for the batch
+// rule check's own throwaway repository (`loom-rules-*`), which production trusts as itself. Judged against the
+// main root it is refused, and that refusal drops the candidate before the injected fault is reached.
+const trustedFor = (p, mainRoot) => (path.basename(p).startsWith("loom-rules-") ? p : mainRoot);
 
 const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const tmpDirs = [];
@@ -332,7 +336,7 @@ const identityProbeGitFactory = () => ({
 
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -388,7 +392,7 @@ const identityProbeGitFactory = () => ({
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const ordinaryResetFailureText = "injected: ordinary reset --hard failure (not a refusal)";
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -453,7 +457,8 @@ function makeOneCommitBatchCandidate(label) {
 const batchGSites = [
   { label: "empty-stage-probe", marker: "failed to probe staged changes after cherry-picking", matches: (args) => args[0] === "diff" && args[1] === "--cached" && args[2] === "--name-only" },
   { label: "original-commit-metadata", marker: "failed to read original commit metadata for", matches: (args) => args[0] === "log" && args[1] === "-1" },
-  { label: "pre-commit-tree-capture", marker: "failed to capture the staged tree before landing", matches: (args) => args[0] === "write-tree" },
+  // The 1st `write-tree` belongs to the merge-rule check (card cb762c4b); the 2nd is this site's own.
+  { label: "pre-commit-tree-capture", marker: "failed to capture the staged tree before landing", matches: (args, counts) => args[0] === "write-tree" && (counts.writeTree = (counts.writeTree ?? 0) + 1) === 2 },
   { label: "post-commit-head-verify", marker: "failed to verify commit landed for", matches: (args, counts) => args.length === 2 && args[0] === "rev-parse" && args[1] === "HEAD" && (counts.revParseHead = (counts.revParseHead ?? 0) + 1) === 3 },
   { label: "final-post-loop-head-read", marker: "landed but failed to read the result", matches: (args, counts) => args.length === 2 && args[0] === "rev-parse" && args[1] === "HEAD" && (counts.revParseHead = (counts.revParseHead ?? 0) + 1) === 4 },
 ];
@@ -463,7 +468,7 @@ for (const site of batchGSites) {
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const counts = {};
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -517,7 +522,7 @@ for (const site of batchGSites) {
 
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -559,7 +564,7 @@ for (const site of batchGSites) {
   const ordinaryProbeFailureText = "injected: ordinary merge-base failure (not a refusal)";
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -632,7 +637,7 @@ for (const site of batchGSites) {
 
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -689,7 +694,7 @@ for (const site of batchGSites) {
 
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -751,7 +756,7 @@ function makeOneCommitLMCandidate(label) {
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const counts = {};
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -785,7 +790,7 @@ function makeOneCommitLMCandidate(label) {
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const counts = {};
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -818,7 +823,7 @@ function makeOneCommitLMCandidate(label) {
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const counts = {};
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -845,7 +850,7 @@ function makeOneCommitLMCandidate(label) {
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const counts = {};
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -885,7 +890,7 @@ function makeOneCommitLMCandidate(label) {
   const counts = {};
   const ordinaryFailureText = "injected: ordinary cat-file read failure (not a refusal)";
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;
@@ -917,7 +922,7 @@ function makeOneCommitLMCandidate(label) {
   const { repo, batchWt, candidate } = makeOneCommitLMCandidate("p");
   const trustedMainRoot = defaultTrustedMainRoot(repo);
   const gitFactory = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedMainRoot);
+    const real = canonicalGit(p, ms, undefined, undefined, undefined, trustedFor(p, trustedMainRoot));
     return {
       raw: async (...callArgs) => {
         const args = Array.isArray(callArgs[0]) ? callArgs[0] : callArgs;

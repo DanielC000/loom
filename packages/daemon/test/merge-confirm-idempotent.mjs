@@ -9,24 +9,21 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // aborted op): the FIRST `git merge --squash` aborts ("You have not concluded your merge") and stages
 // NOTHING, so the merge bounced — and only the failure path's own `reset --hard` let the retry succeed.
 //
-// THE FIX: mergeBranch re-derives the staged set from a CLEAN index — it clears any affirmative
-// in-progress-merge residue up front, so the +N branch merges on the FIRST call. And when the index is
+// THE RULE (card cb762c4b replaced the up-front clear): an open operation or unmerged files in the canonical
+// repo REFUSE the landing by name and nothing there is touched, so there is never a spurious "nothing staged";
+// the branch merges on the first confirm after the owner has ended it. When the index is
 // GENUINELY empty after a clean squash, the result is DISTINGUISHABLE via emptyKind: ALREADY_MERGED
 // (the branch's work already landed in main, identified by the deterministic Loom-Worker-Branch trailer)
 // vs STAGE_EMPTY_RETRY (no diff to merge) — never a "nothing staged" that then succeeds on retry.
 //
 // Proves:
-//   (a) FIRST-CALL: a +2-commit branch with a stale MERGE_HEAD planted in the canonical repo merges on
-//       the FIRST confirm (merged:true, both commits collapsed to ONE squash commit, MERGE_HEAD cleared)
-//       — NOT a spurious "nothing staged".
+//   (a) a planted MERGE_HEAD refuses a +2-commit branch and leaves the checkout byte for byte; once the owner
+//       ends it, one confirm lands ONE squash commit.
 //   (b1) ALREADY_MERGED: a branch whose work already landed in main → confirm returns merged:true with
 //       emptyKind 'ALREADY_MERGED' and finishes the bookkeeping idempotently (worktree gone, task done).
 //   (b2) STAGE_EMPTY_RETRY: a branch ahead but with NO diff to merge → confirm returns merged:false with
 //       emptyKind 'STAGE_EMPTY_RETRY', fail-closed (worktree RETAINED), NOT a "nothing staged" no-op.
-//   (d) FIRST-CALL despite UNMERGED-INDEX residue with NO MERGE_HEAD: the up-front clear now probes
-//       `ls-files --unmerged` FIRST (never throws) and the MERGE_HEAD rev-parse in its OWN try/catch, so a
-//       dirty index without a MERGE_HEAD is auto-recovered up front and the +2 branch merges on the FIRST
-//       confirm — under the OLD ordering the rev-parse throw skipped the unmerged probe and the merge bounced.
+//   (d) the same for an UNMERGED index with NO MERGE_HEAD.
 // Run: 1) build daemon (pnpm build), 2) node test/merge-confirm-idempotent.mjs
 import fs from "node:fs";
 import os from "node:os";
@@ -47,6 +44,12 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 const GIT_ID = "-c user.email=mci@loom -c user.name=mci";
 const git = (cwd, args) => execSync(`git ${args}`, { cwd }).toString().trim();
 const now = new Date().toISOString();
+/** HEAD, the index, the open-merge marker and every file's bytes of a checkout. */
+const checkoutState = (repo) => JSON.stringify([
+  git(repo, "rev-parse HEAD"), git(repo, "ls-files -s"), git(repo, "status --porcelain --untracked-files=all"),
+  fs.existsSync(path.join(repo, ".git", "MERGE_HEAD")),
+  fs.readdirSync(repo).filter((n) => n !== ".git").sort().map((n) => [n, fs.statSync(path.join(repo, n)).isFile() ? fs.readFileSync(path.join(repo, n), "base64") : "dir"]),
+]);
 
 const db = new Db();
 // confirmWorkerMerge only touches pty.stop / pty.isAlive / pty.enqueueStdin on these paths; a no-pty
@@ -103,13 +106,19 @@ try {
     check("(a) precondition: stale MERGE_HEAD planted", fs.existsSync(path.join(A.repo, ".git", "MERGE_HEAD")));
 
     const headBefore = git(A.repo, "rev-parse HEAD");
-    const confirmA = await sessions.confirmWorkerMerge(A.mgrId, A.workerId); // the FIRST (and only) call
-    check("(a) FIRST confirm merges the +2-commit branch (no spurious 'nothing staged')", confirmA.merged === true);
+    const stateBefore = checkoutState(A.repo);
+    const refusedA = await sessions.confirmWorkerMerge(A.mgrId, A.workerId);
+    check("(a) refused, and the reason names the open operation (never 'nothing staged')",
+      refusedA.merged === false && refusedA.emptyKind === undefined && /main checkout has .*merge/i.test(refusedA.reason ?? ""));
+    check("(a) the refusal left the checkout byte for byte, MERGE_HEAD included", checkoutState(A.repo) === stateBefore);
+    check("(a) the worktree is kept and the task stays open", fs.existsSync(A.worktreePath) && db.getTask(A.taskId).columnKey !== "done");
+    git(A.repo, "merge --quit"); // the OWNER ends it
+    const confirmA = await sessions.confirmWorkerMerge(A.mgrId, A.workerId);
+    check("(a) the FIRST confirm after the owner ended it merges the +2-commit branch", confirmA.merged === true);
     check("(a) NOT reported as an empty no-op (emptyKind absent on a real merge)", confirmA.emptyKind === undefined);
     check("(a) both worker files landed on the canonical repo", fs.existsSync(path.join(A.repo, A.file)) && fs.existsSync(path.join(A.repo, `${A.file}.2`)));
     check("(a) exactly ONE new commit on main (2 worker commits collapsed into the squash)",
       git(A.repo, `rev-list --count ${headBefore}..HEAD`) === "1");
-    check("(a) the stale MERGE_HEAD was cleared before the merge", !fs.existsSync(path.join(A.repo, ".git", "MERGE_HEAD")));
     check("(a) task moved to done", db.getTask(A.taskId).columnKey === "done");
     check("(a) worktree removed after the merge", !fs.existsSync(A.worktreePath));
   }
@@ -190,13 +199,19 @@ try {
     check("(d) precondition: unmerged index entries present", git(D.repo, "ls-files --unmerged") !== "");
 
     const headBefore = git(D.repo, "rev-parse HEAD");
-    const confirmD = await sessions.confirmWorkerMerge(D.mgrId, D.workerId); // the FIRST (and only) call
-    check("(d) FIRST confirm merges the +2-commit branch (unmerged index cleared up front, no MERGE_HEAD)", confirmD.merged === true);
+    const stateBefore = checkoutState(D.repo);
+    const refusedD = await sessions.confirmWorkerMerge(D.mgrId, D.workerId);
+    check("(d) refused, and the reason names the unmerged files (never 'nothing staged')",
+      refusedD.merged === false && refusedD.emptyKind === undefined && /unmerged files/.test(refusedD.reason ?? ""));
+    check("(d) the refusal left the checkout byte for byte, the unmerged entries included", checkoutState(D.repo) === stateBefore);
+    check("(d) the worktree is kept and the task stays open", fs.existsSync(D.worktreePath) && db.getTask(D.taskId).columnKey !== "done");
+    git(D.repo, "reset -q --merge"); // the OWNER clears it
+    const confirmD = await sessions.confirmWorkerMerge(D.mgrId, D.workerId);
+    check("(d) the FIRST confirm after the owner cleared it merges the +2-commit branch", confirmD.merged === true);
     check("(d) NOT reported as an empty no-op / conflict (emptyKind absent on a real merge)", confirmD.emptyKind === undefined);
     check("(d) both worker files landed on the canonical repo", fs.existsSync(path.join(D.repo, D.file)) && fs.existsSync(path.join(D.repo, `${D.file}.2`)));
     check("(d) exactly ONE new commit on main (2 worker commits collapsed into the squash)",
       git(D.repo, `rev-list --count ${headBefore}..HEAD`) === "1");
-    check("(d) the unmerged-index residue was cleared (clean index after the merge)", git(D.repo, "ls-files --unmerged") === "");
     check("(d) task moved to done", db.getTask(D.taskId).columnKey === "done");
     check("(d) worktree removed after the merge", !fs.existsSync(D.worktreePath));
   }
@@ -210,6 +225,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — worker_merge_confirm re-derives the staged set at confirm time: a +N branch merges on the FIRST call (stale MERGE_HEAD cleared), and a genuine no-op is distinguishable (ALREADY_MERGED finalizes idempotently; STAGE_EMPTY_RETRY is fail-closed)."
+  ? "\n✅ ALL PASS — an open operation in the canonical repo refuses by name and changes nothing, and a genuine no-op is distinguishable (ALREADY_MERGED finalizes idempotently; STAGE_EMPTY_RETRY is fail-closed)."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

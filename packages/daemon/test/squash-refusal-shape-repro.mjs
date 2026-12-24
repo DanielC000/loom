@@ -77,7 +77,7 @@ await scenario("attrs-undefined-driver", "f.txt merge=judgedrv\n");
   const r = await mergeBranch(repo, "loom/unrelated", "feat(test): unrelated root", {});
   console.log("(unrelated) mergeBranch ->", JSON.stringify(r));
   check("(unrelated) refused, not conflict", r.ok === false && !r.conflict);
-  check("(unrelated) reason names the failing step AND git's real cause", /git merge --squash failed: .*unrelated histories/i.test(r.reason ?? ""));
+  check("(unrelated) reason names the failing step AND git's real cause", /could not preview the merge, so nothing was changed: .*unrelated histories/i.test(r.reason ?? ""));
   check("(unrelated) reason does not leak the repo path", !(r.reason ?? "").includes(repo.replace(/\\/g, "/")) && !(r.reason ?? "").includes(repo));
 
   const long = boundedSquashFailureTail(`fatal: ${"x".repeat(2000)} END ${repo}`, repo);

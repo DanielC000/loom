@@ -209,7 +209,7 @@ async function scenarioPostVerificationCatchesDivert(tag) {
     const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
     return {
       raw: async (args) => {
-        if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+        if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
           combinedCalls++;
           // 1st call = the pre-check (reused for the forfeit-sha check too) — let it see the REAL state so
           // the pre-check passes and the real --ff-only actually runs. 2nd call = the post-check
@@ -247,7 +247,7 @@ async function scenarioPostReadFailureIsUnverified(tag) {
     const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
     return {
       raw: async (args) => {
-        if (Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+        if (Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
           combinedCalls++;
           // 1st call = the pre-check — let it see the REAL state so the real --ff-only actually runs.
           // 2nd call = the post-check (verifyLanded) — simulate a transient read failure (e.g. a timeout),

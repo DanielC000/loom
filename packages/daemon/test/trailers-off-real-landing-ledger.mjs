@@ -175,7 +175,7 @@ const forgeHeadReadback = (mode, state) => {
       const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
       const out = await real.raw(args);
       if (Array.isArray(args) && args[0] === "commit") committed = true;
-      if (committed && !state.forged && Array.isArray(args) && args[0] === "rev-parse" && args.includes("--symbolic-full-name")) {
+      if (committed && !state.forged && Array.isArray(args) && args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name") {
         state.forged = true;
         const sha = out.split("\n")[0].trim();
         // detached: git's own answer for a detached HEAD is the literal "HEAD"; moved: a named branch, but a different sha.

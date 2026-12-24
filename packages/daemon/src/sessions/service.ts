@@ -35,7 +35,7 @@ import { resolveStartupPromptEdit, resolveAgentRename, slugifyAgentName } from "
 import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
 import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, type NulFilledScan } from "../git/worktrees.js";
-import { createWorktree, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
+import { createWorktree, canonicalOpenOperation, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
 import { formatPaths } from "../git/forward-preflight.js";
 import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type BatchCandidate, type BatchGateResult, type BatchGitDeps } from "../git/batch-merge.js";
@@ -884,6 +884,11 @@ export type MergeBatchResult = {
    *  `mergeBatchTracked` (no gate, no fallback); classified `"canonical-repo-shallow"`, `NEVER_CACHED_OUTCOMES`.
    *  Mirrors `ConfirmMergeResult.canonicalRepoShallow`. */
   canonicalRepoShallow?: boolean;
+  /** @decision cb762c4b — the owner has a git operation or unmerged files open in the canonical checkout. */
+  operationOpen?: boolean;
+  /** @decision cb762c4b — the refused fast-forward left something in the canonical checkout not as it was:
+   *  no per-branch fallback; classified `"batch-residue"`, `NEVER_CACHED_OUTCOMES`. */
+  residuePossible?: boolean;
   /** Card 0e742b2a: set when the batch took the per-branch fallback because the merge gate is switched OFF and the project has compute-host legs: none ran. */
   hostLegsSkipped?: string;
   /** Card 0e742b2a: the batch refused because the project has a REQUIRED compute-host leg. That depends on config, not on any branch, so it
@@ -1083,6 +1088,9 @@ type ConfirmMergeResult = {
    *  no doubt this is this merge's own commit. Classified `"squash-landed-unread"`,
    *  `NEVER_CACHED_OUTCOMES`. */
   squashLandedUnread?: boolean;
+  /** @decision cb762c4b — the squash staged something other than the previewed merge, so nothing was
+   *  committed. Classified `"landing-mismatch"`, `NEVER_CACHED_OUTCOMES`. */
+  landingMismatch?: boolean;
   /** @decision c395b4fb — pre-existing in-progress-merge residue (MERGE_HEAD/unmerged) in the canonical
    *  checkout could not be cleared. No squash was ever attempted; residue IS present. Classified
    *  `"pre-squash-residue-unclearable"`, `NEVER_CACHED_OUTCOMES`. */
@@ -7998,7 +8006,9 @@ export class SessionService {
      *  candidates' own solo ops may still have landed, and `totalDurationMs` includes those fallback runs.
      *  @decision 0d372516 — a batch whose assembly ABORTED EARLY on a candidate's own unverified rollback is
      *  also "skipped" this same no-gate-ran way, told apart by `skipReason:"assembly-aborted-rollback-unverified"`
-     *  — never folded into `"all-candidates-dropped"`, which means something narrower (see that field's own doc). */
+     *  — never folded into `"all-candidates-dropped"`, which means something narrower (see that field's own doc).
+     *  @decision cb762c4b — a batch refused over the canonical repo's trust during assembly is "skipped" with
+     *  `skipReason:"canonical-trust-refusal-at-assembly"`; no candidate got a fallback. */
     outcome?: PendingGateOpVerdictKind;
     /** Card 7a1a76e9 DoD-2: the landed squash subject (`ConfirmMergeResult.commitSubject`, card b88704bb) —
      *  the documented "if you need the answer sooner" poll for a QUEUED merge, which previously could not
@@ -25732,8 +25742,10 @@ export class SessionService {
     let stagedDirt: CanonicalStagedDirt;
     let dirtyOverlap: CanonicalDirtyOverlap;
     let untrackedOverlap: CanonicalUntrackedOverlap;
+    let canonicalOpenOp: Awaited<ReturnType<typeof canonicalOpenOperation>>;
     try {
-      ({ stagedDirt, dirtyOverlap, untrackedOverlap } = await withCanonicalIndexLock(repoPath, async () => ({
+      ({ openOp: canonicalOpenOp, stagedDirt, dirtyOverlap, untrackedOverlap } = await withCanonicalIndexLock(repoPath, async () => ({
+        openOp: await canonicalOpenOperation(repoPath, { timeoutMs: this.gitOpMs }),
         stagedDirt: await detectCanonicalStagedDirt(repoPath, { timeoutMs: this.gitOpMs }),
         dirtyOverlap: await detectCanonicalDirtyOverlap(repoPath, branch, { timeoutMs: this.gitOpMs }),
         untrackedOverlap: await detectCanonicalUntrackedOverlap(repoPath, branch, { timeoutMs: this.gitOpMs }),
@@ -25750,15 +25762,22 @@ export class SessionService {
       evt("merge_rejected", { reason: "quarantined", sha, ...(suppressed ? { suppressed: true } : {}) });
       return { merged: false, reason: e.message, notified: !suppressed, opId: thisOpId, gateRan: false, quarantined: true };
     }
+    // @decision cb762c4b — refused before the gate, and before any text that asks to unstage or discard.
+    if (canonicalOpenOp) {
+      const why = canonicalOpenOp.reason;
+      const { suppressed, sha } = await rejectNotify("canonical_operation_open", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${why}; worktree retained.`);
+      evt("merge_rejected", { reason: "canonical_operation_open", sha, ...(suppressed ? { suppressed: true } : {}) });
+      return { merged: false, reason: why, detailText: `${why}; worktree retained.`, notified: !suppressed, opId: thisOpId, gateRan: false, ...(canonicalOpenOp.trustRefusal ? { canonicalTrustRefusal: true } : { preSquashResidueUnclearable: true }) };
+    }
     if (stagedDirt.staged) {
-      const detailText = stagedCanonicalDirtRefusalMessage(branch, stagedDirt.paths ?? "");
+      const detailText = stagedCanonicalDirtRefusalMessage(branch, stagedDirt.paths ?? "", await stagedPathsOfBranch(repoPath, branch, { timeoutMs: this.gitOpMs }));
       const { suppressed, sha } = await rejectNotify("canonical_staged_dirt", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
       evt("merge_rejected", { reason: "canonical_staged_dirt", sha, ...(suppressed ? { suppressed: true } : {}) });
       return squashRefusedResult({ merged: false, reason: `canonical repo has staged, uncommitted changes unrelated to '${branch}' — a human must resolve the canonical checkout by hand`, detailText, notified: !suppressed, opId: thisOpId });
     }
     if (dirtyOverlap.overlap) {
       const paths = (dirtyOverlap.paths ?? []).join(", ");
-      const detailText = `CANONICAL CHECKOUT DIRTY ON A PATH THIS BRANCH TOUCHES: ${paths}. The canonical repo has unstaged tracked changes on this path — 'git merge --squash' cannot overwrite unstaged local modifications, so this merge cannot land no matter how many times it's retried. This is NOT a stale-base problem — the branch's own base is fine, and rebasing it changes nothing here. Squash phase never reached; canonical repo AND worktree untouched. A HUMAN must resolve the canonical checkout by hand (commit or discard the dirty path there) — project managers have no canonical-repo git write access, so escalate this to the Platform Lead.`;
+      const detailText = `CANONICAL CHECKOUT DIRTY ON A PATH THIS BRANCH TOUCHES: ${paths}. The canonical repo has unstaged tracked changes on this path — 'git merge --squash' cannot overwrite unstaged local modifications, so this merge cannot land no matter how many times it's retried. This is NOT a stale-base problem — the branch's own base is fine, and rebasing it changes nothing here. Squash phase never reached; canonical repo AND worktree untouched. ${ASK_THE_OWNER} Project managers have no canonical-repo git write access: escalate this to the Platform Lead.`;
       const { suppressed, sha } = await rejectNotify("canonical_dirty_overlap", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
       evt("merge_rejected", { reason: "canonical_dirty_overlap", sha, dirtyPaths: dirtyOverlap.paths, ...(suppressed ? { suppressed: true } : {}) });
       return squashRefusedResult({ merged: false, reason: `canonical repo has unstaged tracked changes on a path '${branch}' also touches (${paths}); a rebase will not help — escalate to the Platform Lead to resolve the canonical checkout`, detailText, notified: !suppressed, opId: thisOpId });
@@ -25766,7 +25785,7 @@ export class SessionService {
 
     if (untrackedOverlap.overlap) {
       const paths = (untrackedOverlap.paths ?? []).join(", ");
-      const detailText = `CANONICAL CHECKOUT HAS AN UNTRACKED FILE ON A PATH THIS BRANCH ALSO TOUCHES: ${paths}. The canonical repo has an untracked file at this path — 'git merge --squash' refuses to overwrite an untracked file it doesn't recognize (regardless of whether its content already matches), so this merge cannot land no matter how many times it's retried. This is NOT a stale-base problem — the branch's own base is fine, and rebasing it changes nothing here. Squash phase never reached; canonical repo AND worktree untouched. A HUMAN must resolve the canonical checkout by hand (move or remove the untracked path there) — project managers have no canonical-repo git write access, so escalate this to the Platform Lead.`;
+      const detailText = `CANONICAL CHECKOUT HAS AN UNTRACKED FILE ON A PATH THIS BRANCH ALSO TOUCHES: ${paths}. The canonical repo has an untracked file at this path — 'git merge --squash' refuses to overwrite an untracked file it doesn't recognize (regardless of whether its content already matches), so this merge cannot land no matter how many times it's retried. This is NOT a stale-base problem — the branch's own base is fine, and rebasing it changes nothing here. Squash phase never reached; canonical repo AND worktree untouched. ${ASK_THE_OWNER} Project managers have no canonical-repo git write access: escalate this to the Platform Lead.`;
       const { suppressed, sha } = await rejectNotify("canonical_dirty_overlap", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
       evt("merge_rejected", { reason: "canonical_dirty_overlap", sha, dirtyPaths: untrackedOverlap.paths, untracked: true, ...(suppressed ? { suppressed: true } : {}) });
       return squashRefusedResult({ merged: false, reason: `canonical repo has an untracked file on a path '${branch}' also adds (${paths}); a rebase will not help — escalate to the Platform Lead to resolve the canonical checkout`, detailText, notified: !suppressed, opId: thisOpId });
@@ -28262,9 +28281,12 @@ export class SessionService {
       // generic rejected fallback, same posture as those two. The fix here is the SIGNAL (the field) and
       // the WORDING (reason/detailText) — classifyOutcome already keys off `quarantined` generically (see
       // decisions 7e5b23e7/8d8fa497), so the never-cached behavior this unlocks needs no change there.
+      // A file the cleanup moved aside that may be the owner's: said in its own sentence by every refusal that can
+      // follow a cleanup.
+      const movedNote = merge.movedAside ? ` Also, ${merge.movedAside}` : "";
       if (merge.quarantined) {
         const quarantineCheck = assertRepoNotQuarantined(repoPath);
-        const detailText = `${merge.reason ?? "the squash/commit step raised a canonical-repo quarantine"}${quarantineCheck.ok ? "" : ` ${quarantineCheck.reason}`}; worktree retained.`;
+        const detailText = `${merge.reason ?? "the squash/commit step raised a canonical-repo quarantine"}${quarantineCheck.ok ? "" : ` ${quarantineCheck.reason}`}; worktree retained.${movedNote}`;
         const { suppressed, sha } = await rejectNotify("solo_merge_quarantined", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
         evt("merge_rejected", { reason: "solo_merge_quarantined", sha, ...(suppressed ? { suppressed: true } : {}) });
         return { merged: false, reason: merge.reason, detailText, notified: !suppressed, opId: thisOpId, gateRan, ...(reusedOpId ? { reusedOpId } : {}), gateExtended, gateProximity, quarantined: true };
@@ -28288,7 +28310,7 @@ export class SessionService {
         const residueNote = merge.residuePossible
           ? " This looks like a transient git/host condition (a hung git child) — the canonical repo may carry STAGED, uncommitted content from this merge's own squash; run `git diff --cached` in the canonical checkout to inspect it before relying on a re-confirm, which will retry the merge rather than replay this result."
           : " This looks like a transient git/host condition, not a problem with the branch's content; a plain re-confirm will retry the merge rather than replay this result.";
-        const detailText = `${why}; worktree retained.${residueNote}`;
+        const detailText = `${why}; worktree retained.${residueNote}${movedNote}`;
         const { suppressed, sha } = await rejectNotify("solo_merge_transient", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
         evt("merge_rejected", { reason: "solo_merge_transient", sha, ...(suppressed ? { suppressed: true } : {}) });
         return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan, ...(reusedOpId ? { reusedOpId } : {}), gateExtended, gateProximity, soloMergeTransient: true };
@@ -28298,11 +28320,8 @@ export class SessionService {
       //  with its own correct wording; see that record for why (round 2, item 1).
       if (merge.landedContentDiverged) {
         const why = merge.reason ?? "this branch's previously-landed content is no longer on main — refusing to silently re-land it";
-        // Never claim "canonical repo untouched" when `merge.residuePossible` is true (resetOrSkip
-        // SKIPPED the reset) — mirrors `merge.transient`'s own residuePossible-conditional wording above.
-        const detailText = merge.residuePossible
-          ? `${why}; squash was attempted — the canonical repo may still carry STAGED content from it (the automatic cleanup could not run, most often because the canonical checkout already had unrelated unstaged changes); run \`git diff --cached\` in the canonical checkout to inspect it before relying on a re-confirm. A human must decide: abandon this worker/card, or re-cut the branch if re-landing the content is actually intended.`
-          : `${why}; squash was attempted but reset before committing — canonical repo untouched, worktree retained. A human must decide: abandon this worker/card, or re-cut the branch if re-landing the content is actually intended.`;
+        // Refused before anything is written (card cb762c4b): there is no attempt and no residue to describe.
+        const detailText = `${why}; worktree retained. A human must decide: abandon this worker/card, or re-cut the branch if re-landing the content is actually intended.`;
         const { suppressed, sha } = await rejectNotify("landed_content_diverged", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
         evt("merge_rejected", { reason: "landed_content_diverged", sha, ...(suppressed ? { suppressed: true } : {}) });
         return {
@@ -28360,6 +28379,33 @@ export class SessionService {
         evt("merge_rejected", { reason: "squash_landed_unread", sha, ...(suppressed ? { suppressed: true } : {}) });
         return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan, ...(reusedOpId ? { reusedOpId } : {}), gateExtended, gateProximity, squashLandedUnread: true };
       }
+      // @decision cb762c4b — never let this reach the generic fallthrough: a rebase of the branch changes
+      // nothing about what made git stage something other than its own preview.
+      if (merge.landingMismatch) {
+        const why = merge.reason ?? "the squash is not what the preview said this merge would produce";
+        const detailText = `${why}; worktree retained.${movedNote}`;
+        const { suppressed, sha } = await rejectNotify("landing_mismatch", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
+        evt("merge_rejected", { reason: "landing_mismatch", sha, ...(suppressed ? { suppressed: true } : {}) });
+        return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan, ...(reusedOpId ? { reusedOpId } : {}), gateExtended, gateProximity, landingMismatch: true, ...(merge.residuePossible ? { residuePossible: true } : {}) };
+      }
+      // @decision cb762c4b — never let this reach the generic fallthrough, which asks for a rebase: the
+      // branch needs a signature, or the owner a key. Not cached: either can change with the tip unmoved.
+      if (merge.signatureRefused) {
+        const why = merge.reason ?? "the repository asks for signed commits and the branch's tip has no accepted signature";
+        const detailText = `${why}; worktree retained. A rebase changes nothing by itself: the tip has to be signed by a key this repository trusts, or the owner has to change that setting.`;
+        const { suppressed, sha } = await rejectNotify("signature_refused", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
+        evt("merge_rejected", { reason: "signature_refused", sha, ...(suppressed ? { suppressed: true } : {}) });
+        return squashRefusedResult({ merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateExtended, gateProximity });
+      }
+      // @decision cb762c4b — the owner's own content stands where the landing writes: no rebase helps, and no
+      // manager or worker may clear it. Not cached: the owner can move it with the tip unmoved.
+      if (merge.ownerFilesInTheWay) {
+        const why = merge.reason ?? "the canonical checkout holds something of the owner's where this landing writes";
+        const detailText = `${why} Worktree retained; rebasing this branch changes nothing. Do not move or remove anything in the canonical checkout yourself: put this to the owner or the Platform Lead.`;
+        const { suppressed, sha } = await rejectNotify("canonical_owner_files", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
+        evt("merge_rejected", { reason: "canonical_owner_files", sha, ...(suppressed ? { suppressed: true } : {}) });
+        return squashRefusedResult({ merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateExtended, gateProximity });
+      }
       // @decision c395b4fb — no squash was attempted; pre-existing residue could not be cleared. Checked
       // before the generic fallthrough, which would otherwise wrongly claim a squash was attempted.
       if (merge.preSquashResidueUnclearable) {
@@ -28404,9 +28450,12 @@ export class SessionService {
       // @decision c395b4fb — never claim "canonical repo untouched"/"Re-task a rebase" when
       // `merge.residuePossible` is true; this branch also serves a genuinely pre-squash failure, so
       // never say "squash was attempted" here either, only that residue may be present.
-      const residueInspectNote = " The canonical repo may still carry STAGED residue (the automatic cleanup could not run, or could not be verified clean); run `git diff --cached` / `git status` in the canonical checkout to inspect it before any further merge on this repo. Clear that residue first; a rebase of this branch alone will not clear it.";
-      const detailText = merge.dirtyOverlap
-        ? `${why}; squash was attempted but never committed — ${merge.residuePossible ? "canonical repo NOT confirmed untouched." + residueInspectNote : "canonical repo untouched, worktree retained."} This is NOT a stale-base problem — the branch's own base is fine, and rebasing it changes nothing here. The canonical checkout has local content in the way of a path this branch also touches (either unstaged changes to a tracked file, or an untracked file blocking it); a HUMAN must resolve the canonical checkout by hand (commit/discard the change, or move/remove the untracked file). Project managers have no canonical-repo git write access — escalate this to the Platform Lead.`
+      const residueInspectNote = " The canonical repo may still carry STAGED residue (the automatic cleanup could not run, or could not be verified clean); run `git diff --cached` / `git status` in the canonical checkout to inspect it before any further merge on this repo, then tell the owner what is there; the owner decides what becomes of it, and nobody else changes it. Later merges may refuse until then, and a rebase of this branch alone will not change it.";
+      // @decision cb762c4b — first: a moved file that may be the owner's rules out "untouched" and a rebase.
+      const detailText = merge.movedAside
+        ? `${why}; the canonical repo is NOT as it was before: ${merge.movedAside} Worktree retained.`
+        : merge.dirtyOverlap
+        ? `${why}; squash was attempted but never committed — ${merge.residuePossible ? "canonical repo NOT confirmed untouched." + residueInspectNote : "canonical repo untouched, worktree retained."} This is NOT a stale-base problem — the branch's own base is fine, and rebasing it changes nothing here. The canonical checkout has local content in the way of a path this branch also touches (either unstaged changes to a tracked file, or an untracked file blocking it). ${ASK_THE_OWNER} Project managers have no canonical-repo git write access: escalate this to the Platform Lead.`
         : isStagedCanonicalRefusal
         ? `${why} This is NOT a stale-base problem either — the branch's own base is fine, and rebasing it changes nothing here; project managers have no canonical-repo git write access, so escalate this to the Platform Lead.`
         : merge.residuePossible
@@ -29495,6 +29544,9 @@ export class SessionService {
     // `onSettle` below: it can fire with `landed.length > 0` (a case `batchAllDropped` never covers) and
     // must never be misreported under `batchAllDropped`'s own "all-candidates-dropped" skipReason.
     let batchAssemblyAborted: "rollback-unverified" | undefined;
+    // @decision cb762c4b — assembly refused over the canonical repo's trust: `onSettle` records it under its own
+    // skipReason ahead of `batchAllDropped`, since no fallback ran.
+    let batchTrustRefusedAtAssembly: { picked: number } | undefined;
     let batchMintedAtMs: number | undefined; // set by the closure's own mint; `onSettle` derives a no-gate verdict's timing from it
     // @decision 641cc62c — extracted to a named const (byte-identical body) so the real attach() `run`
     // argument can be a tiny wrapper chaining `.finally()` onto ITS returned promise — the release must
@@ -29608,6 +29660,18 @@ export class SessionService {
             ...lateSpawnConflictFallback,
           ], opId, undefined, "clear .git/index.lock (see reason) before any worker_merge_confirm");
           return { ok: false, opId, landed: [], fallback: notStarted, indexLockPresent: true, reason: preGateLockCheck.reason };
+        }
+        // @decision cb762c4b — PRE-GATE too: the fast-forward refuses an open operation, so do not spend a gate.
+        const openOp = await canonicalOpenOperation(finalRepoPath, { timeoutMs: this.gitOpMs });
+        if (openOp) {
+          const notStarted = await runFallback([
+            ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: openOp.reason })),
+            ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
+            ...strandedFallback,
+            ...spawnConflictFallback,
+            ...lateSpawnConflictFallback,
+          ], opId, undefined, "finish or end the git operation in the main checkout (see reason) before any worker_merge_confirm");
+          return { ok: false, opId, landed: [], fallback: notStarted, ...(openOp.trustRefusal ? { canonicalTrustRefusal: true } : { operationOpen: true }), reason: openOp.reason };
         }
         let batchWorktreePath: string | undefined;
         // @decision a5d9c458 — the release handle reclaimWedgedWorktreePathForSpawn hands back below,
@@ -30046,6 +30110,7 @@ export class SessionService {
             if (!batchGateRan && result.landed.length === 0) batchAllDropped = true;
             // @decision 0d372516 (round 2) — see `batchAssemblyAborted`'s own declaration above and `onSettle` below.
             if (result.assemblyAborted) batchAssemblyAborted = result.assemblyAborted;
+            batchTrustRefusedAtAssembly = result.assemblyTrustRefusal;
             batchFastForwarded = result.ok;
             // @decision 2a6a292a round 20 (card aa7677fa) — record UNCONDITIONALLY (independent of
             // batchCheckedTip, which can be null): `base` is `baseMainSha` directly, never a first-parent
@@ -30179,6 +30244,30 @@ export class SessionService {
             ], opId, undefined, true);
             return { ok: false, opId, landed: [], fallback: notStarted, quarantined: true, reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
           }
+          if (result.residuePossible) {
+            // @decision cb762c4b — never start a solo landing into a checkout a refused fast-forward left changed:
+            // it would land beside files the owner has to look at first.
+            const tail = "nothing was landed and no per-branch landing was started: the main checkout may not be as it was; the reason above names the files and any folder they were moved into. Tell the owner, and do not touch them yourself";
+            const notStarted = await runFallback([
+              ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "the fast-forward left the main checkout changed" })),
+              ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
+              ...strandedFallback,
+              ...spawnConflictFallback,
+              ...lateSpawnConflictFallback,
+            ], opId, undefined, tail);
+            return { ok: false, opId, landed: [], fallback: notStarted, residuePossible: true, ...(result.quarantined ? { quarantined: true } : {}), reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
+          }
+          if (result.operationOpen) {
+            // @decision cb762c4b — a per-candidate fallback would hit the SAME refusal: start nothing.
+            const notStarted = await runFallback([
+              ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "a git operation is open in the main checkout" })),
+              ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
+              ...strandedFallback,
+              ...spawnConflictFallback,
+              ...lateSpawnConflictFallback,
+            ], opId, undefined, true);
+            return { ok: false, opId, landed: [], fallback: notStarted, operationOpen: true, reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
+          }
           if (result.indexLockPresent) {
             // @decision 62c4953a — same posture as `quarantined` above: a per-candidate fallback would just
             // hit the SAME refusal at the solo path's own `withCanonicalIndexLock` check, so start nothing.
@@ -30226,7 +30315,7 @@ export class SessionService {
               ...strandedFallback,
               ...spawnConflictFallback,
               ...lateSpawnConflictFallback,
-            ], opId, undefined, "this batch worktree's HEAD lives in the shared, worker-writable .git and could not be verified as this batch's own commit (see the reason above) — unless that reason says to escalate or not to retry, re-firing merge_batch is safe and will re-cut a fresh worktree and re-assemble from the same candidates; the worktree this refusal found is NOT retained for inspection (it is removed like any other refusal, unlike a quarantine), so its own reflog is gone too; this op's own durable batch_merge_head_moved event (already recorded) is what survives");
+            ], opId, undefined, result.headVerified ? "this batch worktree's HEAD was verified, but files in it differ from what was committed (see the reason above) — re-firing merge_batch re-cuts a fresh worktree; if a filter of the repository's rewrites a landed file, it will be refused again" : "this batch worktree's HEAD lives in the shared, worker-writable .git and could not be verified as this batch's own commit (see the reason above) — unless that reason says to escalate or not to retry, re-firing merge_batch is safe and will re-cut a fresh worktree and re-assemble from the same candidates; the worktree this refusal found is NOT retained for inspection (it is removed like any other refusal, unlike a quarantine), so its own reflog is gone too; this op's own durable batch_merge_head_moved event (already recorded) is what survives");
             return { ok: false, opId, landed: [], fallback: notStarted, batchHeadMoved: true, reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
           }
           if (result.branchDiverted) {
@@ -30702,7 +30791,7 @@ export class SessionService {
         // `worker_merge_confirm` on that candidate, never a `merge_batch` re-fire.
         // @decision 57f9cdd9 — `canonicalTrustRefusal` classifies distinctly too (REUSES the solo path's
         // own never-cached "canonical-trust-refusal" string, card 08c36dae), checked before "rejected".
-        classifyOutcome: (outcome) => (!outcome.ok ? "unknown" : outcome.value.postGateThrow ? "post-gate-error" : outcome.value.cancelled ? "cancelled" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.batchHeadMoved ? "batch-head-moved" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.unverified ? "ff-unverified" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.ok ? "landed" : "rejected"),
+        classifyOutcome: (outcome) => (!outcome.ok ? "unknown" : outcome.value.postGateThrow ? "post-gate-error" : outcome.value.cancelled ? "cancelled" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.operationOpen ? "canonical-operation-open" : outcome.value.residuePossible ? "batch-residue" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.batchHeadMoved ? "batch-head-moved" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.unverified ? "ff-unverified" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.ok ? "landed" : "rejected"),
         // @decision 81d795de — fires only once the WHOLE batch (fast-forward + every finalize) has
         //  settled, never the gate's own inner resolve.
         //
@@ -30723,6 +30812,8 @@ export class SessionService {
             // a PRE-gate `batchHeadMoved` also sets `landed.length === 0`, so `batchAllDropped` would
             // otherwise win and claim fallback ops that were never started. Unreached post-gate (verdict already set).
             else if (outcome.value.batchHeadMoved) verdict = { kind: "skipped", payload: { reason: outcome.value.reason ?? "the batch worktree's HEAD moved unexpectedly before the gate ran", skipReason: "batch-head-moved", batchBranchCount: 0, batchLanded: false, ...timing } };
+            // @decision cb762c4b — ahead of `batchAllDropped`: nothing may claim that fallbacks ran.
+            else if (batchTrustRefusedAtAssembly) verdict = { kind: "skipped", payload: { reason: outcome.value.reason ?? "a canonical-git trust refusal during assembly", skipReason: "canonical-trust-refusal-at-assembly", batchBranchCount: batchTrustRefusedAtAssembly.picked, batchLanded: false, ...timing } };
             else if (batchAllDropped) verdict = { kind: "skipped", payload: { reason: "the batch gate never ran: every candidate was dropped at assembly and handed to its own worker_merge_confirm (read that op's own gate_status for whether it landed); totalDurationMs includes those fallback runs", skipReason: "all-candidates-dropped", batchBranchCount: 0, batchLanded: false, ...timing } };
             // Card ba663984's own early refusal (before any worktree cut) — same no-gate-ran shape as batchAllDropped above.
             else if (outcome.value.watermarkUnreadable) verdict = { kind: "skipped", payload: { reason: outcome.value.reason ?? "the stored mainline watermark record is unreadable", skipReason: "watermark-unreadable", batchBranchCount: 0, batchLanded: false, ...timing } };
@@ -33196,7 +33287,7 @@ export class SessionService {
         // @decision c395b4fb — `preSquashResidueUnclearable` classifies distinctly too, same reasoning:
         // a human clearing the pre-existing residue by hand must see a fresh re-confirm, never a stale
         // cached refusal from before it was cleared.
-        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.value.cancelled ? "cancelled" : outcome.value.policyRefusal ? "policy-refused" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.strandedVerificationRefused ? "stranded-verification-refused" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.forkPointDiverged ? "fork-point-diverged" : outcome.value.forkPointUnverified ? "fork-point-unverified" : outcome.value.unverified ? "ff-unverified" : outcome.value.gateOwedRefusal ? "gate-owed" : outcome.value.reviewedTipMoved ? "reviewed-tip-moved" : outcome.value.gateBaseInvalidated ? "stale-base" : outcome.value.landedContentDiverged ? "landed-content-diverged" : outcome.value.branchTipUnresolvable ? "branch-tip-unresolvable" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.headMovedUnverified ? "head-moved-unverified" : outcome.value.squashLandedUnread ? "squash-landed-unread" : outcome.value.preSquashResidueUnclearable ? "pre-squash-residue-unclearable" : outcome.value.gateWorktreeDirty ? "worktree-dirty" : outcome.value.gateTipMoved || outcome.value.gateRoundTripFail ? "gate-tip-moved" : outcome.value.squashRefused ? "squash-refused" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.unionMergeTransient ? "union-merge-transient" : outcome.value.ungatedLandingCheckFailed ? "ungated-landing-check-failed" : outcome.value.soloMergeTransient ? "solo-merge-transient" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.worktreeGoneLandingUnconfirmed ? "worktree-gone-landing-unconfirmed" : outcome.value.worktreeMissingAtAdmission ? "worktree-missing-at-admission" : outcome.value.worktreeReuseRefused ? "worktree-reuse-refused" : (outcome.value.landedTipUnverifiable || outcome.value.heldRangeUnverifiable) ? "landed-tip-unverifiable" : outcome.value.merged ? "merged" : "rejected"),
+        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.value.cancelled ? "cancelled" : outcome.value.policyRefusal ? "policy-refused" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.strandedVerificationRefused ? "stranded-verification-refused" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.forkPointDiverged ? "fork-point-diverged" : outcome.value.forkPointUnverified ? "fork-point-unverified" : outcome.value.unverified ? "ff-unverified" : outcome.value.gateOwedRefusal ? "gate-owed" : outcome.value.reviewedTipMoved ? "reviewed-tip-moved" : outcome.value.gateBaseInvalidated ? "stale-base" : outcome.value.landedContentDiverged ? "landed-content-diverged" : outcome.value.branchTipUnresolvable ? "branch-tip-unresolvable" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.headMovedUnverified ? "head-moved-unverified" : outcome.value.squashLandedUnread ? "squash-landed-unread" : outcome.value.preSquashResidueUnclearable ? "pre-squash-residue-unclearable" : outcome.value.landingMismatch ? "landing-mismatch" : outcome.value.gateWorktreeDirty ? "worktree-dirty" : outcome.value.gateTipMoved || outcome.value.gateRoundTripFail ? "gate-tip-moved" : outcome.value.squashRefused ? "squash-refused" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.unionMergeTransient ? "union-merge-transient" : outcome.value.ungatedLandingCheckFailed ? "ungated-landing-check-failed" : outcome.value.soloMergeTransient ? "solo-merge-transient" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.worktreeGoneLandingUnconfirmed ? "worktree-gone-landing-unconfirmed" : outcome.value.worktreeMissingAtAdmission ? "worktree-missing-at-admission" : outcome.value.worktreeReuseRefused ? "worktree-reuse-refused" : (outcome.value.landedTipUnverifiable || outcome.value.heldRangeUnverifiable) ? "landed-tip-unverifiable" : outcome.value.merged ? "merged" : "rejected"),
         // @decision 33172f01 — bypasses BOTH caches on an explicit `forceRemoveWorktree`, extended by
         // 1555e361 to cover the until-superseded dedupe too: that escalation must never be served from a
         // cache built by an earlier, unforced call.

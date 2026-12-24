@@ -100,7 +100,7 @@ try {
   {
     console.log("\n— (B) the mainline-branch pre-check hits a persistent trust refusal —");
     const repo = makeRepoWithBranch("b", "loom/pstr-b");
-    const factory = trustFlipFactory((args) => args[0] === "rev-parse" && args.includes("--symbolic-full-name"));
+    const factory = trustFlipFactory((args) => args[0] === "rev-parse" && args[1] === "HEAD" && args[2] === "--symbolic-full-name");
     const result = await mergeBranch(repo, "loom/pstr-b", "Fix B", { gitFactory: factory }, undefined, undefined, undefined, undefined, "main");
     assertTrustRefusal("(B)", result);
     check("(B) is NOT the generic 'unverified' branch-divert shape", result.unverified !== true);
@@ -174,7 +174,7 @@ try {
     check("(E2) is NOT canonicalTrustRefusal (an ordinary failure, not a trust refusal)", result.canonicalTrustRefusal !== true);
     check("(E2) is NOT preSquashResidueUnclearable (a different site/cause)", result.preSquashResidueUnclearable !== true);
     check("(E2) is NOT quarantined/transient", !result.quarantined && !result.transient);
-    check("(E2) reason names the real pre-squash probe failure", /failed to inspect canonical repo for in-progress-merge residue before squashing/.test(result.reason ?? ""));
+    check("(E2) reason names the real pre-squash probe failure", /unmerged files could not be read[\s\S]*simulated ordinary ls-files probe failure/.test(result.reason ?? ""));
   }
 
   // ── (F) staged-at-entry check ─────────────────────────────────────────────────────────────────────
@@ -187,13 +187,33 @@ try {
     registerCommondirTrustPinLookup(undefined);
   }
 
-  // ── (G) status-at-entry check ─────────────────────────────────────────────────────────────────────
-  {
-    console.log("\n— (G) the status-at-entry check hits a persistent trust refusal —");
-    const repo = makeRepoWithBranch("g", "loom/pstr-g");
-    const factory = trustFlipFactory((args) => args[0] === "status" && args.includes("--porcelain"));
-    const result = await mergeBranch(repo, "loom/pstr-g", "Fix G", { gitFactory: factory });
-    assertTrustRefusal("(G)", result);
+  // ── (G)-(L) the looks at the owner's checkout and the preview, all before the squash ────────────────
+  // (G) replaces the status-at-entry check: what stood there is now asked path by path, from this listing.
+  const nth = (n, match) => { let seen = 0; return (args) => match(args) && ++seen === n; };
+  const lists = (args) => args.includes("ls-files") && args.includes("-v");
+  const SITES = [
+    ["g", "(G) the index listing of what stands where the landing writes", () => lists],
+    ["h", "(H) the merge preview", () => (args) => args[0] === "merge-tree"],
+    ["i", "(I) reading the branch's merge options", () => (args) => args[0] === "config"],
+    ["j", "(J) preparing the landing commit", () => (args) => args[0] === "commit-tree"],
+    ["k", "(K) the note taken before the write", () => nth(2, lists)],
+    ["l", "(L) the signature check", () => (args) => args.includes("--format=%G?"), (repo) => execFileSync("git", ["config", "merge.verifySignatures", "true"], { cwd: repo })],
+  ];
+  for (const [tag, name, match, prepare] of SITES) {
+    console.log(`\n— ${name} hits a persistent trust refusal —`);
+    const repo = makeRepoWithBranch(tag, `loom/pstr-${tag}`);
+    // Something to land: a branch that adds nothing stops before these calls.
+    execFileSync("git", ["checkout", "-q", `loom/pstr-${tag}`], { cwd: repo });
+    fs.writeFileSync(path.join(repo, "feature.txt"), "work\n");
+    commitAll(repo, "feature", GIT_ID);
+    execFileSync("git", ["checkout", "-q", "-"], { cwd: repo });
+    prepare?.(repo);
+    let reached = false;
+    const matches = match();
+    const factory = trustFlipFactory((args) => { const hit = matches(args); reached ||= hit; return hit; });
+    const result = await mergeBranch(repo, `loom/pstr-${tag}`, `Fix ${tag}`, { gitFactory: factory });
+    check(`${name}: (control) the call was reached`, reached);
+    assertTrustRefusal(name, result);
     registerCommondirTrustPinLookup(undefined);
   }
 } finally {

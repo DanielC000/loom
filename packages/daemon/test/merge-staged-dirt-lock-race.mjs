@@ -105,7 +105,7 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 // paraphrased) — shared by (N)'s positive-control assertion below (proves this regex CAN match a real
 // occurrence) and (R)'s negative one (condition 3, manager, card 6b8822d2: pin that this wording never
 // fires for the sibling-race case).
-const HUMAN_MUST_RESOLVE_RE = /a HUMAN resolves the canonical checkout by hand/i;
+const HUMAN_MUST_RESOLVE_RE = /until the owner has resolved the canonical checkout/i;
 const GIT_ID = "-c user.email=sdlr@loom -c user.name=sdlr";
 const git = (cwd, args) => execFileSync("git", args, { cwd }).toString().trim();
 const readText = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n"); // core.autocrlf may rewrite line endings on checkout
