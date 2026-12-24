@@ -18,6 +18,7 @@ import { isCodexDoctrinePath, CODEX_DOCTRINE_BEGIN } from "../pty/codex-doctrine
 import { plannedChanges, resetChanges, findInTheWay, hiddenIndexEntries, submodulesChangedInside, submodulesKeptByReset, ignoredInLoomPlaces, findAtTracked, indexModes, presentOnDisk, mergeSupport, describeForwardBlock, formatPaths, handMerge, LINK_CHECK_FACT, type ForwardBlock, type PlannedChange, type RawGit } from "./forward-preflight.js";
 import { classifyDirty, dirtyRemedy, type DirtyPaths } from "./dirty-paths.js";
 import { lookForUnprotected, safeStepsText, managerStepsText, awayFromBranchTexts, showName, type AwayFromBranch, type Unprotected } from "./reuse-look.js";
+import { bashName, MOVE_HOW, SHELL_NAME_FACT } from "./shell-name.js";
 import { lookAtOperation, operationCommits, ownWorkTexts, bisectCommitsTexts, type OperationLook } from "./reuse-operation.js";
 
 import { checkTitleHtmlEntities, CONVENTIONAL_TYPES } from "../tasks/title-guard.js";
@@ -90,7 +91,7 @@ export interface WorktreeInfo {
    * Set when a reused worktree holds something git would not protect from a command run by hand: these texts
    * REPLACE every other remedy, for the worker and for the manager ({@link lookAtReused}).
    */
-  unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };
+  unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };
   /**
    * Set on a reused/reattached worktree with a git operation open in it, or whose state could not be read: Loom did
    * not re-cut or merge it. Independent of {@link staleBase} — set whether or not the branch is behind main.
@@ -146,6 +147,8 @@ export interface ReusedDirtyWorktreeInfo {
   fileCount: number;
   /** True when `statusSummary` was capped (by line count or byte length) and does not list every path. */
   truncated: boolean;
+  /** The paths no command can be given for: how many, and the ones shown (they end `statusSummary`). */
+  noCommand?: { count: number; names: string[] };
   /** Present only on a reused dirty worktree with submodule paths: what may be committed ({@link dirtyWorktreeAdvice}). */
   advice?: string;
 }
@@ -1431,11 +1434,12 @@ async function lookAtReused(
           worktreePath, ["merge-tree", "--write-tree", "--name-only", head, mainSha], timeoutMs, "git merge-tree (reuse look)",
           { repoPath, gitFactory: deps.gitFactory, trustedMainRoot: deps.trustedMainRoot },
         );
-        changes.push(...await plannedChanges(raw, head, preview.tree));
+        // Tracked by the index too: `head`'s tree still holds a path whose untracking is only staged.
+        changes.push(...(await plannedChanges(raw, head, preview.tree)).map((c) => ({ ...c, oldMode: index.get(c.path) ?? "000000" })));
       }
     }
     const unprotected = await lookForUnprotected({
-      worktreePath, raw, submoduleRaw: submoduleGit(deps), status, changes, merging: next.behind,
+      worktreePath, raw, submoduleRaw: submoduleGit(deps), status, changes, merging: next.behind, mayCommit: !next.operation,
       loomOwned: (p, kind) => (kind !== "untracked" && isLoomRewrittenPath(p)) || (next.reset && isLoomAgentsFile(worktreePath, p)),
     });
     // An unstaged change in Loom's places is Loom's own injection, not somebody's work.
@@ -1452,6 +1456,12 @@ async function lookAtReused(
 interface NextStep { behind: boolean; reset: boolean; operation?: GitOperation[]; branch?: string }
 
 const lookTexts = (look: Unprotected, worktreePath: string) => ({ forWorker: safeStepsText(look), forManager: managerStepsText(look, worktreePath), safeOnly: true });
+
+/** HEAD could not be read: nothing may be merged, checked out or committed, so no command is named to anybody. */
+const unreadHeadTexts = (detail: string, worktreePath: string) => ({
+  ...lookTexts({ found: { link: [], move: [], rmdir: [], assume: [], skip: [], leave: [] }, unread: detail.replace(/\s+/g, " "), noCommands: true }, worktreePath),
+  noCommands: true,
+});
 
 /** An open operation as the result carries it: with the commits an abort could drop, for the manager. */
 async function withCommits(worktreePath: string, op: InProgressGitOp, deps: BoundedGitDeps): Promise<InProgressGitOp> {
@@ -1559,15 +1569,25 @@ function rethrowWorkTreeRefusal(e: unknown): void {
 function summarizeDirtyFiles(files: string[]): ReusedDirtyWorktreeInfo | undefined {
   if (files.length === 0) return undefined;
   // Cut between names only, and never show a name as two: a cut or split name can be another file's.
-  const shown: string[] = [];
-  let chars = 0;
-  for (const file of files) {
-    const line = showName(file);
-    if (shown.length > 0 && (shown.length >= REUSED_DIRTY_SUMMARY_MAX_LINES || chars + line.length > REUSED_DIRTY_SUMMARY_MAX_CHARS)) break;
-    shown.push(line);
-    chars += line.length + 1;
-  }
-  return { statusSummary: shown.join("\n"), fileCount: files.length, truncated: shown.length < files.length };
+  const bounded = (names: readonly string[]): string[] => {
+    const shown: string[] = [];
+    let chars = 0;
+    for (const file of names) {
+      const line = showName(file);
+      if (shown.length > 0 && (shown.length >= REUSED_DIRTY_SUMMARY_MAX_LINES || chars + line.length > REUSED_DIRTY_SUMMARY_MAX_CHARS)) break;
+      shown.push(line);
+      chars += line.length + 1;
+    }
+    return shown;
+  };
+  // Names that get no command come last, with places of their own: the manager decides about them.
+  const none = files.filter((f) => bashName(f) === null);
+  const noneShown = bounded(none);
+  const shown = [...bounded(files.filter((f) => bashName(f) !== null)), ...noneShown];
+  return {
+    statusSummary: shown.join("\n"), fileCount: files.length, truncated: shown.length < files.length,
+    ...(none.length > 0 ? { noCommand: { count: none.length, names: noneShown } } : {}),
+  };
 }
 
 /**
@@ -1913,8 +1933,8 @@ async function autoForwardStaleBase(
     : forward.canonicalTrustRefusal
       ? { why: `Loom cannot tell what the merge would do, because git was refused: ${sliceByCodePoints(neutraliseOneLineText(forward.reason ?? ""), 1500)}`, remedy: "Do not run git in the worktree; report this to your manager." }
     : forward.conflict
-      ?{ why: "merging main conflicts with this branch", remedy: `Merge it yourself with ${handMerge(info.mainSha)} and resolve the conflicts; add only the files you resolved, by name, never \`git add -A\` or \`git add .\`.` }
-      : { why: `the merge failed: ${formatPaths([forward.reason ?? "no reason given"])}`, remedy: `Run \`git status\` in the worktree, then merge main yourself with ${handMerge(info.mainSha)}.` };
+      ?{ why: "merging main conflicts with this branch", remedy: `Merge it yourself with ${handMerge(info.mainSha)} and resolve the conflicts; add only the files you resolved, by name, never \`git add -A\` or \`git add .\`. ${SHELL_NAME_FACT}` }
+      : { why: `the merge failed: ${formatPaths([(forward.reason ?? "no reason given").replace(/\s+/g, " ")])}`, remedy: `Run \`git status\` in the worktree, then merge main yourself with ${handMerge(info.mainSha)}.` };
   // eslint-disable-next-line no-console
   console.warn(`[worktree:stale-base] NOT forwarded: ${worktreePath} — ${notForwarded.why}`);
   return { staleBase: { ...info, notForwarded }, inProgress: forward.operationInProgress, stopped: forward.blocked };
@@ -1935,17 +1955,24 @@ async function resolveStaleBase(
   known?: InProgressGitOp,
   /** Why the recut refused to reset: do not merge either. */
   blocked?: ForwardBlock,
-): Promise<{ staleBase: StaleBaseInfo | undefined; forwarded: boolean; inProgress?: InProgressGitOp; stopped?: ForwardBlock; away?: boolean }> {
+): Promise<{ staleBase: StaleBaseInfo | undefined; forwarded: boolean; inProgress?: InProgressGitOp; stopped?: ForwardBlock; away?: boolean; headUnread?: string }> {
   // Read whether or not the branch is behind, and BEFORE the forward: a paused rebase whose HEAD already holds main
   // would otherwise report "caught up" while the branch itself is still behind.
   const inProgress = known ?? await readInProgressGitOp(repoPath, worktreePath, deps);
   const info = await detectStaleBase(repoPath, branch, mainSha, deps);
-  if (inProgress) return { staleBase: info, forwarded: false, inProgress };
+  if (inProgress) {
+    // @decision a9af877c — an unread HEAD is said beside an open operation too, and then no command is named.
+    const there = await readHeadAway(worktreePath, branch, deps);
+    return { staleBase: info, forwarded: false, inProgress, headUnread: there?.cause === "unchecked" ? there.detail : undefined };
+  }
   // The same for HEAD: a HEAD that holds main would read as "caught up" while the branch is behind.
-  const stop = blocked ?? await readHeadAway(worktreePath, branch, deps);
-  const away = stop?.cause === "other-branch";
-  if (!info) return { staleBase: undefined, forwarded: false, away };
-  if (stop) return { staleBase: { ...info, notForwarded: describeForwardBlock(stop) }, forwarded: false, away };
+  const head = blocked?.cause === "other-branch" ? blocked : await readHeadAway(worktreePath, branch, deps);
+  const stop = blocked ?? head;
+  const away = head?.cause === "other-branch";
+  // @decision a9af877c — an unread HEAD is carried out even when the branch is not behind: it must be said.
+  const headUnread = head?.cause === "unchecked" ? head.detail : undefined;
+  if (!info) return { staleBase: undefined, forwarded: false, away, headUnread };
+  if (stop) return { staleBase: { ...info, notForwarded: describeForwardBlock(stop) }, forwarded: false, away, headUnread };
   const after = await autoForwardStaleBase(repoPath, worktreePath, info, branch);
   return { ...after, forwarded: after.staleBase === undefined };
 }
@@ -2184,7 +2211,7 @@ export async function createWorktree(
     // detected and, when possible, auto-forwarded — see resolveStaleBase. Runs AFTER the dirty-leftover
     // read above so that read reflects the PRE-merge state (the leftover uncommitted work a manager/
     // worker should see is whatever was there before Loom does anything else to the tree).
-    const { staleBase, forwarded, inProgress: openOp, stopped, away } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress, blocked);
+    const { staleBase, forwarded, inProgress: openOp, stopped, away, headUnread } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress, blocked);
     // Card 047af53b item 4: this reused worktree's node_modules normally predates this call and needs no
     // reinstall ("already provisioned" — true for the ordinary case, unlike the reattach path below, which
     // always starts from an empty checkout). But a `forwarded` auto-forward is a REAL file mutation that
@@ -2201,7 +2228,10 @@ export async function createWorktree(
     // @decision 65d35189 — a reused worktree records only when it has none (never launders a mismatching record).
     pinWorktreeIdentity(repoPath, worktreePath, "reuse");
     // After provisioning: what an install wrote can be in the way of the merge too.
-    const unprotected = openOp
+    // Whether or not anything is left over or behind: "commit by name" would commit onto the wrong HEAD.
+    const unprotected = headUnread !== undefined
+      ? unreadHeadTexts(headUnread, worktreePath)
+      : openOp
       ? openOp.state === "in-progress"
         // Behind main too: the text sends the worker on to merge main by hand, so what main brings is looked at now.
         ? await unprotectedTexts(repoPath, worktreePath, mainSha, { behind: !!staleBase, reset: false, operation: openOp.ops, branch }, undefined, gitDeps)
@@ -2209,7 +2239,6 @@ export async function createWorktree(
         : staleBase
           ? lookTexts({ found: { link: [], move: [], rmdir: [], assume: [], skip: [], leave: [] }, unread: openOp.error }, worktreePath)
           : undefined
-      // Whether or not anything is left over or behind: "commit by name" would commit onto the wrong HEAD.
       : away
         ? await awayTexts(worktreePath, branch, mainSha, gitDeps)
         : leftovers || blocked || staleBase?.notForwarded
@@ -2351,6 +2380,7 @@ export async function createWorktree(
   let openOp: InProgressGitOp | undefined;
   let reattachRecut = false;
   let reattachStopped: ForwardBlock | undefined;
+  let reattachHeadUnread: string | undefined;
   if (branchExists) {
     // Re-attached an existing branch at its old tip → same re-cut: empty/stale → current main; a
     // recovery branch (unmerged work) → untouched. This worktree dir did NOT exist a moment ago (the
@@ -2366,7 +2396,7 @@ export async function createWorktree(
     // actually gets installed. `forwarded` is unused here (unlike the dir-exists path above) — this
     // branch's provisionWorktreeDeps call below is already unconditional, since a reattach always starts
     // from an empty checkout regardless of whether a forward also happened.
-    ({ staleBase, inProgress: openOp, stopped: reattachStopped } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress));
+    ({ staleBase, inProgress: openOp, stopped: reattachStopped, headUnread: reattachHeadUnread } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress));
   }
 
   // Populate node_modules so the worker is build-ready without paying a full `pnpm install` first.
@@ -2379,7 +2409,9 @@ export async function createWorktree(
   // @decision 0eaaa693 — a fresh `-b` cut always advances the cut base (branchExists false); a reattach
   // advances it only when recutStaleReusedBranch actually ran its reset (reattachRecut).
   const cutBaseAdvanced = !branchExists || reattachRecut;
-  const unprotected = !openOp && staleBase?.notForwarded
+  const unprotected = reattachHeadUnread !== undefined
+    ? unreadHeadTexts(reattachHeadUnread, worktreePath)
+    : !openOp && staleBase?.notForwarded
     ? await unprotectedTexts(repoPath, worktreePath, mainSha, { behind: true, reset: false }, reattachStopped, gitDeps)
     : undefined;
   firePhase("done");
@@ -11885,7 +11917,7 @@ export async function mergeMainIntoWorktree(
       // that left STAGED merge content with no MERGE_HEAD (so `merge --abort` above had nothing to act
       // on) — name that possibility rather than a bare "failed".
       const residueNote = isConfirmedKillTimeout
-        ? ` (a confirmed-kill timeout here can leave staged, uncommitted merge content in the worktree with no MERGE_HEAD to abort — merge --abort had nothing to act on; inspect \`git status\` there and undo those files one by one, by name, before retrying. ${LINK_CHECK_FACT})`
+        ? ` (a confirmed-kill timeout here can leave staged, uncommitted merge content in the worktree with no MERGE_HEAD to abort — merge --abort had nothing to act on; inspect \`git status\` there and undo those files one by one, by name, before retrying. ${LINK_CHECK_FACT} ${MOVE_HOW})`
         : "";
       // @decision 8c3d6c04 — a confirmed-kill timeout (even one that already exhausted the one internal
       // retry above) or a transient spawn-error code describes momentary host/process conditions, not the

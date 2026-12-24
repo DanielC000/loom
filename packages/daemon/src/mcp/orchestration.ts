@@ -14,7 +14,8 @@ import { DEFAULT_REQUESTS_LIST_CAP } from "./audit.js";
 // function's own doc for its three deliberate properties (no-op when `fields` is omitted, an unknown
 // field name silently ignored, `id` never auto-added).
 import { pickFields } from "./tasks.js";
-import { inProgressOpName } from "../git/in-progress-op.js";
+import { inProgressOpName, openOpWarning } from "../git/in-progress-op.js";
+import { UNSEEN_NEXT } from "../git/reuse-look.js";
 import { resolveAlias, strictShape } from "./arg-alias.js";
 import { instrumentServer } from "./call-record.js";
 import { currentColumns, type DesiredColumn } from "../tasks/columns.js";
@@ -4136,6 +4137,10 @@ export class OrchestrationMcpRouter {
             ? {
                 reusedDirtyWorktree: true,
                 reusedDirtyWorktreeStatus: worker.reusedDirtyWorktree,
+                ...(worker.reusedDirtyWorktree.noCommand
+                  ? { reusedDirtyWorktreeWarning: `heads up: to be decided by you, no command can be given (${worker.reusedDirtyWorktree.noCommand.count}): ${worker.reusedDirtyWorktree.noCommand.names.join(", ")}.` +
+                      (worker.reusedDirtyWorktree.noCommand.count > worker.reusedDirtyWorktree.noCommand.names.length ? " Do not reset while more are not shown; a new start shows the next ones." : "") + UNSEEN_NEXT }
+                  : {}),
               }
             : {};
           // Additive-only — present only when the target dir was the residue of a killed `worktree add` and was
@@ -4187,9 +4192,7 @@ export class OrchestrationMcpRouter {
           const openOp = worker.inProgress
             ? {
                 inProgress: worker.inProgress,
-                inProgressWarning: `heads up: the reused worktree has ${inProgressOpName(worker.inProgress)}, so Loom left it untouched — ${worker.unprotected ? SEE : "the worker's kickoff already says how to finish it, never to abort it."}` +
-                  ` Before any abort of your own, in ${worker.worktreePath}: copy EVERY changed tracked file out (also those the operation wrote), and give HEAD a branch (\`git branch <name> HEAD\`), or the commits made by the operation or since it stopped are lost` +
-                  (worker.inProgress.state === "in-progress" && worker.inProgress.commits ? `: ${worker.inProgress.commits.join(" ")}${worker.inProgress.commits.length >= 20 ? " (the first 20; `git rev-list --count HEAD --not --branches --tags` there says how many)" : ""}.` : "."),
+                inProgressWarning: openOpWarning(worker.inProgress, worker.worktreePath ?? "its worktree", worker.unprotected),
               }
             : {};
           // Review-spawn marker (card 47bbdc3f): additive-only — omitted entirely on a non-review spawn,

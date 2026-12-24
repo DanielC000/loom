@@ -2,6 +2,7 @@ import type { Project, RepoRegistryEntry } from "@loom/shared";
 import type { ResolvedRepo } from "../projects/resolve-repo.js";
 import type { ReusedDirtyWorktreeInfo, DiscardedOnRecutInfo, StaleBaseInfo } from "../git/worktrees.js";
 import { handMerge, INTENT_TO_ADD_FACT, LINK_CHECK_FACT } from "../git/forward-preflight.js";
+import { MOVE_HOW, SHELL_NAME_FACT } from "../git/shell-name.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
 
 /**
@@ -224,7 +225,7 @@ export function composeWorkerStartupPrompt(
             ? `\nSettle it before any new edits. ${reusedDirtyWorktree.advice}`
             : "\nBefore any new edits, settle it: commit by name what is good, and undo or delete the rest file by file, " +
               "by name, never all at once. Write `git --literal-pathspecs` and put `--` before a name, so it is not read as a " +
-              `pattern or an option. ${INTENT_TO_ADD_FACT} ${LINK_CHECK_FACT}`)
+              `pattern or an option. ${SHELL_NAME_FACT} ${INTENT_TO_ADD_FACT} ${LINK_CHECK_FACT} ${MOVE_HOW}`)
     : "";
   // Board card 13cc2300 — the OPPOSITE fact from dirtyBlock above: dirtyBlock says "this survived, go
   // reconcile it"; this says "this did NOT survive — Loom's own pre-spawn re-cut already destroyed it,

@@ -51,7 +51,7 @@ for (const via of ["forward", "confirm"]) {
       if (draft) next = whyOf(await settle(via, s, shape));
       else { fs.rmdirSync(path.join(s.wt, ".claude/skills/s.md")); next = whyOf(await run(via, s)); }
       // With the folder gone the file is only deleted, which the next text says to restore.
-      if (!hasMain(s) && /git --literal-pathspecs restore -- <path>/.test(next)) { git(s.wt, "restore -- .claude/skills/s.md"); await run(via, s); }
+      if (!hasMain(s) && /git --literal-pathspecs restore -- '<path>'/.test(next)) { git(s.wt, "restore -- .claude/skills/s.md"); await run(via, s); }
       check(`(${tag}, followed) lands clean`, hasMain(s));
     }
   }

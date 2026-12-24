@@ -10,7 +10,8 @@ import path from "node:path";
 import { plannedChanges, type PlannedChange, type RawGit, type StatusEntry } from "./forward-preflight.js";
 import type { GitOperation } from "./in-progress-op.js";
 
-import { showName } from "./reuse-look.js";
+import { copyList, notCopied, SAVE_ALL_STEP, showName } from "./reuse-look.js";
+import { bashName, COPY_HOW, MAX_COPIED, SHELL_NAME_FACT } from "./shell-name.js";
 
 const ABSENT_MODE = "000000";
 /** Todo commands that replay one named commit. Any other line's effect cannot be told. */
@@ -115,18 +116,26 @@ export async function lookAtOperation(
   return { changes: [...paths.values()], ownWork: [...new Set(ownWork)].sort(), stepsLeft };
 }
 
-const MAX_NAMED = 20;
-const list = (names: readonly string[]): string => names.slice(0, MAX_NAMED).map((n) => `- ${showName(n, true)}`).join("\n") +
-  (names.length > MAX_NAMED ? `\nMORE ARE NOT SHOWN (${names.length - MAX_NAMED}); \`git status\` lists them.` : "");
-
 /** The texts for an open operation with steps left beside work of somebody's own: neither finish nor abort. */
 export function ownWorkTexts(look: OperationLook): { forWorker: string; forManager: string } {
+  const count = look.ownWork.length;
+  if (count > MAX_COPIED) {
+    return {
+      forWorker: `**Do not finish and do not abort this operation.** It holds tracked changes of somebody's own in ${count} files, too many to copy by name. ` +
+        "Copy nothing by guess, change nothing and call worker_report with status blocked, saying that. Your manager settles it by hand.",
+      forManager: `heads up: the reused worktree has an unfinished operation with steps left, and work of its own in ${count} files, too many to list. ` +
+        `The worker is told to change nothing and report blocked. Save ALL changed tracked files first: ${SAVE_ALL_STEP} Then settle the operation by hand (a new start says the same until you do).`,
+    };
+  }
+  const names = look.ownWork.filter((n) => bashName(n) !== null).map((n) => showName(n, true)).join(", ");
   return {
-    forWorker: "**Do not finish and do not abort this operation.** These files hold tracked changes it did not write:\n" + list(look.ownWork) +
-      "\nAbort would discard them, and finishing puts them into the operation's own commits, which a later abort destroys. Instead copy each of them " +
-      "into a new folder under `$LOOM_PROJECT_WORK_DIR` (keeping the relative path, overwriting nothing), then call worker_report with status blocked, saying what you copied and where. Your manager settles it by hand.",
-    forManager: `heads up: the reused worktree has an unfinished operation with steps left, and work of its own in it (${look.ownWork.slice(0, MAX_NAMED).map((n) => showName(n, true)).join(", ")}). ` +
-      "The worker is told to copy it out and report blocked with the folder, not to finish or abort. Your step: settle the operation by hand (a new start says the same until you do), and put that folder into the next kickoff.",
+    forWorker: "**Do not finish and do not abort this operation.** The files listed below hold tracked changes it did not write. " +
+      "Abort would discard them, and finishing puts them into the operation's own commits, which a later abort destroys. Instead copy each file listed with a form to type " +
+      `into a new folder under \`$LOOM_PROJECT_WORK_DIR\`. ${COPY_HOW} ${SHELL_NAME_FACT} Then call worker_report with status blocked, saying what you copied and where, and what you did not. Your manager settles it by hand.` +
+      `\n\nThe files:\n${copyList(look.ownWork)}`,
+    forManager: `heads up: the reused worktree has an unfinished operation with steps left, and work of its own in ${count} file(s)${names ? ` (${names})` : ""}. ` +
+      "The worker is told to copy it out and report blocked with the folder, not to finish or abort. Your step: settle the operation by hand (a new start says the same until you do), and put that folder into the next kickoff." +
+      notCopied(look.ownWork, "settle the operation by hand."),
   };
 }
 
@@ -144,6 +153,6 @@ export function bisectCommitsTexts(commits: readonly string[], count: number): {
   return {
     forWorker: `**Do not finish and do not abort this bisect.** HEAD holds commit(s) no branch or tag holds, which \`git bisect reset\` would drop: ${shas}. ` +
       "Change nothing and call worker_report with status blocked. Your manager settles it by hand.",
-    forManager: `heads up: the reused worktree has a bisect with commit(s) no branch or tag holds (${shas}).Give them a branch before any \`git bisect reset\` (\`git branch <new name> ${commits[0]}\`; a new start says the same until you do).`,
+    forManager: `heads up: the reused worktree has a bisect with commit(s) no branch or tag holds (${shas}). Give them a branch before any \`git bisect reset\` (\`git branch <new name> ${commits[0]}\`; a new start says the same until you do).`,
   };
 }

@@ -87,7 +87,7 @@ const gitDir = (s) => git(s.wt, "rev-parse --absolute-git-dir");
   commit(s.wt, "a.txt", "own a\n"); ignore(s, "linked"); fs.symlinkSync(outside, path.join(s.wt, "linked"), "junction");
   commit(s.repo, "a.txt", "main a\n"); commit(s.repo, "linked/f.txt", "from main\n");
   const { prompt } = await start(s);
-  check("(link) the command is rm without -r or a trailing slash", said(prompt).includes('`rm -- "<name>"`') && /no `-r`/.test(prompt));
+  check("(link) the command is rm without -r or a trailing slash", /^- "linked" -> .*: run `rm -- 'linked'`$/m.test(prompt) && /no `-r`/.test(prompt));
   check("(link) the target is on the link's line", said(prompt).split("\n").some((l) => l.startsWith('- "linked" -> ') && l.includes(path.basename(outside))));
   run(s.wt, "-c", 'alias.x=!rm -- "linked"', "x");
   check("(link) that command removes the link and nothing behind it", !fs.existsSync(path.join(s.wt, "linked")) && read(outside, "f.txt") === "OUTSIDE\n");
@@ -176,7 +176,7 @@ for (const committed of [true, false]) {
   const s = await setup();
   put(s.wt, "ita.txt", "x\n"); git(s.wt, "add -N ita.txt"); fs.rmSync(path.join(s.wt, "ita.txt"));
   const { prompt } = await start(s);
-  check("(intent to add) the text says how to get rid of the entry", said(prompt).includes("rm --cached -- <name>"));
+  check("(intent to add) the text says how to get rid of the entry", said(prompt).includes("rm --cached -- '<name>'"));
   run(s.wt, "--literal-pathspecs", "rm", "--cached", "--", "ita.txt");
   check("(intent to add) the second start is free", (await start(s)).r.reusedDirtyWorktree === undefined);
 }

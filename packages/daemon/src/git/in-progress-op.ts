@@ -1,5 +1,6 @@
 // The pure half of the in-progress-git-operation check (the reading half is `readInProgressGitOp` in worktrees.ts).
-// Import-free on purpose: the worker kickoff composer uses it without loading the git layer.
+// Loads no git on purpose: the worker kickoff composer uses it without the git layer.
+import { COPY_HOW, SHELL_NAME_FACT } from "./shell-name.js";
 
 export type GitOperation = "merge" | "rebase" | "cherry-pick" | "revert" | "sequencer" | "bisect";
 
@@ -27,7 +28,7 @@ const FINISH: Record<GitOperation, string> = {
   bisect: `\`${GIT} bisect reset\``,
 };
 
-const CANNOT = "If it cannot be finished, do not abort it: copy every changed tracked file out of the worktree first, then report it blocked, saying what you copied and where.";
+const CANNOT = "If it cannot be finished, do not abort it: copy every changed tracked file out of the worktree first (keeping each relative path, overwriting nothing), then report it blocked, saying what you copied and where.";
 
 /** A short name for the operation, e.g. "a merge" or "a cherry-pick/sequencer operation". */
 export function inProgressOpName(op: InProgressGitOp): string {
@@ -37,5 +38,20 @@ export function inProgressOpName(op: InProgressGitOp): string {
 /** How to get out of it, in one sentence. */
 export function inProgressOpRemedy(op: InProgressGitOp): string {
   if (op.state === "unreadable") return `Run \`git status\` in the worktree to inspect it, then retry (the read failed with: ${op.error}).`;
-  return `To finish it: ${FINISH[op.ops[0]!]}.${op.ops[0] === "bisect" ? "" : ` ${CANNOT}`}`;
+  return `To finish it: ${FINISH[op.ops[0]!]}.${op.ops[0] === "bisect" ? "" : ` ${SHELL_NAME_FACT} ${CANNOT} ${COPY_HOW}`}`;
+}
+
+/**
+ * What the manager's spawn answer says of an open operation. `unprotected` is the reused worktree's own text, when it
+ * has one; `noCommands` (an unread HEAD) means no command is named at all.
+ */
+export function openOpWarning(op: InProgressGitOp, worktreePath: string, unprotected?: { noCommands?: boolean }): string {
+  const head = `heads up: the reused worktree has ${inProgressOpName(op)}, so Loom left it untouched — ` +
+    (unprotected ? "See unprotectedWarning." : "the worker's kickoff already says how to finish it, never to abort it.");
+  if (unprotected?.noCommands) return head;
+  const commits = op.state === "in-progress" ? op.commits : undefined;
+  return `${head} Before any abort of your own, in ${worktreePath}: copy EVERY changed tracked file out (also those the operation wrote), ` +
+    "and give HEAD a branch (`git branch <name> HEAD`), or the commits made by the operation or since it stopped are lost" +
+    (commits ? `: ${commits.join(" ")}${commits.length >= 20 ? " (the first 20; `git rev-list --count HEAD --not --branches --tags` there says how many)" : ""}.` : ".") +
+    ` ${COPY_HOW}`;
 }

@@ -1033,6 +1033,13 @@ const TEST_TIMEOUT_OVERRIDES = {
   "worktree-forward-review": 240_000, // solo 96s once; killed at the 120s default under three lanes
   "worktrees": 270_000, // solo 111s once; 119s of the 120s default under three lanes
   "worktree-forward-links": 170_000,
+  // card a9af877c: real worktrees, each start text followed in Git Bash. Solo, one loaded win32 host: ~2.5x the max.
+  "worktree-reuse-follow-commands": 180_000, // 54-78s (n=4)
+  "worktree-reuse-follow-untracked": 190_000, // 47-75s (n=4)
+  "worktree-reuse-follow-names": 160_000, // 57-61s (n=2)
+  "worktree-reuse-follow-many": 180_000, // 36-68s (n=7); 442s once on a host at 100% CPU
+  "worktree-reuse-follow-checkout": 500_000, // 187-235s (n=3)
+  "worktree-reuse-follow-operations": 380_000, // 153-164s (n=3)
   "git-toplevel-redirect": 180_000, // card e96aebf2: runs every remedy command with real git; measured solo 42-86s (one win32 host, one lane)
   "git-toplevel-gone": 250_000, // card e96aebf2: many real-git vault shapes per stale pointer; measured solo 103-117s (one win32 host, one lane)
   "provision-npmrc": 150_000, // card 2f677d51: fake-manager runs plus rows that wait out the read gate's 10s bound; measured solo 59s (n=1, one win32 host) — ~2.5x that

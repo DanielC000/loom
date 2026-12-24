@@ -12636,7 +12636,7 @@ export class SessionService {
      *  cap-queue EXACTLY by that key instead of `clearTasklessForAgent`'s agent+review heuristic, which
      *  can't tell apart two sibling PLAIN taskless entries for the same agent. */
     internal?: { skipCapQueueRecord?: boolean; revive?: ReviveSpawnSpec; clearCapQueueOpId?: string },
-  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
+  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
     const manager = this.db.getSession(managerSessionId);
     if (!manager || manager.role !== "manager") throw new Error("not a manager session");
     // @decision 92c20eb9 — refuse BEFORE any side effect, same chokepoint `reviveWorker` reuses (it calls
@@ -13508,7 +13508,7 @@ export class SessionService {
   async spawnWorkerTracked(
     managerSessionId: string,
     opts: { taskId?: string; agentId?: string; kickoffPrompt: string; reviewOfWorkerSessionId?: string; reviewOfTaskId?: string },
-  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
+  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
     const taskRef = (opts.taskId ?? "").trim();
     // A TASKLESS REVIEW spawn (exactly one reviewOf* param) has a stable identity: (manager lineage root,
     // agentId, which reviewOf param + its raw value, hash of the trimmed kickoff). The kickoff is part of
@@ -13534,14 +13534,14 @@ export class SessionService {
     // 656e326f, Round 2) so BOTH the ownership guard below and attach() itself apply the identical rule.
     // A review spawn has no task to re-derive from, so it re-checks that the cached session itself is
     // still live instead.
-    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
+    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
       reviewIdentity ? this.db.getSession(value.id)?.processState === "live" : this.spawnResultStillUsable(value);
     // OWNERSHIP CHECK (card 656e326f, unified into attach() itself by 94725dcb): a plain taskless key is
     // unique per call, so this never finds anything for it (always passes through). A review key embeds
     // the manager lineage root, so another lineage can never match it either. A real taskRef's key is
     // shared daemon-wide — attach() refuses an attach to another manager's lineage's in-flight/
     // still-usable-retained op by feeding this predicate exactly what it's about to serve.
-    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
+    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
       key, "spawn", managerSessionId, this.syncAttachBudgetMs,
       () => this.spawnWorker(managerSessionId, opts),
       // Card 69246a6e — a worker_spawn that degraded to {status:"pending"} and then FAILS before start

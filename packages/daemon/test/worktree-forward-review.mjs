@@ -40,7 +40,7 @@ function bumpOnMain(s) {
   git(s.repo, "add sm"); git(s.repo, "commit -qm bump");
   return head(path.join(s.repo, "sm"));
 }
-const UPDATE = /git --literal-pathspecs submodule update --init --recursive --checkout -- <path>/;
+const UPDATE = /git --literal-pathspecs submodule update --init --recursive --checkout -- '<path>'/;
 const recordedOnMain = (s) => git(s.repo, "rev-parse HEAD:sm");
 
 {

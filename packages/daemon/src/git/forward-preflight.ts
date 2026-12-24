@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DOCTRINE_REWRITTEN_PLACES } from "../pty/claude-doctrine.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
+import { bashNames, COPY_HOW, holdsUnseen, MAX_COPIED, MOVE_HOW, SHELL_NAME_FACT, showUnseen } from "./shell-name.js";
 
 /** A bounded `git` call in ONE directory: resolves stdout, rejects on a git error. */
 export type RawGit = (args: string[]) => Promise<string>;
@@ -38,7 +39,7 @@ export const handMerge = (sha: string): string =>
   `\`git -c merge.directoryRenames=false merge ${sha}\` (merge exactly this commit; if main has moved on, Loom brings the rest later)`;
 /** A file added with `git add -N` cannot be committed once removed, so "commit or remove it" alone repeats for ever. */
 export const INTENT_TO_ADD_FACT =
-  "A file that was only marked to be added (`git add -N`) and is not wanted: move it out, then `git --literal-pathspecs rm --cached -- <name>` (touches only the index).";
+  "A file that was only marked to be added (`git add -N`) and is not wanted: move it out, then `git --literal-pathspecs rm --cached -- '<name>'`, in Git Bash, not PowerShell (touches only the index).";
 /** Paths looked at between two turns of the event loop. */
 const SCAN_YIELD_EVERY = 200;
 /** Paths named in one refusal or notice, and the characters kept of each. */
@@ -322,7 +323,9 @@ type ParentKind = "dir" | "nested-repo" | "missing" | "file" | "link" | "unknown
 export async function findInTheWay(input: InTheWayInput): Promise<InTheWay[]> {
   const { worktreePath, changes, status, ignored, hidden, refuseModified, loomOwned, held } = input;
   const { skipWorktree } = hidden;
-  const removed = new Set(changes.filter((c) => c.newMode === ABSENT_MODE).map((c) => c.path));
+  // @decision a9af877c — only a path the index holds counts as removed: a draft the branch took out of git, at a path
+  // main deleted, is otherwise skipped, and the merge then deletes it for what main puts there.
+  const removed = new Set(changes.filter((c) => c.newMode === ABSENT_MODE && c.oldMode !== ABSENT_MODE).map((c) => c.path));
   const reported = new Set(status.filter((e) => !e.untracked).flatMap((e) => (e.oldPath ? [e.oldPath, e.path] : [e.path])));
   const untracked = status.filter((e) => e.untracked).map((e) => e.path);
   // @decision 6e50f704 — a tracked symlink is exempt only while `status` can vouch for it: the index mode says
@@ -544,12 +547,16 @@ export type ForwardBlock =
   | { cause: "unchecked"; paths: string[]; detail: string };
 
 /** Worktree paths as one bounded line of untrusted text. */
-export function formatPaths(paths: readonly string[]): string {
-  const shown = paths.slice(0, BLOCK_MAX_PATHS).map((p) => {
-    const flat = neutraliseOneLineText(p).replace(/`/g, "'");
+export function formatPaths(paths: readonly string[], max = BLOCK_MAX_PATHS): string {
+  const list = (names: readonly string[]): string => names.slice(0, max).map((p) => {
+    const flat = neutraliseOneLineText(showUnseen(p)).replace(/`/g, "'");
     return `\`${flat.length > BLOCK_MAX_PATH_CHARS ? `${sliceByCodePoints(flat, BLOCK_MAX_PATH_CHARS)}…` : flat}\``;
-  });
-  return shown.join(", ") + (paths.length > BLOCK_MAX_PATHS ? ` and ${paths.length - BLOCK_MAX_PATHS} more` : "");
+  }).join(", ") + (names.length > max ? ` and ${names.length - max} more` : "");
+  // Names with a character that cannot be seen come last, counted apart: they never use up the others' places.
+  const unseen = paths.filter(holdsUnseen);
+  if (unseen.length === 0) return list(paths);
+  const seen = paths.filter((p) => !holdsUnseen(p));
+  return `${seen.length > 0 ? `${list(seen)}, and ` : ""}${unseen.length} with a character that cannot be seen: ${list(unseen)}`;
 }
 
 /** A git or fs error message as one bounded line of untrusted text. */
@@ -566,34 +573,41 @@ export const LINKED_REPOSITORY_FACT =
 /** What to do about content in the way, by kind: a tracked file is restored, a link removed, the rest moved. */
 function inTheWayRemedy(kinds: readonly InTheWayKind[]): string {
   const parts: string[] = [];
-  if (kinds.includes("modified")) parts.push(`Restore each tracked file with git (\`git --literal-pathspecs restore -- <path>\`; for a hidden edit first \`git update-index --no-skip-worktree -- <path>\`), after copying any edit you want to keep. ${LINK_CHECK_FACT}`);
-  if (kinds.includes("link")) parts.push("Remove each link itself, never what it points at (that may be outside the worktree), and a link inside a folder before you move that folder; for a tracked symlink, then `git --literal-pathspecs checkout -- <path>`, after copying any edit you want to keep (if the path is marked skip-worktree or assume-unchanged, clear the mark with `git update-index` first, or the checkout fails).");
+  if (kinds.includes("modified")) parts.push(`Restore each tracked file with git (\`git --literal-pathspecs restore -- '<path>'\`; for a hidden edit first \`git update-index --no-skip-worktree -- '<path>'\`), after copying any edit you want to keep. ${LINK_CHECK_FACT}`);
+  if (kinds.includes("link")) parts.push("Remove each link itself, never what it points at (that may be outside the worktree), and a link inside a folder before you move that folder; for a tracked symlink, then `git --literal-pathspecs checkout -- '<path>'`, after copying any edit you want to keep (if the path is marked skip-worktree or assume-unchanged, clear the mark with `git update-index` first, or the checkout fails).");
   if (kinds.includes("nested-repo")) parts.push("Do not move or remove a nested repository whose `.git` is a file: its commits exist only in this worktree. Leave it and call worker_report with status blocked, naming it.");
-  if (kinds.includes("empty-folder")) parts.push("Remove the empty folder that stands where a tracked file belongs (`rmdir <path>`; empty folders inside it have to go first, innermost first, each with `rmdir`), then look again.");
+  if (kinds.includes("empty-folder")) parts.push("Remove the empty folder that stands where a tracked file belongs (`rmdir -- '<path>'`; empty folders inside it have to go first, innermost first, each with `rmdir`), then look again.");
   if (kinds.includes("odd-name")) parts.push("A name that is not valid UTF-8 cannot be shown exactly (\uFFFD stands for what cannot be shown): in the folder listed, look for a file or folder whose name fits the visible part, move it out by hand, or call worker_report with status blocked. If git tracks the file that fits, do not move it: call worker_report with status blocked and name both.");
-  if (kinds.some((k) => k !== "modified" && k !== "link" && k !== "empty-folder" && k !== "odd-name")) parts.push("MOVE each one to a folder outside the worktree (a merge by hand overwrites an ignored file or a nested repository too).");
+  const moves = kinds.some((k) => k !== "modified" && k !== "link" && k !== "empty-folder" && k !== "odd-name");
+  if (moves) parts.push("MOVE each one out of the worktree (a merge by hand overwrites an ignored file or a nested repository too).");
+  // A link and a restored file both ask for a copy of an edit, and may ask for a folder to be moved away.
+  const edits = kinds.includes("modified") || kinds.includes("link");
+  if (moves || edits) parts.push(MOVE_HOW);
+  if (edits) parts.push(COPY_HOW);
   return parts.join(" ");
 }
 
 /** One sentence saying why main was not merged, and one saying what to do. */
 export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: string } {
+  // `why` shows names cut and re-quoted: these are the ones to type.
+  const typed = `${SHELL_NAME_FACT}${bashNames(b.paths)}`;
   switch (b.cause) {
     case "uncommitted":
-      return { why: `it has uncommitted changes: ${formatPaths(b.paths)}`, remedy: b.advice ?? `Commit them or remove them. ${INTENT_TO_ADD_FACT} ${LINK_CHECK_FACT}` };
+      return { why: `it has uncommitted changes: ${formatPaths(b.paths)}`, remedy: b.advice ?? `Commit them or remove them. ${typed} ${INTENT_TO_ADD_FACT} ${LINK_CHECK_FACT} ${MOVE_HOW}` };
     case "assume-unchanged":
       return {
         why: `these files are marked assume-unchanged, so git cannot see whether they were edited: ${formatPaths(b.paths)}`,
-        remedy: b.advice ?? `Copy any edit you want to keep, then run \`git update-index --no-assume-unchanged -- <path>\` on each and commit or discard it by name (\`git --literal-pathspecs\`, \`--\` before the name). ${LINK_CHECK_FACT}`,
+        remedy: b.advice ?? `Copy any edit you want to keep, then run \`git update-index --no-assume-unchanged -- '<path>'\` on each and commit or discard it by name (\`git --literal-pathspecs\`, \`--\` before the name). ${typed} ${LINK_CHECK_FACT} ${COPY_HOW} ${MOVE_HOW}`,
       };
     case "in-the-way":
       return {
         why: `merging main could overwrite or delete content no commit holds (${[...new Set(b.kinds)].join(", ")}): ${formatPaths(b.paths)}`,
-        remedy: inTheWayRemedy(b.kinds),
+        remedy: `${inTheWayRemedy(b.kinds)} ${typed}`,
       };
     case "skip-worktree":
       return {
         why: `these files are marked skip-worktree and are on disk, so a reset would revert any edit in them: ${formatPaths(b.paths)}`,
-        remedy: `Copy any edit you want to keep, then run \`git update-index --no-skip-worktree -- <path>\` on each and \`git --literal-pathspecs restore -- <path>\`. ${LINK_CHECK_FACT}`,
+        remedy: `Copy any edit you want to keep, then run \`git update-index --no-skip-worktree -- '<path>'\` on each and \`git --literal-pathspecs restore -- '<path>'\`. ${typed} ${LINK_CHECK_FACT} ${COPY_HOW} ${MOVE_HOW}`,
       };
     case "submodule-changes":
       return {
@@ -602,8 +616,10 @@ export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: st
       };
     case "half-merged":
       return {
-        why: `git stopped part-way and left these: ${formatPaths(b.paths)}` + (b.fromMain.length > 0 ? `; these are main's files, not the worker's work: ${formatPaths(b.fromMain)}` : ""),
-        remedy: `Look at \`git status\`, discard main's files by name, and do not commit them as your own work. ${LINK_CHECK_FACT}`,
+        why: `git stopped part-way and left these: ${formatPaths(b.paths, MAX_COPIED)}` + (b.fromMain.length > 0 ? `; these are main's files, not the worker's work: ${formatPaths(b.fromMain, MAX_COPIED)}` : ""),
+        remedy: `Look at \`git status\`, discard main's files by name, and do not commit them as your own work. ` +
+          (b.paths.length > MAX_COPIED || b.fromMain.length > MAX_COPIED ? "Not all are shown: discard only the names shown; for the rest report blocked. " : "") +
+          `${SHELL_NAME_FACT}${bashNames(b.fromMain, MAX_COPIED)} ${LINK_CHECK_FACT} ${MOVE_HOW}`,
       };
     case "left-unknown":
       return {
@@ -613,7 +629,7 @@ export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: st
     case "not-aborted":
       return {
         why: `whether files are staged that the merge did not bring could not be read (${formatDetail(b.detail)}), and \`git merge --abort\` would delete them`,
-        remedy: "Do not abort it. Copy every changed tracked file out of the worktree and report it blocked, saying what you copied and where.",
+        remedy: `Do not abort it. Copy every changed tracked file out of the worktree and report it blocked, saying what you copied and where. ${COPY_HOW}`,
       };
     case "unchecked":
       return { why: `what it would overwrite could not be read: ${formatDetail(b.detail)}`, remedy: "Check `git status --ignored` before merging main by hand, and merge it by full sha with `-c merge.directoryRenames=false`." };

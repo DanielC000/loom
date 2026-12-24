@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { formatPaths, BLOCK_MAX_PATHS, LINKED_REPOSITORY_FACT, LINK_CHECK_FACT, type RawGit } from "./forward-preflight.js";
+import { bashNames, MOVE_HOW, SHELL_NAME_FACT } from "./shell-name.js";
 
 const GITLINK_MODE = "160000";
 /** The id of a tree with no entries, in a SHA-1 and in a SHA-256 repository. */
@@ -341,23 +342,28 @@ function facts(s: SubmodulePath): string {
 export function dirtyRemedy({ plain, submodules, unchecked }: DirtyPaths, noGitWrites = false): string | undefined {
   if (unchecked && unchecked.length > 0) {
     return `Loom could not check these for submodules: ${formatPaths(unchecked)}. ` +
-      (noGitWrites ? "Call worker_report with status blocked, naming them." : `If this project has none, commit or remove them by name; if it has some, leave them and call worker_report with status blocked. ${LINK_CHECK_FACT}`);
+      (noGitWrites ? "Call worker_report with status blocked, naming them." : `If this project has none, commit or remove them by name; if it has some, leave them and call worker_report with status blocked. ${SHELL_NAME_FACT}${bashNames(unchecked)} ${LINK_CHECK_FACT} ${MOVE_HOW}`);
   }
   if (submodules.length === 0) return undefined;
   const of = (kind: SubmodulePathKind) => submodules.filter((s) => noGitWrites ? kind === "stop" : s.kind === kind);
   const names = (entries: readonly SubmodulePath[]) => formatPaths(entries.map((e) => e.path));
   const parts: string[] = [];
   const own = of("own-step");
-  if (own.length > 0) parts.push(`Submodule moved forward by you, nothing changed inside: ${names(own)}. Commit each by name: \`git --literal-pathspecs add -- <path>\`, then \`git --literal-pathspecs commit -- <path>\`.`);
+  if (own.length > 0) parts.push(`Submodule moved forward by you, nothing changed inside: ${names(own)}. Commit each by name: \`git --literal-pathspecs add -- '<path>'\`, then \`git --literal-pathspecs commit -- '<path>'\`.`);
   const behind = of("left-behind");
-  if (behind.length > 0) parts.push(`Submodule left at an older commit, nothing changed inside: ${names(behind)}. Do not commit these. Run \`git --literal-pathspecs restore --staged -- <path>\` if you added it, then \`git --literal-pathspecs submodule update --init --recursive --checkout -- <path>\`. If you moved it back on purpose, leave it and report blocked instead.`);
+  if (behind.length > 0) parts.push(`Submodule left at an older commit, nothing changed inside: ${names(behind)}. Do not commit these. Run \`git --literal-pathspecs restore --staged -- '<path>'\` if you added it, then \`git --literal-pathspecs submodule update --init --recursive --checkout -- '<path>'\`. If you moved it back on purpose, leave it and report blocked instead.`);
   const inside = of("inside");
-  if (inside.length > 0) parts.push(`Submodule with changed files inside: ${names(inside)}. Commit them there by name (\`git -C <path> --literal-pathspecs add -- <file>\`, \`git -C <path> commit\`) and then the path by name (\`git --literal-pathspecs add -- <path>\`, \`git --literal-pathspecs commit -- <path>\`), or remove the changes there. ${LINK_CHECK_FACT}`);
+  if (inside.length > 0) parts.push(`Submodule with changed files inside: ${names(inside)}. Commit them there by name (\`git -C '<path>' --literal-pathspecs add -- '<file>'\`, \`git -C '<path>' commit\`) and then the path by name (\`git --literal-pathspecs add -- '<path>'\`, \`git --literal-pathspecs commit -- '<path>'\`), or remove the changes there. ${LINK_CHECK_FACT}`);
   const stop = of("stop");
   if (stop.length > 0) {
     const shown = stop.slice(0, BLOCK_MAX_PATHS).map(facts).join("; ");
     parts.push(`Leave these paths exactly as they are: do not commit, remove, move, update or merge them. ${noGitWrites ? "Call" : "Commit your other changes by name and call"} worker_report with status blocked, naming these paths. For whoever decides: ${shown}${stop.length > BLOCK_MAX_PATHS ? `; and ${stop.length - BLOCK_MAX_PATHS} more` : ""}.`);
   }
   if (plain.length > 0) parts.push(noGitWrites || stop.length > 0 ? `Your other changes: ${formatPaths(plain)}.` : `Commit or remove the other changes by name, never all at once: ${formatPaths(plain)}. ${LINK_CHECK_FACT}`);
+  // The names that may get a command, in the form to type; a path to leave as it is never gets one.
+  const typed = [...own, ...behind, ...inside].map((e) => e.path).concat(noGitWrites || stop.length > 0 ? [] : plain);
+  if (typed.length > 0) parts.push(`${SHELL_NAME_FACT}${bashNames(typed)}`);
+  // The link check can ask for a folder to be moved away.
+  if (parts.some((p) => p.includes(LINK_CHECK_FACT))) parts.push(MOVE_HOW);
   return parts.join(" ");
 }

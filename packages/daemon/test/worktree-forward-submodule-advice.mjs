@@ -15,7 +15,7 @@ const { composeWorkerStartupPrompt } = await import("../dist/sessions/worker-pro
 const s0 = await import("./_submodule-fixture.mjs");
 const { ALLOW, withSubmodules, bumpOnMain, recordedOnMain, contains, forward, report, blocked, GATE, stopped, plainAdvice } = s0;
 
-const UPDATE = /`git --literal-pathspecs submodule update --init --recursive --checkout -- <path>`/;
+const UPDATE = /`git --literal-pathspecs submodule update --init --recursive --checkout -- '<path>'`/;
 const update = (s) => git(s.wt, `${ALLOW} submodule update --init --recursive --checkout -q -- sm`);
 /** A submodule left behind by Loom's own forward of main's bump. */
 async function leftBehind() {
@@ -107,7 +107,7 @@ async function leftBehind() {
   const sessions = service();
   const ids = register(s, GATE);
   const r = (await report(sessions, ids)).error;
-  check("(ordinary files inside) commit there by name, then the path", /changed files inside: `sm`/.test(r) && /git -C <path> --literal-pathspecs add -- <file>/.test(r) && !/Leave these paths/.test(r));
+  check("(ordinary files inside) commit there by name, then the path", /changed files inside: `sm`/.test(r) && /git -C '<path>' --literal-pathspecs add -- '<file>'/.test(r) && !/Leave these paths/.test(r));
   git(s.sm, "add -- s.txt"); git(s.sm, "commit -qm mine");
   const mine = head(s.sm);
   git(s.wt, "add -- sm"); git(s.wt, "commit -qm mine -- sm");

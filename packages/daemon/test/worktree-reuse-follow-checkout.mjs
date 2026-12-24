@@ -18,7 +18,7 @@ const { run, follow, promptFor, keepDir, kept, sections, isSafeOnly, mergeAsSaid
 const DRAFT = "DRAFT\n";
 const start = async (s) => { const r = await f.reuse(s); return { r, prompt: promptFor(s, r) }; };
 const said = (prompt) => prompt.split("KICKOFF")[0];
-const CHECKOUT = /`git -c submodule\.recurse=false checkout (loom\/\S+) --`/;
+const CHECKOUT = /`git -c submodule\.recurse=false checkout '(loom\/[^']+)' --`/;
 const names = (prompt) => Object.values(sections(prompt)).flat();
 const onBranch = (s) => tryGit(s.wt, "symbolic-ref -q HEAD") === `refs/heads/${s.branch}`;
 /** Some branch holds `sha`, or HEAD still does. */
@@ -40,7 +40,7 @@ async function toTheEnd(s, keep, rounds = 6, manager = () => {}) {
     const checkout = CHECKOUT.exec(said(prompt));
     if (checkout && /First copy each/.test(said(prompt))) {
       for (const line of said(prompt).split("\n").filter((l) => l.startsWith('- "'))) {
-        const name = JSON.parse(line.slice(2)), to = path.join(keep, "copies", name);
+        const name = JSON.parse(/^- ("(?:[^"\\]|\\.)*")/.exec(line)[1]), to =path.join(keep, "copies", name);
         fs.mkdirSync(path.dirname(to), { recursive: true });
         fs.copyFileSync(path.join(s.wt, name), to);
       }
@@ -325,7 +325,7 @@ for (const kind of ["edited", "staged new", "deleted"]) {
   const { r, prompt } = await start(s);
   const manager = r.unprotected?.forManager ?? "";
   check("(T1) the manager's list: a space after Found, the link with its target", /Found: link: "linked" -> "/.test(manager));
-  check("(T1) rm is for Git Bash or pwsh 7", /Git Bash or pwsh 7/.test(said(prompt)));
+  check("(T1) rm is for Git Bash only", /in Git Bash, not in PowerShell/.test(said(prompt)) && !/pwsh/.test(said(prompt)));
 }
 
 // ---- N1 with letter case: the index holds the path in another case than the disk or main has it.

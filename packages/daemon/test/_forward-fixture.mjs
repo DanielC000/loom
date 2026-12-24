@@ -1,5 +1,7 @@
 // Shared fixture for the worktree-forward-*.mjs tests (card 6e50f704): real git on temp repos, no claude, no
 // daemon. Dynamic-import it after useOwnLoomHome().
+import { execFileSync } from "node:child_process";
+import { env } from "./_in-progress-fixture.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { mkdtempManaged } from "./_tmp-fixture.mjs";
@@ -15,7 +17,8 @@ export { createWorktree, mergeMainIntoWorktree };
 export const put = (dir, file, body) => { fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true }); fs.writeFileSync(path.join(dir, file), body); };
 /** The file's bytes, or `null` when it is gone. */
 export const read = (dir, file) => { try { return fs.readFileSync(path.join(dir, file), "utf8"); } catch { return null; } };
-export const commit = (dir, file, body, msg = "c") => { put(dir, file, body); git(dir, `add -f -- "${file}"`); git(dir, `commit -qm "${msg}"`); };
+// No shell between a name and git: on Linux `x$y` would expand.
+export const commit = (dir, file, body, msg = "c") => { put(dir, file, body); execFileSync("git", ["add", "-f", "--", file], { cwd: dir, env, stdio: "pipe" }); execFileSync("git", ["commit", "-qm", msg], { cwd: dir, env, stdio: "pipe" }); };
 export const ignore = (s, ...patterns) => fs.appendFileSync(path.join(s.repo, ".git", "info", "exclude"), `${patterns.join("\n")}\n`);
 export const hook = (s, name, body) => { const p = path.join(s.repo, ".git", "hooks", name); put(s.repo, `.git/hooks/${name}`, `#!/bin/sh\n${body}\n`); fs.chmodSync(p, 0o755); };
 export const head = (dir) => git(dir, "rev-parse HEAD");

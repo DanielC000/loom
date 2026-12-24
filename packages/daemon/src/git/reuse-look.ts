@@ -14,6 +14,7 @@ import {
 } from "./forward-preflight.js";
 import { submoduleHoldsUnseenWork, submoduleIsAsRecorded } from "./dirty-paths.js";
 import { neutraliseOneLineText } from "../sessions/current-plan.js";
+import { bashName, codeSpan, COPY_HOW, holdsUnseen, MAX_COPIED, MOVE_HOW, SHELL_NAME_FACT, showUnseen } from "./shell-name.js";
 
 const GITLINK_MODE = "160000";
 const LINK_MODE = "120000";
@@ -32,8 +33,14 @@ export interface Unprotected {
   found: Record<SafeClass, string[]>;
   /** What each link points at: after it is removed, that is written nowhere else. */
   targets?: Record<string, string>;
+  /** Tracked links that show as changed: somebody may have pointed them elsewhere on purpose. */
+  retargeted?: string[];
+  /** The names to move that are folders. */
+  folders?: string[];
   /** Set when the look itself could not be made. */
   unread?: string;
+  /** With {@link unread}: HEAD itself could not be read, so no command is named to anybody. */
+  noCommands?: boolean;
 }
 
 /**
@@ -41,12 +48,9 @@ export interface Unprotected {
  * `"…"` is a JSON string.
  */
 export function showName(name: string, always = false): string {
-  // eslint-disable-next-line no-control-regex
-  const odd = /[\u0000-\u001f\u007f-\u009f\u2028\u2029\u200b-\u200f\u202a-\u202e\u2066-\u2069"\\`]|^\s|\s$/.test(name);
+  const odd = holdsUnseen(name) || /["\\`]|^\s|\s$/.test(name);
   if (!odd && !always) return neutraliseOneLineText(name);
-  // eslint-disable-next-line no-control-regex
-  const json = JSON.stringify(name).replace(/[\u007f-\u009f\u2028\u2029\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
-  return neutraliseOneLineText(json);
+  return neutraliseOneLineText(showUnseen(JSON.stringify(name)));
 }
 
 interface IndexEntry { mode: string; sha: string }
@@ -80,6 +84,8 @@ export interface LookInput {
   merging: boolean;
   /** A path Loom re-writes at every spawn, whose loss costs nothing. */
   loomOwned: (p: string, kind: InTheWay["kind"]) => boolean;
+  /** HEAD is on the branch and no operation is open, so a change here is visible work that may be committed. */
+  mayCommit?: boolean;
 }
 
 /** A link's target as git stores it: Windows reads it back with backslashes. */
@@ -199,35 +205,126 @@ export async function lookForUnprotected(input: LookInput): Promise<Unprotected 
   for (const p of found.link) {
     try { targets[p] = linkTarget(at(p)); } catch { targets[p] = "(its target could not be read)"; }
   }
-  return { found: Object.fromEntries(Object.entries(found).map(([k, s]) => [k, [...s].sort()])) as Record<SafeClass, string[]>, targets };
+  const retargeted = input.mayCommit
+    ? [...found.link].filter((p) => modes.get(p) === LINK_MODE && !held.marked.has(p) && status.some((e) => !e.untracked && e.path === p && e.status.includes("M")))
+    : [];
+  return { found: Object.fromEntries(Object.entries(found).map(([k, s]) => [k, [...s].sort()])) as Record<SafeClass, string[]>, targets, retargeted,
+    folders: [...found.move].filter((p) => lstat(at(p))?.isDirectory()) };
 }
 
 const HEADINGS: Record<SafeClass, string> = {
-  link: "REMOVE THE LINK, first, with `rm -- \"<name>\"` in Git Bash or pwsh 7 (Windows PowerShell 5.1 asks first, and removes nothing without a prompt): no `-r` and no `/` at the end, either can delete what it points at (after `->`):",
-  move: "MOVE out of the worktree (move, do not copy):",
+  link: "REMOVE THE LINK, first, with the command on its line: no `-r` and no `/` at the end, either can delete what it points at (after `->`):",
+  move: "MOVE each out of the worktree (move, do not copy), by the move rule above:",
   rmdir: "REMOVE with `rmdir` (empty folders, innermost first):",
-  assume: "COPY out, then only `git --literal-pathspecs update-index --no-assume-unchanged -- <name>` (a hidden edit):",
-  skip: "COPY out, then only `git --literal-pathspecs update-index --no-skip-worktree -- <name>` (a hidden edit):",
+  assume: "COPY out, by the copy rule above, then only the command on its line, `update-index --no-assume-unchanged` (a hidden edit):",
+  skip: "COPY out, by the copy rule above, then only the command on its line, `update-index --no-skip-worktree` (a hidden edit):",
   leave: "LEAVE exactly as it is (only your manager can decide; a repository here may hold commits that exist nowhere else):",
 };
 
-/** One class: whole names only, and an order when some are not shown. */
-function section(cls: SafeClass, names: readonly string[], targets: Record<string, string> = {}): string {
+/** The command each class runs on a name, before the name itself. A move has none: see {@link MOVE_HOW}. */
+const COMMANDS: Record<Exclude<SafeClass, "leave" | "move">, string> = {
+  link: "rm --",
+  rmdir: "rmdir --",
+  assume: "MSYS_NO_PATHCONV=1 git --literal-pathspecs update-index --no-assume-unchanged --",
+  skip: "MSYS_NO_PATHCONV=1 git --literal-pathspecs update-index --no-skip-worktree --",
+};
+
+/** A name, with the form to type; only for a name that gets one. */
+const copyLine = (name: string): string => `- ${showName(name, true)}: in a command ${codeSpan(bashName(name)!)}`;
+
+/**
+ * The files to copy out, then those no command can be given for, named as NOT COPIED.
+ *
+ * @decision a9af877c — a file that cannot be copied is said to be, to the worker and the manager: never left unsaid.
+ */
+export function copyList(names: readonly string[]): string {
+  const typed = names.filter((n) => bashName(n) !== null);
+  const none = names.filter((n) => bashName(n) === null);
+  return [
+    ...(typed.length > 0 ? [typed.map(copyLine).join("\n")] : []),
+    ...(none.length > 0 ? [`NOT COPIED, no command can be given for these (${none.length}); name each in your report:\n` +
+      none.map((n) => `- ${showName(n, true)}`).join("\n")] : []),
+  ].join("\n");
+}
+
+/**
+ * The manager's half of {@link copyList}. The names are tracked files with edits, so keeping or removing one does not
+ * get the card out: they are saved with everything else, and `then` is the step after that.
+ */
+export function notCopied(names: readonly string[], then: string): string {
+  const none = names.filter((n) => bashName(n) === null);
+  if (none.length === 0) return "";
+  return ` NOT copied: ${none.map((n) => showName(n, true)).join(", ")}: a checkout or reset loses exactly those.${UNSEEN_NEXT}` +
+    ` For a tracked file with edits that does not help: save all changed tracked files first, ${SAVE_ALL_STEP} Then ${then}`;
+}
+
+/** What the manager does about a name nobody can type, in words. */
+export const UNSEEN_NEXT =
+  " For a name that cannot be typed: look at its folder in the file manager, or in Git Bash with `ls -1 | cat -v`, which shows what cannot be seen; " +
+  "keep or remove an untracked file, then start the card again.";
+
+/** The manager's way to save more changed tracked files than a list can carry. */
+export const SAVE_ALL_STEP =
+  "at the root of that worktree, in Git Bash, into a NEW folder: `set -o pipefail; mkdir -p -- \"$LOOM_PROJECT_WORK_DIR\"/<new folder>/ && " +
+  // No message on an ordinary repository: converted line ends would warn, and `cp` without a name would fail.
+  "git -c core.safecrlf=false diff --name-only -z --no-renames --diff-filter=d --ignore-submodules=all HEAD | xargs -0 -r cp -n -P --parents -t \"$LOOM_PROJECT_WORK_DIR\"/<new folder>/ --`. " +
+  "This does not save untracked files, files with a hidden mark, folders of submodules, or a staged version that differs from the file on disk. " +
+  "Any error message means: stop, and check out or reset nothing.";
+
+/** One class: whole names only, and an order when some are not shown (`all` is then false). */
+function section(cls: SafeClass, names: readonly string[], targets: Record<string, string> = {}, retargeted: readonly string[] = []): { text: string; all: boolean } {
   const shown: string[] = [];
   let chars = 0;
   for (const name of names) {
-    const line = `- ${showName(name, true)}` + (cls === "link" ? ` -> ${showName(targets[name] ?? "", true)}` : "");
+    // Only names that get a command reach a class: see `decide`.
+    const line = cls === "move" ? copyLine(name) : `- ${showName(name, true)}` + (cls === "link" ? ` -> ${showName(targets[name] ?? "", true)}` : "") +
+      (cls === "link" && retargeted.includes(name) ? " (a tracked link that changed: if you changed it on purpose, do NOT remove it; it is visible work, so commit that one path by name instead)" : "") +
+      (cls === "leave" ? "" : `: run ${codeSpan(`${COMMANDS[cls]} ${bashName(name)}`)}`);
     if (shown.length > 0 && (shown.length >= CLASS_MAX_NAMES || chars + line.length > CLASS_MAX_CHARS)) break;
     shown.push(line);
     chars += line.length;
   }
   const more = names.length - shown.length;
-  return `${HEADINGS[cls]}\n${shown.join("\n")}` +
+  const text = `${HEADINGS[cls]}\n${shown.join("\n")}` +
     (more > 0 ? `\nMORE ARE NOT SHOWN here (${more}): do only the ones shown, then report blocked; the next start shows the next ones.` : "");
+  return { text, all: more === 0 };
 }
 
 const ORDER: readonly SafeClass[] = ["link", "move", "rmdir", "assume", "skip", "leave"];
 const NEVER = "Do not merge, reset, restore, abort or finish anything";
+
+/** What a name was found as, said where the manager decides about it. */
+const KINDS: Record<SafeClass, string> = {
+  link: "a link", move: "a draft", rmdir: "an empty folder", assume: "a hidden edit, NOT copied", skip: "a hidden edit, NOT copied", leave: "to be left",
+};
+
+/**
+ * The names that get no command leave their class: the manager decides about them, counted apart, so they never use up
+ * a class's places.
+ *
+ * @decision a9af877c — while such a name stays, no folder above it is listed for `rmdir` or a move.
+ */
+function decide(u: Unprotected): { found: Record<SafeClass, string[]>; lines: string[] } {
+  const none = ORDER.flatMap((c) => u.found[c].filter((n) => bashName(n) === null).map((name) => ({ name, cls: c })));
+  const found = Object.fromEntries(ORDER.map((c) => [c, u.found[c].filter((n) => bashName(n) !== null)])) as Record<SafeClass, string[]>;
+  const above: { name: string; cls: SafeClass }[] = [];
+  for (const cls of ["move", "rmdir"] as const) {
+    found[cls] = found[cls].filter((folder) => {
+      const holds = none.some((n) => n.name.startsWith(`${folder.replace(/\/$/, "")}/`));
+      if (holds) above.push({ name: folder, cls });
+      return !holds;
+    });
+  }
+  const line = (name: string, cls: SafeClass, reason: string) =>
+    `${showName(name, true)} (${KINDS[cls]}${cls === "link" ? ` -> ${showName(u.targets?.[name] ?? "", true)}` : ""}; ${reason})`;
+  return {
+    found,
+    lines: [
+      ...none.map((n) => line(n.name, n.cls, holdsUnseen(n.name) ? "holds a character that cannot be seen" : "reads as a Loom message")),
+      ...above.map((n) => line(n.name, n.cls, "holds a name that gets no command")),
+    ],
+  };
+}
 
 /**
  * HEAD is away from the worker's branch (detached, or on another branch), with no operation open: one step per look.
@@ -267,7 +364,7 @@ export function awayFromBranchTexts(away: AwayFromBranch, worktreePath: string):
     return {
       forWorker: `**${where}.** HEAD holds ${unheldCount} commit(s) no branch holds, which checking anything out would leave behind: ${shas}. ` +
         `Change nothing and call worker_report with status blocked. ${NEVER}. Your manager settles it by hand.`,
-      forManager: `${heads} HEAD (${head}) holds ${unheldCount} commit(s) no branch holds (${shas}).Give them a branch first, in that worktree ` +
+      forManager: `${heads} HEAD (${head}) holds ${unheldCount} commit(s) no branch holds (${shas}). Give them a branch first, in that worktree ` +
         `(\`git branch <new name> ${head}\`), then ${again}: a new start says the same until you do.`,
     };
   }
@@ -285,28 +382,41 @@ export function awayFromBranchTexts(away: AwayFromBranch, worktreePath: string):
       forManager: `${heads} ${managerStepsText(look, worktreePath)}`,
     };
   }
-  if (changed.length > 0) {
-    const names = changed.slice(0, CLASS_MAX_NAMES).map((n) => showName(n, true));
-    const more = changed.length - names.length;
+  // A file with no command cannot be copied first, so then no checkout is named either.
+  const typedBranch = bashName(branch);
+  // @decision a9af877c — everything at risk, not only what the checkout writes: the next start discards the rest too.
+  const risk = [...new Set([...changed, ...atRisk])].sort();
+  const names = risk.filter((n) => bashName(n) !== null).map((n) => showName(n, true)).join(", ");
+  if (risk.length > MAX_COPIED) {
+    const checkout = typedBranch === null ? "" : ` (\`git -c submodule.recurse=false checkout ${typedBranch} --\`)`;
     return {
-      forWorker: `**${where}. Do not check anything out and do not commit.** Checking your branch out would write these files, which hold uncommitted changes:\n` +
-        names.map((n) => `- ${n}`).join("\n") + (more > 0 ? `\nMORE ARE NOT SHOWN (${more}); \`git status\` lists them.` : "") +
-        `\nCopy each of them into a new folder under \`$LOOM_PROJECT_WORK_DIR\` (keeping the relative path, overwriting nothing; a deleted file has nothing to copy), ` +
-        `then call worker_report with status blocked, saying what you copied and where. ${NEVER}. Your manager settles it by hand.`,
-      forManager: `${heads} It has uncommitted changes where checking the branch out would write (${names.join(", ")}${more > 0 ? " and more" : ""}). ` +
+      forWorker: `**${where}. Do not check anything out and do not commit.** There are uncommitted changes in ${risk.length} files, too many to copy by name. ` +
+        `Copy nothing by guess, leave everything as it is and call worker_report with status blocked, saying that. ${NEVER}. Your manager settles it by hand.`,
+      forManager: `${heads} It has uncommitted changes in ${risk.length} tracked files, too many to list, and a checkout or reset would discard them. ` +
+        `The worker is told to leave everything and report blocked. Save ALL changed tracked files first: (1) ${SAVE_ALL_STEP} ` +
+        `(2) Check the branch out${checkout}; if git refuses because of an edited file, settle that file first, its copy exists. (3) Then ${again}.`,
+    };
+  }
+  const settle = changed.length > 0 || atRisk.some((n) => bashName(n) === null) || typedBranch === null ? risk : undefined;
+  if (settle) {
+    return {
+      forWorker: `**${where}. Do not check anything out and do not commit.** Checking your branch out would write the files listed below, or the next start would discard them; they hold uncommitted changes. ` +
+        `Copy each file listed with a form to type into a new folder under \`$LOOM_PROJECT_WORK_DIR\`; a deleted file has nothing to copy. ${COPY_HOW} ${SHELL_NAME_FACT} ` +
+        `Then call worker_report with status blocked, saying what you copied and where, and what you did not. ${NEVER}. Your manager settles it by hand.\n\nThe files:\n${copyList(settle)}`,
+      forManager: `${heads} It has uncommitted changes in ${settle.length} file(s) that checking the branch out would write or the next start would discard${names ? ` (${names})` : ""}. ` +
         "The worker is told to copy them out and report blocked with the folder. Your step: settle it by hand (a new start says the same until you do); " +
-        "a checkout or reset discards the originals, so put that folder into the next kickoff.",
+        `a checkout or reset discards the originals, so put that folder into the next kickoff.` +
+        notCopied(settle, `check the branch out (${typedBranch === null ? "by its name" : `\`git -c submodule.recurse=false checkout ${typedBranch} --\``}); if git refuses because of an edited file, settle that file first, its copy exists. Then ${again}.`),
     };
   }
   const copy = atRisk.length === 0 ? "" :
-    "First copy each of these files into a new folder under `$LOOM_PROJECT_WORK_DIR` (keeping the relative path, overwriting nothing; a deleted file has nothing to copy): your branch has no commit of its own, so the next start resets it and discards uncommitted changes.\n" +
-    atRisk.slice(0, CLASS_MAX_NAMES).map((n) => `- ${showName(n, true)}`).join("\n") +
-    (atRisk.length > CLASS_MAX_NAMES ? `\nMORE ARE NOT SHOWN (${atRisk.length - CLASS_MAX_NAMES}); \`git status\` lists them: copy every one.` : "") + "\nThen ";
+    `First copy each file listed below into a new folder under \`$LOOM_PROJECT_WORK_DIR\`; a deleted file has nothing to copy. Your branch has no commit of its own, so the next start resets it and discards uncommitted changes. ${COPY_HOW} ${SHELL_NAME_FACT} Then `;
+  const files = atRisk.length === 0 ? "" : `\n\nThe files:\n${copyList(atRisk)}`;
   const clean = on ? ` ${other} holds no commit that neither your branch nor main holds.` : "";
   return {
-    forWorker: `**${where}.**${clean} Do ONLY this: ${copy}run exactly \`git -c submodule.recurse=false checkout ${branch} --\`. If git refuses, change nothing else. ` +
-      `Either way, then call worker_report with status blocked, saying whether it worked (with git's message if not)${copy ? ", and what you copied and where" : ""}; Loom looks again at the next start. ${NEVER}.`,
-    forManager: `${heads}${on ? ` ${other} holds no commit that neither \`${branch}\` nor main holds.` : ""} The worker is told only to ${copy ? "copy its uncommitted files out, " : ""}check the branch out and report blocked. Your step once it reports: ${again} ` +
+    forWorker: `**${where}.**${clean} Do ONLY this: ${copy}run exactly, in Git Bash, not in PowerShell, \`git -c submodule.recurse=false checkout ${typedBranch} --\`. If git refuses, change nothing else. ` +
+      `Either way, then call worker_report with status blocked, saying whether it worked (with git's message if not)${copy ? ", and what you copied and where" : ""}; Loom looks again at the next start. ${NEVER}.${files}`,
+    forManager: `${heads}${on ? ` ${other} holds no commit that neither \`${branch}\` nor main holds.` : ""} The worker is told only to ${copy ? `copy its ${risk.length} uncommitted file(s) out (${names}), ` : ""}check the branch out and report blocked. Your step once it reports: ${again} ` +
       "(that start looks at the merge). If the checkout failed (the branch may be checked out in another worktree), settle that first." +
       (copy ? " That start discards the originals of what was copied (the branch has no commit of its own): put the folder the worker names into the next kickoff." : ""),
   };
@@ -318,10 +428,25 @@ export function safeStepsText(u: Unprotected): string {
     return `Loom could not look at what is here (${showName(u.unread.slice(0, 500))}), so it cannot tell what is safe. ` +
       `${NEVER}, and change no file. Call worker_report with status blocked; Loom looks again at the next start.`;
   }
+  const { found, lines } = decide(u);
+  const links = found.link.length > 0 ? section("link", found.link, u.targets, u.retargeted) : undefined;
+  // @decision a9af877c — while a link is not shown, no folder is listed to move: the link may be inside it.
+  const held = links && !links.all ? found.move.filter((p) => u.folders?.includes(p)) : [];
+  found.move = found.move.filter((p) => !held.includes(p));
+  const sections = [
+    ...(links ? [links.text + (held.length > 0 ? "\nFolders to move are listed once every link has been shown." : "")] : []),
+    ...ORDER.filter((c) => c !== "link" && found[c].length > 0).map((c) => section(c, found[c]).text),
+  ];
+  if (lines.length > 0) {
+    const more = lines.length - CLASS_MAX_NAMES;
+    sections.push(`LEAVE, for your manager: no command can be given for these names (${lines.length}). Change nothing about them, and name each in your report:\n` +
+      lines.slice(0, CLASS_MAX_NAMES).map((l) => `- ${l}`).join("\n") + (more > 0 ? `\nMORE ARE NOT SHOWN (AND ${more} MORE).` : ""));
+  }
   return "This worktree holds content that no commit holds and that a merge, reset or restore by hand could destroy. " +
-    "Do ONLY the steps below, for the names listed (each in quotes, as a JSON string). Put what you move or copy in a new folder under " +
-    "`$LOOM_PROJECT_WORK_DIR`, keeping each relative path, and never overwrite a file there.\n\n" +
-    `${ORDER.filter((c) => u.found[c].length > 0).map((c) => section(c, u.found[c], u.targets)).join("\n\n")}\n\n` +
+    "Do ONLY the steps below, for the names listed. Each name is shown as a JSON string: that is not what to type, so never put it in double quotes in a command. " +
+    "Run the command on its line, in Git Bash, not in PowerShell.\n\n" +
+    (found.move.length > 0 ? `${MOVE_HOW}\n\n` : "") + (found.assume.length + found.skip.length > 0 ? `${COPY_HOW}\n\n` : "") +
+    `${sections.join("\n\n")}\n\n` +
     `Then call worker_report with status blocked, saying what you moved or copied and where. ${NEVER}; Loom looks again at the next start.`;
 }
 
@@ -330,13 +455,18 @@ export function managerStepsText(u: Unprotected, worktreePath: string): string {
   if (u.unread !== undefined) {
     return `heads up: Loom could not look at the reused worktree ${worktreePath}: ${showName(u.unread.slice(0, 500))}. ` +
       "The worker is told to change nothing and report blocked. Starting it again gives the same until you have settled exactly that, in that worktree. " +
-      "Before any abort there, copy every changed tracked file out.";
+      (u.noCommands ? "Abort nothing there while HEAD cannot be read." : `Before any abort there, copy every changed tracked file out. ${COPY_HOW}`);
   }
+  const { found, lines } = decide(u);
   const named = (c: SafeClass, n: string) => showName(n, true) + (c === "link" ? ` -> ${showName(u.targets?.[n] ?? "", true)}` : "");
-  const names = ` Found: ${ORDER.filter((c) => u.found[c].length > 0)
-    .map((c) => `${c === "leave" ? "to be decided by you" : c}: ${u.found[c].slice(0, CLASS_MAX_NAMES).map((n) => named(c, n)).join(", ")}${u.found[c].length > CLASS_MAX_NAMES ? " and more" : ""}`)
-    .join("; ")}.`;
-  const copies = u.found.assume.length + u.found.skip.length > 0;
+  const listed = ORDER.filter((c) => found[c].length > 0)
+    .map((c) => `${c === "leave" ? "to be decided by you" : c}: ${found[c].slice(0, CLASS_MAX_NAMES).map((n) => named(c, n)).join(", ")}${found[c].length > CLASS_MAX_NAMES ? " and more" : ""}`);
+  const names = (listed.length > 0 ? ` Found: ${listed.join("; ")}.` : "") +
+    (lines.length > 0 ? ` To be decided by you, no command can be given (${lines.length}): ${lines.slice(0, CLASS_MAX_NAMES).join(", ")}${lines.length > CLASS_MAX_NAMES ? " and more" : ""}.` : "") +
+    " These are JSON strings: not what to type into a shell." +
+    (lines.length > 0 ? UNSEEN_NEXT : "") +
+    (lines.length > CLASS_MAX_NAMES || found.leave.length > CLASS_MAX_NAMES ? " Do not reset while more are not shown; a new start shows the next ones." : "");
+  const copies = found.assume.length + found.skip.length > 0;
   return "heads up: this reused worktree holds content git would not protect" +
     ", so the worker is told only to move things out of the way and then report blocked, not to merge." + names +
     " Your step, once it reports: `worker_stop` it and `worker_spawn` the same card again (that start looks again; `worker_recycle` does not)." +
