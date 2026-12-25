@@ -544,7 +544,16 @@ export type ForwardBlock =
   | { cause: "left-unknown"; paths: string[]; detail: string }
   | { cause: "not-aborted"; paths: string[]; detail: string }
   | { cause: "other-branch"; paths: string[] }
-  | { cause: "unchecked"; paths: string[]; detail: string };
+  | { cause: "unchecked"; paths: string[]; detail: string }
+  /** The re-cut's reset was not run: the note that would outlive a stop inside it could not be written. */
+  | { cause: "unmarked"; paths: string[]; detail: string; at?: string }
+  /** The re-cut's reset was not run: there is no verified copy of the edits it would discard. */
+  | { cause: "uncopied"; paths: string[]; detail: string }
+  /**
+   * Something changed between the checks and the re-cut's reset. `copy`: the saved edits. `after` absent: nothing was
+   * written. `discarded`: the edits were discarded and the branch stayed. `unrepaired`: index and files are not its own.
+   */
+  | { cause: "moved"; paths: string[]; detail: string; copy?: string; after?: "discarded" | "unrepaired" };
 
 /** Worktree paths as one bounded line of untrusted text. */
 export function formatPaths(paths: readonly string[], max = BLOCK_MAX_PATHS): string {
@@ -585,6 +594,40 @@ function inTheWayRemedy(kinds: readonly InTheWayKind[]): string {
   if (moves || edits) parts.push(MOVE_HOW);
   if (edits) parts.push(COPY_HOW);
   return parts.join(" ");
+}
+
+/** A commit on the branch is never reset, so this gets the card out whatever stopped the copy. */
+export const UNCOPIED_REMEDY =
+  "Keep them on the branch instead. The commits go to a branch that may land, so if a file must not be in it (a password), first " +
+  "copy it out by hand and restore it (`git restore --staged --worktree -- '<path>'`). If the reason names something that is not an " +
+  "ordinary file, move that out of the worktree first. Then, in that worktree, in Git Bash, run " +
+  // Two commits: one that only `add -u`s would replace a staged version with the file on disk.
+  "`(git diff --cached --quiet || git commit -q -m \"chore: keep the staged edits of an earlier attempt\") && git add -u && " +
+  "(git diff --cached --quiet || git commit -q -m \"chore: keep the edits of an earlier attempt\")` " +
+  "and start the card again; Loom never resets a branch with a commit of its own. " +
+  "If git refuses (a hook, unmerged files), change nothing more and report blocked, saying so (a worker: with worker_report).";
+
+/** The re-cut's own block. Its remedy reaches the worker too, who cannot start a card: it reports blocked. */
+function describeMoved(b: Extract<ForwardBlock, { cause: "moved" }>): { why: string; remedy: string } {
+  const detail = sliceByCodePoints(neutraliseOneLineText(b.detail), 400);
+  const report = "Change nothing in that worktree. A worker: call worker_report with status blocked, saying this.";
+  // The folder first in each: it is what must not be cut.
+  if (b.after === "unrepaired") {
+    return {
+      why: `${b.copy ? `Loom saved the edits in ${b.copy}. ` : ""}The branch could not be moved, and its index and files could not be put back, so they no longer match the branch (${detail})`,
+      remedy: `Commit nothing and restore nothing: a commit now could undo main's changes or the branch's own. ${report} A manager settles it by hand.`,
+    };
+  }
+  if (b.after === "discarded") {
+    return {
+      why: `Loom had discarded the uncommitted edits, saved in ${b.copy}, when the branch could not be moved: index and files are back at its own commit (${detail})`,
+      remedy: `Never copy a file back blindly. ${report} Loom looks again at the next start.`,
+    };
+  }
+  return {
+    why: `${b.copy ? `Loom saved a copy of the edits in ${b.copy}; ` : ""}nothing was discarded and the edits still stand in the worktree, because something changed in it before the reset could run (${detail})`,
+    remedy: `${report} Loom looks again at the next start, once nothing else is writing there.`,
+  };
 }
 
 /** One sentence saying why main was not merged, and one saying what to do. */
@@ -633,6 +676,19 @@ export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: st
       };
     case "unchecked":
       return { why: `what it would overwrite could not be read: ${formatDetail(b.detail)}`, remedy: "Check `git status --ignored` before merging main by hand, and merge it by full sha with `-c merge.directoryRenames=false`." };
+    case "unmarked":
+      return {
+        why: `Loom could not record in the worktree's git dir that it was about to reset (${formatDetail(b.detail)}), so it did not`,
+        remedy: "Change nothing in that worktree. A worker: call worker_report with status blocked, saying this. Loom looks again at the next start.",
+      };
+    case "uncopied":
+      return {
+        // Longer than other details: it ends in the limit's numbers and the folder.
+        why: `Loom could not save a copy of the uncommitted changes the reset would discard: ${sliceByCodePoints(neutraliseOneLineText(b.detail), 600)}`,
+        remedy: UNCOPIED_REMEDY,
+      };
+    case "moved":
+      return describeMoved(b);
     case "other-branch":
       return { why: "the worktree's HEAD is not the worker's own branch", remedy: "Check the worker's branch out again in the worktree." };
   }

@@ -79,12 +79,24 @@ const COPY_HEADING = /^COPY .*--no-assume-unchanged/m;
   const second = await start(s);
   check("(apostrophe, to copy) the second start has no hidden edit left", !COPY_HEADING.test(second.prompt));
 }
-{ // the checkout path: the copy first, then the checkout is named
+{ // a checkout that writes an edited file: the copy first, by hand, and no checkout for the worker
+  const s = await setup({ ahead: false, seed: (repo) => commit(repo, "seed.txt", "s\n") });
+  commit(s.repo, "seed.txt", "main\n");
+  git(s.wt, "checkout -q --detach main");
+  put(s.wt, "seed.txt", "edit\n");
+  put(s.wt, "it's.md", "draft\n"); spawnSync("git", ["add", "--", "it's.md"], { cwd: s.wt });
+  const { prompt } = await start(s);
+  check("(apostrophe, away, by hand) the file has its form and no checkout is named", !prompt.includes(`checkout '${s.branch}' --`) && typedOn(prompt, "it's.md") === quoted("it's.md"));
+}
+{ // the checkout path: nothing to copy, and the next start saves the file
   const s = await setup({ ahead: false, seed: (repo) => commit(repo, "seed.txt", "s\n") });
   git(s.wt, "checkout -q --detach");
   put(s.wt, "it's.md", "draft\n"); spawnSync("git", ["add", "--", "it's.md"], { cwd: s.wt });
   const { prompt } = await start(s);
-  check("(apostrophe, away) the branch checkout is named, and the file has its form", prompt.includes(`checkout '${s.branch}' --`) && typedOn(prompt, "it's.md") === quoted("it's.md"));
+  bash(s.wt, `git checkout -q '${s.branch}' --`);
+  const next = await f.reuse(s);
+  check("(apostrophe, away) after the checkout the next start saves it", !!next.discardedOnRecut?.copy && bytes(path.join(next.discardedOnRecut.copy, "files", "it's.md")) === "draft\n");
+  check("(apostrophe, away) the branch checkout is named", prompt.includes(`checkout '${s.branch}' --`));
 }
 for (const name of ["a\u2800b", "a\uFE0Fb", "a\u180Eb", "a\u3164b", "a\u{E0041}b", "a\u034Fb"]) {
   check(`(helper ${JSON.stringify(name)}) cannot be seen: no command`, shell.bashName(name) === null);
@@ -143,7 +155,9 @@ check("(helper) a single quote is written '\\''", shell.bashName("it's") === "'i
 // A file with no command is named as NOT COPIED, to both.
 {
   const s = await setup({ ahead: false, seed: (repo) => commit(repo, "seed.txt", "s\n") });
-  git(s.wt, "checkout -q --detach");
+  commit(s.repo, "seed.txt", "main\n");
+  git(s.wt, "checkout -q --detach main");
+  put(s.wt, "seed.txt", "edit\n"); // the checkout would write it, so the copy is made by hand
   for (const n of ["ok.txt", "n\u200b.txt"]) { put(s.wt, n, "draft\n"); spawnSync("git", ["add", "--", n], { cwd: s.wt }); }
   const { prompt, manager } = await start(s);
   check("(not copied, away) the worker is told and reports it", /NOT COPIED[^\n]*\n?[^\n]*"n\\u200b\.txt"/.test(prompt) && /report/.test(prompt));
@@ -242,11 +256,33 @@ for (const behind of [true, false]) {
     ...["merge", "rebase", "cherry-pick", "revert", "sequencer"].map((n) => [n, op(n), 0, 1]),
     ["own work", own.forWorker, 0, 1],
     ["away, changed", away.forWorker, 0, 1],
-    ["away, at risk", awayClean.forWorker, 0, 1],
+    ["away, at risk", awayClean.forWorker, 0, 0],
     ["manager's abort warning", opModule.openOpWarning?.({ state: "in-progress", ops: ["merge"] }, "wt") ?? "", 0, 1],
   ];
   for (const [label, text, move, copy] of texts) {
     check(`(sentences) ${label}: move ${move}, copy ${copy}`, count(text, "MOVE") === move && count(text, "COPY") === copy);
   }
+}
+// A detached HEAD: the local branches that hold its commits are named when neither the card's branch nor main does.
+for (const [label, ahead, at] of [["another branch's tip", false, "kept"], ["below it, on a branch with its own commit", true, "kept~1"]]) {
+  const s = await setup({ ahead });
+  git(s.wt, "checkout -q --detach");
+  commit(s.wt, "o1.txt", "one\n"); commit(s.wt, "o2.txt", "two\n");
+  git(s.wt, "branch kept HEAD"); git(s.wt, "branch kept-too HEAD");
+  git(s.wt, `checkout -q --detach ${at}`);
+  const count = at === "kept" ? 2 : 1;
+  const { prompt, manager } = await start(s);
+  for (const [who, text] of [["worker", prompt], ["manager", manager]]) {
+    check(`(held elsewhere, ${label}) the ${who} is given the count and both branches`,
+      text.includes(`HEAD is at ${count} commit(s) that neither \`${s.branch}\` nor main holds; they are held by \`kept\`, \`kept-too\``));
+  }
+  check(`(held elsewhere, ${label}) the checkout is still named`, prompt.includes(`checkout '${s.branch}' --`));
+}
+{ // detached where main holds everything: no branch is named
+  const s = await setup({ ahead: false });
+  commit(s.repo, "b.txt", "main b\n");
+  git(s.wt, "checkout -q --detach main");
+  const { prompt, manager } = await start(s);
+  check("(held by main) no branch is named", !/they are held by/.test(prompt + manager) && prompt.includes(`checkout '${s.branch}' --`));
 }
 process.exit(f.failureCount() > 0 ? 1 : 0);

@@ -276,7 +276,7 @@ for (const ahead of [false, true]) {
   check("(H1 other branch with nothing of its own) checkout named, the branch mentioned", CHECKOUT.test(said(prompt)) && /`side`/.test(said(prompt)) && (r.unprotected?.forManager ?? "").includes("`side`"));
 }
 
-// ---- C1: copies made before the checkout are named to somebody, and no text calls the work lost.
+// ---- C1: a checkout that writes none of the edits asks for no copy; the reset after it saves them and says where.
 for (const kind of ["edited", "staged new", "deleted"]) {
   const tag = `(C1 ${kind})`;
   const s = await setup({ ahead: false });
@@ -284,12 +284,16 @@ for (const kind of ["edited", "staged new", "deleted"]) {
   if (kind === "edited") put(s.wt, "a.txt", DRAFT); else if (kind === "staged new") { put(s.wt, "n.txt", DRAFT); git(s.wt, "add n.txt"); } else fs.rmSync(path.join(s.wt, "a.txt"));
   advanceMain(s);
   const { r, prompt } = await start(s);
-  check(`${tag} the worker is asked what it copied and where`, /what you copied and where/.test(said(prompt)));
+  check(`${tag} the worker is asked to copy nothing`, !/COPY/.test(said(prompt)) && said(prompt).includes(`checkout '${s.branch}' --`));
   const manager = r.unprotected?.forManager ?? "";
-  check(`${tag} the manager hears of the copy, the discard and the next kickoff`, /copy/i.test(manager) && /discards/.test(manager) && /next kickoff/.test(manager));
+  check(`${tag} the manager hears that Loom saves it`, /Loom saves them first and names the folder/.test(manager));
   run(s.wt, "-c", "submodule.recurse=false", "checkout", s.branch, "--");
   const next = await start(s);
-  check(`${tag} the re-cut does not call it lost`, !!next.r.discardedOnRecut && /look for a copy under `\$LOOM_PROJECT_WORK_DIR`/.test(said(next.prompt)) && !/that lost work/.test(said(next.prompt)));
+  const copy = next.r.discardedOnRecut?.copy;
+  check(`${tag} the re-cut names its copy`, !!copy && said(next.prompt).includes(`Loom saved what this reset discarded in \`${copy}\``) && !/that lost work/.test(said(next.prompt)));
+  const name = kind === "staged new" ? "n.txt" : "a.txt";
+  const saved = copy && JSON.parse(fs.readFileSync(path.join(copy, "manifest.json"), "utf8")).paths.find((p) => p.path === name);
+  check(`${tag} and the edit is in it`, kind === "deleted" ? saved?.kind === "deleted" : fs.readFileSync(path.join(copy, "files", name), "utf8") === DRAFT);
 }
 
 // ---- E1: detached exactly at the branch's tip, nothing changed.

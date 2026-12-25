@@ -159,7 +159,8 @@ for (const [label, ahead] of [["recut of a 0-ahead branch", false], ["reuse of a
   const calls = [];
   const r = await outcome(() => createWorktree(repo, `wts-r-${ahead}`, `wts-rt-${ahead}`, {}, undefined, undefined, { gitFactory: failingStatus(calls) }));
   check(r.error?.name === "CanonicalGitWorkTreeUncheckedRefusal", `${label}: the spawn fails with the refusal`);
-  check(!calls.some((c) => c.startsWith("reset")), `${label}: no reset ran`);
+  // Every write of a re-cut: it now uses read-tree and update-ref where it used reset.
+  check(!calls.some((c) => /^(reset|read-tree|update-ref)\b/.test(c)), `${label}: no reset, read-tree or update-ref ran`);
   check(fs.readFileSync(path.join(wt, "a.txt"), "utf8") === "UNCOMMITTED\n", `${label}: the uncommitted file is intact`);
 }
 

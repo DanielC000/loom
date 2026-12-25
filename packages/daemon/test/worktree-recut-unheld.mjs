@@ -181,7 +181,7 @@ for (const sparse of [false, true]) {
   const warn = console.warn;
   console.warn = (...a) => { logged.push(a.join(" ")); };
   let threw = null;
-  try { await reuseWith(s, (a) => (a.startsWith("reset --hard ") ? Promise.reject(new Error("simulated half reset")) : null)); }
+  try { await reuseWith(s, (a) => (a.startsWith("read-tree ") ? (put(s.wt, "a.txt", "half written\n"), Promise.reject(new Error("simulated half reset"))) : null)); }
   catch (e) { threw = e; }
   finally { console.warn = warn; }
   check(`(reset fails) the error names the file: ${threw?.message}`, /simulated half reset/.test(threw?.message ?? "") && /`a\.txt`/.test(threw?.message ?? ""));

@@ -5,10 +5,12 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import type { SimpleGit } from "simple-git";
-import { WORKTREES_DIR } from "../paths.js";
+import { PROJECTS_WORK_ROOT, WORKTREES_DIR } from "../paths.js";
+import { listRecutCopies, saveRecutCopy, type RecutCopies, type RecutCopyLimits, type RecutCopyPlace, type SavedRecutCopy } from "./recut-copy.js";
+import { finishRecutMarker, INTERRUPTED_FOR_WORKER, notedRefusal, indexLockBeside, interruptedForManager, readRecutMarker, recutFingerprint, removeRecutMarker, standingRecutMarker, writeRecutMarker, type StandingMarker } from "./recut-marker.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, type CheckCommondirTrustOpts } from "./bounded.js";
+import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, readCanonicalBlobs, type CheckCommondirTrustOpts } from "./bounded.js";
 import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile, readGitPointerFileSync } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
@@ -117,6 +119,10 @@ export interface WorktreeInfo {
    * see {@link mayRecutOntoMain}).
    */
   discardedOnRecut?: DiscardedOnRecutInfo;
+  /** The complete copies of discarded edits this card has, on every reuse or reattach: this call's included. */
+  recutCopies?: RecutCopies;
+  /** For the manager: a note of an interrupted re-cut in this worktree names another one, and was not followed. */
+  recutMarkerNote?: string;
   /**
    * True ONLY when this call actually cut a FRESH `-b branch forkFrom` worktree — never for a reuse or a
    * reattach (either case silently ignores `forkFrom`). A caller must gate `Session.reviewBaseSha`
@@ -165,7 +171,10 @@ export interface ReusedDirtyWorktreeInfo {
  *  keeps them from drifting apart. The DISTINCT FACT the card requires lives in the FIELD NAME on {@link
  *  WorktreeInfo}, not the type — see that field's own doc for what separates "destroyed" from "survived
  *  and still dirty". */
-export type DiscardedOnRecutInfo = ReusedDirtyWorktreeInfo;
+export type DiscardedOnRecutInfo = ReusedDirtyWorktreeInfo & {
+  /** The folder holding Loom's copy of what was discarded ({@link saveRecutCopy}). */
+  copy?: string;
+};
 
 /** {@link WorktreeInfo.staleBase} — card 5150fdc2: a reused/reattached branch's base is behind current
  *  main, and no clean auto-forward was possible (see {@link resolveStaleBase}). */
@@ -299,6 +308,8 @@ export interface BoundedGitDeps {
    * site — a throwing observer must never break a worktree cut.
    */
   onPhase?: (phase: string, atMs: number) => void;
+  /** Test seam: the re-cut copy's bounds. */
+  recutCopyLimits?: RecutCopyLimits;
 
   // @decision c13666c6 — must stay OPT-IN: never default or widen this to fire for a caller that omits
   // it, or a project-less/test call silently starts refusing a landing it used to accept.
@@ -1295,8 +1306,8 @@ export async function readInProgressGitOp(
 // recovery flow relies on branch reuse being preserved; this is load-bearing.
 // @decision fba7a773 — never reset over an open (or unreadable) git operation; return it instead.
 async function recutStaleReusedBranch(
-  repoPath: string, worktreePath: string, branch: string, deps: BoundedGitDeps = {},
-): Promise<{ recut: boolean; discardedOnRecut?: DiscardedOnRecutInfo; inProgress?: InProgressGitOp; blocked?: ForwardBlock }> {
+  repoPath: string, worktreePath: string, branch: string, place: RecutCopyPlace, deps: BoundedGitDeps = {},
+): Promise<{ recut: boolean; discardedOnRecut?: DiscardedOnRecutInfo; inProgress?: InProgressGitOp; blocked?: ForwardBlock; noteLeft?: boolean }> {
   const { git: repoGit, timeoutMs: repoTimeoutMs } = boundedGit(repoPath, deps);
   const mainSha = (await withTimeout(repoGit.raw(["rev-parse", "HEAD"]), repoTimeoutMs, "git rev-parse HEAD")).trim();
   // @decision 56c10535 — resolve the tip via resolveBranchTip's EXACT lookup, count against that SHA
@@ -1304,59 +1315,147 @@ async function recutStaleReusedBranch(
   // is treated the same as an unparseable count below — never re-cut.
   const branchTip = await resolveBranchTip(repoPath, branch, deps);
   if (!branchTip) return { recut: false };
-  // @decision 4b559feb — `--end-of-options` before the range: both sides are resolved shas, but an
-  // option-shaped value would otherwise be re-entered into rev-list's own option parser.
-  const aheadRaw = await withTimeout(
-    repoGit.raw(["rev-list", "--count", "--end-of-options", `${mainSha}..${branchTip}`]), repoTimeoutMs, "git rev-list --count (ahead of main)",
-  );
-  // FAIL SAFE: only re-cut a PROVABLY-empty branch (0 ahead). A recovery branch (>0 ahead) OR a malformed/
-  // unparseable count (NaN) → leave the branch EXACTLY as-is; never let a bad count fall through to the
-  // DESTRUCTIVE reset below (the `|| 0`-treats-NaN-as-0 data-loss footgun). See {@link mayRecutOntoMain}.
-  if (!mayRecutOntoMain(aheadRaw)) return { recut: false };
-  const inProgress = await readInProgressGitOp(repoPath, worktreePath, deps);
-  // A canonical-git TRUST refusal still fails the spawn closed, as it did when the reset below met it.
-  if (inProgress?.state === "unreadable" && inProgress.trustRefusal) throw new Error(inProgress.error);
-  if (inProgress) return { recut: false, inProgress };
-  // @decision 6e50f704 — never reset a HEAD that is not on the branch: it drops the commits only HEAD holds.
-  const away = await readHeadAway(worktreePath, branch, deps);
-  if (away) {
-    // eslint-disable-next-line no-console
-    console.warn(`[worktree] ${worktreePath} was NOT re-cut — ${describeForwardBlock(away).why}`);
-    return { recut: false, blocked: away };
-  }
-  // @decision 6e50f704 — `reset --hard` overwrites untracked and ignored files and deletes nested repos without
-  // naming them: never reset over one.
-  let blocked = await readRecutBlock(worktreePath, mainSha, deps);
+  // Everything that has to hold for the reset. Asked twice when a copy is made in between.
+  const whatStops = async (tip: string): Promise<{ ahead: true } | { inProgress: InProgressGitOp } | { blocked: ForwardBlock } | undefined> => {
+    // @decision 4b559feb — `--end-of-options` before the range: both sides are resolved shas, but an
+    // option-shaped value would otherwise be re-entered into rev-list's own option parser.
+    const aheadRaw = await withTimeout(
+      repoGit.raw(["rev-list", "--count", "--end-of-options", `${mainSha}..${tip}`]), repoTimeoutMs, "git rev-list --count (ahead of main)",
+    );
+    // FAIL SAFE: only re-cut a PROVABLY-empty branch (0 ahead). A recovery branch (>0 ahead) OR a malformed/
+    // unparseable count (NaN) → leave the branch EXACTLY as-is; never let a bad count fall through to the
+    // DESTRUCTIVE reset below (the `|| 0`-treats-NaN-as-0 data-loss footgun). See {@link mayRecutOntoMain}.
+    if (!mayRecutOntoMain(aheadRaw)) return { ahead: true };
+    const inProgress = await readInProgressGitOp(repoPath, worktreePath, deps);
+    // A canonical-git TRUST refusal still fails the spawn closed, as it did when the reset below met it.
+    if (inProgress?.state === "unreadable" && inProgress.trustRefusal) throw new Error(inProgress.error);
+    if (inProgress) return { inProgress };
+    // @decision 6e50f704 — never reset a HEAD that is not on the branch: it drops the commits only HEAD holds.
+    const away = await readHeadAway(worktreePath, branch, deps);
+    if (away) return { blocked: away };
+    // @decision 6e50f704 — `reset --hard` overwrites untracked and ignored files and deletes nested repos without
+    // naming them: never reset over one.
+    const inTheWay = await readRecutBlock(worktreePath, mainSha, deps);
+    return inTheWay ? { blocked: inTheWay } : undefined;
+  };
+  const stop = await whatStops(branchTip);
+  if (stop && "ahead" in stop) return { recut: false };
+  if (stop && "inProgress" in stop) return { recut: false, inProgress: stop.inProgress };
+  let blocked = stop?.blocked;
   // Snapshot what's about to be destroyed BEFORE the reset — see this function's own doc above.
   let discardedOnRecut: DiscardedOnRecutInfo | undefined;
-  if (!blocked) ({ discarded: discardedOnRecut, blocked } = await captureDiscardedOnRecut(worktreePath, deps));
-  if (blocked) {
-    // eslint-disable-next-line no-console
-    console.warn(`[worktree] ${worktreePath} was NOT re-cut — ${describeForwardBlock(blocked).why}`);
-    return { recut: false, blocked };
+  let reverted: string[] = [];
+  if (!blocked) ({ discarded: discardedOnRecut, reverted = [], blocked } = await captureDiscardedOnRecut(worktreePath, deps));
+  // @decision 4c31cc0a — never reset without a verified copy of every edit it discards.
+  let copy: SavedRecutCopy | undefined;
+  if (!blocked && discardedOnRecut) {
+    ({ copy, blocked } = await copyBeforeRecut(repoPath, worktreePath, branch, mainSha, reverted, place, deps));
+    if (copy) discardedOnRecut = { ...discardedOnRecut, copy: copy.dir };
   }
+  const refused = (b: ForwardBlock) => {
+    // eslint-disable-next-line no-console
+    console.warn(`[worktree] ${worktreePath} was NOT re-cut — ${describeForwardBlock(b).why}`);
+    return { recut: false, blocked: b };
+  };
+  if (blocked) return refused(blocked);
   // Empty/stale branch → re-cut its pointer + checkout onto current main (SHA, never a branch name).
+  // @decision 4c31cc0a — index and files FIRST, then the branch, and only from the tip that was checked. A stop between
+  // the two then leaves main's changes staged the right way round; with the branch moved first they stand in REVERSE,
+  // and committing them undoes main. Never `reset --hard <main>`: it takes a commit made just before it off the branch.
   // @decision 356538ef — `nonInteractiveEnv()`, not `localNonInteractiveEnv()`: canonicalGit's env-less
   // transport-key strip is now unconditional, so an explicit non-stripped env keeps GIT_ASKPASS/
   // GIT_SSH_COMMAND available for an implicit LFS smudge this reset's checkout may trigger.
   // @decision 3a5c5d4a (round 4, B-1) — `repoPath`'s resolved TOPLEVEL threaded explicitly as
   // `trustedMainRoot` ONLY (never bare `repoPath`); `quarantineRepoPath` (position 8) stays at its own
   // unchanged default.
+  const mutate = (args: string[], label: string) =>
+    killableCanonicalRaw(worktreePath, args, repoTimeoutMs, label, deps.gitFactory, nonInteractiveEnv(), undefined, undefined, undefined, defaultTrustedMainRoot(repoPath));
+  const writeTree = (to: string) => mutate(["read-tree", "--reset", "-u", to], "git read-tree --reset (recut stale reused branch)");
+  // @decision 4c31cc0a — no write without the note on disk first: after a stop, nothing else says whose the changes are.
+  // A note that stood before this start is only ever extended here, and removed only by this start's success.
+  let ownNote: boolean;
   try {
-    await killableCanonicalRaw(worktreePath, ["reset", "--hard", mainSha], repoTimeoutMs, "git reset --hard (recut stale reused branch)", deps.gitFactory, nonInteractiveEnv(), undefined, undefined, undefined, defaultTrustedMainRoot(repoPath));
+    ownNote = await writeRecutMarker({
+      worktree: worktreePath, branch, from: branchTip, to: mainSha, copy: discardedOnRecut?.copy ?? null, at: new Date().toISOString(),
+    });
   } catch (e) {
-    // @decision 6e50f704 — a reset that stops half way has reverted some files: name what it was about to revert.
-    if (discardedOnRecut && e instanceof Error) {
-      e.message += `. The reset was about to revert these tracked files, and may have reverted some: ${formatPaths(discardedOnRecut.statusSummary.split("\n"))}` +
-        (discardedOnRecut.truncated ? ` (${discardedOnRecut.fileCount} in all)` : "");
+    return refused({ cause: "unmarked", paths: [], detail: (e as Error).message });
+  }
+  const worktreeRead = (what: string): RawGit => {
+    const { git, timeoutMs } = boundedGit(worktreePath, deps);
+    return (args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (${what})`);
+  };
+  const fingerprint = () => recutFingerprint(worktreePath, mainSha, worktreeRead("recut fingerprint"));
+  const before = await fingerprint();
+  // @decision 4c31cc0a — everything is asked again here, and nothing slow runs between this and `read-tree`: making
+  // the copy and the fingerprint takes long enough for a commit, a new file or another process.
+  const moved = async (): Promise<string | undefined> => {
+    const late = (await resolveBranchTip(repoPath, branch, deps)) !== branchTip ? { ahead: true as const } : await whatStops(branchTip);
+    if (late !== undefined) {
+      return "ahead" in late ? "the branch moved" : "inProgress" in late ? "a git operation was opened in it" : describeForwardBlock(late.blocked).why;
+    }
+    if (copy) {
+      return copy.unchanged().then(() => undefined, (e: unknown) => {
+        if (e instanceof CanonicalGitRefusal) throw e;
+        return (e as Error).message;
+      });
+    }
+    const again = await captureDiscardedOnRecut(worktreePath, deps);
+    if (again.blocked) return describeForwardBlock(again.blocked).why;
+    return again.discarded ? "a tracked file was changed" : undefined;
+  };
+  const why = await moved();
+  if (why !== undefined) {
+    if (ownNote) await removeRecutMarker(worktreePath);
+    return refused({ cause: "moved", paths: [], detail: why, ...(copy ? { copy: copy.dir } : {}) });
+  }
+  try {
+    await writeTree(mainSha);
+  } catch (e) {
+    // @decision 4c31cc0a — a failed write is never repaired by another one: the note goes only when what stands
+    // there reads exactly as before it, and stays when it differs or cannot be read.
+    const untouched = before !== undefined && (await fingerprint()) === before;
+    if (untouched && ownNote) await removeRecutMarker(worktreePath);
+    // @decision 6e50f704 — a write that stops half way has reverted some files: name what it was about to revert.
+    if (e instanceof Error) {
+      const saved = discardedOnRecut ? ` Loom saved the edits first, in ${discardedOnRecut.copy}` : "";
+      e.message += untouched
+        ? `. Nothing was discarded: HEAD, index and files are as they were.${saved}`
+        : discardedOnRecut
+          ? `. The reset was about to revert these tracked files, and may have reverted some: ${formatPaths(discardedOnRecut.statusSummary.split("\n"))}` +
+            (discardedOnRecut.truncated ? ` (${discardedOnRecut.fileCount} in all)` : "") + `.${saved}`
+          : ". It may have written some of main's files";
     }
     // eslint-disable-next-line no-console
     console.warn(`[worktree] ${worktreePath}: the re-cut's reset failed — ${neutraliseOneLineText((e as Error).message)}`);
     throw e;
   }
+  try {
+    await mutate(["update-ref", "-m", "loom: re-cut a stale reused branch", `refs/heads/${branch}`, mainSha, branchTip], "git update-ref (recut stale reused branch)");
+  } catch (e) {
+    if (e instanceof CanonicalGitRefusal || e instanceof RepoQuarantinedError) throw e;
+    // Index and files hold main's tree on a branch that stayed: put them back to the branch's own commit.
+    const repair = worktreeRead("recut repair");
+    const headNow = () => repair(["rev-parse", "HEAD"]).then((s) => s.trim(), () => undefined);
+    const headBefore = await headNow();
+    const back = await writeTree("HEAD").then(() => undefined, (err: unknown) => (err as Error).message);
+    const head = await headNow();
+    const clean = await repair(["status", "--porcelain", "-z", "--untracked-files=no"]).then((s) => s === "", () => false);
+    // @decision 4c31cc0a — the repair ends the note only when it ran cleanly, HEAD held still across it and the
+    // tree then reads clean; and only a note this start wrote.
+    if (back === undefined && ownNote && clean && head !== undefined && head === headBefore) await removeRecutMarker(worktreePath);
+    const late = head !== undefined && head !== branchTip ? `a commit was made meanwhile, ${head}; ` : "";
+    return refused({
+      cause: "moved", paths: [], detail: `${late}${(e as Error).message}${back === undefined ? "" : `; ${back}`}`,
+      ...(copy ? { copy: copy.dir } : {}),
+      ...(back !== undefined ? { after: "unrepaired" as const } : copy ? { after: "discarded" as const } : {}),
+    });
+  }
+  // A note that will not go is rewritten as finished, so that it stops nobody.
+  const noteLeft = !(await removeRecutMarker(worktreePath)) && !(await finishRecutMarker(worktreePath, branch));
   // @decision 0eaaa693 — `recut:true` here is what later licenses WorktreeInfo.cutBaseAdvanced: this
   // branch's tip was just reset to mainSha, so its cut base genuinely advances to it.
-  return { recut: true, discardedOnRecut };
+  return { recut: true, discardedOnRecut, ...(noteLeft ? { noteLeft } : {}) };
 }
 
 /** Why nothing may be reset or merged in this worktree on HEAD's account, when no operation is open. */
@@ -1395,6 +1494,15 @@ async function awayTexts(worktreePath: string, branch: string, mainSha: string, 
       ? { name: ref.slice("refs/heads/".length), own: Number((await raw(["rev-list", "--count", "--end-of-options", head, `^${tip}`, `^${mainSha}`])).trim()) }
       : undefined;
     if (on && on.own !== 0) return said({ unheld: [], on, changed: [] });
+    // A detached HEAD is on no branch, but another branch's commits can be under it: name the branches that hold them.
+    const elsewhere = on ? 0 : Number((await raw(["rev-list", "--count", "--end-of-options", head, `^${tip}`, `^${mainSha}`])).trim());
+    const heldElsewhere = elsewhere > 0
+      ? {
+          count: elsewhere,
+          branches: (await raw(["for-each-ref", "--format=%(refname)", `--contains=${head}`, "refs/heads"])).split("\n").filter(Boolean)
+            .map((r) => r.slice("refs/heads/".length)),
+        }
+      : undefined;
     const status = parsePorcelainStatusZ(await raw(["status", "--porcelain", "-z", "--untracked-files=normal", "--ignore-submodules=none"]));
     const index = await indexModes(raw);
     // The new sha is left out: a checkout that does not recurse leaves every submodule's folder as it is.
@@ -1412,7 +1520,7 @@ async function awayTexts(worktreePath: string, branch: string, mainSha: string, 
       .flatMap((e) => (e.oldPath ? [e.oldPath, e.path] : [e.path])))].sort();
     const changed = uncommitted.filter((p) => writtenFolders.has(p) || above(p).some((a) => written.has(a)));
     const empty = mayRecutOntoMain(await raw(["rev-list", "--count", "--end-of-options", `${mainSha}..${tip}`]));
-    return said({ unheld: [], on, changed, look, atRisk: empty ? uncommitted : [] });
+    return said({ unheld: [], on, changed, look, atRisk: empty ? uncommitted : [], heldElsewhere });
   } catch (e) {
     // A look that could not be made is never "nothing there".
     return said({ unheld: [], changed: [], look: { found: { link: [], move: [], rmdir: [], assume: [], skip: [], leave: [] }, unread: (e as Error).message.replace(/\s+/g, " ") } });
@@ -1533,6 +1641,77 @@ async function unprotectedTexts(
     if (look.found.leave.length === 0) look.unread ??= describeForwardBlock(stopped).why;
   }
   return look ? lookTexts(look, worktreePath) : undefined;
+}
+
+/**
+ * A re-cut that stopped because the worktree is being written, or its note cannot be: these replace every other
+ * text of the start, so that none says "merge" beside "change nothing".
+ */
+function noWriteTexts(b: ForwardBlock | undefined): { forWorker: string; forManager: string; safeOnly: boolean } | undefined {
+  if (b?.cause !== "moved" && b?.cause !== "unmarked") return undefined;
+  const { why, remedy } = describeForwardBlock(b);
+  const said = `Loom did not reset this worktree because ${why}. ${remedy}`;
+  const at = b.cause === "unmarked" && b.at ? ` A manager: look at what stands at ${b.at} and move it away by hand, then start the card again.` : "";
+  return { forWorker: said, forManager: `${said}${at}`, safeOnly: true };
+}
+
+/** The note of an interrupted re-cut that stands in this worktree (never a foreign one), after removing a stale one. */
+export async function standingNoteIn(worktreePath: string, branch: string, deps: BoundedGitDeps = {}): Promise<StandingMarker | undefined> {
+  let found: StandingMarker | undefined;
+  try {
+    const { git, timeoutMs } = boundedGit(worktreePath, deps);
+    found = await standingRecutMarker(worktreePath, branch, (args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (recut note)`));
+  } catch {
+    // No git handle (the folder is gone, or refused): what the note itself says still counts.
+    found = await readRecutMarker(worktreePath, branch);
+  }
+  return found?.kind === "foreign" ? undefined : found;
+}
+
+const interruptedTexts = (found: StandingMarker, worktreePath: string) =>
+  ({ forWorker: INTERRUPTED_FOR_WORKER, forManager: interruptedForManager(found, worktreePath), safeOnly: true });
+
+/**
+ * {@link recutStaleReusedBranch} under the note of an interrupted re-cut: while one stands, `interrupted` holds the
+ * only texts this start may give. A note that names another worktree or branch comes back as `foreignMarker`.
+ */
+async function recutNotingStops(
+  repoPath: string, worktreePath: string, branch: string, place: RecutCopyPlace, deps: BoundedGitDeps,
+): Promise<Awaited<ReturnType<typeof recutStaleReusedBranch>> & { interrupted?: { forWorker: string; forManager: string; safeOnly: boolean }; foreignMarker?: string }> {
+  // Read before the re-cut too: its own note overwrites a foreign one.
+  const raw = await readRecutMarker(worktreePath, branch);
+  const foreignMarker = raw?.kind === "foreign"
+    ? `${raw.file} named another worktree or branch (${neutraliseOneLineText(raw.marker.worktree)}, ${neutraliseOneLineText(raw.marker.branch)}), so Loom did not follow it.`
+    : undefined;
+  // A note that stands over a lock, or cannot be read, allows no attempt: it could only fail, or replace the note.
+  const before = await standingNoteIn(worktreePath, branch, deps);
+  if (before && (before.kind === "unreadable" ? !before.notAFile : indexLockBeside(before.file))) {
+    return { recut: false, interrupted: interruptedTexts(before, worktreePath) };
+  }
+  let result: Awaited<ReturnType<typeof recutStaleReusedBranch>>;
+  try {
+    result = await recutStaleReusedBranch(repoPath, worktreePath, branch, place, deps);
+  } catch (e) {
+    // Read, never removed, in the start that failed: clean tracked files can still hide what it wrote.
+    const found = await readRecutMarker(worktreePath, branch);
+    if (found && found.kind !== "foreign" && e instanceof Error) e.message += `. ${interruptedForManager(found, worktreePath)}`;
+    throw e;
+  }
+  const foreign = foreignMarker ? { foreignMarker } : {};
+  // Read, not removed: a start that failed never removes a note that stood.
+  const found = await readRecutMarker(worktreePath, branch);
+  if (found === undefined || found.kind === "foreign") return { ...result, ...foreign };
+  // Its own success is what ends a note; one that would not go is told, not obeyed.
+  if (result.recut) {
+    return { ...result, foreignMarker: `${foreignMarker ? `${foreignMarker} ` : ""}The re-cut succeeded, but its note at ${found.file} could not be removed: look at it and remove it by hand, or this worker's done is refused.` };
+  }
+  // A folder or link at the note's name is why no note could be written: nothing was reset, and that is what to say.
+  if (result.blocked?.cause === "unmarked" && found.kind === "unreadable" && found.notAFile) {
+    return { ...result, ...foreign, blocked: { ...result.blocked, at: found.file } };
+  }
+  // Over a clean tree at one of the note's own commits there is nothing to commit by mistake.
+  const still = await standingNoteIn(worktreePath, branch, deps);
+  return still ? { ...result, ...foreign, interrupted: interruptedTexts(still, worktreePath) } : { ...result, ...foreign };
 }
 
 /**
@@ -1740,18 +1919,40 @@ function discardedByResetFiles(porcelainZ: string, keptSubmodules: ReadonlySet<s
  */
 async function captureDiscardedOnRecut(
   worktreePath: string, deps: BoundedGitDeps = {},
-): Promise<{ discarded?: DiscardedOnRecutInfo; blocked?: ForwardBlock }> {
+): Promise<{ discarded?: DiscardedOnRecutInfo; reverted?: string[]; blocked?: ForwardBlock }> {
   try {
     const { git, timeoutMs } = boundedGit(worktreePath, deps);
     const porcelainZ = await withTimeout(
       git.raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z"]), timeoutMs, "git status --porcelain -z",
     );
     const kept = await submodulesKeptByReset((args) => withTimeout(git.raw(args), timeoutMs, "git status (submodules)"));
-    return { discarded: summarizeDirtyFiles(discardedByResetFiles(porcelainZ, kept)) };
+    const reverted = discardedByResetFiles(porcelainZ, kept);
+    return { discarded: summarizeDirtyFiles(reverted), reverted };
   } catch (e) {
     // @decision 2bc8a1e5 — a canonical-git refusal still fails the spawn closed.
     if (e instanceof CanonicalGitRefusal) throw e;
     return { blocked: { cause: "unchecked", paths: [], detail: (e as Error).message } };
+  }
+}
+
+/** Loom's copy of what the reset is about to discard ({@link saveRecutCopy}), or why the reset must not run. */
+async function copyBeforeRecut(
+  repoPath: string, worktreePath: string, branch: string, mainSha: string, paths: readonly string[], place: RecutCopyPlace, deps: BoundedGitDeps,
+): Promise<{ copy?: SavedRecutCopy; blocked?: ForwardBlock }> {
+  try {
+    const { git, timeoutMs } = boundedGit(worktreePath, deps);
+    const raw: RawGit = (args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (recut copy)`);
+    const head = (await raw(["rev-parse", "HEAD"])).trim();
+    const copy = await saveRecutCopy({
+      ...place, worktreePath, branch, head, mainSha, paths, raw, limits: deps.recutCopyLimits,
+      readStatus: async () => parsePorcelainStatusZ(await raw(["status", "--porcelain", "-z"])),
+      readBlobs: (shas, maxBytes) => readCanonicalBlobs(worktreePath, defaultTrustedMainRoot(repoPath), shas, maxBytes, timeoutMs),
+    });
+    return { copy };
+  } catch (e) {
+    // @decision 2bc8a1e5 — a canonical-git refusal still fails the spawn closed.
+    if (e instanceof CanonicalGitRefusal) throw e;
+    return { blocked: { cause: "uncopied", paths: [], detail: (e as Error).message } };
   }
 }
 
@@ -2234,7 +2435,20 @@ export async function createWorktree(
     // branch this is exactly the DESTRUCTIVE step — recutStaleReusedBranch snapshots what it's about to
     // discard BEFORE the reset (the only moment it's still there), so it can still be reported below even
     // though detectReusedDirtyWorktree's own post-recut read (next) will find it already gone.
-    const { recut: dirReuseRecut, discardedOnRecut, inProgress, blocked } = await recutStaleReusedBranch(repoPath, worktreePath, branch, gitDeps);
+    const place: RecutCopyPlace = { root: PROJECTS_WORK_ROOT, projectId, cardKey: path.basename(worktreePath) };
+    const { recut: dirReuseRecut, discardedOnRecut, inProgress, blocked, interrupted, foreignMarker } = await recutNotingStops(repoPath, worktreePath, branch, place, gitDeps);
+    // @decision 4c31cc0a — every reuse start names the copies: a start that failed after its reset named them to nobody.
+    const recutCopies = await listRecutCopies(place);
+    // @decision 4c31cc0a — while the note stands, nothing is merged and no other text is built: they offer commits.
+    if (interrupted) {
+      pinWorktreeIdentity(repoPath, worktreePath, "reuse");
+      firePhase("done");
+      return {
+        worktreePath, branch, mainSha, forkedFromReviewed: false, cutBaseAdvanced: false, unprotected: interrupted,
+        ...(recutCopies ? { recutCopies } : {}),
+        ...(foreignMarker ? { recutMarkerNote: foreignMarker } : {}),
+      };
+    }
     // Board card 2250836c: surface (never clean) any real leftover uncommitted work on this reused
     // worktree — read-only, runs after the recut above so it reports the ACTUAL post-recut state.
     const leftovers = await detectReusedDirtyWorktree(worktreePath, gitDeps);
@@ -2262,7 +2476,7 @@ export async function createWorktree(
     pinWorktreeIdentity(repoPath, worktreePath, "reuse");
     // After provisioning: what an install wrote can be in the way of the merge too.
     // Whether or not anything is left over or behind: "commit by name" would commit onto the wrong HEAD.
-    const unprotected = headUnread !== undefined
+    const unprotected = noWriteTexts(blocked) ?? (headUnread !== undefined
       ? unreadHeadTexts(headUnread, worktreePath)
       : openOp
       ? openOp.state === "in-progress"
@@ -2276,7 +2490,7 @@ export async function createWorktree(
         ? await awayTexts(worktreePath, branch, mainSha, gitDeps)
         : leftovers || blocked || staleBase?.notForwarded
         ? await unprotectedTexts(repoPath, worktreePath, mainSha, { behind: !!staleBase, reset: !!blocked }, stopped, gitDeps)
-        : undefined;
+        : undefined);
     firePhase("done");
     return {
       worktreePath, branch, mainSha, forkedFromReviewed: false, // reuse path — forkFrom was never consulted
@@ -2284,11 +2498,13 @@ export async function createWorktree(
       // branch onto mainSha; a retained >0-ahead recovery branch (dirReuseRecut:false) must not.
       cutBaseAdvanced: dirReuseRecut,
       ...(discardedOnRecut ? { discardedOnRecut } : {}),
+      ...(recutCopies ? { recutCopies } : {}),
       ...(reusedDirtyWorktree ? { reusedDirtyWorktree } : {}),
       ...(staleBase ? { staleBase } : {}),
       ...(blocked && !staleBase ? { recutBlocked: describeForwardBlock(blocked) } : {}),
       ...(openOp ? { inProgress: await withCommits(worktreePath, openOp, gitDeps) } : {}),
       ...(unprotected ? { unprotected } : {}),
+      ...(foreignMarker ? { recutMarkerNote: foreignMarker } : {}),
     };
   }
 
@@ -2412,8 +2628,12 @@ export async function createWorktree(
   let staleBase: StaleBaseInfo | undefined;
   let openOp: InProgressGitOp | undefined;
   let reattachRecut = false;
+  let reattachCopies: RecutCopies | undefined;
+  let reattachBlocked: ForwardBlock | undefined;
   let reattachStopped: ForwardBlock | undefined;
   let reattachHeadUnread: string | undefined;
+  let reattachInterrupted: Awaited<ReturnType<typeof recutNotingStops>>["interrupted"];
+  let reattachForeign: string | undefined;
   if (branchExists) {
     // Re-attached an existing branch at its old tip → same re-cut: empty/stale → current main; a
     // recovery branch (unmerged work) → untouched. This worktree dir did NOT exist a moment ago (the
@@ -2423,13 +2643,15 @@ export async function createWorktree(
     // WorktreeInfo.reusedDirtyWorktree}'s own doc: "a reattached-branch-only worktree (always a clean
     // fresh checkout)" — the same reasoning applies here).
     let inProgress: InProgressGitOp | undefined;
-    ({ recut: reattachRecut, inProgress } = await recutStaleReusedBranch(repoPath, worktreePath, branch, gitDeps));
+    const place: RecutCopyPlace = { root: PROJECTS_WORK_ROOT, projectId, cardKey: path.basename(worktreePath) };
+    ({ recut: reattachRecut, inProgress, blocked: reattachBlocked, interrupted: reattachInterrupted, foreignMarker: reattachForeign } = await recutNotingStops(repoPath, worktreePath, branch, place, gitDeps));
+    reattachCopies = await listRecutCopies(place);
     // Card 5150fdc2 parts 1+3 — same detect+auto-forward as the dir-exists reuse path above, BEFORE
     // provisionWorktreeDeps below so a package.json/lockfile change the forward brings in is what
     // actually gets installed. `forwarded` is unused here (unlike the dir-exists path above) — this
     // branch's provisionWorktreeDeps call below is already unconditional, since a reattach always starts
     // from an empty checkout regardless of whether a forward also happened.
-    ({ staleBase, inProgress: openOp, stopped: reattachStopped, headUnread: reattachHeadUnread } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress));
+    if (!reattachInterrupted) ({ staleBase, inProgress: openOp, stopped: reattachStopped, headUnread: reattachHeadUnread } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress, reattachBlocked));
   }
 
   // Populate node_modules so the worker is build-ready without paying a full `pnpm install` first.
@@ -2442,17 +2664,21 @@ export async function createWorktree(
   // @decision 0eaaa693 — a fresh `-b` cut always advances the cut base (branchExists false); a reattach
   // advances it only when recutStaleReusedBranch actually ran its reset (reattachRecut).
   const cutBaseAdvanced = !branchExists || reattachRecut;
-  const unprotected = reattachHeadUnread !== undefined
+  const unprotected = reattachInterrupted ?? noWriteTexts(reattachBlocked)
+    ?? (reattachHeadUnread !== undefined
     ? unreadHeadTexts(reattachHeadUnread, worktreePath)
     : !openOp && staleBase?.notForwarded
     ? await unprotectedTexts(repoPath, worktreePath, mainSha, { behind: true, reset: false }, reattachStopped, gitDeps)
-    : undefined;
+    : undefined);
   firePhase("done");
   return {
     worktreePath, branch, mainSha, forkedFromReviewed, cutBaseAdvanced,
     ...(staleBase ? { staleBase } : {}),
     ...(openOp ? { inProgress: openOp } : {}),
     ...(unprotected ? { unprotected } : {}),
+    ...(reattachCopies ? { recutCopies: reattachCopies } : {}),
+    ...(reattachForeign ? { recutMarkerNote: reattachForeign } : {}),
+    ...(reattachBlocked && !staleBase ? { recutBlocked: describeForwardBlock(reattachBlocked) } : {}),
     ...(setAsideWorktree ? { setAsideWorktree } : {}),
     ...(setAsideLinkNotNeutralised ? { setAsideLinkNotNeutralised } : {}),
   };
@@ -4648,6 +4874,12 @@ export async function attemptCodexAutoCommit(
   const submoduleAdvice = dirtyRemedy(await classifyPaths(worktreePath, candidates, mainSha, read, deps), true);
   if (submoduleAdvice) {
     return { attempted: true, committed: false, skippedReason: `Loom's automatic commit for this codex worker was skipped. ${submoduleAdvice}` };
+  }
+
+  // @decision 4c31cc0a — never commit what an interrupted re-cut left standing: it can undo main or the branch's own work.
+  const noted = await standingRecutMarker(worktreePath, branch, read);
+  if (noted?.kind === "ours" || noted?.kind === "unreadable") {
+    return { attempted: true, committed: false, skippedReason: `Loom's automatic commit for this codex worker was skipped. ${INTERRUPTED_FOR_WORKER}` };
   }
 
   // @decision fba7a773 — never commit over an operation Loom did not start (a merge's conflict markers included).
@@ -11456,6 +11688,9 @@ export async function mergeMainIntoWorktree(
   };
   const probeDeps: BoundedGitDeps = { timeoutMs, inProgressGitFactory: deps.inProgressGitFactory, trustedMainRoot: resolvedTrustedMainRoot };
   const checkInProgress = () => readInProgressGitOp(repoPath, worktreePath, probeDeps);
+  // @decision 4c31cc0a — before the caught-up return too: a confirm must not land a branch over an interrupted re-cut.
+  const noted = branch === undefined ? undefined : await standingNoteIn(worktreePath, branch, probeDeps);
+  if (noted) return { ok: false, dirtyWorktree: true, reason: notedRefusal(noted, worktreePath) };
   const openOp = await checkInProgress();
   if (openOp) return refuseInProgress(openOp);
 

@@ -2,6 +2,7 @@ import type { Project, RepoRegistryEntry } from "@loom/shared";
 import type { ResolvedRepo } from "../projects/resolve-repo.js";
 import type { ReusedDirtyWorktreeInfo, DiscardedOnRecutInfo, StaleBaseInfo } from "../git/worktrees.js";
 import { handMerge, INTENT_TO_ADD_FACT, LINK_CHECK_FACT } from "../git/forward-preflight.js";
+import { recutCopiesText, type RecutCopies } from "../git/recut-copy.js";
 import { MOVE_HOW, SHELL_NAME_FACT } from "../git/shell-name.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
 
@@ -129,7 +130,7 @@ export function buildWorkerRepoContext(
  * >0-ahead recovery branch that was never recut never sets it). When present, a DISTINCT block from
  * `dirtyBlock` below fires: `reusedDirtyWorktree` means "this survived and needs reconciling before you
  * build on it"; this one means the OPPOSITE — prior tracked edits on this reused worktree were ALREADY
- * DESTROYED by Loom's own pre-spawn re-cut (a 0-ahead branch's `git reset --hard` onto the mainline,
+ * DESTROYED by Loom's own pre-spawn re-cut (a 0-ahead branch's hard reset onto the mainline,
  * fired before this worker was ever spawned), so there is nothing left in the tree to reconcile.
  *
  * @decision 13cc2300 — the block exists purely so a worker whose task looks under-progressed knows WHY,
@@ -155,6 +156,8 @@ export function composeWorkerStartupPrompt(
   recutBlocked?: { why: string; remedy: string },
   // `WorktreeInfo.unprotected`: its steps replace every other remedy and command word in this prompt.
   unprotected?: { forWorker: string; safeOnly: boolean },
+  // `WorktreeInfo.recutCopies`: Loom's copies of edits this card's re-cuts discarded.
+  recutCopies?: RecutCopies,
 ): string {
   const base = brief?.trim();
   const body = base ? `${base}\n\n---\n\n${dynamicPart}` : dynamicPart;
@@ -236,12 +239,13 @@ export function composeWorkerStartupPrompt(
   const discardedBlock = discardedOnRecut
     ? "\n\n**ℹ️ Reused worktree — prior tracked work was DISCARDED, not left for you to reconcile:** reused " +
       "from a prior hard-stopped (or rejected-merge) attempt, but its branch had 0 commits ahead of the " +
-      "mainline, so Loom re-cut it onto the mainline tip BEFORE you were spawned (`git reset --hard`), " +
+      "mainline, so Loom re-cut it onto the mainline tip BEFORE you were spawned (a hard reset), " +
       `discarding these tracked edits (nothing here to finish or revert):\n\n\`\`\`\n${discardedOnRecut.statusSummary}\n\`\`\`\n` +
       (discardedOnRecut.truncated ? `\n(${discardedOnRecut.fileCount} paths total — showing the first ones)\n` : "") +
-      "\nThe worktree starts clean. If the task looks like it should already have progress, those edits may be why: " +
-      "an earlier worker may have been told to copy them out, so look for a copy under `$LOOM_PROJECT_WORK_DIR` first, " +
-      "then report what you found, or that you found none."
+      "\nThe worktree starts clean. If the task looks like it should already have progress, those edits may be why. " +
+      `${recutCopiesText(recutCopies, discardedOnRecut.copy)} Say in your report what you took from it.`
+    : recutCopies
+    ? `\n\n**ℹ️ Saved copies of uncommitted edits:** ${recutCopiesText(recutCopies)}`
     : "";
   const opBlock = inProgress
     ? `\n\n**⚠ Your worktree has ${inProgressOpName(inProgress)}:** Loom did not ` +

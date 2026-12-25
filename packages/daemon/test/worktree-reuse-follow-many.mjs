@@ -30,17 +30,27 @@ async function detached(files) {
   for (const n of files) put(s.wt, n, `edit of ${n}\n`);
   return s;
 }
+/** The same, with HEAD at main, which changed `w.txt`, edited too: a checkout writes it, so the copy is made by hand. */
+async function detachedByHand(files) {
+  const all = [...files, "w.txt"];
+  const s = await setup({ ahead: false, seed: (repo) => { for (const n of all) put(repo, n, "seed\n"); git(repo, "add -A"); git(repo, "commit -qm files"); } });
+  commit(s.repo, "w.txt", "main\n");
+  git(s.wt, "checkout -q --detach main");
+  for (const n of all) put(s.wt, n, `edit of ${n}\n`);
+  return s;
+}
+/** Does Loom's copy of what the start `r` discarded hold every edit, byte for byte? */
+const loomHolds = (r, files) => !!r.discardedOnRecut?.copy && files.every((n) => bytes(path.join(r.discardedOnRecut.copy, "files", n)) === `edit of ${n}\n`);
 const checkoutNamed = (text) => /`(git -c submodule\.recurse=false checkout [^`]+)`/.exec(text)?.[1];
 const allCopied = (keep, files) => files.every((n) => bytes(`${keep}/new/${n}`) === `edit of ${n}\n`);
-const saveNamed = (text) => /`([^`]*mkdir -p -- [^`]*diff --name-only[^`]*)`/.exec(text)?.[1];
+const saveNamed = (text) => /`([^`]*mkdir -- [^`]*diff --name-only[^`]*)`/.exec(text)?.[1];
 /** The manager's save command, run at the worktree's root as written. */
 const runSave = (wt, text, keep) => {
   const save = saveNamed(text);
   return save ? bash(wt, save.replaceAll("<new folder>", "new"), { LOOM_PROJECT_WORK_DIR: keep }) : { status: 99, stderr: "no command" };
 };
-// coreutils 9.4 warns about `cp -n` on every run; any other message counts.
-const noCp = (e) => e.split("\n").filter((l) => !l.startsWith("cp: warning: behavior of -n is non-portable")).join("\n");
-const quietly = (ran) => ran.status === 0 && noCp(ran.stderr) === "";
+// The text says any message means stop, so a run that worked says nothing at all.
+const quietly = (ran) => ran.status === 0 && ran.stderr === "";
 
 // The save command says nothing on an ordinary repository: converted line ends, nothing but deletions, a submodule.
 {
@@ -53,6 +63,11 @@ const quietly = (ran) => ran.status === 0 && noCp(ran.stderr) === "";
   const text = look.SAVE_ALL_STEP, keep = newDir();
   const ran = runSave(s.wt, text, keep);
   check(`(save) line ends and a changed submodule: no message: ${ran.stderr}`, quietly(ran) && bytes(`${keep}/new/lf.txt`) === "edit\n");
+  // Without `cp -n` the guard is the folder itself: a second run into it stops before it copies.
+  check("(save) `cp` is not told -n, whose warning on coreutils 9.4 would read as a failure", !/\bcp [^|`]*-n\b/.test(text));
+  put(s.wt, "lf.txt", "later edit\n");
+  const twice = runSave(s.wt, text, keep);
+  check(`(save) a folder that exists is refused, its copy untouched: ${twice.stderr.trim()}`, twice.status !== 0 && twice.stderr !== "" && bytes(`${keep}/new/lf.txt`) === "edit\n");
   git(s.wt, "checkout -q -- lf.txt"); git(s.wt, "-C sub checkout -q -- s.txt"); fs.rmSync(path.join(s.wt, "lf.txt"));
   const none = runSave(s.wt, text, newDir());
   check(`(save) every change a deletion: no message: ${none.stderr}`, quietly(none));
@@ -61,22 +76,25 @@ const quietly = (ran) => ran.status === 0 && noCp(ran.stderr) === "";
   check(`(save) a failing git diff ends with an error code (${failed.status})`, failed.status !== 0 && failed.status !== 99);
 }
 { // a tracked edited file nobody can type, HEAD away: the manager's way leads out
-  const s = await detached(["n\u200b.txt", "ok.txt"]);
+  const s = await detachedByHand(["n\u200b.txt", "ok.txt"]);
   const first = await start(s);
   check("(unseen, tracked) not copied, and no checkout for the worker", /NOT COPIED/.test(first.prompt) && !checkoutNamed(first.prompt));
   const keep = newDir(), checkout = checkoutNamed(first.manager);
   const ran = runSave(s.wt, first.manager, keep);
-  if (quietly(ran) && checkout) bash(s.wt, checkout);
+  // The file the checkout writes is settled first, as the text says: its copy exists.
+  if (quietly(ran) && checkout) { git(s.wt, "checkout -q -- w.txt"); bash(s.wt, checkout); }
   const second = await start(s);
   check("(unseen, tracked) after save, checkout and a new start the card is out, both edits kept", checkout !== undefined && !/NOT COPIED/.test(second.prompt) && allCopied(keep, ["n\u200b.txt", "ok.txt"]));
 }
 { // exactly 100 files at risk are listed; 101 are not
   for (const count of [100, 101]) {
     const files = names(count);
-    const away = look.awayFromBranchTexts({ branch: "loom/x", unheld: [], changed: [], atRisk: files }, "wt");
+    const away = look.awayFromBranchTexts({ branch: "loom/x", unheld: [], changed: files }, "wt");
+    const onlyReset = look.awayFromBranchTexts({ branch: "loom/x", unheld: [], changed: [], atRisk: files }, "wt");
     const own = ownWorkTexts({ changes: [], ownWork: files, stepsLeft: true });
     const whole = count === 100;
-    check(`(${count}, checkout) ${whole ? "listed, checkout named" : "not listed, no checkout"}`, (checkoutNamed(away.forWorker) !== undefined) === whole && (typedOn(away.forWorker, files.at(-1)) !== undefined) === whole);
+    check(`(${count}, only Loom's reset) the checkout is named and nothing is copied`, checkoutNamed(onlyReset.forWorker) !== undefined && !/COPY/.test(onlyReset.forWorker));
+    check(`(${count}, by hand) ${whole ? "listed" : "not listed"}, no checkout for the worker`, checkoutNamed(away.forWorker) === undefined && (typedOn(away.forWorker, files.at(-1)) !== undefined) === whole);
     check(`(${count}, own work) ${whole ? "listed" : "not listed"}`, (typedOn(own.forWorker, files.at(-1)) !== undefined) === whole);
   }
 }
@@ -84,7 +102,6 @@ const quietly = (ran) => ran.status === 0 && noCp(ran.stderr) === "";
   const files = names(100);
   const texts = [
     ["settle", look.awayFromBranchTexts({ branch: "loom/x", unheld: [], changed: files }, "wt").forWorker],
-    ["checkout", look.awayFromBranchTexts({ branch: "loom/x", unheld: [], changed: [], atRisk: files }, "wt").forWorker],
     ["own work", ownWorkTexts({ changes: [], ownWork: files, stepsLeft: true }).forWorker],
   ];
   for (const [label, text] of texts) {
@@ -117,31 +134,39 @@ const quietly = (ran) => ran.status === 0 && noCp(ran.stderr) === "";
   await start(s);
   check("(x and y) after the second start both edits are kept", allCopied(keep, ["x.txt", "y.txt"]));
 }
-{ // 25 files: all named beside the checkout, followed to the second start
-  const files = names(25);
+// Only Loom's own reset discards: the worker is asked for the checkout alone, and the next start saves every edit.
+for (const files of [names(25), [...names(100), "z\u200b.txt"]]) {
   const s = await detached(files);
+  const { prompt } = await start(s);
+  const checkout = checkoutNamed(prompt);
+  check(`(${files.length}, only Loom's reset) checkout named, nothing to copy`, checkout !== undefined && !/COPY|cp -n/.test(prompt));
+  if (checkout) bash(s.wt, checkout);
+  const next = await start(s);
+  check(`(${files.length}, only Loom's reset) after the next start every edit is in Loom's copy`, loomHolds(next.r, files));
+}
+{ // 25 files by hand: all named to both
+  const files = names(25);
+  const s = await detachedByHand(files);
   const { prompt, manager } = await start(s);
   check("(25) every file is named to the worker", files.every((n) => typedOn(prompt, n) === quoted(n)));
   check("(25) and to the manager", files.every((n) => manager.includes(`"${n}"`)));
-  const keep = newDir(), checkout = checkoutNamed(prompt);
+  const keep = newDir();
   for (const n of files) if (typedOn(prompt, n)) followHow(s.wt, prompt, "cp", n, keep, typedOn(prompt, n));
-  if (checkout) bash(s.wt, checkout);
-  await start(s);
-  check("(25) the checkout ran, and no edit is lost", checkout !== undefined && files.every((n) => bytes(path.join(s.wt, n)) === `edit of ${n}\n` || bytes(`${keep}/new/${n}`) === `edit of ${n}\n`));
+  check("(25) every edit is in the new folder", allCopied(keep, files));
 }
-{ // 101 files: no checkout for the worker; the manager's text is followed to its end
+{ // 101 files by hand: no checkout for the worker; the manager's text is followed to its end
   const files = [...names(100), "z\u200b.txt"];
-  const s = await detached(files);
+  const s = await detachedByHand(files);
   const { prompt, manager } = await start(s);
   check("(101) the worker gets no checkout and copies nothing by guess", !checkoutNamed(prompt) && !/cp -n/.test(prompt) && /leave everything/i.test(prompt) && /status blocked/.test(prompt));
-  check("(101) the manager gets the number", /\b101\b/.test(manager));
+  check("(101) the manager gets the number", /\b102\b/.test(manager)); // the 101 and `w.txt`
   const save = saveNamed(manager), checkout = checkoutNamed(manager);
   check("(101) the manager is told what a refused checkout means", /if git refuses because of an edited file, settle that file first, its copy exists/.test(manager));
   const keep = newDir();
   const saved = save ? bash(s.wt, save.replaceAll("<new folder>", "new"), { LOOM_PROJECT_WORK_DIR: keep }) : { status: 99, stderr: "" };
   check(`(101) the save command runs without a message: ${saved.stderr}`, quietly(saved));
   check("(101) every edit is in the new folder, byte for byte", allCopied(keep, files));
-  if (saved.status === 0 && checkout) bash(s.wt, checkout);
+  if (saved.status === 0 && checkout) { git(s.wt, "checkout -q -- w.txt"); bash(s.wt, checkout); }
   await start(s);
   check("(101) after the checkout and the next start every edit is still kept", checkout !== undefined && allCopied(keep, files));
 }

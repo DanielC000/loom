@@ -134,10 +134,12 @@ for (const present of [true, false]) {
   for (const name of ["a/notes.md", "b/notes.md"]) follow(s.wt, prompt, "cp", name, keep);
   check("(copy, two equal base names) both contents are in the new folder", ["a", "b"].every((d) => fs.existsSync(`${dest}/${d}/notes.md`) && fs.readFileSync(`${dest}/${d}/notes.md`, "utf8") === `edit ${d}\n`));
 }
-// A detached HEAD on a branch with no commit of its own: the changed file is copied before the checkout.
+// A detached HEAD on a branch with no commit of its own: the checkout is named unless a file with no command has to
+// be copied by hand first (one the checkout writes makes it so).
 for (const [file, copyable] of [["ok.txt", true], ["no\u200bcopy", false]]) {
   const s = await setup({ ahead: false, seed: (repo) => commit(repo, "seed.txt", "s\n") });
-  git(s.wt, "checkout -q --detach");
+  if (copyable) git(s.wt, "checkout -q --detach");
+  else { commit(s.repo, "seed.txt", "main\n"); git(s.wt, "checkout -q --detach main"); put(s.wt, "seed.txt", "edit\n"); }
   put(s.wt, file, "draft\n"); spawnSync("git", ["add", "--", file], { cwd: s.wt });
   const { prompt } = await start(s);
   if (copyable) check("(checkout) the branch is named in single quotes", prompt.includes(`checkout '${s.branch}' --`));

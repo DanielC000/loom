@@ -16,6 +16,7 @@ import { DEFAULT_REQUESTS_LIST_CAP } from "./audit.js";
 import { pickFields } from "./tasks.js";
 import { inProgressOpName, openOpWarning } from "../git/in-progress-op.js";
 import { UNSEEN_NEXT } from "../git/reuse-look.js";
+import { recutCopiesText } from "../git/recut-copy.js";
 import { resolveAlias, strictShape } from "./arg-alias.js";
 import { instrumentServer } from "./call-record.js";
 import { currentColumns, type DesiredColumn } from "../tasks/columns.js";
@@ -4030,13 +4031,15 @@ export class OrchestrationMcpRouter {
           "`reusedDirtyWorktree:true` plus `reusedDirtyWorktreeStatus:{statusSummary,fileCount,truncated}`. The " +
           "worktree is NEVER auto-cleaned and the worker's kickoff already carries a reconcile note. " +
           "DISCARDED-ON-RECUT: when the reused worktree's branch had 0 commits ahead of the mainline, Loom " +
-          "re-cuts it onto current main before the spawn with a `git reset --hard` that DISCARDS its tracked " +
+          "re-cuts it onto current main before the spawn with a hard reset that DISCARDS its tracked " +
           "edits. If something was discarded, the result carries `discardedOnRecut:true`, " +
           "`discardedOnRecutStatus:{statusSummary,fileCount,truncated}` (captured before the reset) and " +
           "`discardedOnRecutWarning`. The opposite of REUSED-DIRTY-WORKTREE (the two never overlap): that work " +
-          "SURVIVED and needs reconciling; this work is gone from the worktree (a copy may be under the project work dir). The kickoff already carries the fact. Absent for " +
-          "a fresh, reattached-branch-only, already-clean, or >0-ahead recovery worktree (never recut). " +
-          "If the reset would destroy something no commit holds, or Loom cannot read what it would destroy, it is not run: `recutBlocked:{why,remedy}` plus " +
+          "SURVIVED and needs reconciling; this work is gone from the worktree. Before the reset Loom copies it into a folder under the project work dir " +
+          "and names it in the warning; `recutCopies:{count,folder}` points at this card's copies on every later reuse too. The kickoff carries the same. Absent for " +
+          "a fresh, already-clean, or >0-ahead recovery worktree (never recut). " +
+          "If the reset would destroy something no commit holds, or Loom cannot read what it would destroy, or cannot make and verify that copy " +
+          "(limits: 100 MB and 2000 files per copy, 20 copies per card), it is not run: `recutBlocked:{why,remedy}` plus " +
           "`recutBlockedWarning` (a branch behind the mainline says it in `staleBaseWarning` instead). " +
           "STALE BRANCH BASE: when the spawn reused a task branch with prior-session commits whose base fell " +
           "behind the mainline, Loom first tries a CLEAN auto-forward (merging the mainline in, never a rebase, " +
@@ -4167,9 +4170,16 @@ export class OrchestrationMcpRouter {
             ? {
                 discardedOnRecut: true,
                 discardedOnRecutStatus: worker.discardedOnRecut,
-                discardedOnRecutWarning: `heads up: this worktree was reused from a prior attempt, but its branch was 0 commits ahead of the mainline, so Loom re-cut it onto current main BEFORE this spawn — a \`git reset --hard\` that DISCARDED ${worker.discardedOnRecut.fileCount} prior tracked path(s) (see \`discardedOnRecutStatus\`). It is no longer in the worktree. Before you treat it as lost, look under the project work dir for a copy an earlier worker was told to make; the worker's own kickoff says the same.`,
+                discardedOnRecutWarning: `heads up: this worktree was reused from a prior attempt, but its branch was 0 commits ahead of the mainline, so Loom re-cut it onto current main BEFORE this spawn — a hard reset that DISCARDED ${worker.discardedOnRecut.fileCount} prior tracked path(s) (see \`discardedOnRecutStatus\`). It is no longer in the worktree. ${recutCopiesText(worker.recutCopies, worker.discardedOnRecut.copy)} The worker's own kickoff says the same.`,
               }
             : {};
+          // Every reuse start names the copies, not only the one that made them.
+          const copies = {
+            ...(worker.recutCopies
+              ? { recutCopies: worker.recutCopies, ...(worker.discardedOnRecut ? {} : { recutCopiesNote: recutCopiesText(worker.recutCopies) }) }
+              : {}),
+            ...(worker.recutMarkerNote ? { recutMarkerNote: worker.recutMarkerNote } : {}),
+          };
           // Card 5150fdc2: additive-only — omitted entirely when the branch was never behind, or a
           // clean auto-forward already caught it up, so a non-stale spawn's result is byte-identical to
           // before this field existed.
@@ -4213,7 +4223,7 @@ export class OrchestrationMcpRouter {
           // A cache hit's `worker.capacity` is the snapshot taken at the ORIGINAL settle (possibly for a
           // predecessor manager id), so re-read it live for this caller.
           const capacity = r.cacheHit ? (sessions.getWorkerCapacity?.(managerSessionId) ?? worker.capacity) : worker.capacity;
-          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...stale, ...recut, ...unprotected, ...openOp,...review, ...harnessSkipped, ...reused, capacity });
+          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...copies, ...stale, ...recut, ...unprotected, ...openOp,...review, ...harnessSkipped, ...reused, capacity });
         } catch (e) {
           // Other refusals (paused / over-cap / bad task) stay a bare { error } string — same envelope as
           // the sibling lifecycle tools.
@@ -5033,7 +5043,7 @@ export class OrchestrationMcpRouter {
     server.registerTool(
       "worker_recycle",
       {
-        description: "Recycle a worker whose context has grown too large: closes it and spawns a FRESH worker in the SAME git worktree (code state kept) seeded with your handoff summary (intent kept). Same task + branch; gen+1. Read worker_transcript first and write the summary. REFUSED for a PARKED worker (see `worker_park`): `worker_unpark` it first (or `worker_stop` it), then recycle. REFUSED while orchestration is paused (only the owner lifts it) if that worker isn't running; a running one can still be recycled. REFUSED while a worker_merge_confirm or merge_batch op for this SAME task is still in flight — recycleWorker reuses the predecessor's worktree IN PLACE (no createWorktree call), so a fresh pty would otherwise race that op's own union-merge/gate against the identical directory; the error names the in-flight opId, and retrying once it settles proceeds normally. `handoffSummary` is the canonical param; `continuationPrompt` (the sibling recycle_me tool's name for the same concept) is accepted as an ALIAS — pass either one (if both are given, handoffSummary wins). FAILURE SEMANTICS: the predecessor is hard-stopped BEFORE the fresh successor is ever spawned, so a failed recycle does NOT leave the old worker alive — never re-message it or wait for it to respond. On that failure the result names what actually happened: `predecessorStopped:true`, `worktreePath`/`branch` plus `worktreeExists` (a live `fs.existsSync` check on that path, taken at the moment this call fails — not an assumption), `cancelledWakes` (the predecessor's own pending wakes, cancelled so a due one can't resurrect it), and `queuedMessages` (what became of anything still queued for it — human/agent turns are forwarded to you as a separate `[loom:recycle-failed-queue]` notice, counted here as `forwardedToManager`/`contentCut`/`notShown`; moot Loom-operational nudges are counted as `droppedAsMoot`; anything durable is `durableUndelivered`, safe but not delivered). `recovery` names your next move: re-call `worker_recycle` on this SAME workerSessionId (verified — recreates a fresh successor without touching the worktree) is the SAFER retry; `worker_spawn` on the same task also works (same worktree/branch), but `createWorktree`'s reuse path re-cuts a branch with 0 commits ahead of main via a destructive `git reset --hard` (`recutStaleReusedBranch`, gated by `mayRecutOntoMain`) — flagged via `discardedOnRecut` when it happens, never silent, but avoidable by preferring the recycle retry, which never calls that path at all. This enrichment is BEST-EFFORT and requires the teardown to have genuinely run DURING this call — an error thrown before the predecessor was ever touched (a bad workerSessionId, a blank handoffSummary), or a stale recycle_failed event left over from an EARLIER failed call on the same predecessor, both fall back to the plain `{error}` shape, since neither means this call itself did any of the above. `workerSessionId` must be the FULL session id (no prefix support). A workerSessionId matching no session anywhere in your scope errors \"no such worker session '<id>'\" with a did-you-mean hint (your own worker ids / taskIds / in-flight op ids); \"not your worker\" is reserved for a session that exists but belongs to a different manager's lineage.",
+        description: "Recycle a worker whose context has grown too large: closes it and spawns a FRESH worker in the SAME git worktree (code state kept) seeded with your handoff summary (intent kept). Same task + branch; gen+1. Read worker_transcript first and write the summary. REFUSED for a PARKED worker (see `worker_park`): `worker_unpark` it first (or `worker_stop` it), then recycle. REFUSED while orchestration is paused (only the owner lifts it) if that worker isn't running; a running one can still be recycled. REFUSED while a worker_merge_confirm or merge_batch op for this SAME task is still in flight — recycleWorker reuses the predecessor's worktree IN PLACE (no createWorktree call), so a fresh pty would otherwise race that op's own union-merge/gate against the identical directory; the error names the in-flight opId, and retrying once it settles proceeds normally. `handoffSummary` is the canonical param; `continuationPrompt` (the sibling recycle_me tool's name for the same concept) is accepted as an ALIAS — pass either one (if both are given, handoffSummary wins). FAILURE SEMANTICS: the predecessor is hard-stopped BEFORE the fresh successor is ever spawned, so a failed recycle does NOT leave the old worker alive — never re-message it or wait for it to respond. On that failure the result names what actually happened: `predecessorStopped:true`, `worktreePath`/`branch` plus `worktreeExists` (a live `fs.existsSync` check on that path, taken at the moment this call fails — not an assumption), `cancelledWakes` (the predecessor's own pending wakes, cancelled so a due one can't resurrect it), and `queuedMessages` (what became of anything still queued for it — human/agent turns are forwarded to you as a separate `[loom:recycle-failed-queue]` notice, counted here as `forwardedToManager`/`contentCut`/`notShown`; moot Loom-operational nudges are counted as `droppedAsMoot`; anything durable is `durableUndelivered`, safe but not delivered). `recovery` names your next move: re-call `worker_recycle` on this SAME workerSessionId (verified — recreates a fresh successor without touching the worktree) is the SAFER retry; `worker_spawn` on the same task also works (same worktree/branch), but `createWorktree`'s reuse path re-cuts a branch with 0 commits ahead of main via a destructive hard reset (`recutStaleReusedBranch`, gated by `mayRecutOntoMain`) — flagged via `discardedOnRecut` when it happens, never silent, but avoidable by preferring the recycle retry, which never calls that path at all. This enrichment is BEST-EFFORT and requires the teardown to have genuinely run DURING this call — an error thrown before the predecessor was ever touched (a bad workerSessionId, a blank handoffSummary), or a stale recycle_failed event left over from an EARLIER failed call on the same predecessor, both fall back to the plain `{error}` shape, since neither means this call itself did any of the above. `workerSessionId` must be the FULL session id (no prefix support). A workerSessionId matching no session anywhere in your scope errors \"no such worker session '<id>'\" with a did-you-mean hint (your own worker ids / taskIds / in-flight op ids); \"not your worker\" is reserved for a session that exists but belongs to a different manager's lineage.",
         inputSchema: strictShape({ workerSessionId: z.string(), handoffSummary: z.string().optional(), continuationPrompt: z.string().optional() }),
       },
       async ({ workerSessionId, handoffSummary, continuationPrompt }) => {
@@ -5104,7 +5114,7 @@ export class OrchestrationMcpRouter {
               },
               recovery: detail.halted
                 ? `the predecessor is stopped and stays stopped: nothing restarts it while the ${detail.halted === "kill" ? "kill-all" : "pause"} stands, and only the owner lifts it. Don't retry until then; after the owner resumes orchestration, worker_recycle on this SAME workerSessionId creates a fresh successor in the same worktree, if it is still wanted.`
-                : "the predecessor is already stopped, not waiting for you — worker_recycle again on this SAME workerSessionId is the safer retry (recreates a fresh successor without touching the worktree); worker_spawn on the same task also works (same worktree/branch reused), but if that branch has 0 commits ahead of main createWorktree's reuse path re-cuts it with a destructive `git reset --hard` (surfaced via discardedOnRecut if it happens, never silent).",
+                : "the predecessor is already stopped, not waiting for you — worker_recycle again on this SAME workerSessionId is the safer retry (recreates a fresh successor without touching the worktree); worker_spawn on the same task also works (same worktree/branch reused), but if that branch has 0 commits ahead of main createWorktree's reuse path re-cuts it with a destructive hard reset (surfaced via discardedOnRecut if it happens, never silent).",
             });
           }
           return ok({ error: message });

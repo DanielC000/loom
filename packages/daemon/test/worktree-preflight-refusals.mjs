@@ -99,7 +99,8 @@ advanceMain(many);
     if (ran && ranBy < 0) ranBy = calls;
     return Promise.reject(Object.assign(new Error("absent"), { code: "ENOENT" }));
   }, () => reuse(many));
-  check(`(600 skip-worktree paths) asked asynchronously (${calls}), other work runs before the end (at ${ranBy})`, calls === 600 && ranBy > 0 && ranBy < 600);
+  // Twice each: a re-cut asks everything again right before its write.
+  check(`(600 skip-worktree paths) asked asynchronously (${calls}), other work runs before the end (at ${ranBy})`, calls === 1200 && ranBy > 0 && ranBy < 600);
 }
 // An unclear answer counts as "there".
 {

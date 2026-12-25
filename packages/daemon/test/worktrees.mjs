@@ -974,23 +974,25 @@ try {
       await deleteBranch(repo, seed.branch);
     }
 
-    // (r4) recutStaleReusedBranch's destructive `reset --hard` — reached only when the branch is
+    // (r4) recutStaleReusedBranch's destructive `read-tree --reset -u` — reached only when the branch is
     //      PROVABLY 0 ahead (a fresh, uncommitted-into worktree). rev-parse + rev-list delegate to real
-    //      git (so mayRecutOntoMain genuinely evaluates true); only "reset" hangs. A hang here must still
+    //      git (so mayRecutOntoMain genuinely evaluates true); only "read-tree" hangs. A hang here must still
     //      surface as a bounded, visible failure (createWorktree REJECTS) — never an infinite wedge on
     //      the daemon's hottest path.
     //
-    // Card 507448ab: THREE real, unhung calls precede the intended "reset" hang — createWorktree's own
+    // Card 507448ab: THREE real, unhung calls precede the intended "read-tree" hang — createWorktree's own
     // mainSha rev-parse, plus recutStaleReusedBranch's own rev-parse HEAD and rev-list --count ahead-check
     // — same exposure and same fix as (r2)/(r3).
     {
-      const tR4 = "bounded-recut-reset-hard";
+      const tR4 = "bounded-recut-read-tree";
       const seed = await createWorktree(repo, "projWT", tR4); // 0 commits added → provably 0 ahead of main
+      git(repo, "commit -q --allow-empty -m r4-main-moves"); // so that a tip moved by the re-cut would show
       const res = await timeAndSettle(createWorktree(repo, "projWT", tR4, {}, undefined, undefined,
-        { gitFactory: delegatingHangFactoryFastHang(["reset"], tinyMs) }));
-      check("(r4) recut reset --hard: createWorktree REJECTS despite a never-resolving git op (not an infinite hang)", res.ok === false);
+        { gitFactory: delegatingHangFactoryFastHang(["read-tree"], tinyMs) }));
+      check("(r4) recut read-tree: createWorktree REJECTS despite a never-resolving git op (not an infinite hang)", res.ok === false);
       check("(r4) the reject came FROM the simulated hang, not an unrelated real-call timeout", res.err?.simulatedHangTimeout === true);
       check(`(r4) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs}ms)`, boundedEnough(res.elapsed));
+      check("(r4) the worktree's branch tip is UNCHANGED after the reject", git(seed.worktreePath, "rev-parse HEAD") === seed.mainSha);
       await removeWorktree(repo, seed.worktreePath);
       await deleteBranch(repo, seed.branch);
     }

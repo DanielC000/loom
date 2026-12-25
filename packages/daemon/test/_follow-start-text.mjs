@@ -7,11 +7,12 @@ import { mkdtempManaged } from "./_tmp-fixture.mjs";
 
 const f = await import("./_forward-fixture.mjs");
 const { composeWorkerStartupPrompt } = await import("../dist/sessions/worker-prompt.js");
+const { PROJECTS_WORK_ROOT } = await import("../dist/paths.js");
 
 export const run = (dir, ...args) => spawnSync("git", args, { cwd: dir, encoding: "utf8", env: { ...process.env, GIT_EDITOR: "true", GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } });
 
 /** The kickoff a respawn would compose from createWorktree's result `r`. */
-export const promptFor = (s, r) => composeWorkerStartupPrompt(undefined, "KICKOFF", s.wt, undefined, r.reusedDirtyWorktree, r.staleBase, undefined, undefined, r.discardedOnRecut, undefined, r.inProgress, r.recutBlocked, r.unprotected);
+export const promptFor = (s, r) => composeWorkerStartupPrompt(undefined, "KICKOFF", s.wt, undefined, r.reusedDirtyWorktree, r.staleBase, undefined, undefined, r.discardedOnRecut, undefined, r.inProgress, r.recutBlocked, r.unprotected, r.recutCopies);
 
 const DO_NOT = "Do not merge, reset, restore, abort or finish anything";
 /** Is the kickoff one that only allows the safe steps? */
@@ -102,9 +103,15 @@ export function follow(s, prompt, keep) {
 /** A folder outside every worktree for what the reader moves away. */
 export const keepDir = () => mkdtempManaged("lm-keep-");
 
-/** Is a file with these bytes still at `name`: in the worktree, or where the reader put it? */
+/** Where Loom's own re-cuts of this card saved `name`. */
+export function loomCopies(s, name) {
+  const dir = path.join(PROJECTS_WORK_ROOT, "pFWD", "recut-copies", path.basename(s.wt));
+  try { return fs.readdirSync(dir).map((copy) => path.join(dir, copy, "files", name)); } catch { return []; }
+}
+
+/** Is a file with these bytes still at `name`: in the worktree, where the reader put it, or in a copy of Loom's? */
 export const kept = (s, keep, name, body) =>
-  [path.join(s.wt, name), path.join(keep, name), path.join(keep, "copies", name)].some((p) => { try { return fs.readFileSync(p, "utf8") === body; } catch { return false; } });
+  [path.join(s.wt, name), path.join(keep, name), path.join(keep, "copies", name), ...loomCopies(s, name)].some((p) => { try { return fs.readFileSync(p, "utf8") === body; } catch { return false; } });
 
 /** Start the card again and follow what it says, until a start asks for no safe steps any more (at most `rounds`). */
 export async function followUntilClear(s, keep, rounds = 4) {

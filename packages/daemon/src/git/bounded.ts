@@ -1338,6 +1338,62 @@ export async function killableCanonicalRaw(
   );
 }
 
+/** Room in a `cat-file --batch` answer for one blob's header and end. */
+const BATCH_HEADER_MAX_BYTES = 128;
+
+/**
+ * Blobs' bytes exactly as stored, in the order asked (one `cat-file --batch`: no filter, no line-end conversion),
+ * which {@link canonicalGit}'s decoded-string `raw` cannot return. Same commondir trust check and canonical config
+ * and env. Rejects when they are longer than `maxBytes` together, one is missing or no blob, git fails, or
+ * `timeoutMs` passes; the child is killed in the first and last case.
+ */
+export async function readCanonicalBlobs(repoPath: string, trustedMainRoot: string, shas: readonly string[], maxBytes: number, timeoutMs: number): Promise<Buffer[]> {
+  if (!shas.every((sha) => /^([0-9a-f]{40}|[0-9a-f]{64})$/.test(sha))) throw new Error("not a full object id");
+  const trust = checkCommondirTrust(repoPath, trustedMainRoot);
+  if (!trust.ok) throw commondirRefusalFor(trust);
+  const env = prepareCanonicalEnv(localReadGitEnv(process.env, {}), repoPath);
+  const tooLarge = () => new Error(`the staged files are over the limit of ${maxBytes} bytes`);
+  const out = await new Promise<Buffer>((resolve, reject) => {
+    const child = spawn(resolveGitBinaryForSpawn(), [...CANONICAL_GIT_CONFIG_ARGS, "cat-file", "--batch"], {
+      cwd: repoPath, env: env as NodeJS.ProcessEnv, stdio: ["pipe", "pipe", "pipe"], windowsHide: true,
+    });
+    const chunks: Buffer[] = [];
+    let bytes = 0;
+    let failed: Error | undefined;
+    const stop = (why: Error) => { failed ??= why; child.kill("SIGKILL"); };
+    const timer = setTimeout(() => stop(new WithTimeoutExpiry(`git cat-file --batch exceeded ${timeoutMs}ms`)), timeoutMs);
+    child.stdout!.on("data", (chunk: Buffer) => {
+      bytes += chunk.length;
+      if (bytes > maxBytes + shas.length * BATCH_HEADER_MAX_BYTES) stop(tooLarge());
+      else chunks.push(chunk);
+    });
+    child.stderr!.resume();
+    child.stdin!.on("error", () => {}); // a child that ended early says so at `close`
+    child.stdin!.end(shas.map((sha) => `${sha}\n`).join(""));
+    child.once("error", (e) => { clearTimeout(timer); reject(e); });
+    child.once("close", (code) => {
+      clearTimeout(timer);
+      if (failed) reject(failed);
+      else if (code !== 0) reject(new Error(`git cat-file --batch exited ${code}`));
+      else resolve(Buffer.concat(chunks));
+    });
+  });
+  let at = 0;
+  let total = 0;
+  return shas.map((sha) => {
+    const end = out.indexOf(10, at);
+    const [id, type, size] = out.subarray(at, Math.max(end, at)).toString("latin1").split(" ");
+    const length = Number(size);
+    if (end < 0 || id !== sha || type !== "blob" || !Number.isSafeInteger(length) || end + 1 + length >= out.length) {
+      throw new Error(`git cat-file --batch did not answer with the blob ${sha}`);
+    }
+    total += length;
+    if (total > maxBytes) throw tooLarge();
+    at = end + 1 + length + 1;
+    return Buffer.from(out.subarray(end + 1, end + 1 + length));
+  });
+}
+
 /**
  * Env keys simple-git's `blockUnsafeOperationsPlugin` refuses when present in an explicitly-supplied
  * `.env()` object, that (1) a real host/session can plausibly carry ambiently AND (2) no non-interactive

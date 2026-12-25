@@ -66,4 +66,34 @@ await call("worker_stop", { workerSessionId: second.workerSessionId, mode: "hard
 db.setProcessState(second.workerSessionId, "exited");
 const third = (await spawn()).reusedDirtyWorktreeWarning ?? "";
 check("(spawn answer, more than shown) the number, and no reset while more are not shown", /\(41\)/.test(third) && !third.includes("n\\u200b49.txt") && /do not reset while more are not shown/i.test(third));
+// Card 4c31cc0a: a re-cut names Loom's copy to the manager and the new worker, and so does every later start.
+const kickoffs = [];
+const realSpawn = host.spawn.bind(host);
+host.spawn = (opts) => { kickoffs.push(opts.startupPrompt ?? ""); return realSpawn(opts); };
+const TASK2 = "3c1f9a20-0000-4000-8000-000000000002";
+db.insertTask({ id: TASK2, projectId: "pS", title: "u", body: "", columnKey: "backlog", position: 2, priority: "p2", createdAt: now, updatedAt: now });
+const again = async (previous) => {
+  if (previous) {
+    await call("worker_stop", { workerSessionId: previous.workerSessionId, mode: "hard" });
+    db.setProcessState(previous.workerSessionId, "exited");
+  }
+  return call("worker_spawn", { taskId: TASK2, agentId: "agentDev", kickoffPrompt: "GO" });
+};
+const one = await again();
+put(one.worktreePath, "a.txt", "SECRET EDIT\n");
+const two = await again(one);
+const copy = two.discardedOnRecutStatus?.copy ?? "";
+check(`(re-cut answer) the copy holds the edit: ${copy}`, !!copy && fs.readFileSync(path.join(copy, "files", "a.txt"), "utf8") === "SECRET EDIT\n");
+check("(re-cut answer) the warning names the folder, never the content", (two.discardedOnRecutWarning ?? "").includes(copy) && !JSON.stringify(two).includes("SECRET EDIT"));
+check("(re-cut kickoff) the worker is told the folder, never the content", kickoffs.at(-1).includes(`Loom saved what this reset discarded in \`${copy}\``) && !kickoffs.at(-1).includes("SECRET EDIT"));
+const three = await again(two);
+check("(later start) the answer still names the copy", three.recutCopies?.folder === path.dirname(copy) && (three.recutCopiesNote ?? "").includes(path.dirname(copy)) && three.discardedOnRecut === undefined);
+check("(later start) so does the kickoff", kickoffs.at(-1).includes(`\`${path.dirname(copy)}\``));
+// A note of an interrupted re-cut that names another worktree is told to the manager, and not followed.
+const link = fs.readFileSync(path.join(three.worktreePath, ".git"), "utf8").replace(/^gitdir: |\s+$/g, "");
+fs.writeFileSync(path.resolve(three.worktreePath, link, "loom-recut-in-progress.json"), JSON.stringify({ worktree: "elsewhere", branch: "loom/x", from: "a", to: ["b"], copy: null, at: now }));
+// With an edit to discard, the re-cut's own note overwrites it: it has to have been read before.
+fs.appendFileSync(path.join(three.worktreePath, "a.txt"), "edit\n");
+const four = await again(three);
+check(`(another worktree's note) the answer says so: ${four.recutMarkerNote}`, /named another worktree or branch/.test(four.recutMarkerNote ?? ""));
 process.exit(f.failureCount() > 0 ? 1 : 0);

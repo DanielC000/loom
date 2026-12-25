@@ -265,9 +265,10 @@ export const UNSEEN_NEXT =
 
 /** The manager's way to save more changed tracked files than a list can carry. */
 export const SAVE_ALL_STEP =
-  "at the root of that worktree, in Git Bash, into a NEW folder: `set -o pipefail; mkdir -p -- \"$LOOM_PROJECT_WORK_DIR\"/<new folder>/ && " +
-  // No message on an ordinary repository: converted line ends would warn, and `cp` without a name would fail.
-  "git -c core.safecrlf=false diff --name-only -z --no-renames --diff-filter=d --ignore-submodules=all HEAD | xargs -0 -r cp -n -P --parents -t \"$LOOM_PROJECT_WORK_DIR\"/<new folder>/ --`. " +
+  "at the root of that worktree, in Git Bash, into a NEW folder: `set -o pipefail; mkdir -- \"$LOOM_PROJECT_WORK_DIR\"/<new folder> && " +
+  // No message on an ordinary repository: converted line ends would warn, `cp` without a name would fail, and
+  // `cp -n` warns on coreutils 9.4. Nothing is overwritten: `mkdir` without `-p` fails on a folder that exists.
+  "git -c core.safecrlf=false diff --name-only -z --no-renames --diff-filter=d --ignore-submodules=all HEAD | xargs -0 -r cp -P --parents -t \"$LOOM_PROJECT_WORK_DIR\"/<new folder>/ --`. " +
   "This does not save untracked files, files with a hidden mark, folders of submodules, or a staged version that differs from the file on disk. " +
   "Any error message means: stop, and check out or reset nothing.";
 
@@ -349,9 +350,24 @@ export interface AwayFromBranch {
   look?: Unprotected;
   /** Uncommitted changes the next start discards: it resets a branch with no commit of its own. */
   atRisk?: readonly string[];
+  /** A detached HEAD's commits that neither the card's branch nor main holds, and the local branches that do. */
+  heldElsewhere?: { count: number; branches: readonly string[] };
 }
 
 export function awayFromBranchTexts(away: AwayFromBranch, worktreePath: string): { forWorker: string; forManager: string } {
+  const texts = awayTextsOnly(away, worktreePath);
+  const held = away.heldElsewhere;
+  if (!held) return texts;
+  const more = held.branches.length - CLASS_MAX_NAMES;
+  const names = held.branches.slice(0, CLASS_MAX_NAMES).map((n) => `\`${showName(n)}\``).join(", ") + (more > 0 ? ` and ${more} more` : "");
+  const fact = `HEAD is at ${held.count} commit(s) that neither \`${away.branch}\` nor main holds; they are held by ${names} and stay there`;
+  return {
+    forWorker: `${texts.forWorker}\n\n${fact}. Do not bring them over; name those branches in your report.`,
+    forManager: `${texts.forManager}\n\n${fact}. Bring them onto \`${away.branch}\` if the card needs them: once HEAD is back on it, no later start names them.`,
+  };
+}
+
+function awayTextsOnly(away: AwayFromBranch, worktreePath: string): { forWorker: string; forManager: string } {
   const { branch, unheld, unheldCount = unheld.length, head, on,changed, look, atRisk = [] } = away;
   const other = on ? `\`${showName(on.name)}\`` : "";
   const onOther = on ? ` (it is on ${other})` : "";
@@ -384,10 +400,11 @@ export function awayFromBranchTexts(away: AwayFromBranch, worktreePath: string):
   }
   // A file with no command cannot be copied first, so then no checkout is named either.
   const typedBranch = bashName(branch);
-  // @decision a9af877c — everything at risk, not only what the checkout writes: the next start discards the rest too.
+  // A checkout or reset made by hand is not covered by Loom's copy, so then everything at risk is named.
+  const byHand = changed.length > 0 || typedBranch === null;
   const risk = [...new Set([...changed, ...atRisk])].sort();
   const names = risk.filter((n) => bashName(n) !== null).map((n) => showName(n, true)).join(", ");
-  if (risk.length > MAX_COPIED) {
+  if (byHand && risk.length > MAX_COPIED) {
     const checkout = typedBranch === null ? "" : ` (\`git -c submodule.recurse=false checkout ${typedBranch} --\`)`;
     return {
       forWorker: `**${where}. Do not check anything out and do not commit.** There are uncommitted changes in ${risk.length} files, too many to copy by name. ` +
@@ -397,8 +414,8 @@ export function awayFromBranchTexts(away: AwayFromBranch, worktreePath: string):
         `(2) Check the branch out${checkout}; if git refuses because of an edited file, settle that file first, its copy exists. (3) Then ${again}.`,
     };
   }
-  const settle = changed.length > 0 || atRisk.some((n) => bashName(n) === null) || typedBranch === null ? risk : undefined;
-  if (settle) {
+  if (byHand) {
+    const settle = risk;
     return {
       forWorker: `**${where}. Do not check anything out and do not commit.** Checking your branch out would write the files listed below, or the next start would discard them; they hold uncommitted changes. ` +
         `Copy each file listed with a form to type into a new folder under \`$LOOM_PROJECT_WORK_DIR\`; a deleted file has nothing to copy. ${COPY_HOW} ${SHELL_NAME_FACT} ` +
@@ -409,16 +426,14 @@ export function awayFromBranchTexts(away: AwayFromBranch, worktreePath: string):
         notCopied(settle, `check the branch out (${typedBranch === null ? "by its name" : `\`git -c submodule.recurse=false checkout ${typedBranch} --\``}); if git refuses because of an edited file, settle that file first, its copy exists. Then ${again}.`),
     };
   }
-  const copy = atRisk.length === 0 ? "" :
-    `First copy each file listed below into a new folder under \`$LOOM_PROJECT_WORK_DIR\`; a deleted file has nothing to copy. Your branch has no commit of its own, so the next start resets it and discards uncommitted changes. ${COPY_HOW} ${SHELL_NAME_FACT} Then `;
-  const files = atRisk.length === 0 ? "" : `\n\nThe files:\n${copyList(atRisk)}`;
+  // Uncommitted changes need no copy here: the next step that discards them is Loom's own reset, which saves them.
   const clean = on ? ` ${other} holds no commit that neither your branch nor main holds.` : "";
   return {
-    forWorker: `**${where}.**${clean} Do ONLY this: ${copy}run exactly, in Git Bash, not in PowerShell, \`git -c submodule.recurse=false checkout ${typedBranch} --\`. If git refuses, change nothing else. ` +
-      `Either way, then call worker_report with status blocked, saying whether it worked (with git's message if not)${copy ? ", and what you copied and where" : ""}; Loom looks again at the next start. ${NEVER}.${files}`,
-    forManager: `${heads}${on ? ` ${other} holds no commit that neither \`${branch}\` nor main holds.` : ""} The worker is told only to ${copy ? `copy its ${risk.length} uncommitted file(s) out (${names}), ` : ""}check the branch out and report blocked. Your step once it reports: ${again} ` +
+    forWorker: `**${where}.**${clean} Do ONLY this: run exactly, in Git Bash, not in PowerShell, \`git -c submodule.recurse=false checkout ${typedBranch} --\`. If git refuses, change nothing else. ` +
+      `Either way, then call worker_report with status blocked, saying whether it worked (with git's message if not); Loom looks again at the next start. ${NEVER}.`,
+    forManager: `${heads}${on ? ` ${other} holds no commit that neither \`${branch}\` nor main holds.` : ""} The worker is told only to check the branch out and report blocked. Your step once it reports: ${again} ` +
       "(that start looks at the merge). If the checkout failed (the branch may be checked out in another worktree), settle that first." +
-      (copy ? " That start discards the originals of what was copied (the branch has no commit of its own): put the folder the worker names into the next kickoff." : ""),
+      (atRisk.length > 0 ? ` It has uncommitted changes in ${atRisk.length} file(s); if that start resets the worktree, Loom saves them first and names the folder.` : ""),
   };
 }
 
@@ -471,6 +486,6 @@ export function managerStepsText(u: Unprotected, worktreePath: string): string {
     ", so the worker is told only to move things out of the way and then report blocked, not to merge." + names +
     " Your step, once it reports: `worker_stop` it and `worker_spawn` the same card again (that start looks again; `worker_recycle` does not)." +
     " The worker is told to say where it put what it moved or copied: put that folder into the next kickoff." +
-    (copies ? " A later start can discard the originals of what was copied (a branch with no commit of its own is reset)." : "") +
+    (copies ? " A later start that resets a branch with no commit of its own saves what it discards first and names the folder." : "") +
     " Anything listed as to be decided by you stays until you decide what happens to it.";
 }
