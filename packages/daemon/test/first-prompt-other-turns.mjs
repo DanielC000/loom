@@ -94,7 +94,8 @@ async function withWritten(w, tag) {
   const { s, id } = await withWritten(w, "late confirm");
   written(w, s, ["another"]);
   confirmed(w, s, [id]);
-  check("marked, then the first prompt's own late confirmation: taken", row(w, s.id)?.state === "taken" && !row(w, s.id)?.other_turn_at, row(w, s.id));
+  // The mark stays (card 8ce9aece): taken is not saved, and the other turn's record may be what the transcript holds.
+  check("marked, then the first prompt's own late confirmation: taken, the mark kept", row(w, s.id)?.state === "taken" && !!row(w, s.id)?.other_turn_at, row(w, s.id));
   w.db.close();
 }
 

@@ -64,14 +64,21 @@ export function evidence(s: Judged, look: TranscriptLook, since: string, before?
 export function judgeFirstPrompt(db: Db, s: Judged, carried: boolean, alive = true, look = transcriptLookFor(db)): FirstPromptVerdict | null {
   const row = db.getFirstPrompt(s.id);
   if (!row || s.role === "run" || row.state === "ended") return null;
+  // @decision c4734171 — `lostAt` is the FIRST filing and is kept when `unchecked` becomes `lost`: Loom's notices
+  // since then are turns, and must never read as turns from before the loss.
+  const mark = (state: FirstPromptVerdict): FirstPromptVerdict => {
+    db.updateFirstPrompt(s.id, { state, lostAt: row.lostAt ?? new Date().toISOString(), toldAt: null, toldVia: null, toldTo: null, askedAt: null });
+    return state;
+  };
   if (row.state === "lost") {
     // @decision c4734171 — a lost row is looked at again: the transcript folder may have been away or replaced. Only
     // a user turn BEFORE the loss closes it (Loom's notice and later lines are turns too).
-    if (row.writtenAt && row.lostAt && !row.otherTurnAt && evidence(s, look, row.writtenAt, row.lostAt) === "turn") {
-      db.closeFirstPrompt(s.id, "delete");
-      return null;
-    }
-    return "lost";
+    if (!row.writtenAt || !row.lostAt || evidence(s, look, row.writtenAt, row.lostAt) !== "turn") return "lost";
+    // @decision 8ce9aece — with another turn on record the one found may be either: "no trace" is no longer true,
+    // and nothing says the first prompt arrived.
+    if (row.otherTurnAt) return mark("unchecked");
+    db.closeFirstPrompt(s.id, "delete");
+    return null;
   }
   // Was a "lost" READ from a transcript, or said because there was nothing to look at? Kept for resume-hold.
   const noteBasis = (): void => {
@@ -79,17 +86,11 @@ export function judgeFirstPrompt(db: Db, s: Judged, carried: boolean, alive = tr
     if (hasConversation(s, look)) appendWorkerEvent(db, s.id, "first_prompt_lost_read", { logicalId: row.logicalId });
     else noteMayHaveWorked(db, s.id);
   };
-  // @decision c4734171 — `lostAt` is the FIRST filing and is kept when `unchecked` becomes `lost`: Loom's notices
-  // since then are turns, and must never read as turns from before the loss.
-  const mark = (state: FirstPromptVerdict): FirstPromptVerdict => {
-    db.updateFirstPrompt(s.id, { state, lostAt: row.lostAt ?? new Date().toISOString(), toldAt: null, toldVia: null, toldTo: null, askedAt: null });
-    return state;
-  };
   const since = row.writtenAt ?? row.givenAt;
   const arrived = (): null => { db.closeFirstPrompt(s.id, "delete"); return null; };
   if (row.state === "taken") {
     const found = evidence(s, look, since);
-    if (found === "turn") return arrived();
+    if (found === "turn" && !row.otherTurnAt) return arrived();
     // @decision c4734171 — the hook is not a saved prompt: a DOWN session with nothing stored lost it. That is
     // recorded first: it may as well be a transcript folder that was replaced, and it is never worded as unstarted.
     if (found === "none" && !alive && s.engineSessionId) {
@@ -280,7 +281,8 @@ export function applyFirstPromptEvent(db: Db, sessionId: string, e: FirstPromptH
     return;
   }
   if (e.logicalIds.includes(row.logicalId)) {
-    db.updateFirstPrompt(sessionId, { state: "taken", otherTurnAt: null });
+    // @decision 8ce9aece — `otherTurnAt` is kept: taken is not saved, and the other turn's record is in the transcript.
+    db.updateFirstPrompt(sessionId, { state: "taken" });
     return;
   }
   // A turn began that is not the first prompt's, whoever typed it and also before that prompt was typed.

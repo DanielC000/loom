@@ -380,6 +380,13 @@ function isPureWrapFramingOfEntry(reported: string, entryText: string): boolean 
   return isRecognizedPastedContentWrap(`${trimmed}\n`, entryText);
 }
 
+/** A hook that confirms no re-queued copy (card 8ce9aece); the string is also its log label. */
+type OtherTurn = "notification" | "earlier-write" | "person-line";
+type PurgeResult = {
+  resolved: boolean; contentMatchedLogicalIds: string[]; declinedButCurrentGeneration?: boolean;
+  otherTurn?: OtherTurn; removedByPosition?: boolean;
+};
+
 /** The mismatch detector's own reading of a re-rendered report: line ends and runs of space carry nothing. */
 const normalizeForMismatchNotice = (s: string) => s.replace(/\r\n/g, "\n").replace(/\t/g, " ").replace(/ +/g, " ");
 
@@ -4073,6 +4080,11 @@ interface Live {
   giveUpOrigin: QueuedMessage[] | null;
   /** An engine notification's prompt hook consumed the outstanding submit: the next prompt hook is credited it. */
   notificationTookSubmit?: boolean;
+  // @decision 8ce9aece — the turn's LAST prompt hook already settled what it confirms, so its Stop removes no
+  // copy. Never sticky: set afresh at every prompt hook, cleared at Stop and at submit().
+  turnDecided?: boolean;
+  /** That hook was a notification's or an earlier write's echo: the Stop resets no composer state either. */
+  turnProvedNothing?: boolean;
   // @decision 49b382d9 — never re-derive this via `joinSubmittedText(origin, gen-1)` (unstripped) —
   // read ONLY this recorded, post-strip value, or a late-confirm content-match silently double-delivers.
   giveUpOriginWrittenText: string | null;
@@ -11177,6 +11189,7 @@ export class PtyHost {
         const reportedPromptForPurge = typeof hook.prompt === "string" ? hook.prompt : undefined;
         // @decision 844ca34e (round 5) — moved AHEAD of the composerDirtyLenClearedByGen block below;
         // `contentMatchedLogicalIds` is what the giveUpLineages release just below now reads.
+        const isNotification = reportedPromptForPurge !== undefined && isEngineTaskNotificationReport(reportedPromptForPurge);
         // Read BEFORE the purge and the raw-owner block below consume them (card 96c8bd32).
         const submittedEntries = live.giveUpOrigin ?? [];
         const queuedEntries = live.pending.slice();
@@ -11184,6 +11197,8 @@ export class PtyHost {
           !(typeof hook.prompt === "string" && isEngineTaskNotificationReport(hook.prompt));
         const purgeResult = this.purgeConfirmedGiveUpRequeue(sessionId, live, false, reportedPromptForPurge, submitWasOutstanding); // card 441499ee/09e655d5/4a0af485/7a64f16b — see the method doc; UserPromptSubmit purges without advancing the queue
         const resolvedByContentMatch = purgeResult.resolved;
+        live.turnDecided = isNotification || purgeResult.otherTurn !== undefined || purgeResult.removedByPosition === true
+          || purgeResult.contentMatchedLogicalIds.length > 0;
         // @decision a0735d53 — never re-gate this release on composerDirtyLenClearedByGen; a positive
         // content match is independent proof of delivery, orthogonal to this hook's own generation's
         // clear-prefix landing.
@@ -11210,7 +11225,11 @@ export class PtyHost {
         // @decision 3ce3fa39 — GATED reset: only when this hook's submitGeneration matches
         // composerDirtyLenClearedByGen — an unrelated hook can flip enterConfirmed without
         // proving THIS generation's clear-prefix landed (first-hand confirmed in production).
-        if (live.composerDirtyLenClearedByGen === live.submitGeneration) {
+        // @decision 8ce9aece — nor may a notification or an earlier write's echo: with a copy waiting, the reset
+        // would leave the composer without an owner and the copy would never be typed.
+        const provesNothing = isNotification || purgeResult.otherTurn === "earlier-write";
+        live.turnProvedNothing = provesNothing;
+        if (!provesNothing && live.composerDirtyLenClearedByGen === live.submitGeneration) {
           live.composerDirtyLen = 0;
           live.composerDirtyLenBelieved = 0; // card c148f118: a decisive confirm collapses both readings to the same true zero
           live.composerDirtyLenClearedByGen = null;
@@ -12290,7 +12309,10 @@ export class PtyHost {
         this.purgeConfirmedGiveUpRequeue(sessionId, live, true); // card 441499ee/09e655d5 — see the method doc; Stop/StopFailure advances the queue past its front
         // @decision 3ce3fa39 — same GATED composerDirtyLen reset as UserPromptSubmit's: fires only when
         // composerDirtyLenClearedByGen === live.submitGeneration (see a6c1d413 for why the whole map clears).
-        if (live.composerDirtyLenClearedByGen === live.submitGeneration) {
+        const provedNothing = live.turnProvedNothing === true;
+        live.turnDecided = false;
+        live.turnProvedNothing = false;
+        if (!provedNothing && live.composerDirtyLenClearedByGen === live.submitGeneration) {
           live.composerDirtyLen = 0;
           // @decision c148f118 — one of the three decisive-confirm sites: collapses composerDirtyLen and
           // composerDirtyLenBelieved back to true zero together.
@@ -14859,6 +14881,8 @@ export class PtyHost {
     // callers as origin-less — stale since 0050a17e; see `Live.giveUpOrigin`'s own doc, kept current.)
     live.giveUpOrigin = origin ?? null;
     live.notificationTookSubmit = false; // a new submit owes nothing from the one before
+    live.turnDecided = false;
+    live.turnProvedNothing = false;
     // Before the first byte: from here only the transcript can say whether it arrived.
     if (origin && origin.length > 0) this.firstPromptEvent(sessionId, { type: "written", logicalIds: origin.map((m) => m.logicalId) });
     // @decision 49b382d9 — record the ACTUAL (post-strip) text alongside `giveUpOrigin`, same lifecycle —
@@ -16269,15 +16293,35 @@ export class PtyHost {
    */
   // @decision 844ca34e (round 5) — `contentMatchedLogicalIds` lets a caller release a `giveUpLineages`
   // mark only on a PROVEN content match, never on the content-blind FIFO fallback (always empty there).
-  private purgeConfirmedGiveUpRequeue(sessionId: string, live: Live, turnEnded: boolean, reportedPrompt?: string, submitWasOutstanding = false): { resolved: boolean; contentMatchedLogicalIds: string[]; declinedButCurrentGeneration?: boolean } {
+  private purgeConfirmedGiveUpRequeue(sessionId: string, live: Live, turnEnded: boolean, reportedPrompt?: string, submitWasOutstanding = false): PurgeResult {
     const result = this.purgeConfirmedGiveUpRequeueCore(sessionId, live, turnEnded, reportedPrompt, submitWasOutstanding);
     if (turnEnded) this.retireResolvedArchiveEntries(live);
     return result;
   }
 
+  /**
+   * Why this hook is positively NOT the confirmation of the copy at the front of `giveUpConfirmQueue`; null when
+   * that cannot be said, and the FIFO-position fallback then treats it as it always has.
+   *
+   * @decision 8ce9aece — only these three may keep a re-queued copy at a prompt hook. An unplaced prompt still removes it: widening
+   * this to "anything that does not match" sends messages again that did arrive, re-rendered or fused.
+   */
+  private hookOfAnotherTurn(live: Live, reportedPrompt: string | undefined): OtherTurn | null {
+    if (reportedPrompt === undefined) return null;
+    if (isEngineTaskNotificationReport(reportedPrompt)) return "notification";
+    const gen = live.giveUpConfirmQueue[0]!;
+    const copies = [...live.recentWrittenTurns.filter((t) => t.gen === gen), ...live.pending.filter((m) => m.giveUpGen === gen)];
+    if (copies.some((c) => reportsThisWrite(reportedPrompt, c.text))) return null;
+    if (live.recentWrittenTurns.some((t) => t.gen < gen && reportsThisWrite(reportedPrompt, t.text))) return "earlier-write";
+    const raw = live.pendingRawOwnerSubmit;
+    const fresh = live.pendingRawOwnerSubmitAt !== null && Date.now() - live.pendingRawOwnerSubmitAt <= RAW_OWNER_SUBMIT_TTL_MS;
+    return raw !== null && raw.trim() !== "" && fresh && normalizeRawOwnerPrompt(reportedPrompt) === normalizeRawOwnerPrompt(raw)
+      ? "person-line" : null;
+  }
+
   // @decision 7a64f16b — `submitWasOutstanding` feeds a CONTENT-ANCESTRY check below, never a bare
   // generation-number comparison — see that check's own doc for why.
-  private purgeConfirmedGiveUpRequeueCore(sessionId: string, live: Live, turnEnded: boolean, reportedPrompt?: string, submitWasOutstanding = false): { resolved: boolean; contentMatchedLogicalIds: string[]; declinedButCurrentGeneration?: boolean } {
+  private purgeConfirmedGiveUpRequeueCore(sessionId: string, live: Live, turnEnded: boolean, reportedPrompt?: string, submitWasOutstanding = false): PurgeResult {
     if (typeof reportedPrompt === "string" && reportedPrompt.length > 0 && (live.ambiguousDispatches.size > 0 || live.retiredGiveUpSignatures.size > 0)) {
       const sig = textSignature(reportedPrompt);
       // @decision 0658d6d8 — unwrap PASTED_CONTENT_WRAP_RE before this check (exact whole-inner equality
@@ -16416,12 +16460,45 @@ export class PtyHost {
     // content matching didn't apply above). Content-BLIND: never returns a non-empty
     // `contentMatchedLogicalIds` — see `purgeConfirmedGiveUpRequeue`'s own doc.
     if (live.giveUpConfirmQueue.length === 0) return { resolved: false, contentMatchedLogicalIds: [] };
+    // @decision 8ce9aece — only a decided turn's STOP drops generations with no waiting copy from the front. Done
+    // at a prompt hook too, two unplaced hooks of one turn would remove two copies.
+    if (turnEnded && live.turnDecided) {
+      while (live.giveUpConfirmQueue.length > 0 && !live.pending.some((m) => m.giveUpGen === live.giveUpConfirmQueue[0])) {
+        live.giveUpConfirmQueue.shift();
+      }
+      return { resolved: false, contentMatchedLogicalIds: [] };
+    }
+    // @decision 8ce9aece — keeps every copy: no splice, no queue shift, no composer-dirty clear.
+    const otherTurn = turnEnded ? null : this.hookOfAnotherTurn(live, reportedPrompt);
+    if (otherTurn) {
+      const waiting = live.pending.filter((m) => m.giveUpGen !== undefined);
+      if (waiting.length > 0) {
+        // Count and class only — never content (log-message-content-gate).
+        // eslint-disable-next-line no-console
+        console.log(`[submit] ${sessionId} GIVE-UP RECOVERY: kept ${waiting.length} re-queued message(s), this hook is not their confirmation (class=${otherTurn})`);
+        // A person's line reported ALONE proves the composer no longer held our text: an Enter alone would submit
+        // nothing, so the body has to be written again.
+        if (otherTurn === "person-line") {
+          live.composerDirtyLen = 0;
+          live.composerDirtyLenBelieved = 0;
+          live.composerDirtyLenClearedByGen = null;
+          live.composerDirtyMarkedGens.clear();
+          live.composerOwnerLineage = null;
+          // @decision 8ce9aece — release the waiting copies' marks too: with a later give-up's text in the
+          // composer, a marked copy is never written again and ends up parked.
+          for (const m of waiting) live.giveUpLineages.delete(m.logicalId);
+        }
+      }
+      return { resolved: false, contentMatchedLogicalIds: [], otherTurn };
+    }
     const gen = live.giveUpConfirmQueue[0]!;
     const genIsCurrentOrAlsoAmbiguous = live.submitGeneration === gen || live.giveUpConfirmQueue.includes(live.submitGeneration);
+    let removedByPosition = false;
     if (genIsCurrentOrAlsoAmbiguous) {
       for (let i = live.pending.length - 1; i >= 0; i--) {
         if (live.pending[i]!.giveUpGen === gen) {
           const [dropped] = live.pending.splice(i, 1);
+          removedByPosition = true;
           // eslint-disable-next-line no-console
           console.warn(`[submit] ${sessionId} GIVE-UP RECOVERY was a false negative — a confirming hook proves generation ${gen}'s turn actually started; purged the requeued duplicate (${dropped!.text.length} chars) instead of letting it double-deliver`);
           // Card 4a0af485 Major 2: this generation's ambiguity is now resolved by THIS path too (not just
@@ -16447,7 +16524,7 @@ export class PtyHost {
     // Unconditional even when the branch above declined to delete anything (see the method doc): this only
     // discards bookkeeping, never a pending entry.
     if (turnEnded) live.giveUpConfirmQueue.shift();
-    return { resolved: false, contentMatchedLogicalIds: [] }; // this fallback path never definitively attributes to a SPECIFIC generation by content — see the method doc
+    return { resolved: false, contentMatchedLogicalIds: [], removedByPosition }; // this fallback path never definitively attributes to a SPECIFIC generation by content — see the method doc
   }
 
   /**

@@ -37,8 +37,9 @@ for (const who of ["a manager's message", "a person typing"]) {
     await reboot(w, { path: bootPath });
     const replayed = w.host.sent.filter(([to, t]) => to === s.id && t.includes(SENTINEL)).length;
     const said = got(w, s.id);
-    // A person's submit makes the host count the queued kickoff as sent and drop it, so no copy is left to replay.
-    if (bootPath === "intent" && who === "a manager's message") {
+    // Neither a manager's message nor a person's own line takes the queued kickoff (card 8ce9aece), so a restart
+    // intent carries it. A crash loses the queue.
+    if (bootPath === "intent") {
       check(`${who}, ${bootPath}: the queued kickoff is replayed, not read as arrived`, replayed === 1 && !!row(w, s.id), { replayed, row: row(w, s.id) });
       check(`${who}, ${bootPath}: and nothing is claimed while it can be delivered`, !TAG.test(said) && !TAG.test(got(w, "mgr-a")), said);
     } else {
