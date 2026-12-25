@@ -97,7 +97,7 @@ const throwsLoudly = (fn) => { try { fn(); return false; } catch (e) { return /a
     const def = methodSlice(text, "  async mergePolicyRefusal(");
     const vt = locate(text, "verifiedTip.set(");
     const batchPinned = locate(text, "mergePolicyRefusal(cand.workerSessionId, pinned ? { pinnedTip: pinned } : undefined)", vt) > vt && /const pinned = verifiedTip\.get\(cand\.workerSessionId\)/.test(text);
-    const noCardLevelExemption = !/mergedSha|columnKey/.test(def) && /workerBranchProvenLanded\(/.test(def);
+    const noCardLevelExemption = !/mergedSha|columnKey/.test(def) && /this\.unlessLanded\(/.test(def) && /if \(looked\.state === "landed"\) return null;/.test(methodSlice(text, "  private async unlessLanded<"));
     return { calls, trackedOrder: key < call && call < attach, runningGuard, backstop, preSquashPinned, noCardLevelExemption, batchPinned };
   };
   // Control mutant: replace the guard occurrence nearest BEFORE the tracked wrapper's policy call (the one that really protects it), not the first textual occurrence.

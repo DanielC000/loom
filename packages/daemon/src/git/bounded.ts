@@ -5,6 +5,7 @@ import childProcessModule, { spawn } from "node:child_process";
 import { syncBuiltinESMExports } from "node:module";
 import { PassThrough } from "node:stream";
 import { performance } from "node:perf_hooks";
+import { StringDecoder } from "node:string_decoder";
 import { simpleGit, GitError, type SimpleGit, type SimpleGitOptions } from "simple-git";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { assertRepoNotQuarantined } from "./merge-quarantine.js";
@@ -743,6 +744,15 @@ export class GitOutputTooLargeError extends GitError {
   }
 }
 
+/** A call of a strict instance ({@link canonicalGit}'s `strictExit`) that did not exit 0. `silent` = it printed
+ *  nothing at all. */
+export class GitExitError extends GitError {
+  constructor(readonly exitCode: number | null | undefined, readonly silent: boolean, said: string) {
+    super(undefined, said || `git ended with exit ${exitCode ?? "(none)"} and no error text`);
+    this.name = "GitExitError";
+  }
+}
+
 /** Counts one call's output. `add` answers true once the call is over the limit. */
 function gitOutputMeter(repoPath: string, args: readonly string[]): { add(length: number): boolean; tooLarge(): GitOutputTooLargeError } {
   const startedAt = performance.now();
@@ -771,16 +781,20 @@ function gitOutputMeter(repoPath: string, args: readonly string[]): { add(length
 export function collectGitOutput(child: ReturnType<typeof spawn>, repoPath: string, args: readonly string[], kill: () => void) {
   const meter = gitOutputMeter(repoPath, args);
   const out = { stdout: "", stderr: "", tooLarge: undefined as GitOutputTooLargeError | undefined };
+  // @decision 208caeb3 — never decode a chunk on its own (`+= buffer`): a character cut at a chunk edge is garbled.
+  const decoders = { stdout: new StringDecoder("utf8"), stderr: new StringDecoder("utf8") };
   const take = (stream: "stdout" | "stderr", d: Buffer): void => {
     if (out.tooLarge) return;
-    if (!meter.add(d.length)) { out[stream] += d; return; }
+    if (!meter.add(d.length)) { out[stream] += decoders[stream].write(d); return; }
     out.tooLarge = meter.tooLarge();
     out.stdout = "";
     out.stderr = "";
     kill();
   };
-  child.stdout?.on("data", (d: Buffer) => take("stdout", d));
-  child.stderr?.on("data", (d: Buffer) => take("stderr", d));
+  for (const stream of ["stdout", "stderr"] as const) {
+    child[stream]?.on("data", (d: Buffer) => take(stream, d));
+    child[stream]?.on("end", () => { if (!out.tooLarge) out[stream] += decoders[stream].end(); });
+  }
   return out;
 }
 
@@ -792,7 +806,7 @@ export function collectGitOutput(child: ReturnType<typeof spawn>, repoPath: stri
  * @decision 7080d68c — never close these pipes or count on killing this child: a `pre-commit` hook died on
  * closed pipes and git COMMITTED anyway, and a kill reaches only the `cmd\git.exe` wrapper (measured).
  */
-function boundSimpleGitOutput(repoPath: string): {
+function boundSimpleGitOutput(repoPath: string, strictExit = false): {
   errors: NonNullable<SimpleGitOptions["errors"]>;
   outputHandler: Parameters<SimpleGit["outputHandler"]>[0];
 } {
@@ -808,7 +822,11 @@ function boundSimpleGitOutput(repoPath: string): {
       }
       // Reached only if a caller replaced the output handler.
       const { limitBytes } = gitOutputBounds;
-      return bytes > limitBytes ? new GitOutputTooLargeError("(unknown)", limitBytes, bytes) : error;
+      if (bytes > limitBytes) return new GitOutputTooLargeError("(unknown)", limitBytes, bytes);
+      // simple-git calls a run failed only if the exit is not 0 AND stderr has text.
+      // An `Error`'s own `toString` would put "Error: " in front of git's words.
+      if (strictExit && result.exitCode !== 0) return new GitExitError(result.exitCode, bytes === 0, error instanceof Error ? error.message : error?.toString() ?? "");
+      return error;
     },
     outputHandler(_command, stdout, stderr, args) {
       const meter = gitOutputMeter(repoPath, args);
@@ -1629,6 +1647,7 @@ export function boundedSimpleGit(
   extraUnsafe?: SimpleGitOptions["unsafe"],
   config?: string[],
   binaryOverride?: string,
+  strictExit?: boolean,
 ): SimpleGit {
   const scrubbedEnv = env ? scrubGitEnv(env) : undefined;
   const hasEnv = !!scrubbedEnv && Object.keys(scrubbedEnv).length > 0;
@@ -1638,7 +1657,7 @@ export function boundedSimpleGit(
     ...(binary ? { allowUnsafeCustomBinary: true } : {}),
     ...extraUnsafe,
   };
-  const bound = boundSimpleGitOutput(repoPath);
+  const bound = boundSimpleGitOutput(repoPath, strictExit);
   const buildGit = () => simpleGit(repoPath, {
     errors: bound.errors,
     timeout: { block: blockTimeoutMs },
@@ -3055,6 +3074,8 @@ export function canonicalGit(
   extraUnsafe?: SimpleGitOptions["unsafe"],
   trustedMainRoot?: string,
   commondirOpts?: CheckCommondirTrustOpts,
+  /** Every exit other than 0 rejects with {@link GitExitError}. For reads whose empty answer means "nothing there". */
+  strictExit?: boolean,
 ): SimpleGit {
   // @decision 5b50eede (round 4, card `b5416a46`) — no longer resolves its OWN absolute git.exe here;
   // `boundedSimpleGit` below now resolves it itself for every caller, canonicalGit included (never
@@ -3067,7 +3088,7 @@ export function canonicalGit(
   // SimpleGit consumer, and gate on "did the caller pass no `env`" alone — never on whether
   // `prepareCanonicalEnv` materialized one (since 356538ef's graft/shallow fix it ALWAYS does).
   if (env === undefined) { simpleGitEnv = { ...simpleGitEnv }; deleteEnvKeys(simpleGitEnv, GIT_ENV_TRANSPORT_KEYS); }
-  const git = boundedSimpleGit(repoPath, blockTimeoutMs, simpleGitEnv, abortSignal, { ...extraUnsafe, allowUnsafeMergeDriver: true }, [...CANONICAL_GIT_CONFIG]);
+  const git = boundedSimpleGit(repoPath, blockTimeoutMs, simpleGitEnv, abortSignal, { ...extraUnsafe, allowUnsafeMergeDriver: true }, [...CANONICAL_GIT_CONFIG], undefined, strictExit);
   const raw = async (...callArgs: unknown[]): Promise<string> => {
     const args = (Array.isArray(callArgs[0]) ? callArgs[0] : callArgs) as string[];
     const startedAt = performance.now();

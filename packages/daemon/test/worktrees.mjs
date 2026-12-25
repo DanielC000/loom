@@ -12,7 +12,7 @@ import { gitSubcommand, gitSubSubcommand } from "./_git-argv.mjs";
 process.env.LOOM_HOME = path.join(os.tmpdir(), `loom-wt-home-${Date.now()}-${process.pid}`);
 fs.mkdirSync(process.env.LOOM_HOME, { recursive: true });
 
-const { createWorktree, removeWorktree, deleteBranch, mergeBranch, isBranchMerged, findLandedSquashCommit, toConventionalSubject, deriveTasklessSubject, killableRemoveDir, GIT_OP_TIMEOUT_MS, WORKTREE_ADD_TIMEOUT_MS, matchReservedLoomTrailerLine, scanLoomNamespaceLines, stripReservedLoomTrailerLines, verifyLoomTrailersExactAndReadable, parseLoomTrailerBlock } = await import("../dist/git/worktrees.js");
+const { createWorktree, removeWorktree, deleteBranch, mergeBranch, isBranchMerged, findProvenLandedSquash: findLandedSquashCommit,toConventionalSubject, deriveTasklessSubject, killableRemoveDir, GIT_OP_TIMEOUT_MS, WORKTREE_ADD_TIMEOUT_MS, matchReservedLoomTrailerLine, scanLoomNamespaceLines, stripReservedLoomTrailerLines, verifyLoomTrailersExactAndReadable, parseLoomTrailerBlock } = await import("../dist/git/worktrees.js");
 const { engineTranscriptPath } = await import("../dist/sessions/transcript.js");
 const { WORKTREES_DIR } = await import("../dist/paths.js");
 

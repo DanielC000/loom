@@ -471,10 +471,10 @@ try {
       let done = false;
       return spy((n, a) => !done && n === "raw" && match(a) && (done = true));
     };
-    for (const [what, match] of [["cat-file -t", (a) => a.includes("cat-file")], ["diff --name-only", (a) => a.includes("--name-only")], ["rev-parse", (a) => a.includes("rev-parse")], ["log", (a) => a.includes("log")], ["branch --list", (a) => a.includes("branch")]]) {
+    for (const [what, match] of [["cat-file -t", (a) => a.includes("cat-file")], ["diff --name-only", (a) => a.includes("--name-only")], ["rev-list --ignore-missing", (a) => a.includes("--ignore-missing")], ["log", (a) => a.includes("log")], ["branch --list", (a) => a.includes("branch")]]) {
       const s = failOnce(match);
       let failed = 0;
-      const got = await W.findLandedSquashCommit(repo, merged.branch, "HEAD", { gitFactory: s.gitFactory, onReadFailure: () => failed++ });
+      const got = await W.findProvenLandedSquash(repo, merged.branch, "HEAD", { gitFactory: s.gitFactory, onReadFailure: () => failed++ });
       check(`(landed lookup) a failed ${what} is reported: ${failed}`, got === null && failed > 0 && s.calls.some(([, ...a]) => match(a)));
       W.__resetWorkerDiffCacheForTest();
       let computed = 0;
@@ -491,15 +491,15 @@ try {
       check(`(branch check) a failed one is reported: ${failed}`, d?.merged === true && failed === 1);
     }
     let failed = 0;
-    await W.findLandedSquashCommit(repo, "loom/never-was", "HEAD", { onReadFailure: () => failed++ });
+    await W.findProvenLandedSquash(repo, "loom/never-was", "HEAD", { onReadFailure: () => failed++ });
     check("(landed lookup) nothing to find is not a failure", failed === 0);
     // The worker-tip ledger behind the walk: a branch that is gone is a clean no; a failed merge-base is not.
     const ledger = (sha) => ({ hasAnyForBranch: () => true, lookupByWorkerTip: () => sha });
     failed = 0;
-    await W.findLandedSquashCommit(repo, "loom/never-was", "HEAD", { workerTipLedger: ledger(null), onReadFailure: () => failed++ });
+    await W.findProvenLandedSquash(repo, "loom/never-was", "HEAD", { workerTipLedger: ledger(null), onReadFailure: () => failed++ });
     check("(landed lookup, ledger) a branch with no ref is a clean no", failed === 0);
     failed = 0;
-    await W.findLandedSquashCommit(repo, branch, "HEAD", { workerTipLedger: ledger("0".repeat(40)), onReadFailure: () => failed++ });
+    await W.findProvenLandedSquash(repo, branch, "HEAD", { workerTipLedger: ledger("0".repeat(40)), onReadFailure: () => failed++ });
     check("(landed lookup, ledger) a failed merge-base is reported", failed === 1);
   });
 

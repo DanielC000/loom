@@ -79,7 +79,7 @@ import { requireHermeticEnv } from "./_guard.mjs";
 useOwnLoomHome("mpdb-"); // temp SHORT LOOM_HOME, set BEFORE the dist import below (mergeBranch writes a danger latch under it)
 requireHermeticEnv();
 const distUrl = pathToFileURL(path.join(__dirname, "..", "dist", "git", "worktrees.js")).href;
-const { mergeBranch, findLandedSquashCommit, getTaskMergedInfo, taskKey, __resetMergedCommitMapCacheForTest } = await import(distUrl);
+const { mergeBranch, findProvenLandedSquash: findLandedSquashCommit,getTaskMergedInfo, taskKey, __resetMergedCommitMapCacheForTest } = await import(distUrl);
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };

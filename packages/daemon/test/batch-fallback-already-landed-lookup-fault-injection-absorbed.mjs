@@ -52,7 +52,7 @@ useOwnLoomHome("loom-bgrot-absorbed-");
 const { Db } = await import("../dist/db.js");
 const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
-const { createWorktree, findLandedSquashCommit } = await import("../dist/git/worktrees.js");
+const { createWorktree, findProvenLandedSquash: findLandedSquashCommit } = await import("../dist/git/worktrees.js");
 const { canonicalGit } = await import("../dist/git/bounded.js");
 
 let failures = 0;

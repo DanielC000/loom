@@ -36,7 +36,7 @@ import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_S
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
 import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, ReviewWorktreeRefusedError, reviewCardKeeps, isFinalReviewRefusal, type NulFilledScan } from "../git/worktrees.js";
 import { INTERRUPTED_FOR_WORKER, NOTED_REFUSAL, notedRefusal } from "../git/recut-marker.js";
-import { standingNoteIn, createWorktree, canonicalOpenOperation, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
+import { standingNoteIn, createWorktree, canonicalOpenOperation, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findProvenLandedSquash, lookUpLandedSquash, findIntroducingSquashCommit,findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type LandedSquashLookup, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
 import type { RecutCopies } from "../git/recut-copy.js";
 import { formatPaths } from "../git/forward-preflight.js";
@@ -44,7 +44,7 @@ import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type Batch
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
 import type { SimpleGit } from "simple-git";
-import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, GitOutputTooLargeError } from "../git/bounded.js";
+import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, GitOutputTooLargeError, quoteUntrustedText } from "../git/bounded.js";
 import { classifyMainlineMove, mainlineWatermarkKey, mainlineBootAlertKey, mainlineDivertEpisodeKey, mainlineDeferStreakKey, MAINLINE_FIRST_SIGHT_DEFER_ALERT_THRESHOLD, parseMainlineWatermark, readMainlineWatermarkStrict, parseMainlineBootAlert, mainlineMovedNudgeText, MAINLINE_BOOT_ALERT_PREFIX, MAINLINE_WATERMARK_MISSING_REASON, MAINLINE_LOOM_TIP_CAP_REASON, type MainlineBootAlert, type MainlineEvidence, isAncestorCommit, readFirstParent, readMainlineFacts, readMainlineHead, readMainlineTrustGap, mergeOfMainHeadSet, MainlineDeadlineError } from "../git/mainline-watch.js";
 import { GitReader } from "../git/reader.js";
 import { GitWriter, unsafeBranchNameReason } from "../git/writer.js";
@@ -1160,6 +1160,8 @@ type ConfirmMergeResult = {
    *  classified `"worktree-gone-landing-unconfirmed"` (`NEVER_CACHED_OUTCOMES`) — a re-call re-attempts
    *  for real, never a replay. */
   worktreeGoneLandingUnconfirmed?: boolean;
+  /** Whether the branch is already landed could not be looked up, so nothing was landed. Never cached. */
+  landingUnread?: boolean;
   /** @decision c30952c1 — the worktree vanished during the gate-queue wait, at admission-time re-union;
    *  classified `"worktree-missing-at-admission"` (`NEVER_CACHED_OUTCOMES`) — never a replay. */
   worktreeMissingAtAdmission?: boolean;
@@ -25593,7 +25595,8 @@ export class SessionService {
         if (terminalKey && task.columnKey === terminalKey) return { suppress: true, sha: null };
       }
     }
-    if (await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger })) return { suppress: true, sha: null };
+    // Proof only: a notice is never suppressed because the landing could not be looked up.
+    if (await findProvenLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger })) return { suppress: true, sha: null };
     const sha = await getWorktreeLatestNonMergeSha(worktreePath, { timeoutMs: this.gitOpMs });
     try {
       const already = this.db.listEventsForWorker(workerSessionId)
@@ -26138,6 +26141,16 @@ export class SessionService {
       } catch { /* advisory only — any probe error falls through to the authoritative in-lock check */ }
     }
 
+    // @decision 208caeb3 — a landing that could not be looked up refuses, lands nothing and is never cached. Never
+    // turn this into "not landed", and never word it as a fault of the branch.
+    // `extra`: a late call site has run a gate, and may have merged main into the branch, and returns those facts.
+    const refuseLandingUnread = async (why: string, extra?: Partial<ConfirmMergeResult>): Promise<ConfirmMergeResult> => {
+      const detailText = `LANDING NOT CHECKED: Loom could not tell whether '${branch}' is already landed on main (${why}). This confirm landed nothing, and it says nothing against the branch. Run worker_merge_confirm again to look again. If it keeps happening, ask the owner; do not land, revert or delete anything by hand to get past it.`;
+      const { suppressed, sha } = await rejectNotify("landing_unread", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
+      evt("merge_rejected", { reason: "landing_unread", sha, ...(suppressed ? { suppressed: true } : {}) });
+      return { merged: false, reason: "could not tell whether this branch is already landed; nothing was landed", detailText, notified: !suppressed, opId: thisOpId, landingUnread: true, ...extra };
+    };
+
     // REVIEWED-TIP REFUSAL (card bbccf470): the branch must still be the tip the manager reviewed (plus Loom's own union-merge advances — see `reviewedTipVerdict`).
     // Checked at TWO points, both via the one resolver: here (BEFORE everything that touches the branch or a gate lane — in particular before the union-merge below) and
     // again right before the squash, against the PINNED landing tip, so a commit made while this op waited in the gate queue cannot land either. Skipped for a branch that
@@ -26150,7 +26163,11 @@ export class SessionService {
     };
     {
       const rt = await this.reviewedTipVerdict(branch, repoPath, worker.repoKey ?? null, undefined, project.id);
-      if (rt.state === "moved" && !(await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger }))) return refuseReviewedTipMoved(rt, "confirm-start");
+      if (rt.state === "moved") {
+        const landing = await lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger });
+        if (landing.state === "unread") return refuseLandingUnread(landing.why);
+        if (landing.state === "not-landed") return refuseReviewedTipMoved(rt, "confirm-start");
+      }
     }
 
     // BACKSTOP (BEFORE the gate/merge): refuse if the worker's commits are STRANDED on a self-created
@@ -26286,10 +26303,12 @@ export class SessionService {
       // detected here and could still see an over-refusal in that narrow combination — but no incorrect
       // commit can ever result either way, since `mergeBranchLocked` never reaches subject construction
       // on ANY noop path; the residual cost is at most an unnecessary refusal, not a missed guard.
-      const priorLanding = await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger });
-      const taskForTitleGuard = priorLanding ? null : this.db.getTask(taskId);
+      const priorLanding = await lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger });
+      const taskForTitleGuard = priorLanding.state === "landed" ? null : this.db.getTask(taskId);
       const titleGuard = taskForTitleGuard ? checkTitleHtmlEntities(taskForTitleGuard.title, false) : null;
       if (titleGuard) {
+        // "Retitle" is the wrong answer to a branch that may be landed already.
+        if (priorLanding.state === "unread") return refuseLandingUnread(priorLanding.why);
         // Composed from the structured `match`/`decoded` fields, NOT `titleGuard.error` verbatim — that
         // write-boundary string's own remedy ("retry with allowHtmlEntities:true") names a param
         // `worker_merge_confirm` does not accept; embedding it here would tell a manager to make a real,
@@ -26772,14 +26791,23 @@ export class SessionService {
       // `findLandedSquashCommit`'s re-task guard (below, via `mergeBranch`'s own noop classification) exists
       // to detect — misclassifying a legitimate ALREADY_MERGED re-confirm as STAGE_EMPTY_RETRY otherwise.
       // Card 13fc5227: a HELD branch (owedBase set) is never "already landed" as a whole — its late range is still owed, so it must not take the already-landed shortcut.
-      let preLanded = owedBase ? null : await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, gitFactory: this.preLandedLookupGitFactory, goneBranchLedger, workerTipLedger });
-      // @decision c30952c1 — a null `preLanded` here is indistinguishable from "genuinely not landed";
-      //  with the worktree also gone, falling through crashes uncaught below. Retry once, fresh, then
-      //  refuse rather than let that propagate — never treat the unverified lookup as landed.
-      if (!preLanded && !fs.existsSync(worktreePath)) {
-        preLanded = owedBase ? null : await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, gitFactory: this.preLandedLookupGitFactory, goneBranchLedger, workerTipLedger });
-        if (!preLanded) return refuseWorktreeGoneLandingUnconfirmed("the already-landed lookup, retried once, found no landing");
+      const lookPreLanded = (): Promise<LandedSquashLookup> => owedBase ? Promise.resolve({ state: "not-landed" })
+        : lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, gitFactory: this.preLandedLookupGitFactory, goneBranchLedger, workerTipLedger });
+      let looked = await lookPreLanded();
+      // @decision c30952c1 — no proof of a landing here is not "not landed": with the worktree also gone,
+      //  falling through crashes uncaught below. Retry once, fresh, then refuse rather than let that
+      //  propagate — never treat the unverified lookup as landed.
+      if (looked.state !== "landed" && !fs.existsSync(worktreePath)) {
+        looked = await lookPreLanded();
+        if (looked.state !== "landed") {
+          return refuseWorktreeGoneLandingUnconfirmed(looked.state === "unread"
+            ? `Loom could not look for the landing, retried once: ${looked.why}`
+            : "the already-landed lookup, retried once, found no landing");
+        }
       }
+      // Before the union-merge below: it writes into the branch, and the squash after it would not expect a landing.
+      if (looked.state === "unread") return refuseLandingUnread(looked.why);
+      const preLanded = looked.state === "landed" ? looked.sha : null;
       if (!preLanded) {
         const reuseRefusal = checkWorktreeReusable(worktreePath, repoPath);
         if (reuseRefusal) return refuseWorktreeReuse(reuseRefusal);
@@ -28614,7 +28642,11 @@ export class SessionService {
     }
     {
       const rt = await this.reviewedTipVerdict(branch, repoPath, worker.repoKey ?? null, squashTip ?? null, project.id, squashTipFailure);
-      if (rt.state === "moved" && !(await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger }))) return refuseReviewedTipMoved(rt, "pre-squash");
+      if (rt.state === "moved") {
+        const landing = await lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger });
+        if (landing.state === "unread") return refuseLandingUnread(landing.why, { gateRan, ...(reusedOpId ? { reusedOpId } : {}), ...gatePassRefusalExtras() });
+        if (landing.state === "not-landed") return refuseReviewedTipMoved(rt, "pre-squash");
+      }
     }
     // CARD-POLICY PRE-SQUASH RE-CHECK (card 9623e943): the merge-phase evidence is re-read against the tip the squash is PINNED to (`squashTip`), so a commit or
     // union-merge advance after the top-of-op read cannot ride through on a review of an older tip. Never cached (`policy-refused`).
@@ -28627,8 +28659,9 @@ export class SessionService {
     //  above is derived only inside `if (gate)`, leaving a GATELESS project unprotected. Derived fresh
     //  here, only when nothing already has (`!gate`) and the branch isn't owed/held. See that record.
     if (!gate && !owedBase) {
-      const noGateLanded = await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger });
-      if (noGateLanded) expectAlreadyLanded = true;
+      const noGateLanded = await lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, gitFactory: this.preLandedLookupGitFactory, goneBranchLedger, workerTipLedger });
+      if (noGateLanded.state === "unread") return refuseLandingUnread(noGateLanded.why);
+      if (noGateLanded.state === "landed") expectAlreadyLanded = true;
     }
     // @decision 1ac74580 — never move this earlier: every refusal above this point (incl. the
     // landed-content-diverged refusal just below, inside mergeBranch) already logs its own event or
@@ -28696,6 +28729,8 @@ export class SessionService {
       releaseInertRepoGuard?.();
     }
     if (!merge.ok) {
+      // Ahead of the generic "merge failed, re-task a rebase": nothing about the branch was found out.
+      if (merge.landingUnread) return refuseLandingUnread(merge.reason ?? "the lookup failed", { gateRan, ...(reusedOpId ? { reusedOpId } : {}), ...gatePassRefusalExtras() });
       if (merge.branchTipMoved) {
         return { ...(await refuseGateTipMoved("in-lock", landingPin && landingPin.kind !== "unpinned" ? landingPin.tip : undefined, merge.branchTipMoved.live ?? null, false, gateRan || !skipRefusalKind ? undefined : { skip: skipRefusalKind })), ...gatePassRefusalExtras() };
       }
@@ -29360,7 +29395,7 @@ export class SessionService {
     // @decision 89bc3b86 — reuses the SAME `preLandedLookupGitFactory` test seam the pre-gate lookup
     //  threads through (never a second, dedicated seam): production callers never set it, so this is
     //  byte-identical outside a hermetic test that deliberately faults this specific re-lookup.
-    const looked = await this.tipAcrossLandedCheck(a.repoPath, a.branch, () => findLandedSquashCommit(a.repoPath, a.branch, a.expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, gitFactory: this.preLandedLookupGitFactory, goneBranchLedger: a.goneBranchLedger, workerTipLedger: a.workerTipLedger }), a.projectId, a.repoKey);
+    const looked = await this.tipAcrossLandedCheck(a.repoPath, a.branch, () => findProvenLandedSquash(a.repoPath, a.branch,a.expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, gitFactory: this.preLandedLookupGitFactory, goneBranchLedger: a.goneBranchLedger, workerTipLedger: a.workerTipLedger }), a.projectId, a.repoKey);
     const alreadyLanded = looked.result;
     if (!alreadyLanded) return null;
     const guard = this.soloFinalizeTipGuard({ opId: a.opId, managerSessionId: a.managerSessionId, workerSessionId: a.workerSessionId, taskId: a.taskId, branch: a.branch, landedTip: looked.landedTip, branchGone: looked.branchGone, landedSha: alreadyLanded, repoKey: a.repoKey, tipUnverifiable: looked.tipUnverifiable });
@@ -33183,8 +33218,7 @@ export class SessionService {
     if (!project || !task) return null;
     const ev = await this.evaluateTaskPolicies(project, task, "merge", worker, opts?.pinnedTip);
     const v: RequirementVerdict | undefined = ev.blocking[0];
-    if (v && (await this.workerBranchProvenLanded(worker, project))) return null;
-    return v ? { text: describePolicyRefusal(v, { phase: "merge", taskId: task.id }), policyId: v.policyId, requirement: v.kind } : null;
+    return v ? this.unlessLanded({ text: describePolicyRefusal(v, { phase: "merge", taskId: task.id }), policyId: v.policyId, requirement: v.kind }, worker, project) : null;
   }
 
   /**
@@ -33233,26 +33267,29 @@ export class SessionService {
         }
       }
     }
-    if (refusal && (await this.workerBranchProvenLanded(worker, project))) return null;
-    return refusal;
+    return refusal ? this.unlessLanded(refusal, worker, project) : null;
   }
 
-  /** True only when THIS worker's own branch is proven landed on its repo's mainline (trailer proof or the worker-tip ledger). Fails closed (false) on any doubt. */
-  private async workerBranchProvenLanded(worker: Session, project: Project): Promise<boolean> {
-    if (!worker.branch) return false;
+  /** A policy refusal, dropped where THIS worker's own branch is proven landed on its repo's mainline (trailer proof or
+   *  the worker-tip ledger). Where nobody could look it stands (fails closed) and says so. */
+  private async unlessLanded<T extends { text: string }>(refusal: T, worker: Session, project: Project): Promise<T | null> {
+    if (!worker.branch) return refusal;
+    let looked: LandedSquashLookup;
     try {
       const repo = resolveRepoByKey(project, worker.repoKey ?? null);
       const wm = this.resolveMainlineWatermarkRef(project.id, worker.repoKey);
-      if (wm.state !== "ok") return false;
-      const sha = await findLandedSquashCommit(repo.path, worker.branch, wm.ref ?? "HEAD", {
-        timeoutMs: this.gitOpMs,
-        goneBranchLedger: this.db.getGoneBranchLedgerFacts(project.id, worker.repoKey ?? "primary"),
-        workerTipLedger: this.db.getWorkerTipLedgerFacts(project.id, worker.repoKey ?? "primary"),
-      });
-      return !!sha;
-    } catch {
-      return false;
+      looked = wm.state !== "ok" ? { state: "unread", why: "the mainline watermark could not be read" }
+        : await lookUpLandedSquash(repo.path, worker.branch, wm.ref ?? "HEAD", {
+          timeoutMs: this.gitOpMs,
+          goneBranchLedger: this.db.getGoneBranchLedgerFacts(project.id, worker.repoKey ?? "primary"),
+          workerTipLedger: this.db.getWorkerTipLedgerFacts(project.id, worker.repoKey ?? "primary"),
+        });
+    } catch (e) {
+      looked = { state: "unread", why: quoteUntrustedText((e as Error).message, 200) };
     }
+    if (looked.state === "landed") return null;
+    if (looked.state === "not-landed") return refusal;
+    return { ...refusal, text: `${refusal.text} Loom could not look up whether this branch has already landed (${looked.why}); if it has, run the confirm again to look again.` };
   }
 
   async confirmWorkerMergeTracked(
@@ -33525,7 +33562,7 @@ export class SessionService {
               // @decision c13666c6 — same branch-gone ledger gate confirmWorkerMerge itself threads.
               const crGoneBranchLedger = this.db.getGoneBranchLedgerFacts(project.id, worker.repoKey ?? "primary");
               const crWorkerTipLedger = this.db.getWorkerTipLedgerFacts(project.id, worker.repoKey ?? "primary");
-              const crLooked = await this.tipAcrossLandedCheck(repo.path, worker.branch, () => findLandedSquashCommit(repo.path, worker.branch!, crExpectedRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger: crGoneBranchLedger, workerTipLedger: crWorkerTipLedger }).catch(() => null), project.id, worker.repoKey ?? null);
+              const crLooked = await this.tipAcrossLandedCheck(repo.path, worker.branch, () => findProvenLandedSquash(repo.path, worker.branch!,crExpectedRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger: crGoneBranchLedger, workerTipLedger: crWorkerTipLedger }).catch(() => null), project.id, worker.repoKey ?? null);
               const landedSha = crLooked.result;
               if (landedSha) {
                 const crGuard = this.soloFinalizeTipGuard({ opId, managerSessionId, workerSessionId, taskId, branch: worker.branch, landedTip: crLooked.landedTip, branchGone: crLooked.branchGone, landedSha, repoKey: worker.repoKey ?? null, tipUnverifiable: crLooked.tipUnverifiable });
@@ -33773,7 +33810,7 @@ export class SessionService {
         // @decision c395b4fb — `preSquashResidueUnclearable` classifies distinctly too, same reasoning:
         // a human clearing the pre-existing residue by hand must see a fresh re-confirm, never a stale
         // cached refusal from before it was cleared.
-        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.value.cancelled ? "cancelled" : outcome.value.policyRefusal ? "policy-refused" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.strandedVerificationRefused ? "stranded-verification-refused" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.forkPointDiverged ? "fork-point-diverged" : outcome.value.forkPointUnverified ? "fork-point-unverified" : outcome.value.unverified ? "ff-unverified" : outcome.value.gateOwedRefusal ? "gate-owed" : outcome.value.reviewedTipMoved ? "reviewed-tip-moved" : outcome.value.gateBaseInvalidated ? "stale-base" : outcome.value.landedContentDiverged ? "landed-content-diverged" : outcome.value.branchTipUnresolvable ? "branch-tip-unresolvable" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.headMovedUnverified ? "head-moved-unverified" : outcome.value.squashLandedUnread ? "squash-landed-unread" : outcome.value.preSquashResidueUnclearable ? "pre-squash-residue-unclearable" : outcome.value.landingMismatch ? "landing-mismatch" : outcome.value.gateWorktreeDirty ? "worktree-dirty" : outcome.value.gateTipMoved || outcome.value.gateRoundTripFail ? "gate-tip-moved" : outcome.value.squashRefused ? "squash-refused" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.unionMergeTransient ? "union-merge-transient" : outcome.value.ungatedLandingCheckFailed ? "ungated-landing-check-failed" : outcome.value.soloMergeTransient ? "solo-merge-transient" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.worktreeGoneLandingUnconfirmed ? "worktree-gone-landing-unconfirmed" : outcome.value.worktreeMissingAtAdmission ? "worktree-missing-at-admission" : outcome.value.worktreeReuseRefused ? "worktree-reuse-refused" : (outcome.value.landedTipUnverifiable || outcome.value.heldRangeUnverifiable) ? "landed-tip-unverifiable" : outcome.value.merged ? "merged" : "rejected"),
+        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.value.cancelled ? "cancelled" : outcome.value.policyRefusal ? "policy-refused" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.strandedVerificationRefused ? "stranded-verification-refused" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.forkPointDiverged ? "fork-point-diverged" : outcome.value.forkPointUnverified ? "fork-point-unverified" : outcome.value.unverified ? "ff-unverified" : outcome.value.gateOwedRefusal ? "gate-owed" : outcome.value.reviewedTipMoved ? "reviewed-tip-moved" : outcome.value.gateBaseInvalidated ? "stale-base" : outcome.value.landedContentDiverged ? "landed-content-diverged" : outcome.value.branchTipUnresolvable ? "branch-tip-unresolvable" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.headMovedUnverified ? "head-moved-unverified" : outcome.value.squashLandedUnread ? "squash-landed-unread" : outcome.value.preSquashResidueUnclearable ? "pre-squash-residue-unclearable" : outcome.value.landingMismatch ? "landing-mismatch" : outcome.value.gateWorktreeDirty ? "worktree-dirty" : outcome.value.gateTipMoved || outcome.value.gateRoundTripFail ? "gate-tip-moved" : outcome.value.squashRefused ? "squash-refused" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.unionMergeTransient ? "union-merge-transient" : outcome.value.ungatedLandingCheckFailed ? "ungated-landing-check-failed" : outcome.value.soloMergeTransient ? "solo-merge-transient" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.landingUnread ? "landing-unread" : outcome.value.worktreeGoneLandingUnconfirmed ? "worktree-gone-landing-unconfirmed": outcome.value.worktreeMissingAtAdmission ? "worktree-missing-at-admission" : outcome.value.worktreeReuseRefused ? "worktree-reuse-refused" : (outcome.value.landedTipUnverifiable || outcome.value.heldRangeUnverifiable) ? "landed-tip-unverifiable" : outcome.value.merged ? "merged" : "rejected"),
         // @decision 33172f01 — bypasses BOTH caches on an explicit `forceRemoveWorktree`, extended by
         // 1555e361 to cover the until-superseded dedupe too: that escalation must never be served from a
         // cache built by an earlier, unforced call.
@@ -36987,7 +37024,7 @@ export class SessionService {
             ? viaMap.sha
             : viaMap.scanComplete
               ? null
-              : await findLandedSquashCommit(repoPath, s.branch!, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, ...gitDeps, goneBranchLedger, workerTipLedger }, () => { noPathSetTrailerNoticeCount++; });
+              : await findProvenLandedSquash(repoPath, s.branch!,expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, ...gitDeps, goneBranchLedger, workerTipLedger }, () => { noPathSetTrailerNoticeCount++; });
         }, project.id, s.repoKey ?? null);
         const landedSha = paLooked.result;
         if (!landedSha) continue;

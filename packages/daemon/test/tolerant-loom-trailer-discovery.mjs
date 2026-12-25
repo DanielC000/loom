@@ -139,7 +139,7 @@ useOwnLoomHome("loom-tltd-home-");
 
 const { Db } = await import("../dist/db.js");
 const {
-  createWorktree, findLandedSquashCommit, tolerantFindLoomTrailerBlock, verifyLoomTrailersExactAndReadable, parseLoomTrailerBlock,
+  createWorktree, findProvenLandedSquash: findLandedSquashCommit,tolerantFindLoomTrailerBlock, verifyLoomTrailersExactAndReadable, parseLoomTrailerBlock,
   getMergedCommitMapCached, findLandedSquashCommitViaMap, getTaskMergedInfo, changedPathSetDigest,
 } = await import("../dist/git/worktrees.js");
 

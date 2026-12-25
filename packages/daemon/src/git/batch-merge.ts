@@ -2,7 +2,7 @@ import type { SimpleGit } from "simple-git";
 import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, quoteUntrustedText } from "./bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError } from "./repo-lock.js";
-import { findLandedSquashCommit, canonicalOpenOperation, stagedCanonicalDirtRefusalMessage, withoutGitAdvice,mergeTreeVerdict, changedPathSetDigest,parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
+import { lookUpLandedSquash,canonicalOpenOperation, stagedCanonicalDirtRefusalMessage, withoutGitAdvice,mergeTreeVerdict, changedPathSetDigest,parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit } from "../vault/versioner.js";
@@ -521,9 +521,11 @@ async function landBranchCommitsIndividually(
     // @decision e8d4fdc3 round 2 (honesty correction) — this arm's own ledger fallback is UNREACHABLE in
     // production (a real landing always cherry-picks a NEW commit, so `branchTip` never becomes an
     // ancestor this way); kept threaded for call-site consistency, not because this line exercises it.
-    const landedSha = await findLandedSquashCommit(batchWorktreePath, branch, batchHeadBefore, deps);
-    return landedSha
-      ? { ok: true, noop: true, emptyKind: "ALREADY_MERGED", sha: landedSha, branchTip }
+    const looked = await lookUpLandedSquash(batchWorktreePath, branch, batchHeadBefore, deps);
+    // Drops this candidate alone, with the reason; nothing was picked for it.
+    if (looked.state === "unread") return { ok: false, reason: `could not tell whether it is already landed (${looked.why}); nothing was landed for it` };
+    return looked.state === "landed"
+      ? { ok: true, noop: true, emptyKind: "ALREADY_MERGED", sha: looked.sha, branchTip }
       : { ok: true, noop: true, emptyKind: "STAGE_EMPTY_RETRY", branchTip };
   }
 

@@ -15,7 +15,7 @@ import { useOwnLoomHome, mkdtempManaged } from "./_tmp-fixture.mjs";
 useOwnLoomHome("mtai-home-"); // temp SHORT LOOM_HOME, set BEFORE the dist import below
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distUrl = pathToFileURL(path.join(__dirname, "..", "dist", "git", "worktrees.js")).href;
-const { mergeBranch, findLandedSquashCommit, getTaskMergedInfo, taskKey, parseLoomTrailerBlock, __resetMergedCommitMapCacheForTest } = await import(distUrl);
+const { mergeBranch, findProvenLandedSquash: findLandedSquashCommit,getTaskMergedInfo, taskKey, parseLoomTrailerBlock, __resetMergedCommitMapCacheForTest } = await import(distUrl);
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };

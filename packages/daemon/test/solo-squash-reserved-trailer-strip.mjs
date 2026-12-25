@@ -50,7 +50,7 @@ useOwnLoomHome("ssrts-home-"); // temp SHORT LOOM_HOME, set BEFORE the dist impo
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distUrl = pathToFileURL(path.join(__dirname, "..", "dist", "git", "worktrees.js")).href;
 const {
-  mergeBranch, findLandedSquashCommit, parseLoomTrailerBlock, tolerantFindLoomTrailerBlock,
+  mergeBranch, findProvenLandedSquash: findLandedSquashCommit,parseLoomTrailerBlock, tolerantFindLoomTrailerBlock,
   scanLoomNamespaceLines, taskKey,
 } = await import(distUrl);
 

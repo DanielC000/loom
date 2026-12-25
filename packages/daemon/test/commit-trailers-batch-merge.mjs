@@ -50,7 +50,7 @@ requireHermeticEnv();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distUrl = (p) => pathToFileURL(path.join(__dirname, "..", "dist", p)).href;
-const { createWorktree, findLandedSquashCommit } = await import(distUrl("git/worktrees.js"));
+const { createWorktree, findProvenLandedSquash: findLandedSquashCommit } = await import(distUrl("git/worktrees.js"));
 const { runBatchedMerge } = await import(distUrl("git/batch-merge.js"));
 const { Db } = await import(distUrl("db.js"));
 const { SessionService } = await import(distUrl("sessions/service.js"));

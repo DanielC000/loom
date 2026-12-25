@@ -18,7 +18,7 @@ const worktreesUrl = pathToFileURL(path.join(__dirname, "..", "dist", "git", "wo
 const writerUrl = pathToFileURL(path.join(__dirname, "..", "dist", "git", "writer.js")).href;
 const {
   createWorktree, resolveWorktreePath, taskKey,
-  findLandedSquashCommit, findAllLandedTrailerCommits, getMergedCommitMapCached,
+  findProvenLandedSquash: findLandedSquashCommit, findAllLandedTrailerCommits,getMergedCommitMapCached,
   __resetMergedCommitMapCacheForTest, __setUnsafeBranchNameShapeReasonForTest,
   classifyAgainstLedgerForTest,
 } = await import(worktreesUrl);

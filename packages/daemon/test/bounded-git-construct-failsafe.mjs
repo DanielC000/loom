@@ -18,7 +18,7 @@ process.env.LOOM_HOME = path.join(os.tmpdir(), `loom-bgcf-home-${Date.now()}-${p
 fs.mkdirSync(process.env.LOOM_HOME, { recursive: true });
 
 const {
-  worktreeHasWork, findLandedSquashCommit, precheckWorkerDone, detectStrandedWork,
+  worktreeHasWork, findProvenLandedSquash: findLandedSquashCommit, precheckWorkerDone, detectStrandedWork,
   isBranchMerged, resolveMainlineBranch, listMergedLoomBranches, deleteBranch, deleteBranches,
   countCommitsBehind, listCheckedOutBranches, createWorktree, gitConstructFailure,
 } = await import("../dist/git/worktrees.js");

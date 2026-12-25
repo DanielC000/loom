@@ -27,7 +27,7 @@ import { useOwnLoomHome } from "./_tmp-fixture.mjs";
 import { requireHermeticEnv } from "./_guard.mjs";
 useOwnLoomHome("lca-"); // temp SHORT LOOM_HOME, set BEFORE the dist import below (mergeBranch writes a danger latch under it)
 requireHermeticEnv();
-const { mergeBranch, findLandedSquashCommit, findIntroducingSquashCommit } = await import(pathToFileURL(path.join(__dirname, "..", "dist", "git", "worktrees.js")).href);
+const { mergeBranch, findProvenLandedSquash: findLandedSquashCommit,findIntroducingSquashCommit } = await import(pathToFileURL(path.join(__dirname, "..", "dist", "git", "worktrees.js")).href);
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };

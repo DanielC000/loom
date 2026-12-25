@@ -65,7 +65,7 @@ useOwnLoomHome("loom-mw-owncommit-home-");
 const { Db } = await import("../dist/db.js");
 const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
-const { createWorktree, mergeBranch, parseLoomTrailerBlock, findLandedSquashCommit, getTaskMergedInfo, __resetMergedCommitMapCacheForTest } = await import("../dist/git/worktrees.js");
+const { createWorktree, mergeBranch, parseLoomTrailerBlock, findProvenLandedSquash: findLandedSquashCommit,getTaskMergedInfo, __resetMergedCommitMapCacheForTest } = await import("../dist/git/worktrees.js");
 const MW = await import("../dist/git/mainline-watch.js");
 
 let failures = 0;

@@ -10,7 +10,7 @@ import { listRecutCopies, saveRecutCopy, type RecutCopies, type RecutCopyLimits,
 import { finishRecutMarker, INTERRUPTED_FOR_WORKER, notedRefusal, indexLockBeside, interruptedForManager, readRecutMarker, recutFingerprint, removeRecutMarker, standingRecutMarker, writeRecutMarker, type StandingMarker } from "./recut-marker.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, readCanonicalBlobs, readCanonicalObjectSizes, type CheckCommondirTrustOpts } from "./bounded.js";
+import { GitExitError, quoteUntrustedText,recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, readCanonicalBlobs, readCanonicalObjectSizes, type CheckCommondirTrustOpts } from "./bounded.js";
 import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile, readGitPointerFileSync } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
@@ -243,8 +243,9 @@ export interface BoundedGitDeps {
   /** TEST SEAM ONLY: the git that answers the in-progress-operation probe. Deliberately NOT `gitFactory`: a
    *  faked merge must never answer, or switch off, the check guarding it. Production never sets this. */
   inProgressGitFactory?: (cwd: string, timeoutMs: number) => Pick<SimpleGit, "raw">;
-  /** Told of a read that failed and was answered anyway, so that the caller does not keep that answer. */
-  onReadFailure?: () => void;
+  /** Told of a read that failed and was answered anyway, so that the caller does not keep that answer.
+   *  `why` is git's own error text where the site has it (untrusted: quote it before showing it). */
+  onReadFailure?: (why?: string) => void;
   /**
    * Injectable KILLABLE directory removal for removeWorktree's backstop (defaults to
    * {@link killableRemoveDir}). Lets a test simulate either a CLEAN reject (settles fast, `removed:false,
@@ -431,6 +432,32 @@ function boundedGit(repoPath: string, deps: BoundedGitDeps): { git: Pick<SimpleG
 }
 
 /**
+ * The git of every read behind the landed lookup: {@link boundedGit}, but a git that does not exit 0 rejects,
+ * also when it said nothing. The one answer read from such an exit is merge-base's "no common ancestor",
+ * and only when a second ask ends the same way: a killed git leaves that very exit.
+ *
+ * @decision 208caeb3 — never read these through a handle that takes a silent death for empty output: the lookup
+ * then answers "not landed" or "landed" about a git that never ran.
+ */
+function landedLookupGit(repoPath: string, deps: BoundedGitDeps): { git: Pick<SimpleGit, "raw">; timeoutMs: number } {
+  const { git, timeoutMs } = boundedGit(repoPath, {
+    ...deps,
+    gitFactory: deps.gitFactory ?? ((p, ms) => canonicalGit(p, ms, undefined, undefined, undefined, deps.trustedMainRoot, deps.trustedMainRoot === undefined ? BOUNDED_GIT_ADVISORY_READ : undefined, true)),
+  });
+  const raw = async (args: string[]): Promise<string> => {
+    for (let ask = 1; ; ask++) {
+      try {
+        return await git.raw(args);
+      } catch (e) {
+        if (!(args[0] === "merge-base" && e instanceof GitExitError && e.exitCode === 1 && e.silent)) throw e;
+        if (ask === 2) return "";
+      }
+    }
+  };
+  return { git: { raw: raw as unknown as SimpleGit["raw"] }, timeoutMs };
+}
+
+/**
  * Same seam as {@link boundedGit} (block-timeout + the `withTimeout` race, both defaulting to
  * {@link GIT_OP_TIMEOUT_MS}), PLUS `localNonInteractiveEnv()` (`GIT_TERMINAL_PROMPT=0` etc., transport
  * family stripped) on the default factory — matching `git/reader.ts` and `git/writer.ts`'s own convention
@@ -527,7 +554,7 @@ export interface DiffBranchDeps {
    *  the worktree's commondir against itself. Omit when `repoPath` already IS the main checkout. */
   trustedMainRoot?: string;
   /** As {@link BoundedGitDeps.onReadFailure}. */
-  onReadFailure?: () => void;
+  onReadFailure?: (why?: string) => void;
   /** TEST SEAM ONLY: smaller {@link WORKER_DIFF_LIMITS}. */
   limits?: { contentBytes: number; patchBytes: number };
   /** TEST SEAM ONLY: the size reader ({@link readCanonicalObjectSizes} in `cwd`), which `gitFactory` cannot fake. */
@@ -6385,24 +6412,25 @@ async function branchContentLandedInCommit(
   repoPath: string, branch: string, sha: string, mergeBase: string, deps: BoundedGitDeps,
 ): Promise<CheckVerdict> {
   try {
-    const { git, timeoutMs } = boundedGit(repoPath, deps);
+    const { git, timeoutMs } = landedLookupGit(repoPath, deps);
     // @decision 56c10535 — qualified: a bare `branch` revision resolves a same-named tag ahead of
     // the real branch (refs/tags/ outranks refs/heads/), which would misclassify ALREADY_MERGED.
     const branchRef = `refs/heads/${branch}`;
     // @decision 4b559feb — never drop this marker: a left-side `--output=`/`-O`/`--src-prefix=` value in
     // `mergeBase` is matched by PREFIX, so unguarded it silently writes a file or discards the diff.
-    const changedFiles = (await withTimeout(
-      git.raw(["diff", "--name-only", "--end-of-options", `${mergeBase}..${branchRef}`]), timeoutMs, "git diff --name-only (content check)",
-    )).trim();
-    if (!changedFiles) return "pass"; // branch has no changes of its own relative to its fork point — vacuously landed
-    const files = changedFiles.split("\n").filter(Boolean);
-    // @decision 4b559feb — `--end-of-options` before `sha` protects both trailing positionals: `sha`
-    // is untrusted, and `branchRef` reaches the array as a plain variable, not a literal template.
-    const diffOutput = (await withTimeout(
-      git.raw(["diff", "--name-only", "--end-of-options", sha, branchRef, "--", ...files]), timeoutMs, "git diff --name-only (content check, candidate vs branch)",
-    )).trim();
-    return diffOutput === "" ? "pass" : "fail"; // no output ⇒ zero difference on any of the branch's own paths ⇒ content matches
-  } catch {
+    // @decision 208caeb3 — never hand the branch's names back to git as arguments, and never read them without
+    // `-z`: a quoted non-ASCII name matches nothing (unlanded content read as landed), and a long list does not
+    // fit a command line (every look failed). Both listings are compared here instead.
+    const names = async (range: string[], label: string): Promise<string[]> => (await withTimeout(
+      // The closing "--": without it a file on main named like the branch ref makes the range ambiguous.
+      git.raw(["diff", "--name-only", "--no-renames", "--ignore-submodules=none", "-z", "--end-of-options", ...range, "--"]), timeoutMs, label,
+    )).split("\0").filter(Boolean);
+    const changedFiles = new Set(await names([`${mergeBase}..${branchRef}`], "git diff --name-only (content check)"));
+    if (changedFiles.size === 0) return "pass"; // branch has no changes of its own relative to its fork point — vacuously landed
+    const differing = await names([sha, branchRef], "git diff --name-only (content check, candidate vs branch)");
+    return differing.some((f) => changedFiles.has(f)) ? "fail" : "pass"; // none of the branch's own paths differs ⇒ content matches
+  } catch (e) {
+    deps.onReadFailure?.((e as Error).message);
     return "error";
   }
 }
@@ -7126,20 +7154,31 @@ const JS_TS_SOURCE_EXTENSION_PATTERN = new RegExp(`\\.(?:${JS_TS_SOURCE_EXTENSIO
 /** @decision 0910531e — is the read-call/anchor scan's JS/TS vocabulary even APPLICABLE to this repo's
  *  tracked tree? In a repo with zero JS/TS-extension files, a "no match" is a TAUTOLOGY, not evidence —
  *  never trust that grep's result without checking this FIRST; fails closed on any git error/timeout. */
-function repoTreeHasJsTsSourceFile(
+export function repoTreeHasJsTsSourceFile(
   repoPath: string, treeish: string, timeoutMs: number,
 ): Promise<{ applicable: boolean; degradedReason?: string }> {
   return new Promise((resolve) => {
     // @decision 868e0135 — `--end-of-options` before `treeish`: every caller resolves it from `rev-parse
     // HEAD`/`union.mainSha` first (never caller input), but an option-shaped value would otherwise be
     // read as an ls-tree flag, same class as `fullTreeEntries`'s identical shape above.
-    const child = spawn(resolveGitBinaryForSpawn(), [...CANONICAL_GIT_CONFIG_ARGS, "ls-tree", "-r", "--name-only", "--end-of-options", treeish], {
+    const child = spawn(resolveGitBinaryForSpawn(), [...CANONICAL_GIT_CONFIG_ARGS, "ls-tree", "-r", "-z", "--name-only", "--end-of-options", treeish], {
       cwd: repoPath,
       stdio: ["ignore", "pipe", "ignore"],
       windowsHide: true,
     });
-    let out = "";
-    child.stdout?.on("data", (d) => { out += d; });
+    // @decision 208caeb3 — never collect this listing: it grows with the tree, and past 512 MB the append throws
+    // inside this listener and ends the daemon. Only the name being read is kept, and of that only its end.
+    let rest = "";
+    child.stdout?.setEncoding("utf8");
+    child.stdout?.on("data", (d: string) => {
+      const names = (rest + d).split("\0");
+      rest = names.pop()!.slice(-16); // an extension is all that is asked of a name
+      if (!names.some((name) => JS_TS_SOURCE_EXTENSION_PATTERN.test(name))) return;
+      // One hit answers the question, whatever becomes of the rest of the listing.
+      child.stdout?.destroy();
+      try { child.kill("SIGKILL"); } catch { /* already gone */ }
+      done({ applicable: true });
+    });
     let settled = false;
     const done = (r: { applicable: boolean; degradedReason?: string }) => {
       if (settled) return;
@@ -7157,8 +7196,7 @@ function repoTreeHasJsTsSourceFile(
         done({ applicable: false, degradedReason: `git ls-tree exited ${code ?? "null"} (likely an unresolvable treeish)` });
         return;
       }
-      const found = out.split("\n").some((line) => JS_TS_SOURCE_EXTENSION_PATTERN.test(line.trim()));
-      done({ applicable: found });
+      done({ applicable: false }); // the whole listing was read and no name matched
     });
   });
 }
@@ -9753,9 +9791,11 @@ async function resolveExactTrailerObjectId(
 ): Promise<string | null> {
   if (!OBJECT_ID_SHAPE_RE.test(candidate)) return null;
   // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
+  // `rev-list --ignore-missing`, not `rev-parse --quiet`: "no such commit" is then exit 0 with no output, so that
+  // a strict handle can tell it from a git that died. Anything but a commit prints nothing or another id.
   const resolved = (await withTimeout(
-    git.raw(["-c", "core.warnAmbiguousRefs=false", "rev-parse", "--verify", "--quiet", "--end-of-options", `${candidate}^{object}`]),
-    timeoutMs, "git rev-parse --verify --quiet (trailer-derived object existence)",
+    git.raw(["-c", "core.warnAmbiguousRefs=false", "rev-list", "--no-walk", "--ignore-missing", "--end-of-options", candidate]),
+    timeoutMs, "git rev-list --ignore-missing (trailer-derived object existence)",
   )).trim();
   if (resolved === "" || resolved !== candidate) return null;
   const objectType = (await withTimeout(
@@ -10223,7 +10263,7 @@ async function tryWorkerTipLedgerFallback(
     )).trim();
   } catch (e) {
     // git's own words for a ref that is not there: a clean no. Anything else is a failed read.
-    if (!(e as Error).message.includes("Needed a single revision")) deps.onReadFailure?.();
+    if (!(e as Error).message.includes("Needed a single revision")) deps.onReadFailure?.((e as Error).message);
     return null;
   }
   const landedSha = deps.workerTipLedger.lookupByWorkerTip(branch, liveTip);
@@ -10233,8 +10273,8 @@ async function tryWorkerTipLedgerFallback(
       git.raw(["merge-base", "--end-of-options", landedSha, base]), timeoutMs, "git merge-base (worker-tip ledger fallback)",
     )).trim();
     return mergeBase === landedSha ? landedSha : null;
-  } catch {
-    deps.onReadFailure?.();
+  } catch (e) {
+    deps.onReadFailure?.((e as Error).message);
     return null;
   }
 }
@@ -10248,7 +10288,7 @@ async function tryWorkerTipLedgerFallback(
  *  @decision c0d0eac9 — picks the newest VERIFIED candidate (strict or tolerant), not the newest STRICT
  *  one unconditionally; do not revert to unconditional strict-priority — it hides a newer genuine
  *  tolerant landing behind an older strict one. */
-export async function findLandedSquashCommit(
+async function findLandedSquashCommit(
   repoPath: string, branch: string, base = "HEAD", deps: BoundedGitDeps = {},
   onPreFixTrailerNotice?: (branch: string, sha: string) => void,
 ): Promise<string | null> {
@@ -10257,7 +10297,7 @@ export async function findLandedSquashCommit(
     // to a git handle whose methods reject), so this constructor call no longer NEEDS to be inside the
     // try for that reason; it stays here anyway since every other op in this function already lives in
     // this one try, and a rejected git.raw() below still needs it to reach the catch and resolve to null.
-    const { git, timeoutMs } = boundedGit(repoPath, deps);
+    const { git, timeoutMs } = landedLookupGit(repoPath, deps);
     // %x1f-separated sha+body in ONE call (mirrors scanMergedCommitMap) — the body carries the
     // Loom-Worker-PathSet trailer this function needs once the branch is gone (below).
     // The grep is only a cheap PREFILTER (card f62ef199): it matches the text anywhere in a message, so no --max-count — the first hit may be a commit that merely
@@ -10339,7 +10379,8 @@ export async function findLandedSquashCommit(
         // path-set verification base when present; undefined falls back to sha^ — see verifyPersistedPathSet's doc.
         const { passed, positiveProof, error } = await verifyGoneBranchLanding(git, timeoutMs, candidate.sha, base, pathSet, candidate.trailers.base ?? undefined, deps);
         return { passed, positiveProof, error, resolved: passed ? candidate.sha : null };
-      } catch {
+      } catch (e) {
+        deps.onReadFailure?.((e as Error).message);
         return { passed: false, positiveProof: false, error: true, resolved: null }; // fail safe: an UNCAUGHT throw is non-definitive (round 4) — walkCandidates aborts the whole lookup on it
       }
     };
@@ -10352,10 +10393,47 @@ export async function findLandedSquashCommit(
     });
     if (walked?.resolved) return walked.resolved;
     return await tryWorkerTipLedgerFallback(git, timeoutMs, branch, base, deps);
-  } catch {
-    deps.onReadFailure?.();
-    return null; // fail safe: unknown signal → NOT landed → caller KEEPS the worktree
+  } catch (e) {
+    deps.onReadFailure?.((e as Error).message);
+    return null; // no answer; `onReadFailure` is what tells it from "not landed"
   }
+}
+
+export type LandedSquashLookup =
+  | { state: "landed"; sha: string }
+  | { state: "not-landed" }
+  /** Loom could not look. `why` is quoted git text, safe to show. */
+  | { state: "unread"; why: string };
+
+/**
+ * Is `branch`'s work already on `base`? For every caller that goes on to land, merge or refuse.
+ *
+ * @decision 208caeb3 — never read `unread` as `not-landed`: a landing decided on it can put back what a
+ * person reverted on main.
+ */
+export async function lookUpLandedSquash(
+  repoPath: string, branch: string, base = "HEAD", deps: BoundedGitDeps = {},
+): Promise<LandedSquashLookup> {
+  let failed = false;
+  let why: string | undefined;
+  const sha = await findLandedSquashCommit(repoPath, branch, base, {
+    ...deps,
+    onReadFailure: (reason) => { failed = true; why ??= reason; deps.onReadFailure?.(reason); },
+  });
+  if (sha) return { state: "landed", sha };
+  if (!failed) return { state: "not-landed" };
+  return { state: "unread", why: why ? `git said: ${quoteUntrustedText(why, 200)}` : "a commit that may be its landing could not be checked" };
+}
+
+/**
+ * The landing's sha only where there is proof of it; `null` is "no proof", which includes "could not look".
+ * For callers that only KEEP or leave things on `null`; anything else asks {@link lookUpLandedSquash}.
+ */
+export async function findProvenLandedSquash(
+  repoPath: string, branch: string, base = "HEAD", deps: BoundedGitDeps = {},
+  onPreFixTrailerNotice?: (branch: string, sha: string) => void,
+): Promise<string | null> {
+  return findLandedSquashCommit(repoPath, branch, base, deps, onPreFixTrailerNotice);
 }
 
 /** How many older same-branch trailer commits {@link findIntroducingSquashCommit} will inspect. */
@@ -10858,7 +10936,7 @@ export async function workerDiff(
   //    deterministic Loom-Worker-Branch trailer (under squash there is no merge commit to grep for).
   if (branch) {
     try {
-      const sha = await findLandedSquashCommit(repoPath, branch, "HEAD", deps);
+      const sha = await findProvenLandedSquash(repoPath, branch, "HEAD", deps);
       if (sha) {
         const { git, timeoutMs } = boundedDiffGit(repoPath, deps);
         const range = `${sha}^..${sha}`; // the squash commit's own changes (single parent)
@@ -11257,7 +11335,7 @@ async function scanMergedCommitMap(
     // boundedGit's simpleGit(repoPath, ...) constructor throws SYNCHRONOUSLY for a nonexistent baseDir
     // (GitConstructError) — this must be INSIDE the try, not before it, or a vault-only/moved-repo
     // project's repoPath breaks the fail-safe contract instead of resolving to an empty map.
-    const { git, timeoutMs } = boundedGit(repoPath, deps);
+    const { git, timeoutMs } = landedLookupGit(repoPath, deps);
     const format = `%H${MERGED_MAP_FIELD_SEP}%aI${MERGED_MAP_FIELD_SEP}%B${MERGED_MAP_RECORD_SEP}`;
     // @decision abbda4f5 — same reorder as findLandedSquashCommit's own `log` call: `base` moved LAST
     // with `--end-of-options` immediately before it, so --format/-n stay real flags.
@@ -11452,7 +11530,7 @@ async function resolveMergedCommitMapHit(
   const fail = { passed: false, positiveProof: false, error: false, resolved: null };
   const errorOut = { passed: false, positiveProof: false, error: true, resolved: null };
   try {
-    const { git, timeoutMs } = boundedGit(repoPath, deps);
+    const { git, timeoutMs } = landedLookupGit(repoPath, deps);
     if (branchPresent) {
       // @decision c0d0eac9 round 5 — same classification as findLandedSquashCommit's own re-task-guard
       // merge-base: empty output (no common ancestor) is DEFINITIVE, never "error" — see that call's own
@@ -11500,7 +11578,7 @@ async function resolveMergedCommitMapHitList(
   // LIVE branch onto the branch-gone arm, skipping the re-task guard — never a false accept.
   let branchPresent: boolean;
   try {
-    const { git, timeoutMs } = boundedGit(repoPath, deps);
+    const { git, timeoutMs } = landedLookupGit(repoPath, deps);
     // @decision 7eac6366 — `--end-of-options` right before `branch` (see git/worktrees.ts:1300).
     branchPresent = (await withTimeout(git.raw(["branch", "--list", "--end-of-options", branch]), timeoutMs, "git branch --list")).trim() !== "";
   } catch {
@@ -11531,7 +11609,7 @@ export async function findLandedSquashCommitViaMap(
     // proves only "no trailer anywhere", never "no ledger row either" — consult the SAME fallback
     // {@link findLandedSquashCommit} does, so this caller isn't silently narrower than that one.
     if (truncated) return { hit: false, scanComplete: false };
-    const { git, timeoutMs } = boundedGit(repoPath, deps);
+    const { git, timeoutMs } = landedLookupGit(repoPath, deps);
     const ledgerSha = await tryWorkerTipLedgerFallback(git, timeoutMs, branch, base, deps);
     return ledgerSha ? { hit: true, sha: ledgerSha } : { hit: false, scanComplete: true };
   }
@@ -11587,7 +11665,7 @@ async function tryWorkerTipLedgerBranchFallback(
   if (!deps.workerTipLedger) return null;
   if (!deps.workerTipLedger.hasAnyForBranch(branch)) return null;
   try {
-    const { git, timeoutMs } = boundedGit(repoPath, deps);
+    const { git, timeoutMs } = landedLookupGit(repoPath, deps);
     const branchPresent = (await withTimeout(
       git.raw(["branch", "--list", "--end-of-options", branch]), timeoutMs, "git branch --list (worker-tip ledger branch fallback)",
     )).trim() !== "";
@@ -12779,7 +12857,7 @@ export async function mergeBranch(
   // what excludes `undefined` — TS1016 forbids a bare required param after these optional ones): an
   // omitting caller now gets the SAME logged legacy/grandfathered path as explicit `null`, never a silent skip.
   expectAlreadyLanded?: boolean, cutBaseSha: string | null = null,
-): Promise<{ ok: boolean; conflict?: boolean; sha?: string; subject?: string; noop?: boolean; reason?: string; emptyKind?: MergeEmptyKind; gateBaseInvalidated?: boolean; dirtyOverlap?: boolean; branchTipMoved?: { live: string | null }; landedTip?: string; landedBase?: string; landedBranch?: string; landedVerify?: "verified" | "rejected" | "uncaptured"; trailerAdvisory?: "displaced" | "unreadable"; branchDiverted?: boolean; observedBranch?: string | null; unverified?: boolean; divertedSha?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; movedAside?: string; landedContentDiverged?: boolean; indexLockPresent?: boolean; forkPointDiverged?: boolean; forkPointUnverified?: boolean; branchTipUnresolvable?: boolean; canonicalRepoShallow?: boolean; canonicalTrustRefusal?: boolean; preSquashResidueUnclearable?: boolean; headMovedUnverified?: boolean; squashLandedUnread?: boolean; landingMismatch?: boolean; signatureRefused?: boolean; ownerFilesInTheWay?: boolean }> {
+): Promise<{ ok: boolean; conflict?: boolean; sha?: string; subject?: string; noop?: boolean; reason?: string; emptyKind?: MergeEmptyKind; gateBaseInvalidated?: boolean; dirtyOverlap?: boolean; branchTipMoved?: { live: string | null }; landedTip?: string; landedBase?: string; landedBranch?: string; landedVerify?: "verified" | "rejected" | "uncaptured"; trailerAdvisory?: "displaced" | "unreadable"; branchDiverted?: boolean; observedBranch?: string | null; unverified?: boolean; divertedSha?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; movedAside?: string; landedContentDiverged?: boolean; indexLockPresent?: boolean; forkPointDiverged?: boolean; forkPointUnverified?: boolean; branchTipUnresolvable?: boolean; canonicalRepoShallow?: boolean; canonicalTrustRefusal?: boolean; preSquashResidueUnclearable?: boolean; headMovedUnverified?: boolean; squashLandedUnread?: boolean; landingUnread?: boolean; landingMismatch?: boolean;signatureRefused?: boolean; ownerFilesInTheWay?: boolean }> {
   // MUTEX (card e076d2a2, widened to GitWriter by e41dbb58): the whole residue-clear→squash→conflict-check
   // →commit sequence below reads and writes the CANONICAL repo's shared git index — serialize it per
   // canonical repo path so a concurrent merge for a DIFFERENT branch of the SAME repo, or a concurrent
@@ -13221,7 +13299,7 @@ async function mergeBranchLocked(
   // @decision 0eaaa693 (round 5) — same required-`string | null` posture as {@link mergeBranch}'s own
   // param; see that signature's comment for why `= null` (not a bare `?`) is what achieves it here.
   expectAlreadyLanded?: boolean, cutBaseSha: string | null = null,
-): Promise<{ ok: boolean; conflict?: boolean; sha?: string; subject?: string; noop?: boolean; reason?: string; emptyKind?: MergeEmptyKind; gateBaseInvalidated?: boolean; dirtyOverlap?: boolean; branchTipMoved?: { live: string | null }; landedTip?: string; landedBase?: string; landedBranch?: string; landedVerify?: "verified" | "rejected" | "uncaptured"; trailerAdvisory?: "displaced" | "unreadable"; branchDiverted?: boolean; observedBranch?: string | null; unverified?: boolean; divertedSha?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; movedAside?: string; landedContentDiverged?: boolean; forkPointDiverged?: boolean; forkPointUnverified?: boolean; branchTipUnresolvable?: boolean; canonicalTrustRefusal?: boolean; preSquashResidueUnclearable?: boolean; headMovedUnverified?: boolean; squashLandedUnread?: boolean; landingMismatch?: boolean; signatureRefused?: boolean; ownerFilesInTheWay?: boolean }> {
+): Promise<{ ok: boolean; conflict?: boolean; sha?: string; subject?: string; noop?: boolean; reason?: string; emptyKind?: MergeEmptyKind; gateBaseInvalidated?: boolean; dirtyOverlap?: boolean; branchTipMoved?: { live: string | null }; landedTip?: string; landedBase?: string; landedBranch?: string; landedVerify?: "verified" | "rejected" | "uncaptured"; trailerAdvisory?: "displaced" | "unreadable"; branchDiverted?: boolean; observedBranch?: string | null; unverified?: boolean; divertedSha?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; movedAside?: string; landedContentDiverged?: boolean; forkPointDiverged?: boolean; forkPointUnverified?: boolean; branchTipUnresolvable?: boolean; canonicalTrustRefusal?: boolean; preSquashResidueUnclearable?: boolean; headMovedUnverified?: boolean; squashLandedUnread?: boolean; landingUnread?: boolean; landingMismatch?: boolean;signatureRefused?: boolean; ownerFilesInTheWay?: boolean }> {
   // QUARANTINE CHECK moved to the TRUE convergence point, `withCanonicalIndexLock` (git/repo-lock.ts) —
   // this function only ever runs INSIDE that lock (see `mergeBranch` above), so a check re-derived here
   // would be unreachable dead code: a quarantined repo now never gets this far.
@@ -13595,10 +13673,15 @@ async function mergeBranchLocked(
   // branch's content (findLandedSquashCommit; trailer presence alone is not proof).
   const nothingToLand = async () => {
     // @decision d69d4858 — scan the MAINLINE ref (expectedMainlineRef), not bare HEAD, when pinned.
-    const landed = await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", deps);
+    const looked = await lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", deps);
+    // @decision 208caeb3 — never answer STAGE_EMPTY_RETRY on `unread`: it reads as "the worker's work went elsewhere".
+    if (looked.state === "unread") {
+      return { ok: false, landingUnread: true, reason: looked.why }; // the caller words the refusal
+    }
+    const landed = looked.state === "landed" ? looked.sha : undefined;
     // `sha` rides along on ALREADY_MERGED (card 1eebc46a): `landed` IS the commit's sha, so the caller
     // (finalizeMerge) persists ship-state without a second lookup.
-    return { ok: true, noop: true, emptyKind: (landed ? "ALREADY_MERGED" : "STAGE_EMPTY_RETRY") as MergeEmptyKind, sha: landed ?? undefined, landedTip: resolvedBranchHead };
+    return { ok: true, noop: true, emptyKind: (landed ? "ALREADY_MERGED" : "STAGE_EMPTY_RETRY") as MergeEmptyKind, sha: landed, landedTip: resolvedBranchHead };
   };
   // @decision 24c22912 — EXPECT-ALREADY-LANDED: the preLanded producer proved this content is already on main,
   // so the squash must stage NOTHING; anything else means main no longer carries it (most often a revert).

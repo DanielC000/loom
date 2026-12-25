@@ -37,7 +37,7 @@ import { commitAll } from "./_git-commit.mjs";
 process.env.LOOM_HOME = path.join(os.tmpdir(), `loom-pcd-home-${Date.now()}-${process.pid}`);
 fs.mkdirSync(process.env.LOOM_HOME, { recursive: true });
 
-const { mergeBranch, createWorktree, findLandedSquashCommit, resolveGitRef } = await import("../dist/git/worktrees.js");
+const { mergeBranch, createWorktree, findProvenLandedSquash: findLandedSquashCommit,resolveGitRef } = await import("../dist/git/worktrees.js");
 
 console.log(`git --version: ${execFileSync("git", ["--version"]).toString().trim()}`);
 

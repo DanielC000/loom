@@ -24,7 +24,7 @@ useOwnLoomHome("loom-gbl-home-");
 const { Db } = await import("../dist/db.js");
 const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
-const { createWorktree, findLandedSquashCommit, findLandedSquashCommitViaMap, GONE_BRANCH_LEDGER_CHAIN_SCAN_CAP } = await import("../dist/git/worktrees.js");
+const { createWorktree, findProvenLandedSquash: findLandedSquashCommit, findLandedSquashCommitViaMap, GONE_BRANCH_LEDGER_CHAIN_SCAN_CAP } = await import("../dist/git/worktrees.js");
 const MW = await import("../dist/git/mainline-watch.js");
 
 let failures = 0;

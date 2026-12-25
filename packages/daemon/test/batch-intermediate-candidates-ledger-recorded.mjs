@@ -19,7 +19,7 @@ useOwnLoomHome("loom-bic-home-");
 const { Db } = await import("../dist/db.js");
 const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
-const { createWorktree, findLandedSquashCommit } = await import("../dist/git/worktrees.js");
+const { createWorktree, findProvenLandedSquash: findLandedSquashCommit } = await import("../dist/git/worktrees.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };

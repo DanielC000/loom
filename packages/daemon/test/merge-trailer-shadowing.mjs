@@ -37,7 +37,7 @@ import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
 import { commitAll } from "./_git-commit.mjs";
 
-const { getTaskMergedInfo, findLandedSquashCommit, taskKey, __resetMergedCommitMapCacheForTest } =
+const { getTaskMergedInfo, findProvenLandedSquash: findLandedSquashCommit,taskKey, __resetMergedCommitMapCacheForTest } =
   await import("../dist/git/worktrees.js");
 
 let failures = 0;

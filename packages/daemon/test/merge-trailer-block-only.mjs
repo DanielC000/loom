@@ -21,7 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
 
-const { parseLoomTrailerBlock, findLandedSquashCommit, findLaterBranchSquash, getTaskMergedInfo, readLandedTipTrailer, taskKey, __resetMergedCommitMapCacheForTest } =
+const { parseLoomTrailerBlock, findProvenLandedSquash: findLandedSquashCommit,findLaterBranchSquash, getTaskMergedInfo, readLandedTipTrailer, taskKey, __resetMergedCommitMapCacheForTest } =
   await import("../dist/git/worktrees.js");
 
 let failures = 0;
