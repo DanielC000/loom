@@ -1,60 +1,284 @@
 /**
  * What text from a child process, a worktree or a package manager loses before it is shown, logged or stored.
- * Masking is best-effort. It started from the Rust port's `provision/mask.rs` and now differs from it: URL
- * userinfo (but the two readable ones below), `_authToken=`, `_auth=` and `_password=` values, and a `token=`,
- * `access_token=`, `private_token=` or `auth_token=` query parameter.
- * NOT recognised: a bare token, an `NPM_TOKEN=`-style variable (ordinary scripts and docs print the name), a
- * `Bearer` header, `--password x`, a JSON key, a `key: value` form, a quoted value holding a space, a scp or
- * proxy form without `//`, a JSON-escaped `https:\/\/`, a percent-encoded URL, userinfo holding a space, a line
- * break, `/`, `?` or `#` (or a quote directly before `,`, `}` or `]`), a key cut from its value, and, in gate
- * output, a colour code inside a key or a URL.
+ * Masking is best-effort: URL userinfo (but the two readable ones below), the {@link ASSIGNMENT} keys and the
+ * {@link QUERY_KEYS} parameters. NOT recognised: a bare token, an `NPM_TOKEN=`-style variable (ordinary scripts
+ * and docs print the name), a `Bearer` header, `--password x`, a JSON key, a `key: value` form, a quoted value
+ * holding a space, a scp or proxy form without `//`, a JSON-escaped `https:\/\/`, a percent-encoded URL,
+ * userinfo holding a space, a line break, `/`, `?` or `#` (or a quote directly before `,`, `}` or `]`), a key
+ * cut from its value, and, in gate output, a colour code inside a key or a URL.
  *
  * @decision e06fa256 — text with no credential must come back byte-identical: gate output is data.
+ * @decision e06fa256 — the Rust port shares these rules: change one only with `test/fixtures/mask-rows.json`.
  */
 
 /** Controls, line separators and bidirectional overrides: each can forge or disguise what a line says. */
 const CONTROLS = /[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
 /** {@link CONTROLS} but the tab and the line feed, for text that is several lines. */
 const CONTROLS_IN_LINES = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
+/** {@link CONTROLS_IN_LINES} but the carriage return too. */
+const CONTROLS_BUT_RETURNS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
 /** A whole CSI or OSC terminal sequence, 7-bit or 8-bit. Neither runs past the end of its line. */
 const SEQUENCES = /(?:\u001b\[|\u009b)[ -?]*[@-~]?|(?:\u001b\]|\u009d)[^\n\u0007\u001b\u009c]*(?:\u001b\\?|[\u0007\u009c])?/g;
-/** A key, the `=`, and any quote; then the value. `&` ends a token, and may be part of a password. A letter or
- *  digit before `_auth` makes it another word (`needs_auth=true`); `_authToken` and `_password` are keys wherever
- *  they stand (`db_password=`). */
-const VALUES = [
-  /((?:(?<![A-Za-z0-9])_auth|_authToken|_password)[ \t]*=[ \t"']*)[^\s"']+/gi,
-  /([?&](?:token|access_token|private_token|auth_token)[ \t]*=[ \t"']*)[^\s"'&]+/gi,
-];
+/** White space, as `\s` but for the byte-order mark, which a value or a userinfo may hold. */
+const SPACE = "\\t\\n\\v\\f\\r \\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
+/** Put before an `_auth` that is a key while the text still holds what stripping removes, and taken out after the
+ *  masking. A noncharacter: it is no part of a word, and a text that holds one of its own loses it. */
+const MARK = "\uffff";
+
+/** A colour code. Only this bounded form is passed over before a value: no other sequence. */
+const COLOUR = /(?:\u001b\[|\u009b)[0-9;:]*m/y;
+
+/** The keys of `key=value` wherever they stand, and `_auth` where it does not end a word ({@link inAWord}). */
+const ASSIGNMENT = /(_authToken|_auth|_password)[ \t]*=/iy;
+/** The parameters masked after a `?`, `&`, `&amp;` or `;`, and only there: elsewhere these are names that
+ *  scripts and docs print. */
+const QUERY_KEYS = ["token", "access_token", "private_token", "auth_token", "authToken", "api_key",
+  "refresh_token", "id_token", "client_secret", "X-Amz-Signature", "X-Amz-Security-Token", "X-Goog-Signature"];
+/** After `?`, `&` and `&amp;` blanks may stand around the `=`; `sig` is a key only there: minified code writes
+ *  `;sig=`. */
+const AFTER_URL_SEPARATOR = new RegExp(`(?:${[...QUERY_KEYS, "sig"].join("|")})[ \\t]*=`, "iy");
+/** After `;` no blank stands around the `=`: a URL has none there, and code has (`let a;token = next()`). */
+const AFTER_SEMICOLON = new RegExp(`(?:${QUERY_KEYS.join("|")})=`, "iy");
+/** The parameters masked where they start a URL's fragment, after `#`. */
+const AFTER_HASH = /(?:access_token|id_token)=/iy;
+
+/** Where a value ends. `&` ends a parameter and may be part of a password; `;` may be part of either. */
+const ASSIGNED_END = new RegExp(`[${SPACE}"']`, "g");
+const QUERIED_END = new RegExp(`[${SPACE}"'&]`, "g");
 /** Where a URL's authority ends. A quote ends it only before `,`, `}` or `]`, as in compact JSON. */
-const AUTHORITY_END = /[\s/?#]|["'](?=[,}\]])/;
+const AUTHORITY_END = new RegExp(`[${SPACE}/?#]|["'](?=[,}\\]])`);
 /** Userinfo that is no credential: none at all (`//@ts-ignore`), and ssh's plain `git` user. */
 const READABLE_USERINFO = new Set(["", "git"]);
 
-/** `//user:pass@host`, with a scheme or without, as `//***@host`: the userinfo is everything before the LAST
- *  `@` of the authority. A quote alone does not end an authority: managers print passwords holding one. */
-function maskUserinfo(text: string): string {
-  return text.split("//").map((part, at) => {
-    if (at === 0) return part;
-    const end = part.search(AUTHORITY_END);
-    const sign = part.slice(0, end < 0 ? part.length : end).lastIndexOf("@");
-    return sign < 0 || READABLE_USERINFO.has(part.slice(0, sign)) ? part : `***${part.slice(sign)}`;
-  }).join("//");
+type Span = [start: number, end: number];
+
+/** Does the terminal code that ends at `end` close with its letter? A real CSI (`ESC [` or U+009B), or a colour
+ *  code written without its ESC (`[31m`). The walk back crosses parameter characters only, never a letter or a
+ *  `_`, and starts at a letter before a `_`: no character is crossed twice, so the whole text stays linear. */
+function endsInSequence(text: string, end: number): boolean {
+  const last = text[end - 1]!;
+  if (!/[A-Za-z]/.test(last)) return false;
+  let from = end - 1;
+  while (from > 0 && text.charCodeAt(from - 1) >= 0x20 && text.charCodeAt(from - 1) <= 0x3f) from--;
+  if (text[from - 1] === "\u009b") return true;
+  if (text[from - 1] !== "[") return false;
+  return text[from - 2] === "\u001b" || (last === "m" && /^[0-9;]*$/.test(text.slice(from, end - 1)));
 }
 
-/** Credentials only: every other byte, terminal sequences and line breaks included, is kept. */
+/** A written `\n`-like, octal, `\xHH`, `\uHHHH` or `%HH` escape, `ESC` with one character, or an `ESC (`
+ *  designation, at the end of the six characters before `end`; or a terminal sequence. */
+function endsInEscape(text: string, end: number): boolean {
+  const tail = text.slice(Math.max(0, end - 6), end);
+  return /(?:\\(?:[abefnrtv]|[0-7]{1,3}|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})|%[0-9a-fA-F]{2}|\u001b[()]?[A-Za-z0-9])$/.test(tail)
+    || endsInSequence(text, end);
+}
+
+/** Is the `_auth` at `at` the end of a word? A letter or digit that closes an escape is no word. */
+function inAWord(text: string, at: number): boolean {
+  return /[A-Za-z0-9]/.test(text[at - 1] ?? "") && !endsInEscape(text, at);
+}
+
+/** `//user:pass@host`, with a scheme or without: the userinfo is everything before the LAST `@` of the
+ *  authority. A quote alone does not end an authority: managers print passwords holding one. */
+function userinfo(text: string): Span[] {
+  const found: Span[] = [];
+  const parts = text.split("//");
+  let at = parts[0]!.length;
+  for (const part of parts.slice(1)) {
+    at += 2;
+    const end = part.search(AUTHORITY_END);
+    const sign = part.slice(0, end < 0 ? part.length : end).lastIndexOf("@");
+    if (sign >= 0 && !READABLE_USERINFO.has(part.slice(0, sign))) found.push([at, at + sign]);
+    at += part.length;
+  }
+  return found;
+}
+
+/** Where `pattern` (sticky) ends when it matches at `at`, or -1. */
+function after(pattern: RegExp, text: string, at: number): number {
+  pattern.lastIndex = at;
+  return pattern.test(text) ? pattern.lastIndex : -1;
+}
+
+/** Where the value that may follow the `=` ending at `at` starts: past blanks and quotes, each with the colour
+ *  codes in front of it. Codes directly before the value are the value's start. Without `blanks` a blank counts only
+ *  behind a colour code, which no source text has. Walked by hand: one repeating pattern overflows the stack on a
+ *  long run. */
+function valueStart(text: string, at: number, blanks: boolean): number {
+  for (;;) {
+    let next = at;
+    for (let code = after(COLOUR, text, next); code >= 0; code = after(COLOUR, text, next)) next = code;
+    const found = text[next];
+    if (!(found === '"' || found === "'" || ((found === " " || found === "\t") && (blanks || next > at)))) return at;
+    at = next + 1;
+  }
+}
+
+/** Where the value behind `key` (sticky, ending in the `=`) starts when it matches at `at`, or -1. */
+function valueOf(key: RegExp, text: string, at: number, blanks: boolean): number {
+  const sign = after(key, text, at);
+  return sign < 0 ? -1 : valueStart(text, sign, blanks);
+}
+
+/** Where the value of the assignment key that starts at `at` begins, or -1. */
+function assigned(text: string, at: number): number {
+  ASSIGNMENT.lastIndex = at;
+  const key = ASSIGNMENT.exec(text);
+  return !key || (key[1]!.toLowerCase() === "_auth" && inAWord(text, at)) ? -1 : valueStart(text, ASSIGNMENT.lastIndex, true);
+}
+
+/** Where the value of the parameter whose separator stands at `at` begins, or -1. */
+function queried(text: string, at: number): number {
+  if (text[at] === ";") return valueOf(AFTER_SEMICOLON, text, at + 1, false);
+  if (text[at] === "#") return valueOf(AFTER_HASH, text, at + 1, false);
+  const amp = text.startsWith("&amp;", at);
+  const value = valueOf(AFTER_URL_SEPARATOR, text, at + (amp ? 5 : 1), true);
+  // code such as `a&sig==b`: after a plain `&`, a second `=` directly behind the first and no third one
+  const compares = text[at] === "&" && !amp && value >= 0 && text[value - 1] === "=" && text[value] === "=" && text[value + 1] !== "=";
+  return compares ? -1 : value;
+}
+
+/** Where the value at `from` ends. A userinfo that holds the end holds no end: a password may hold one. */
+function endOfValue(text: string, from: number, ends: RegExp, held: Span[]): number {
+  for (;;) {
+    ends.lastIndex = from;
+    const end = ends.exec(text)?.index ?? text.length;
+    let low = 0;
+    let high = held.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (held[middle]![1] <= end) low = middle + 1;
+      else high = middle;
+    }
+    const span = held[low];
+    if (!span || span[0] > end) return end;
+    from = span[1];
+  }
+}
+
+/** The values behind the keys that start where `starts` matches. A key inside a value already found is passed
+ *  over, or a repeated key would cost the square of the text. */
+function values(text: string, starts: RegExp, find: (text: string, at: number) => number, ends: RegExp, held: Span[]): Span[] {
+  const found: Span[] = [];
+  let copied = 0;
+  for (const { index } of text.matchAll(starts)) {
+    const start = find(text, index);
+    if (start < 0 || start < copied) continue;
+    const end = endOfValue(text, start, ends, held);
+    if (end > start) {
+      found.push([start, end]);
+      copied = end;
+    }
+  }
+  return found;
+}
+
+/** Where the credentials of `text` are. */
+function secrets(text: string): Span[] {
+  const held = userinfo(text);
+  return [held, values(text, /_/g, assigned, ASSIGNED_END, held), values(text, /[?&;#]/g, queried, QUERIED_END, held)].flat();
+}
+
+/** `text` with the union of `spans` masked. */
+function masked(text: string, spans: Span[]): string {
+  let out = "";
+  let copied = 0;
+  for (const [start, end] of spans.sort((a, b) => a[0] - b[0])) {
+    if (start >= copied) out += `${text.slice(copied, start)}***`;
+    copied = Math.max(copied, end);
+  }
+  return out + text.slice(copied);
+}
+
+/** Credentials only: every other byte, terminal sequences and line breaks included, is kept.
+ *
+ * @decision e06fa256 — find userinfo, assignment values and query values in the SAME text and mask their union:
+ * replaced one after the other, the first can swallow the key of the next and SHOW its value. */
 export function maskCredentials(text: string): string {
-  return VALUES.reduce((masked, value) => masked.replace(value, "$1***"), maskUserinfo(text));
+  return masked(text, secrets(text));
+}
+
+/** Where an `_auth` that is a key starts, as the text stands. */
+function keyStarts(text: string): number[] {
+  return Array.from(text.matchAll(/_(?=auth)/gi), (key) => key.index).filter((at) => !inAWord(text, at));
+}
+
+/** `text`, which begins at `from` of the text `keys` were found in, with a {@link MARK} before each of them.
+ *  A MARK of its own goes. */
+function marked(text: string, keys: number[], from = 0): string {
+  const cuts = keys.map((at) => at - from).filter((at) => at >= 0 && at < text.length);
+  return [0, ...cuts].map((at, i) => text.slice(at, cuts[i]).replaceAll(MARK, "")).join(MARK);
+}
+
+/** Mark, strip, mask, unmark: stripping can join a word to an `_auth` behind it, which then no longer reads as a
+ *  key. The mark only adds keys. A text's own MARK leaves only with them, and may have split a key or a URL until
+ *  then: mask once more.
+ *
+ * @decision e06fa256 — never mask the values BEFORE stripping instead: that can cut a sequence or a `//` in two
+ * and SHOW what follows. */
+function strippedThenMasked(text: string, strip: (marked: string) => string): string {
+  let prepared = "";
+  let copied = 0;
+  for (const at of keyStarts(text)) {
+    prepared += text.slice(copied, at) + MARK;
+    copied = at;
+  }
+  return maskCredentials(maskCredentials(strip(prepared + text.slice(copied))).replaceAll(MARK, ""));
 }
 
 /** One line, such as a file name: no control character, no credential. */
 export function scrub(text: string): string {
-  return maskCredentials(text.replace(CONTROLS, ""));
+  return strippedThenMasked(text, (t) => t.replace(SEQUENCES, "").replace(CONTROLS, ""));
 }
 
 /** A child's output or an error text: its lines are kept. Sequences and controls go BEFORE the masking, since a
  *  colour code inside a key or a URL would hide it. */
 export function scrubLines(text: string): string {
-  return maskCredentials(text.replace(SEQUENCES, "").replace(/\r\n?/g, "\n").replace(CONTROLS_IN_LINES, ""));
+  return strippedThenMasked(text, (t) => t.replace(SEQUENCES, "").replace(/\r\n?/g, "\n").replace(CONTROLS_IN_LINES, ""));
+}
+
+/** Where the credentials of `name` are that show once `strips` are taken out of it, as places in `name` itself. */
+function secretsStripped(name: string, keys: Set<number>, strips: RegExp[]): Span[] {
+  let left = Array.from({ length: name.length }, (_, at) => at);
+  let view = name;
+  for (const strip of [new RegExp(MARK, "g"), ...strips]) {
+    const gone = new Uint8Array(view.length);
+    for (const found of view.matchAll(strip)) gone.fill(1, found.index, found.index + found[0].length);
+    left = left.filter((_, at) => !gone[at]);
+    view = left.map((at) => name[at]).join("");
+  }
+  let text = "";
+  const place: number[] = [];
+  for (const at of left) {
+    if (keys.has(at)) {
+      text += MARK;
+      place.push(at);
+    }
+    text += name[at];
+    place.push(at);
+  }
+  return secrets(text).map(([start, end]): Span => [place[start]!, place[end - 1]! + 1]);
+}
+
+/** A repository's own name for something, to be quoted back so that a person can find it: as written, control
+ *  characters and all, but for what is a credential as written, without its sequences, without its controls, or
+ *  without both.
+ *
+ * @decision e06fa256 — never show a name stripped: stripping can take the `?` that marks one of its secrets. */
+export function maskName(name: string): string {
+  const keys = new Set(keyStarts(name));
+  const stripped = [[SEQUENCES], [CONTROLS], [SEQUENCES, CONTROLS]].flatMap((strips) => secretsStripped(name, keys, strips));
+  return masked(name, [...secrets(name), ...stripped]);
+}
+
+/** Of the parts a line was written over in, the last that is not blank. */
+const lastWritten = (parts: string[]): string => parts.findLast((part) => part.trim()) ?? "";
+
+/** {@link scrubLines} for a caller that picks ONE line: of a line that a program wrote over (`\r`, a progress
+ *  line) only one part is kept, {@link lastWritten} unless the caller picks another. */
+export function scrubLastWritten(text: string, pick: (parts: string[]) => string = lastWritten): string {
+  const shown = strippedThenMasked(text, (t) => t.replace(SEQUENCES, "").replace(CONTROLS_BUT_RETURNS, ""));
+  return shown.split("\n").map((line) => pick(line.split("\r"))).join("\n");
 }
 
 /** A bounded capture that evicted its start has cut its first line, which may have lost the `scheme://` or the key
@@ -78,23 +302,48 @@ export function growCutStart(start: string | null, dropped: string): string | nu
   return grown.length > CUT_START_CAP ? null : grown;
 }
 
-/** What a fragment of unknown start loses: its first word, then an `=` with its blanks and quotes and the word
- *  after it, since the cut may have fallen between a key and its value. It never reaches the next line. */
-const LOST_START = /^([ \t]*)(?=\S)[^\s=]*(?:[ \t"']*=[ \t"']*)?\S*/;
+const BLANKS = /[ \t]*/y;
+const WORD = new RegExp(`[^${SPACE}]+`, "y");
+const WORD_TO_SIGN = new RegExp(`[^${SPACE}=]*`, "y");
+const SIGN = /[ \t"']*=/y;
+
+/** What a fragment of unknown start loses: its first word, then, as long as an `=` follows, that `=` with its
+ *  blanks and quotes and the word after it, since the cut may have fallen between a key and its value. It never
+ *  reaches the next line. */
+function withoutLostStart(kept: string): string {
+  const from = after(BLANKS, kept, 0);
+  if (after(WORD, kept, from) < 0) return kept;
+  let to = after(WORD_TO_SIGN, kept, from);
+  // stops at an `=`: the next key's, whose value the next turn takes
+  for (let sign = after(SIGN, kept, to); sign >= 0; sign = after(SIGN, kept, to)) {
+    to = after(WORD_TO_SIGN, kept, valueStart(kept, sign, true));
+  }
+  return `${kept.slice(0, from)}***${kept.slice(to)}`;
+}
 
 /** Masks `kept`, whose first line lost `start` to a cut: the two are masked JOINED. When that masks nothing the
  *  fragment comes back as it was; otherwise the whole masked line does, `start` included. With the start too long
- *  to keep (null) the fragment loses its {@link LOST_START}.
+ *  to keep (null) the fragment loses its first word ({@link withoutLostStart}).
  *
  * @decision e06fa256 — never mask a cut fragment on its own: it may have lost the `scheme://` or the key. */
 export function maskCut(start: string | null, kept: string): string {
-  if (start === null) return maskCredentials(kept.replace(LOST_START, "$1***"));
+  if (start === null) return maskCredentials(withoutLostStart(kept));
   if (!start) return maskCredentials(kept);
   const end = kept.search(/[\r\n]/);
   const first = end < 0 ? kept : kept.slice(0, end);
   const line = start + first;
   const masked = maskCredentials(line);
   return (masked === line || !first ? first : masked) + maskCredentials(kept.slice(first.length));
+}
+
+/** {@link maskCut} for a caller that strips a line itself: the `_auth` keys are marked in the joined line as it
+ *  stands, before `strip` can join a word to one.
+ *
+ * @decision e06fa256 — a caller that strips and then masks must use this, never `maskCut(strip(x))`. */
+export function maskCutStripped(start: string | null, kept: string, strip: (line: string) => string): string {
+  const keys = keyStarts((start ?? "") + kept);
+  const cut = start === null ? null : strip(marked(start, keys));
+  return maskCut(cut, strip(marked(kept, keys, start?.length ?? 0))).replaceAll(MARK, "");
 }
 
 /** The last `cap` characters of a stream, masked by whole lines however the chunks fell. */

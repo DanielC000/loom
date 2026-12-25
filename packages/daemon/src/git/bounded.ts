@@ -12,6 +12,7 @@ import { RepoQuarantinedError, findExistingAncestorRealpath, resolveGitDirsSync,
 import { openRegularNoBlockSync } from "../fs-bounded-read.js";
 import { WIN_JOB_LAUNCHER_PATH, LOOM_HOME, WORKTREES_DIR } from "../paths.js";
 import { envKeysNamed as sharedEnvKeysNamed, deleteEnvKeys as sharedDeleteEnvKeys } from "../env-key-match.js";
+import { maskName } from "../security/mask-credentials.js";
 
 /**
  * Neutral extraction (card 9df3ea71) of the bounded-git primitives six independent copies across this
@@ -2784,7 +2785,7 @@ export async function assertNoLiveMergeDrivers(git: Pick<SimpleGit, "raw">, pref
   }
   const live = [...effective].filter(([k, v]) => v !== "" || keyIsUnsafe(k)).map(([k]) => k);
   if (live.length > 0) {
-    throw new CanonicalGitRefusal(`canonicalGit: refusing to run "git ${gitSubcommand(args) ?? ""}" — merge driver key(s) ${live.map((k) => JSON.stringify(k)).join(", ")} would still be live after neutralising (a name that cannot be carried in a -c override); remove them from the repository's git config`);
+    throw new CanonicalGitRefusal(`canonicalGit: refusing to run "git ${gitSubcommand(args) ?? ""}" — merge driver key(s) ${live.map((k) => JSON.stringify(maskName(k))).join(", ")} would still be live after neutralising (a name that cannot be carried in a -c override); remove them from the repository's git config`);
   }
 }
 
@@ -2809,7 +2810,7 @@ const defaultPrefixBuilder: MergeDriverPrefixBuilder = (names, args) => {
   // (also control chars and U+FFFD).
   const bad = names.find((n) => n.includes("=") || keyIsUnsafe(n));
   if (bad !== undefined) {
-    throw new CanonicalGitRefusal(`canonicalGit: refusing to run "git ${gitSubcommand(args) ?? ""}" — the repository's git config defines merge driver key ${JSON.stringify(`merge.${bad}.driver`)}, whose name contains "=", a control character or a non-UTF-8 byte and so cannot be safely neutralised; remove that key from the shared .git/config (or worktree/included config)`);
+    throw new CanonicalGitRefusal(`canonicalGit: refusing to run "git ${gitSubcommand(args) ?? ""}" — the repository's git config defines merge driver key ${JSON.stringify(maskName(`merge.${bad}.driver`))}, whose name contains "=", a control character or a non-UTF-8 byte and so cannot be safely neutralised; remove that key from the shared .git/config (or worktree/included config)`);
   }
   return names.flatMap((n) => ["-c", `merge.${n}.driver=`]);
 };

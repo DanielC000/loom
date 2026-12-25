@@ -25,7 +25,7 @@ import {
   describeGitFailure,
   canonicalFailureMessage,
 } from "./bounded.js";
-import { scrubLines } from "../security/mask-credentials.js";
+import { scrubLastWritten, scrubLines } from "../security/mask-credentials.js";
 import { enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 
 // The WRITE side of the project git view — sibling to reader.ts (which stays read-only introspection).
@@ -215,6 +215,16 @@ export function stripClaudeSessionTrailer(message: string): { message: string; s
   return { message: cleaned, stripped: true };
 }
 
+/** Of the parts a line was written over in, the one that says why: the first `error:` or `fatal:`, else the last
+ *  that says anything. git writes over a hook's lone `\r`, pads a CRLF line and adds a bare `remote:` behind it.
+ *
+ * @decision e06fa256 — trim, then compare: two `\s*` side by side in one pattern block the daemon on a hook's blanks. */
+function reasonPart(parts: string[]): string {
+  const said = parts.map((part) => part.trim());
+  const reason = said.findIndex((part) => /^(?:remote:\s*)?(?:error|fatal):/i.test(part));
+  return parts[reason >= 0 ? reason : said.findLastIndex((part) => part !== "" && part !== "remote:")] ?? "";
+}
+
 /** First line of a git/simple-git error — the human-readable reason (dirty tree, no upstream, etc.).
  *  Exported so the READ side (gateway/server.ts's git/log, git/branches, and the reference/registered
  *  repo log routes) can surface the same clean, cause-naming message on a genuine failure instead of
@@ -222,7 +232,7 @@ export function stripClaudeSessionTrailer(message: string): { message: string; s
 export function gitError(e: unknown): string {
   const msg = (e as Error)?.message ?? String(e);
   // @decision e06fa256 — a hook's or a remote's text reaches this line: keep its words, mask only credentials.
-  return scrubLines(msg).split("\n").map((l) => l.trim()).filter(Boolean)[0] ?? "git operation failed";
+  return scrubLastWritten(msg, reasonPart).split("\n").map((l) => l.trim()).filter(Boolean)[0] ?? "git operation failed";
 }
 
 /** A write's failure text: a work-tree refusal carries its remedy (card 2bc8a1e5), anything else is {@link gitError}. */

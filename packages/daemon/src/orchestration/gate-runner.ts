@@ -3,7 +3,7 @@ import { performance } from "node:perf_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { GATE_SPILL_MAX_BYTES } from "./gate-spill.js";
-import { growCutStart, maskCut } from "../security/mask-credentials.js";
+import { growCutStart, maskCut, maskCutStripped } from "../security/mask-credentials.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { deleteEnvKeys } from "../env-key-match.js";
 import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "../pty/permission-rules.js";
@@ -350,7 +350,7 @@ export function createFailingTestTracker(cwd?: string): {
         // match, and letting this line match NO tier lets a genuine failure elsewhere still win.
         if (pattern === FAIL_NOT_OK_TIER_RE && cwd && isUnverifiableBareFailToken(clean, cwd)) return;
         // Shown and stored, so masked here; the retry reads failTierResult()/failTierAllResults(), which stay raw.
-        into.lastByPattern[i] = maskCut(cutStart === null ? null : stripAnsi(cutStart), clean).trim();
+        into.lastByPattern[i] = maskCutStripped(cutStart, line, stripAnsi).trim();
         into.countByPattern[i] = (into.countByPattern[i] ?? 0) + 1; return;
       }
     }
@@ -506,7 +506,7 @@ export function createFirstFailureWindowTracker(): { feed(chunk: Buffer): void; 
     if (into.capped) return;
     // SELECT on the line as printed, STORE it masked (before the window's cap slices it).
     const line = stripAnsi(raw);
-    const shown = maskCut(cutStart === null ? null : stripAnsi(cutStart), line);
+    const shown = maskCutStripped(cutStart, raw, stripAnsi);
     if (!into.triggered) {
       if (PASS_LINE_RE.test(line) || !(CARGO_TEST_NAME_RE.test(line) || CARGO_TEST_FAILED_RE.test(line) || CARGO_PANIC_RE.test(line))) {
         into.before.push(shown);
