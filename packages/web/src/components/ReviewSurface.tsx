@@ -1,11 +1,21 @@
 import { useMemo, useState } from "react";
 import { errorText } from "../lib/loopbackCredential";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, workerDiffQuery } from "../lib/api";
+import { api, workerDiffQuery, type BranchDiff } from "../lib/api";
 import { Panel, Button, SectionLabel, Chip, Dot, Badge } from "./ui";
 import { FileDiffBlock, FileOverviewRow } from "./Diff";
 import { analyzeDiff, defaultOpenPaths, riskOrder, riskTone } from "../lib/diff";
 import { color, font, tone, fs, radius } from "../theme";
+
+const mib = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MiB`;
+
+/** Why the patch is missing, and what to do. The counts in the header chip are still the whole diff's. */
+function patchOmittedText(o: NonNullable<BranchDiff["patchOmitted"]>): string {
+  const counts = "The file and line counts above are complete.";
+  if (o.reason === "unreadable") return `The patch could not be read. ${counts} Open this view again in a few seconds to retry.`;
+  const size = o.reason === "files-too-large" ? `the changed files hold ${mib(o.bytes)}` : `it is ${mib(o.bytes)}`;
+  return `The patch is too large to show here: ${size} (limit ${mib(o.limitBytes)}). ${counts} To read the changes, look at single files in the repository.`;
+}
 
 // The human-in-the-loop REVIEW & MERGE gate — the product's fast-triage centerpiece. A worker's
 // branch diff is parsed CLIENT-SIDE (lib/diff) into an auto-summary, a risk-ranked file overview, and
@@ -26,8 +36,8 @@ export function ReviewSurface({ workerId }: { workerId: string }) {
 
   const sessions = useQuery({ queryKey: ["allSessions"], queryFn: ({ signal }) => api.allSessions(signal) });
   const worker = (sessions.data ?? []).find((s) => s.id === workerId);
-  // Shares the Review-queue card's cache entry (same key via workerDiffQuery), so arriving here from a
-  // card — the normal path — renders the diff from cache instead of re-issuing the git call.
+  // Shares the session node's cache entry (same key via workerDiffQuery), so opening the Diff tab renders
+  // from cache instead of re-issuing the git call.
   const diff = useQuery({ ...workerDiffQuery(workerId), enabled: !!workerId });
 
   const merge = useMutation({
@@ -54,7 +64,8 @@ export function ReviewSurface({ workerId }: { workerId: string }) {
   // Headline file/±totals are single-sourced from the backend numstat (diff.data) — the SAME source the
   // header chip reads — so the summary and chip can never disagree on a parse undercount (card dc97b111).
   // The per-file overview below still uses the parsed hunks.
-  const analysis = useMemo(() => (diff.data ? analyzeDiff(diff.data.patch, diff.data) : null), [diff.data]);
+  // No analysis without a patch: on an empty one it would report "low risk" for changes it never saw.
+  const analysis = useMemo(() => (diff.data && !diff.data.patchOmitted ? analyzeDiff(diff.data.patch, diff.data) : null), [diff.data]);
   const overview = useMemo(() => {
     if (!analysis) return [];
     return [...analysis.files].sort((a, b) =>
@@ -90,6 +101,20 @@ export function ReviewSurface({ workerId }: { workerId: string }) {
 
       {!workerId && <Panel><span style={{ color: color.text3 }}>No worker.</span></Panel>}
       {workerId && diff.isError && <Panel><span style={{ color: color.danger, fontSize: fs.sm }}>No diff: {diff.error instanceof Error ? diff.error.message : String(diff.error)}</span></Panel>}
+
+      {diff.data?.patchOmitted && (
+        <Panel style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: `2px solid ${color.attn}` }}>
+          {(merged || uncommitted) && (
+            <div style={{ display: "flex", gap: 8 }}>
+              {merged && <Badge tone="live">already merged</Badge>}
+              {uncommitted && <Badge tone="attn">uncommitted</Badge>}
+            </div>
+          )}
+          <span data-testid="review-patch-omitted" style={{ fontSize: fs.body, color: color.text, lineHeight: 1.5 }}>
+            {patchOmittedText(diff.data.patchOmitted)}
+          </span>
+        </Panel>
+      )}
 
       {/* Auto-summary + risk surface — read this BEFORE the raw diff. */}
       {analysis && (

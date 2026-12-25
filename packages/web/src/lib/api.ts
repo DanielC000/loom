@@ -101,7 +101,11 @@ export interface TranscriptTurn { role: "user" | "assistant" | "tool_result" | "
 // by an agent/human TO this session (worker report, manager direction). Actionable = the human's own
 // ('human') PLUS Loom's own ('warning'); an agent-authored entry (system + 'agent') is read-only.
 export interface QueuedMessage { id: string; text: string; source: "human" | "system"; kind: "warning" | "agent"; }
-export interface BranchDiff { filesChanged: number; insertions: number; deletions: number; patch: string; uncommitted?: boolean; merged?: boolean; }
+/** `patchOmitted` mirrors the daemon's `PatchOmitted`: the counts are complete, `patch` is empty on purpose. */
+export interface BranchDiff {
+  filesChanged: number; insertions: number; deletions: number; patch: string; uncommitted?: boolean; merged?: boolean;
+  patchOmitted?: { reason: "files-too-large" | "patch-too-large"; bytes: number; limitBytes: number } | { reason: "unreadable" };
+}
 
 // MIRRORS the daemon's own NodeModulesReclaimCandidate / NodeModulesReclaimRunResult
 // (packages/daemon/src/sessions/service.ts) — a hand-copy across the package boundary, not an import,
@@ -1841,16 +1845,12 @@ export const api = {
 // 10s sits just under the daemon's own 12s worktree-fingerprint TTL (5cd78d92), so a remount inside the
 // window is served from the client cache instead of round-tripping to a daemon that would mostly re-serve
 // its own cached answer anyway. Display tolerance: a genuinely-changed worktree surfaces on the first
-// refetch after the window — the Review-queue cards keep their own 8s refetchInterval ON TOP of this, so
-// the live-polling surface is unchanged; only the redundant remount burst goes away.
+// refetch after the window. No consumer sets a refetchInterval.
 export const WORKER_DIFF_STALE_MS = 10_000;
 
-// The single source of the worker-diff query: its cache key, its fetcher, and its freshness window. All
-// three consumers — the project node's per-worker Diff tab, the full ReviewPanel, and the shared
-// Review-queue cards — spread this, so they SHARE one cache entry and cannot drift on the key or the
-// staleTime (they previously hand-wrote `["workerDiff", id]` in three places with three different
-// freshness policies). Spread it first and add your own options after it (reviewQueue's refetchInterval,
-// ReviewPanel's `enabled`, the Diff tab's `placeholderData`).
+// The single source of the worker-diff query: its cache key, its fetcher, and its freshness window. Both
+// consumers (the session node's Diff count and the review surface) spread this, so they SHARE one cache
+// entry and cannot drift on the key or the staleTime. Spread it first and add your own options after it.
 export const workerDiffQuery = (sessionId: string) => ({
   queryKey: ["workerDiff", sessionId] as const,
   queryFn: ({ signal }: { signal: AbortSignal }) => api.workerDiff(sessionId, signal),

@@ -44,7 +44,7 @@ import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type Batch
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
 import type { SimpleGit } from "simple-git";
-import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal } from "../git/bounded.js";
+import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, GitOutputTooLargeError } from "../git/bounded.js";
 import { classifyMainlineMove, mainlineWatermarkKey, mainlineBootAlertKey, mainlineDivertEpisodeKey, mainlineDeferStreakKey, MAINLINE_FIRST_SIGHT_DEFER_ALERT_THRESHOLD, parseMainlineWatermark, readMainlineWatermarkStrict, parseMainlineBootAlert, mainlineMovedNudgeText, MAINLINE_BOOT_ALERT_PREFIX, MAINLINE_WATERMARK_MISSING_REASON, MAINLINE_LOOM_TIP_CAP_REASON, type MainlineBootAlert, type MainlineEvidence, isAncestorCommit, readFirstParent, readMainlineFacts, readMainlineHead, readMainlineTrustGap, mergeOfMainHeadSet, MainlineDeadlineError } from "../git/mainline-watch.js";
 import { GitReader } from "../git/reader.js";
 import { GitWriter, unsafeBranchNameReason } from "../git/writer.js";
@@ -25260,7 +25260,11 @@ export class SessionService {
     const includePatch = opts.includePatch === true;
     // @decision c7dc99bf — thread the already-read reviewedTip into diffBranch's resolvedTip seam so the
     // stamped diffstat/filesChangedPaths can never describe a tip other than reviewedTip's own.
-    const diff = await diffBranch(repoPath, worker.branch, "HEAD", { includePatch, files: opts.files, pathGlob: opts.pathGlob, includeStatus: true, includeMachinePathSet: true }, { timeoutMs: this.gitOpMs, ...(reviewedTip ? { resolvedTip: reviewedTip } : {}) });
+    const diff = await diffBranch(repoPath, worker.branch, "HEAD", { includePatch, files: opts.files, pathGlob: opts.pathGlob, includeStatus: true, includeMachinePathSet: true }, { timeoutMs: this.gitOpMs, ...(reviewedTip ? { resolvedTip: reviewedTip } : {}) })
+      .catch((e: unknown) => {
+        if (includePatch && e instanceof GitOutputTooLargeError) e.message += ". Leave out fullDiff or pass files to review this branch.";
+        throw e;
+      });
     // BACKSTOP: a worker that committed to a SELF-CREATED branch instead of its assigned `loom/<key>`
     // leaves the assigned branch 0-ahead, so `diff` reads empty and the stranded commits would be
     // silently lost. Surface a WARNING at review time so the manager sees the divergence — an AFFIRMATIVE

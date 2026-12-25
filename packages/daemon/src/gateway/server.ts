@@ -5638,8 +5638,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (!p) return reply.code(404).send({ error: "project not found" });
     // Multi-repo epic (49136451) phase 2: resolve THIS session's OWN target repo (Session.repoKey), not
     // p.repoPath — a secondary-repo worker's diff otherwise reads/misreads the WRONG repo. READ path,
-    // polled every ~4s per card, so a stale repoKey (a registry entry removed after this worker finished)
-    // degrades to the primary repo rather than 500ing the whole card — mirrors resolveMergedInfo's
+    // so a stale repoKey (a registry entry removed after this worker finished)
+    // degrades to the primary repo rather than 500ing the view — mirrors resolveMergedInfo's
     // identical posture in mcp/tasks.ts.
     let diffRepoPath = p.repoPath;
     try {
@@ -5649,9 +5649,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       console.warn(`[gateway] session ${s.id} has a stale repoKey (${e.repoKey}) not in project ${p.id}'s registry — falling back to the primary repo for its diff`);
     }
     // Lifecycle-robust: live worktree (uncommitted) → committed branch → reconstructed merge diff.
-    // Cached (see getWorkerDiffCached in worktrees.ts): Overview polls this every ~4s per rendered
-    // worker card regardless of whether the worktree changed, and the underlying git subprocess costs
-    // 350-415ms/poll — an unchanged poll skips it entirely via a git-free freshness proof.
+    // Cached and shared between concurrent requests (see getWorkerDiffCached in worktrees.ts). The web asks
+    // when a worker's session or review view mounts or regains focus, not on a timer.
     let d;
     try {
       d = await getWorkerDiffCached(diffRepoPath, { branch: s.branch, worktreePath: s.worktreePath ?? null });

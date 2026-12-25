@@ -10,7 +10,7 @@ import { listRecutCopies, saveRecutCopy, type RecutCopies, type RecutCopyLimits,
 import { finishRecutMarker, INTERRUPTED_FOR_WORKER, notedRefusal, indexLockBeside, interruptedForManager, readRecutMarker, recutFingerprint, removeRecutMarker, standingRecutMarker, writeRecutMarker, type StandingMarker } from "./recut-marker.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, readCanonicalBlobs, type CheckCommondirTrustOpts } from "./bounded.js";
+import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, readCanonicalBlobs, readCanonicalObjectSizes, type CheckCommondirTrustOpts } from "./bounded.js";
 import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile, readGitPointerFileSync } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
@@ -243,6 +243,8 @@ export interface BoundedGitDeps {
   /** TEST SEAM ONLY: the git that answers the in-progress-operation probe. Deliberately NOT `gitFactory`: a
    *  faked merge must never answer, or switch off, the check guarding it. Production never sets this. */
   inProgressGitFactory?: (cwd: string, timeoutMs: number) => Pick<SimpleGit, "raw">;
+  /** Told of a read that failed and was answered anyway, so that the caller does not keep that answer. */
+  onReadFailure?: () => void;
   /**
    * Injectable KILLABLE directory removal for removeWorktree's backstop (defaults to
    * {@link killableRemoveDir}). Lets a test simulate either a CLEAN reject (settles fast, `removed:false,
@@ -524,6 +526,27 @@ export interface DiffBranchDeps {
    *  (e.g. `workerDiff`'s uncommitted-diff branch). Never defaulted to `repoPath` — that would compare
    *  the worktree's commondir against itself. Omit when `repoPath` already IS the main checkout. */
   trustedMainRoot?: string;
+  /** As {@link BoundedGitDeps.onReadFailure}. */
+  onReadFailure?: () => void;
+  /** TEST SEAM ONLY: smaller {@link WORKER_DIFF_LIMITS}. */
+  limits?: { contentBytes: number; patchBytes: number };
+  /** TEST SEAM ONLY: the size reader ({@link readCanonicalObjectSizes} in `cwd`), which `gitFactory` cannot fake. */
+  objectSizes?: (cwd: string, names: readonly string[]) => Promise<string[]>;
+}
+
+/**
+ * @decision 037f646f — what every review patch call is given: the patch must say no more than numstat counted,
+ * because numstat is what sizes it. Four settings are fixed: no textconv and no external diff (converted text),
+ * a submodule in the short form whatever `diff.submodule` says, and no colour codes whatever `color.*` says.
+ * Never pass only some of these.
+ */
+const PATCH_AS_COUNTED = ["--no-textconv", "--no-ext-diff", "--submodule=short", "--no-color"];
+
+/** The whole patch of `range`, as {@link diffBranch} and {@link workerDiff} both send it. */
+function rangePatch(git: Pick<SimpleGit, "raw">, range: string, timeoutMs: number): Promise<string> {
+  // @decision 4b559feb — never drop `--end-of-options`: a left-side `--output=`/`-O`/`--src-prefix=` value
+  // is matched by PREFIX, so unguarded it silently writes a file or discards the diff.
+  return withTimeout(git.raw(["-c", "core.quotepath=false", "diff", ...PATCH_AS_COUNTED, "--end-of-options", range]), timeoutMs, "git diff (diffBranch patch)");
 }
 
 /** Build the bounded git instance + resolve the timeout for {@link diffBranch}'s ops, applying the seam's defaults. */
@@ -6031,8 +6054,8 @@ export async function diffBranch(
   // diff; MEASURED harmless alongside `--literal-pathspecs` and a trailing `--` pathspec.
   const patch = includePatch
     ? filtering
-      ? (files.length > 0 ? await withTimeout(git.raw(["-c", "core.quotepath=false", "--literal-pathspecs", "diff", "--end-of-options", range, "--", ...new Set(files.flatMap((f) => f.renameFrom !== undefined ? [f.file, f.renameFrom] : [f.file]))]), timeoutMs, "git diff (diffBranch patch, filtered)") : "")
-      : await withTimeout(git.raw(["-c", "core.quotepath=false", "diff", "--end-of-options", range]), timeoutMs, "git diff (diffBranch patch)")
+      ? (files.length > 0 ? await withTimeout(git.raw(["-c", "core.quotepath=false", "--literal-pathspecs", "diff", ...PATCH_AS_COUNTED, "--end-of-options", range, "--", ...new Set(files.flatMap((f) => f.renameFrom !== undefined ? [f.file, f.renameFrom] : [f.file]))]), timeoutMs, "git diff (diffBranch patch, filtered)") : "")
+      : await rangePatch(git, range, timeoutMs)
     : "";
 
   // pathGlob matched ZERO of the N actually-changed files: without this, the result is `filesChanged:0`
@@ -6167,6 +6190,168 @@ export interface WorkerDiff {
   /** the branch was already merged + deleted; this is the landed diff reconstructed from the
    *  merge commit (case 3). */
   merged?: boolean;
+  /** Why `patch` is empty although files changed. The counts above are complete. Never "no changes". */
+  patchOmitted?: PatchOmitted;
+}
+
+export type PatchOmitted =
+  /** `files-too-large`: the changed files' sizes, so no patch was asked for. `patch-too-large`: the patch's. */
+  | { reason: "files-too-large" | "patch-too-large"; bytes: number; limitBytes: number }
+  /** The sizes could not be read. Not "too large", and not kept by the cache. */
+  | { reason: "unreadable" };
+
+/**
+ * @decision 037f646f — the two limits of the review diff. `contentBytes` (old plus new size of every changed
+ * file) is checked BEFORE git is asked for a patch: it protects the daemon's memory. `patchBytes` is checked
+ * after: a larger patch is neither sent nor cached. Never ask for the patch first and measure it instead.
+ */
+export const WORKER_DIFF_LIMITS = { contentBytes: 32 * 1024 * 1024, patchBytes: 8 * 1024 * 1024 } as const;
+
+/** {@link readCanonicalObjectSizes}, bound to one folder. */
+type ObjectSizes = (names: readonly string[]) => Promise<string[]>;
+
+function objectSizesIn(cwd: string, repoPath: string, deps: DiffBranchDeps, timeoutMs: number): ObjectSizes {
+  return (names) => deps.objectSizes
+    ? deps.objectSizes(cwd, names)
+    : readCanonicalObjectSizes(cwd, defaultTrustedMainRoot(repoPath), names, timeoutMs);
+}
+
+/** The bytes a `cat-file` answer gives a diff to read, or `undefined` for a missing object. */
+function answeredBytes(answer: string): number | undefined {
+  const sized = /^(blob|tree|commit|tag) (\d+)$/.exec(answer);
+  if (sized) return sized[1] === "blob" ? Number(sized[2]) : 0; // a submodule's commit, or a folder: no file there
+  if (answer.endsWith(" missing")) return undefined;
+  if (/^([0-9a-f]{40}|[0-9a-f]{64}) submodule$/.test(answer)) return 0; // git 2.51+ names a submodule entry itself
+  throw new Error(`git cat-file answered ${JSON.stringify(answer.slice(0, 80))}`);
+}
+
+/**
+ * Whether the patch may hold this file's content: not for a binary, and not for a pure rename or copy. Any other
+ * 0/0 counts: a file turned into a link to the same blob is 0/0, and the patch holds it twice.
+ */
+const printsContent = (f: DiffstatFile): boolean => !f.binary && (f.insertions > 0 || f.deletions > 0 || f.renameFrom === undefined);
+
+/**
+ * What the changed files add to a patch beside their content: git's header lines, which name both paths up to
+ * four times. Every file has them, a binary and a pure rename too.
+ */
+const headerBytes = (files: readonly DiffstatFile[]): number =>
+  files.reduce((n, f) => n + 300 + 4 * (Buffer.byteLength(f.renameFrom ?? f.file, "utf8") + Buffer.byteLength(f.file, "utf8")), 0);
+
+/**
+ * {@link headerBytes} plus old and new size of the files whose content the patch of `range` holds, from the raw
+ * diff's object ids. `files` is numstat's answer for the same range; both pair renames as the repository is configured to.
+ */
+async function rangeContentBytes(
+  git: Pick<SimpleGit, "raw">, range: string, files: DiffstatFile[], sizes: ObjectSizes, timeoutMs: number,
+): Promise<number> {
+  // Two names that are not UTF-8 decode to the same text, so a name holding U+FFFD never counts 0: it would hide
+  // another file of that name.
+  const silent = new Set(files.filter((f) => !printsContent(f) && !`${f.renameFrom ?? ""}${f.file}`.includes("\uFFFD")).map((f) => f.file));
+  const out = await withTimeout(git.raw(["diff", "--raw", "-z", "--no-abbrev", "--end-of-options", range]), timeoutMs, "git diff --raw (workerDiff sizes)");
+  const ids: string[] = [];
+  const fields = out.split("\0");
+  for (let i = 0; i + 1 < fields.length; ) {
+    const [oldMode, newMode, oldId, newId, status] = fields[i]!.slice(1).split(" ");
+    // A rename or copy is followed by two paths, the old and the new.
+    const paths = status!.startsWith("R") || status!.startsWith("C") ? 2 : 1;
+    const file = fields[i + paths]!;
+    i += paths + 1;
+    if (silent.has(file)) continue;
+    for (const [mode, id] of [[oldMode, oldId], [newMode, newId]]) {
+      // No object on that side (added, deleted), or a submodule: a commit, not a file.
+      if (mode !== "000000" && mode !== "160000") ids.push(id!);
+    }
+  }
+  let total = headerBytes(files);
+  for (const answer of await sizes(ids)) {
+    const bytes = answeredBytes(answer);
+    if (bytes === undefined) throw new Error("a changed file's object is missing");
+    total += bytes;
+  }
+  return total;
+}
+
+/** A command line's room for paths, under Windows' 32767 characters with the rest of the call. */
+const LS_TREE_PATHS_MAX_CHARS = 16_000;
+
+/**
+ * Throws unless `base` simply never had any of `paths` as a file: an entry here is an object that is gone.
+ * At most one `ls-tree`: by path while the paths fit a command line, else the whole tree, without sizes.
+ */
+async function assertNotInTree(git: Pick<SimpleGit, "raw">, base: string, paths: readonly string[], timeoutMs: number): Promise<void> {
+  if (paths.length === 0) return;
+  const byPath = paths.reduce((n, p) => n + p.length + 3, 0) <= LS_TREE_PATHS_MAX_CHARS;
+  const out = await withTimeout(git.raw(byPath
+    ? ["--literal-pathspecs", "ls-tree", "-z", "--full-tree", "--end-of-options", base, "--", ...paths]
+    : ["ls-tree", "-r", "-z", "--full-tree", "--end-of-options", base]), timeoutMs, "git ls-tree (workerDiff sizes)");
+  const asked = new Set(paths);
+  // `<mode> <type> <id>\t<path>`; a folder or a submodule holds no file of that name.
+  for (const entry of out.split("\0")) {
+    if ((entry.startsWith("100") || entry.startsWith("120")) && asked.has(entry.slice(entry.indexOf("\t") + 1))) {
+      throw new Error("a changed file's object is missing");
+    }
+  }
+}
+
+/**
+ * {@link rangeContentBytes} for a working tree's changes against `base`. Files are asked by NAME: canonical git
+ * refuses a raw diff against a working tree (it lists unchanged files too), so numstat names them.
+ */
+async function worktreeContentBytes(
+  git: Pick<SimpleGit, "raw">, files: DiffstatFile[], base: string, worktreePath: string, sizes: ObjectSizes, timeoutMs: number, limitBytes: number,
+): Promise<number> {
+  const sized = files.filter(printsContent);
+  const paths = sized.map((f) => f.renameFrom ?? f.file);
+  // A newline cannot be asked on a line; U+FFFD is a name that was not UTF-8, which would look absent.
+  if ([...paths, ...sized.map((f) => f.file)].some((p) => p.includes("\n") || p.includes("�"))) {
+    throw new Error("a changed file's name cannot be asked for");
+  }
+  let total = headerBytes(files);
+  const absent: string[] = [];
+  const answers = await sizes(paths.map((p) => `${base}:${p}`));
+  for (const [i, answer] of answers.entries()) {
+    const bytes = answeredBytes(answer);
+    if (bytes === undefined) absent.push(paths[i]!);
+    else total += bytes;
+  }
+  for (const f of sized) {
+    try {
+      const stat = await fs.promises.lstat(path.join(worktreePath, f.file));
+      if (!stat.isDirectory()) total += stat.size;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code !== "ENOENT" && code !== "ENOTDIR") throw e; // gone = deleted, which has no new side
+    }
+  }
+  // Past the limit the answer is "too large" whatever the missing names turn out to be, so ask nothing more.
+  if (total <= limitBytes) await assertNotInTree(git, base, absent, timeoutMs);
+  return total;
+}
+
+/** `read`'s patch, unless {@link WORKER_DIFF_LIMITS} says why not. A size that cannot be read asks for none. */
+async function limitedPatch(
+  measure: () => Promise<number>, read: () => Promise<string>, deps: DiffBranchDeps,
+): Promise<Pick<WorkerDiff, "patch" | "patchOmitted">> {
+  const { contentBytes, patchBytes } = deps.limits ?? WORKER_DIFF_LIMITS;
+  let content: number;
+  try {
+    content = await measure();
+  } catch (e) {
+    rethrowWorkTreeRefusal(e);
+    deps.onReadFailure?.();
+    return { patch: "", patchOmitted: { reason: "unreadable" } };
+  }
+  if (content > contentBytes) return { patch: "", patchOmitted: { reason: "files-too-large", bytes: content, limitBytes: contentBytes } };
+  const patch = await read();
+  const bytes = Buffer.byteLength(patch, "utf8");
+  if (bytes > patchBytes) return { patch: "", patchOmitted: { reason: "patch-too-large", bytes, limitBytes: patchBytes } };
+  return { patch };
+}
+
+/** The files a diff names, for {@link worktreeContentBytes}. */
+async function numstatFiles(git: Pick<SimpleGit, "raw">, range: string, timeoutMs: number): Promise<DiffstatFile[]> {
+  return parseNumstatZ(await withTimeout(git.raw(["diff", "--numstat", "-z", "--end-of-options", range]), timeoutMs, "git diff --numstat -z (workerDiff sizes)"));
 }
 
 /**
@@ -6184,6 +6369,7 @@ async function branchExists(repoPath: string, branch: string, deps: BoundedGitDe
     return (await withTimeout(git.raw(["branch", "--list", "--end-of-options", branch]), timeoutMs, "git branch --list (workerDiff branchExists)")).trim() !== "";
   } catch (e) {
     rethrowWorkTreeRefusal(e); // @decision 2bc8a1e5 — a refusal is never "no such branch"
+    deps.onReadFailure?.();
     return false;
   }
 }
@@ -10035,7 +10221,9 @@ async function tryWorkerTipLedgerFallback(
     liveTip = (await withTimeout(
       git.raw(["rev-parse", "--verify", "--end-of-options", `refs/heads/${branch}`]), timeoutMs, "git rev-parse branch (worker-tip ledger fallback)",
     )).trim();
-  } catch {
+  } catch (e) {
+    // git's own words for a ref that is not there: a clean no. Anything else is a failed read.
+    if (!(e as Error).message.includes("Needed a single revision")) deps.onReadFailure?.();
     return null;
   }
   const landedSha = deps.workerTipLedger.lookupByWorkerTip(branch, liveTip);
@@ -10046,6 +10234,7 @@ async function tryWorkerTipLedgerFallback(
     )).trim();
     return mergeBase === landedSha ? landedSha : null;
   } catch {
+    deps.onReadFailure?.();
     return null;
   }
 }
@@ -10155,10 +10344,16 @@ export async function findLandedSquashCommit(
       }
     };
 
-    const walked = await walkCandidates(branch, "findLandedSquashCommit", candidates, verify);
+    // A candidate that could not be checked ends the walk in `null` like a clean no; only this says which.
+    const walked = await walkCandidates(branch, "findLandedSquashCommit", candidates, async (candidate) => {
+      const outcome = await verify(candidate);
+      if (outcome.error) deps.onReadFailure?.();
+      return outcome;
+    });
     if (walked?.resolved) return walked.resolved;
     return await tryWorkerTipLedgerFallback(git, timeoutMs, branch, base, deps);
   } catch {
+    deps.onReadFailure?.();
     return null; // fail safe: unknown signal → NOT landed → caller KEEPS the worktree
   }
 }
@@ -10627,20 +10822,36 @@ export async function workerDiff(
       // rewritten worktree commondir pointer would redirect this review-facing diff to a decoy.
       const { git: wt } = boundedDiffGit(worktreePath, { ...deps, trustedMainRoot: defaultTrustedMainRoot(repoPath) });
       const summary = await withTimeout(wt.diffSummary([base]), timeoutMs, "git diff --stat (workerDiff uncommitted)"); // <base> with one arg = base..WORKING-TREE
-      const patch = await withTimeout(wt.diff([base]), timeoutMs, "git diff (workerDiff uncommitted)");
+      const { patch, patchOmitted } = await limitedPatch(
+        async () => worktreeContentBytes(wt, await numstatFiles(wt, base, timeoutMs), base, worktreePath, objectSizesIn(worktreePath, repoPath, deps, timeoutMs), timeoutMs, (deps.limits ?? WORKER_DIFF_LIMITS).contentBytes),
+        () => withTimeout(wt.diff([...PATCH_AS_COUNTED, base]), timeoutMs, "git diff (workerDiff uncommitted)"),
+        deps,
+      );
       return {
         filesChanged: summary.files.length, insertions: summary.insertions,
-        deletions: summary.deletions, patch, uncommitted: true,
+        deletions: summary.deletions, patch, uncommitted: true, ...(patchOmitted ? { patchOmitted } : {}),
       };
     } catch (e) {
       rethrowWorkTreeRefusal(e); // @decision 2bc8a1e5 — a refused worktree must never show as an empty diff
+      deps.onReadFailure?.();
       /* worktree gone/wedged mid-read → fall through to the committed-branch paths */
     }
   }
 
   // 2. Branch still on the canonical repo (committed, not yet merged) → committed 3-dot diff.
   if (branch && await branchExists(repoPath, branch, deps)) {
-    try { return await diffBranch(repoPath, branch, "HEAD", {}, deps); } catch (e) { rethrowWorkTreeRefusal(e); /* else fall through */ }
+    try {
+      const tip = (await resolveBranchTip(repoPath, branch, deps)) ?? undefined;
+      const summary = await diffBranch(repoPath, branch, "HEAD", { includePatch: false }, { ...deps, resolvedTip: tip });
+      const { git, timeoutMs } = boundedDiffGit(repoPath, deps);
+      const range = `HEAD...${tip}`;
+      const { patch, patchOmitted } = await limitedPatch(
+        () => rangeContentBytes(git, range, summary.allFiles, objectSizesIn(repoPath, repoPath, deps, timeoutMs), timeoutMs),
+        () => rangePatch(git, range, timeoutMs),
+        deps,
+      );
+      return { ...summary, patch, ...(patchOmitted ? { patchOmitted } : {}) };
+    } catch (e) { rethrowWorkTreeRefusal(e); deps.onReadFailure?.(); /* else fall through */ }
   }
 
   // 3. Branch merged + deleted → reconstruct the landed diff from the SQUASH commit, found by the
@@ -10652,13 +10863,17 @@ export async function workerDiff(
         const { git, timeoutMs } = boundedDiffGit(repoPath, deps);
         const range = `${sha}^..${sha}`; // the squash commit's own changes (single parent)
         const summary = await withTimeout(git.diffSummary([range]), timeoutMs, "git diff --stat (workerDiff merged)");
-        const patch = await withTimeout(git.diff([range]), timeoutMs, "git diff (workerDiff merged)");
+        const { patch, patchOmitted } = await limitedPatch(
+          async () => rangeContentBytes(git, range, await numstatFiles(git, range, timeoutMs), objectSizesIn(repoPath, repoPath, deps, timeoutMs), timeoutMs),
+          () => withTimeout(git.diff([...PATCH_AS_COUNTED, range]), timeoutMs, "git diff (workerDiff merged)"),
+          deps,
+        );
         return {
           filesChanged: summary.files.length, insertions: summary.insertions,
-          deletions: summary.deletions, patch, merged: true,
+          deletions: summary.deletions, patch, merged: true, ...(patchOmitted ? { patchOmitted } : {}),
         };
       }
-    } catch (e) { rethrowWorkTreeRefusal(e); /* else: squash commit unfindable → null below */ }
+    } catch (e) { rethrowWorkTreeRefusal(e); deps.onReadFailure?.(); /* else: squash commit unfindable → null below */ }
   }
 
   return null;
@@ -10860,11 +11075,29 @@ async function computeDiffCacheKey(
  * separately — the two are no longer the same thing once the TTL fast path (see the comment block above
  * this cache) can skip the walk on a poll that still cheaply re-reads HEAD. `deps.now` defaults to
  * `Date.now` and lets a test drive the TTL deterministically without a real sleep.
+ *
+ * Requests for one branch that arrive while its diff is being read share that one run.
  */
-export async function getWorkerDiffCached(
+export function getWorkerDiffCached(
   repoPath: string,
   opts: { branch: string; worktreePath: string | null },
   deps: { compute?: typeof workerDiff; fingerprint?: typeof fingerprintWorktree; now?: () => number } = {},
+): Promise<WorkerDiff | null> {
+  const flight = [repoPath, opts.branch, opts.worktreePath ?? ""].join("\0");
+  let run = diffRuns.get(flight);
+  if (!run) {
+    run = readWorkerDiffCached(repoPath, opts, deps).finally(() => diffRuns.delete(flight));
+    diffRuns.set(flight, run);
+  }
+  return run;
+}
+
+const diffRuns = new Map<string, Promise<WorkerDiff | null>>();
+
+async function readWorkerDiffCached(
+  repoPath: string,
+  opts: { branch: string; worktreePath: string | null },
+  deps: { compute?: typeof workerDiff; fingerprint?: typeof fingerprintWorktree; now?: () => number },
 ): Promise<WorkerDiff | null> {
   const compute = deps.compute ?? workerDiff;
   const fingerprint = deps.fingerprint ?? fingerprintWorktree;
@@ -10911,8 +11144,10 @@ export async function getWorkerDiffCached(
       return refreshed.result;
     }
   }
-  const result = await compute(repoPath, { branch: opts.branch, worktreePath: opts.worktreePath });
-  if (key !== null) {
+  let failed = false;
+  const result = await compute(repoPath, { branch: opts.branch, worktreePath: opts.worktreePath }, { onReadFailure: () => { failed = true; } });
+  // @decision 037f646f — "too large" is an answer and is kept; an answer built past a FAILED read is not.
+  if (key !== null && !failed) {
     diffCache.delete(opts.branch);
     diffCache.set(opts.branch, { key, result, wtHeadSha, fingerprintedAt: now() });
     while (diffCache.size > DIFF_CACHE_MAX_ENTRIES) {

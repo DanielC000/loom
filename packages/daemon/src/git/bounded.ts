@@ -1343,6 +1343,57 @@ export async function killableCanonicalRaw(
 const BATCH_HEADER_MAX_BYTES = 128;
 
 /**
+ * One `cat-file <mode>` given `names` on stdin, one per line: the commondir trust check, canonical config and env
+ * of every canonical call. The child is killed past `maxBytes` of answer or `timeoutMs`.
+ */
+async function canonicalCatFile(
+  repoPath: string, trustedMainRoot: string, mode: string, names: readonly string[], maxBytes: number, tooLarge: () => Error, timeoutMs: number,
+): Promise<Buffer> {
+  const trust = checkCommondirTrust(repoPath, trustedMainRoot);
+  if (!trust.ok) throw commondirRefusalFor(trust);
+  const env = prepareCanonicalEnv(localReadGitEnv(process.env, {}), repoPath);
+  return new Promise<Buffer>((resolve, reject) => {
+    const child = spawn(resolveGitBinaryForSpawn(), [...CANONICAL_GIT_CONFIG_ARGS, "cat-file", mode], {
+      cwd: repoPath, env: env as NodeJS.ProcessEnv, stdio: ["pipe", "pipe", "pipe"], windowsHide: true,
+    });
+    const chunks: Buffer[] = [];
+    let bytes = 0;
+    let failed: Error | undefined;
+    const stop = (why: Error) => { failed ??= why; child.kill("SIGKILL"); };
+    const timer = setTimeout(() => stop(new WithTimeoutExpiry(`git cat-file exceeded ${timeoutMs}ms`)), timeoutMs);
+    child.stdout!.on("data", (chunk: Buffer) => {
+      bytes += chunk.length;
+      if (bytes > maxBytes) stop(tooLarge());
+      else chunks.push(chunk);
+    });
+    child.stderr!.resume();
+    child.stdin!.on("error", () => {}); // a child that ended early says so at `close`
+    child.stdin!.end(names.map((name) => `${name}\n`).join(""));
+    child.once("error", (e) => { clearTimeout(timer); reject(e); });
+    child.once("close", (code) => {
+      clearTimeout(timer);
+      if (failed) reject(failed);
+      else if (code !== 0) reject(new Error(`git cat-file ${mode} exited ${code}`));
+      else resolve(Buffer.concat(chunks));
+    });
+  });
+}
+
+/**
+ * One answer per name (an object id, or `<rev>:<path>`), in order: `<type> <size>`, or the name followed by
+ * ` missing`. No name may hold a newline: a line is how one is asked.
+ */
+export async function readCanonicalObjectSizes(repoPath: string, trustedMainRoot: string, names: readonly string[], timeoutMs: number): Promise<string[]> {
+  if (names.some((name) => name.includes("\n"))) throw new Error("an object name with a newline cannot be asked for");
+  if (names.length === 0) return [];
+  const maxBytes = names.reduce((n, name) => n + Buffer.byteLength(name, "utf8") + BATCH_HEADER_MAX_BYTES, 0);
+  const out = await canonicalCatFile(repoPath, trustedMainRoot, "--batch-check=%(objecttype) %(objectsize)", names, maxBytes, () => new Error("git cat-file answered more than was asked"), timeoutMs);
+  const answers = out.toString("utf8").split("\n");
+  if (answers.pop() !== "" || answers.length !== names.length) throw new Error("git cat-file did not answer every name");
+  return answers;
+}
+
+/**
  * Blobs' bytes exactly as stored, in the order asked (one `cat-file --batch`: no filter, no line-end conversion),
  * which {@link canonicalGit}'s decoded-string `raw` cannot return. Same commondir trust check and canonical config
  * and env. Rejects when they are longer than `maxBytes` together, one is missing or no blob, git fails, or
@@ -1350,35 +1401,8 @@ const BATCH_HEADER_MAX_BYTES = 128;
  */
 export async function readCanonicalBlobs(repoPath: string, trustedMainRoot: string, shas: readonly string[], maxBytes: number, timeoutMs: number): Promise<Buffer[]> {
   if (!shas.every((sha) => /^([0-9a-f]{40}|[0-9a-f]{64})$/.test(sha))) throw new Error("not a full object id");
-  const trust = checkCommondirTrust(repoPath, trustedMainRoot);
-  if (!trust.ok) throw commondirRefusalFor(trust);
-  const env = prepareCanonicalEnv(localReadGitEnv(process.env, {}), repoPath);
   const tooLarge = () => new Error(`the staged files are over the limit of ${maxBytes} bytes`);
-  const out = await new Promise<Buffer>((resolve, reject) => {
-    const child = spawn(resolveGitBinaryForSpawn(), [...CANONICAL_GIT_CONFIG_ARGS, "cat-file", "--batch"], {
-      cwd: repoPath, env: env as NodeJS.ProcessEnv, stdio: ["pipe", "pipe", "pipe"], windowsHide: true,
-    });
-    const chunks: Buffer[] = [];
-    let bytes = 0;
-    let failed: Error | undefined;
-    const stop = (why: Error) => { failed ??= why; child.kill("SIGKILL"); };
-    const timer = setTimeout(() => stop(new WithTimeoutExpiry(`git cat-file --batch exceeded ${timeoutMs}ms`)), timeoutMs);
-    child.stdout!.on("data", (chunk: Buffer) => {
-      bytes += chunk.length;
-      if (bytes > maxBytes + shas.length * BATCH_HEADER_MAX_BYTES) stop(tooLarge());
-      else chunks.push(chunk);
-    });
-    child.stderr!.resume();
-    child.stdin!.on("error", () => {}); // a child that ended early says so at `close`
-    child.stdin!.end(shas.map((sha) => `${sha}\n`).join(""));
-    child.once("error", (e) => { clearTimeout(timer); reject(e); });
-    child.once("close", (code) => {
-      clearTimeout(timer);
-      if (failed) reject(failed);
-      else if (code !== 0) reject(new Error(`git cat-file --batch exited ${code}`));
-      else resolve(Buffer.concat(chunks));
-    });
-  });
+  const out = await canonicalCatFile(repoPath, trustedMainRoot, "--batch", shas, maxBytes + shas.length * BATCH_HEADER_MAX_BYTES, tooLarge, timeoutMs);
   let at = 0;
   let total = 0;
   return shas.map((sha) => {
