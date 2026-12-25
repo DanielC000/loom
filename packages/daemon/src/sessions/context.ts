@@ -248,13 +248,20 @@ interface UsageAccumulator {
   turns: number;
   /** Last assistant model seen (set from ANY assistant line with a model, even one without usage). */
   model: string | null;
-  /** True once ≥1 usage-bearing line has been counted — gates the null return (no usage → null). */
+  /** True once ≥1 usage-bearing line has been read (counted or not) — gates the null return (no usage → null). */
   sawUsage: boolean;
+  /** Epoch ms: a usage line stamped earlier is copied history and is not counted. 0 = count everything. */
+  notBefore: number;
+  /** Newest time of any usage-bearing line, counted or not. */
+  lastLineAt: number | null;
 }
 
-function newUsageAccumulator(): UsageAccumulator {
-  return { seen: new Set<string>(), inputTokens: 0, outputTokens: 0, cacheCreationTokens: 0, cacheReadTokens: 0, turns: 0, model: null, sawUsage: false };
+function newUsageAccumulator(notBefore = 0): UsageAccumulator {
+  return { seen: new Set<string>(), inputTokens: 0, outputTokens: 0, cacheCreationTokens: 0, cacheReadTokens: 0, turns: 0, model: null, sawUsage: false, notBefore, lastLineAt: null };
 }
+
+/** A transcript's totals plus the time of its newest usage line: what a usage cursor stores. */
+export type TranscriptUsage = RunUsageStats & { lastLineAt: number | null };
 
 /**
  * Fold ONE transcript JSONL line into `acc`. The single source of truth for the dedup-by-message.id +
@@ -267,9 +274,14 @@ function accumulateUsageLine(acc: UsageAccumulator, line: string): void {
   const msg = o.message as { id?: unknown; usage?: Record<string, unknown>; model?: string };
   if (typeof msg.model === "string") acc.model = msg.model; // last assistant model wins (matches readContextStats)
   if (!msg.usage) return;
+  // Before the dedupe: a message's LATER line must still move the newest time.
+  const at = typeof o.timestamp === "string" ? Date.parse(o.timestamp) : NaN;
+  if (!Number.isNaN(at) && (acc.lastLineAt === null || at > acc.lastLineAt)) acc.lastLineAt = at;
   const id = typeof msg.id === "string" ? msg.id : null;
   if (id != null) { if (acc.seen.has(id)) return; acc.seen.add(id); } // dedupe split lines sharing one message id
   acc.sawUsage = true;
+  // After the dedupe, so a later line of a cut message is skipped too. A line without a time counts.
+  if (at < acc.notBefore) return;
   acc.turns++;
   acc.inputTokens += num(msg.usage.input_tokens);
   acc.outputTokens += num(msg.usage.output_tokens);
@@ -306,11 +318,22 @@ function statsFromAccumulator(acc: UsageAccumulator): RunUsageStats {
  * byte-identical to this via the shared {@link accumulateUsageLine} fold.
  */
 export function readRunUsageFromFile(file: string): RunUsageStats | null {
+  const acc = foldUsageFile(file, 0);
+  return acc ? statsFromAccumulator(acc) : null;
+}
+
+function foldUsageFile(file: string, notBefore: number): UsageAccumulator | null {
   let readFailed = false; // a missing transcript included
-  const acc = newUsageAccumulator();
+  const acc = newUsageAccumulator(notBefore);
   for (const line of transcriptLines(file, () => { readFailed = true; })) accumulateUsageLine(acc, line);
-  if (readFailed || !acc.sawUsage) return null;
-  return statsFromAccumulator(acc);
+  return readFailed || !acc.sawUsage ? null : acc;
+}
+
+/** {@link readRunUsage} for a usage cursor: lines older than `notBefore` are not counted. */
+export function readTranscriptUsage(cwd: string, engineSessionId: string, notBefore: number): TranscriptUsage | null {
+  const file = resolveTranscriptFile(cwd, engineSessionId);
+  const acc = file ? foldUsageFile(file, notBefore) : null;
+  return acc ? { ...statsFromAccumulator(acc), lastLineAt: acc.lastLineAt } : null;
 }
 
 /**
@@ -562,21 +585,22 @@ export class IncrementalRunUsageReader {
 
   /**
    * Return `sessionId`'s current cumulative transcript usage, parsing only newly-appended bytes since the
-   * last call. `cwd`+`engineSessionId` resolve the file exactly like {@link readRunUsage}. Never rejects —
-   * any IO error resolves to the last-known cumulative (or null if nothing usage-bearing has been seen).
+   * last call. `cwd`+`engineSessionId` resolve the file exactly like {@link readRunUsage}, `notBefore` as
+   * in {@link readTranscriptUsage}. Never rejects. Null when the file cannot be read now: a remembered total
+   * is no measurement, and one that is behind the stored cursor would read as a shrink.
    */
-  async read(sessionId: string, cwd: string, engineSessionId: string): Promise<RunUsageStats | null> {
+  async read(sessionId: string, cwd: string, engineSessionId: string, notBefore = 0): Promise<TranscriptUsage | null> {
     const file = engineTranscriptPath(cwd, engineSessionId);
     let entry = this.cache.get(sessionId);
-    // Rotation (fork/recycle): the session moved to a brand-new engine transcript → drop the stale cache.
-    if (entry && entry.engineSessionId !== engineSessionId) { this.cache.delete(sessionId); entry = undefined; }
+    // A rotation to another transcript, or another bound → drop the stale cache.
+    if (entry && (entry.engineSessionId !== engineSessionId || entry.acc.notBefore !== notBefore)) { this.cache.delete(sessionId); entry = undefined; }
 
     let size: number;
     try { size = (await fs.promises.stat(file)).size; }
-    catch { return entry && entry.acc.sawUsage ? statsFromAccumulator(entry.acc) : null; } // missing/unreadable → skip
+    catch { return null; } // missing/unreadable → skip
 
     if (!entry) {
-      entry = { engineSessionId, offset: 0, partialBytes: Buffer.alloc(0), acc: newUsageAccumulator() };
+      entry = { engineSessionId, offset: 0, partialBytes: Buffer.alloc(0), acc: newUsageAccumulator(notBefore) };
       this.cache.set(sessionId, entry);
     }
 
@@ -586,7 +610,7 @@ export class IncrementalRunUsageReader {
       bounds: this.bounds,
       sink: {
         // byte offsets meaningless → fresh accumulator and position
-        reset: () => { Object.assign(state, { acc: newUsageAccumulator(), offset: 0, partialBytes: Buffer.alloc(0), skippingLine: false }); },
+        reset: () => { Object.assign(state, { acc: newUsageAccumulator(notBefore), offset: 0, partialBytes: Buffer.alloc(0), skippingLine: false }); },
         lines: (batch, at) => { Object.assign(state, at); for (const line of batch) accumulateUsageLine(state.acc, line); },
       },
     });
@@ -594,13 +618,13 @@ export class IncrementalRunUsageReader {
     state.partialBytes = result.partialBytes;
     state.skippingLine = result.skippingLine;
     // A read that failed part way has folded only part of the file: a total below the recorded one would
-    // be booked as a fresh start by the sampler's delta. The next call goes on from where this one stopped.
+    // be taken for a shrink by the sampler's cursor. The next call goes on from where this one stopped.
     if (result.readFailed && result.offset + result.partialBytes.length < size) return null;
 
-    return state.acc.sawUsage ? statsFromAccumulator(state.acc) : null;
+    return state.acc.sawUsage ? { ...statsFromAccumulator(state.acc), lastLineAt: state.acc.lastLineAt } : null;
   }
 
-  /** Drop ONE session's cache entry (on session exit — it never ticks again). Mirrors `lastSeen.delete`. */
+  /** Drop ONE session's cache entry (on session exit — it never ticks again). */
   drop(sessionId: string): void { this.cache.delete(sessionId); }
 
   /** Clear ALL cached state (the corrective reset — force a fresh full parse on the next tick). */

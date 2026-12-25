@@ -231,6 +231,18 @@ await scenario("the offset is stored before a piece is folded: a throw on a late
   assert.equal((await context.read("s", cwd, id)).turns, 20);
 });
 
+/** The sampler's cursor methods over a Map; `insert` may throw, and then the cursor does not move. */
+function cursorStore(insert) {
+  const cursors = new Map();
+  return {
+    getMeta: () => undefined,
+    seedUsageCursorsOnce: () => {},
+    getUsageCursor: (eng) => cursors.get(eng) ?? null,
+    usageLastLineElsewhere: () => null,
+    bookUsage: (cursor, sample) => { if (sample) insert(sample); cursors.set(cursor.engineSessionId, cursor); },
+  };
+}
+
 await scenario("a sample that could not be written is booked by the next tick, once", async () => {
   const { UsageSampler } = await import("../dist/sessions/usage-sampler.js");
   const id = "99999999-2222-3333-4444-555555555555";
@@ -239,8 +251,7 @@ await scenario("a sample that could not be written is booked by the next tick, o
   let busy = 0;
   const db = {
     listLiveSessions: () => [{ id: "s", cwd, engineSessionId: id, projectId: "p", agentId: "a", role: "worker", taskId: null }],
-    usagePersistedTotalsBySession: () => new Map(),
-    insertUsageSample: (row) => { if (busy-- > 0) throw new Error("SQLITE_BUSY"); rows.push(row.inputTokens); },
+    ...cursorStore((row) => { if (busy-- > 0) throw new Error("SQLITE_BUSY"); rows.push(row.inputTokens); }),
     pruneUsageSamples: () => {},
   };
   const sampler = new UsageSampler({ db, intervalMs: 1000, retentionDays: 1 });
@@ -269,8 +280,7 @@ await scenario("one session's failure stops neither the other sessions nor the p
   let pruned = 0;
   const db = {
     listLiveSessions: () => [session("first"), session("second")],
-    usagePersistedTotalsBySession: () => new Map(),
-    insertUsageSample: (row) => { if (row.sessionId === "first") throw new Error("SQLITE_BUSY"); booked.push(row.sessionId); },
+    ...cursorStore((row) => { if (row.sessionId === "first") throw new Error("SQLITE_BUSY"); booked.push(row.sessionId); }),
     pruneUsageSamples: () => { pruned++; },
     setContextCountersIfUnchanged: (sid) => { if (sid === "first") throw new Error("SQLITE_BUSY"); counted.push(sid); },
   };

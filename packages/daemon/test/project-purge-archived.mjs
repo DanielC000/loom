@@ -73,6 +73,7 @@ function seedProject(pid, { archived }) {
   seed("pending_gate_ops", { project_id: pid });
   seed("project_merge_gate_state", { project_id: pid });
   seed("session_usage_samples", { session_id: s, project_id: pid });
+  seed("usage_cursors", { session_id: s, project_id: pid }); // card bc4c1e59: booked-usage cursor, keyed by transcript
   seed("companion_capability_grants", { session_id: s, project_id: pid });
   seed("card_policy_matches", { task_id: t });
   seed("card_policy_waivers", { task_id: t });

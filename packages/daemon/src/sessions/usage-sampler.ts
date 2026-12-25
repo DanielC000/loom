@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Session } from "@loom/shared";
-import type { Db } from "../db.js";
-import { IncrementalRunUsageReader, readRunUsage, type RunUsageStats } from "./context.js";
+import type { Db, UsageCursor } from "../db.js";
+import { IncrementalRunUsageReader, readTranscriptUsage, type TranscriptUsage } from "./context.js";
 import { computeRunCostUsd } from "./pricing.js";
 
 /** app_meta one-time marker for the boot backfill (same fire-exactly-once pattern as the first-run /
@@ -38,18 +38,14 @@ function sampleTaskId(session: Session): string | null {
  *  re-run. See `correctiveResetOnce`. */
 const RESET_MARKER_KEY = "usage_samples_reset_v1";
 
-/** A session's last-seen CUMULATIVE token snapshot, tagged with the engine transcript it came from. The tag
- *  guards the FORK/RECYCLE case — those rotate to a fresh engine id → a brand-new transcript whose cumulative
- *  starts at 0 — so a mid-run rotation is detected as a fresh segment. (A plain `--resume` does NOT rotate:
- *  it reuses the same engine id + the SAME transcript file, which still holds the full pre-restart cumulative
- *  — so restart-safety rides on the DB-aware first-sight baseline, not on this tag. See the class doc.) */
-interface LastSeen {
-  engineSessionId: string;
-  inputTokens: number;
-  outputTokens: number;
-  cacheCreationTokens: number;
-  cacheReadTokens: number;
-}
+/** app_meta one-time marker for the upgrade from "subtract what is stored" to per-transcript cursors. */
+const CURSOR_SEED_MARKER_KEY = "usage_cursors_seeded_v1";
+
+type Totals = UsageCursor["booked"];
+
+const NOTHING: Totals = { inputTokens: 0, outputTokens: 0, cacheCreationTokens: 0, cacheReadTokens: 0 };
+const FIELDS = Object.keys(NOTHING) as (keyof Totals)[];
+const tokens = (t: Totals): number => FIELDS.reduce((n, f) => n + t[f], 0);
 
 export interface UsageSamplerDeps {
   db: Db;
@@ -63,51 +59,26 @@ export interface UsageSamplerDeps {
  * Session usage telemetry COLLECTION engine (epic c9924bcd, card B) — the daemon-side background sampler
  * that fills `session_usage_samples` (card A's table). 100% daemon-side and **token-free** (load-bearing
  * owner constraint): it NEVER invokes an agent or makes a model call — it only reads the transcript JSONL
- * files the engine already writes to disk (`readRunUsage`) and prices them with the same per-model rate
- * table Agent Runs use (`computeRunCostUsd`). Pure Node + SQLite.
+ * files the engine already writes to disk and prices them with the same per-model rate table Agent Runs
+ * use (`computeRunCostUsd`). Pure Node + SQLite.
  *
  * Lifecycle mirrors the IDLE WATCHER (`orchestration/idle-watcher.ts`): constructed at boot, `start()`ed
  * with a config-driven interval, `stop()`ed on graceful shutdown.
  *
  * Each stored row is a per-interval DELTA (additive), so the read-side aggregation is a plain SUM. The
- * delta is `current_cumulative − lastSeen[sessionId]`, with two correctness wrinkles:
+ * delta is `the transcript's cumulative − its stored cursor`, written together with the new cursor.
  *
- * @decision c9924bcd — the two wrinkles below (mid-run rotation, restart double-count) are load-bearing:
- * getting either wrong either emits a negative delta or re-counts a still-live session on every restart.
- *
- *  • **Mid-run rotation (FORK/RECYCLE):** `readRunUsage` is monotonic WITHIN one transcript, but a fork or
- *    recycle rotates to a new engine id → a new transcript whose cumulative restarts at 0. When the engine
- *    id changed (or any cumulative dropped) we treat it as a fresh segment and the delta IS the new
- *    cumulative (never subtract → never emit a negative).
- *
- *  • **Restart double-count:** `lastSeen` is IN-MEMORY and wiped on every daemon
- *    restart, and a plain `--resume` REUSES the same engine id + the SAME transcript file — which still
- *    holds the full pre-restart cumulative. So a naive first-sight delta (`prev === undefined` → emit the
- *    whole cumulative) would re-count, on every restart, everything a still-live session already recorded.
- *    The fix: first-sight is DB-AWARE — delta = `current_cumulative − the session's already-persisted SUM`
- *    (`db.usagePersistedTotalsBySession`, snapshotted once per process). A session resumed across the
- *    restart counts only the UNCOUNTED remainder (incl. the gap-window usage between its last sample and
- *    the restart); a genuinely new session (no prior rows) still counts its full cumulative-so-far. This
- *    makes priming automatic on EVERY boot (the first tick self-corrects). `correctiveResetOnce` is the
- *    one-shot that scrubs the historical inflation this fix corrects.
+ * @decision bc4c1e59 — never derive "already booked" from memory or from a sum of sample rows: the cursor,
+ * keyed by transcript and written in the sample's transaction, is the only baseline.
  */
 export class UsageSampler {
   private timer: ReturnType<typeof setInterval> | null = null;
-  /** Per-session last-seen cumulative usage (in-memory; re-derivable from the transcript). */
-  private lastSeen = new Map<string, LastSeen>();
-  /** Lazily-snapshotted per-session already-persisted token totals — the restart-safe baseline for a
-   *  first-sight delta. Loaded once on first need (essentially boot, before any new row this process), so it
-   *  reflects pure pre-boot persisted state; a session's own baseline can't change before its first sight. */
-  private persistedBaseline: Map<string, { inputTokens: number; outputTokens: number; cacheCreationTokens: number; cacheReadTokens: number }> | null = null;
   /** LAYER 1: incremental+async transcript reader (parses only appended bytes per tick). Its per-session
-   *  cache mirrors `lastSeen`'s lifecycle — dropped on exit, cleared on the corrective reset — and returns a
-   *  cumulative byte-identical to a full parse, so `recordDelta`'s correctness is preserved by construction. */
+   *  cache is dropped on exit and cleared on the corrective reset; it holds nothing the cursor relies on. */
   private incrementalReader = new IncrementalRunUsageReader();
-  /** Serializes EVERY async op that touches the reader cache / lastSeen (a tick, an onSessionExit) into ONE
-   *  chain, so their per-session awaits can NEVER interleave. Without this a session exiting mid-tick would
-   *  delete `lastSeen[S]` between that tick's read and its recordDelta → the tick's recordDelta hits the
-   *  first-sight branch and re-emits the whole cumulative (re-opening the 7f47621 double-count); two ticks
-   *  overlapping would also race the same cache entry's offset/acc. A coarse mutex — these are cheap IO. */
+  /** Serializes EVERY async op (a tick, an onSessionExit) into ONE chain, so their per-session awaits can
+   *  NEVER interleave: two ops between one cursor read and its write would book the same slice twice, and
+   *  would race the reader cache's offset. A coarse mutex — these are cheap IO. */
   private opChain: Promise<unknown> = Promise.resolve();
   /** Re-entrancy guard for the PERIODIC timer only: true while a timer-driven tick is in flight, so an
    *  overlapping fire is a no-op (a skipped periodic tick is harmless — the next catches up via the
@@ -124,68 +95,79 @@ export class UsageSampler {
     return run;
   }
 
-  /** The already-persisted token total for ONE session (zeros when it has no prior rows) — the first-sight
-   *  baseline. Snapshots the whole table once (single GROUP BY) and caches it; see `persistedBaseline`. */
-  private baselineFor(sessionId: string): { inputTokens: number; outputTokens: number; cacheCreationTokens: number; cacheReadTokens: number } {
-    if (!this.persistedBaseline) this.persistedBaseline = this.deps.db.usagePersistedTotalsBySession();
-    return this.persistedBaseline.get(sessionId)
-      ?? { inputTokens: 0, outputTokens: 0, cacheCreationTokens: 0, cacheReadTokens: 0 };
+  /**
+   * Cursors must exist for already-stored usage before anything is booked. `start()` runs this at boot, and
+   * every op calls it again first and books nothing when it throws.
+   */
+  private ensureCursorsSeeded(now: Date): void {
+    const db = this.deps.db;
+    // Before the first backfill nothing can have been pruned: a row's age says nothing yet.
+    const prunedBefore = db.getMeta(BACKFILL_MARKER_KEY) === undefined
+      ? null
+      : new Date(now.getTime() - this.deps.retentionDays * 86_400_000).toISOString();
+    db.seedUsageCursorsOnce(CURSOR_SEED_MARKER_KEY, prunedBefore, now.toISOString());
+  }
+
+  /** The transcript's cursor, and the age bound its lines are counted from. `now` is the time of this read. */
+  private cursorFor(session: Session, now: Date): { cursor: UsageCursor | null; notBefore: number } {
+    const engineSessionId = session.engineSessionId!;
+    const cursor = this.deps.db.getUsageCursor(engineSessionId);
+    if (cursor) return { cursor, notBefore: cursor.notBefore };
+    // A new transcript may start with a copy of history: older than the row (a fork), or already counted
+    // under another transcript of this row (a rotation). The +1 drops a line stamped AT the last counted one.
+    // Never later than this read: a line stamped in the future would shut this transcript out until then.
+    const elsewhere = this.deps.db.usageLastLineElsewhere(session.id, engineSessionId);
+    return { cursor, notBefore: Math.max(Date.parse(session.createdAt) || 0, elsewhere === null ? 0 : Math.min(elsewhere + 1, now.getTime())) };
   }
 
   /**
-   * Compute the DELTA of `cum` (a session's current cumulative transcript usage) against its last-seen
-   * snapshot, advance `lastSeen`, and append a sample row UNLESS the delta is all-zero (no change → no
-   * row). Reset-aware: a changed transcript (engine id) or any dropped cumulative ⇒ the whole new
-   * cumulative is the delta. Returns true iff a row was written.
+   * Book what `cum` (the transcript's current cumulative) holds beyond its cursor, and move the cursor.
+   * Returns true iff a sample row was written.
+   *
+   * A cumulative BELOW the cursor in any field means the file was rewritten shorter: nothing is booked and
+   * the cursor comes down to it, so that only later usage counts.
    */
-  private recordDelta(session: Session, cum: RunUsageStats, eng: string, ts: string): boolean {
-    const prev = this.lastSeen.get(session.id);
-    // Three cases, each subtracting a different baseline so a row is always the genuinely-uncounted slice:
-    //  • FIRST SIGHT (no in-memory prev — fresh process / post-restart): subtract the session's ALREADY-
-    //    PERSISTED sum. A plain --resume reuses the same transcript (full pre-restart cumulative intact), so
-    //    this counts only the remainder; a brand-new session (baseline 0) counts its full cumulative-so-far.
-    //  • MID-RUN ROTATION (prev exists but engine id changed → fork/recycle's new transcript, or a defensive
-    //    cumulative drop): the new transcript starts at 0 and is wholly uncounted → delta IS its cumulative.
-    //  • STEADY STATE: incremental vs the in-memory snapshot.
-    // Every branch clamps at 0 so we never emit a negative.
-    const base = !prev
-      ? this.baselineFor(session.id)
-      : (prev.engineSessionId !== eng || cum.inputTokens < prev.inputTokens)
-        ? { inputTokens: 0, outputTokens: 0, cacheCreationTokens: 0, cacheReadTokens: 0 }
-        : prev;
-    const delta = {
-      inputTokens: Math.max(0, cum.inputTokens - base.inputTokens),
-      outputTokens: Math.max(0, cum.outputTokens - base.outputTokens),
-      cacheCreationTokens: Math.max(0, cum.cacheCreationTokens - base.cacheCreationTokens),
-      cacheReadTokens: Math.max(0, cum.cacheReadTokens - base.cacheReadTokens),
+  private book(session: Session, cursor: UsageCursor | null, notBefore: number, cum: TranscriptUsage, ts: string): boolean {
+    const total: Totals = {
+      inputTokens: cum.inputTokens, outputTokens: cum.outputTokens,
+      cacheCreationTokens: cum.cacheCreationTokens, cacheReadTokens: cum.cacheReadTokens,
     };
-    // Advance last-seen to the new cumulative (so the NEXT tick's delta is incremental) — on a zero-delta tick
-    // too, and on a reset. With a delta, only AFTER its row is written: a failed write is booked next tick.
-    const advance = () => this.lastSeen.set(session.id, {
-      engineSessionId: eng,
-      inputTokens: cum.inputTokens,
-      outputTokens: cum.outputTokens,
-      cacheCreationTokens: cum.cacheCreationTokens,
-      cacheReadTokens: cum.cacheReadTokens,
-    });
-    if (
-      delta.inputTokens === 0 && delta.outputTokens === 0 &&
-      delta.cacheCreationTokens === 0 && delta.cacheReadTokens === 0
-    ) { advance(); return false; } // no change → no row
-    const costUsd = computeRunCostUsd({ ...delta, model: cum.model });
-    this.deps.db.insertUsageSample({
-      id: randomUUID(),
-      sessionId: session.id,
-      projectId: session.projectId,
-      agentId: session.agentId ?? null,
-      model: cum.model,
-      ts,
-      ...delta,
-      costUsd,
-      taskId: sampleTaskId(session),
-    });
-    advance();
-    return true;
+    const booked = cursor ? cursor.booked : NOTHING;
+    const shrank = FIELDS.some((f) => total[f] < booked[f]);
+    const delta: Totals = shrank ? NOTHING : {
+      inputTokens: total.inputTokens - booked.inputTokens,
+      outputTokens: total.outputTokens - booked.outputTokens,
+      cacheCreationTokens: total.cacheCreationTokens - booked.cacheCreationTokens,
+      cacheReadTokens: total.cacheReadTokens - booked.cacheReadTokens,
+    };
+    const times = [cursor?.lastLineAt, cum.lastLineAt].filter((t): t is number => t != null);
+    const lastLineAt = times.length ? Math.max(...times) : null;
+    const hasDelta = tokens(delta) > 0;
+    if (cursor && !cursor.seeded && !hasDelta && !shrank && lastLineAt === cursor.lastLineAt) return false;
+    this.deps.db.bookUsage(
+      {
+        engineSessionId: cursor?.engineSessionId ?? session.engineSessionId!,
+        sessionId: cursor?.sessionId ?? session.id,
+        projectId: cursor?.projectId ?? session.projectId,
+        notBefore, booked: total, lastLineAt, seeded: false,
+      },
+      hasDelta ? {
+        id: randomUUID(),
+        sessionId: session.id,
+        projectId: session.projectId,
+        agentId: session.agentId ?? null,
+        model: cum.model,
+        ts,
+        ...delta,
+        costUsd: computeRunCostUsd({ ...delta, model: cum.model }),
+        taskId: sampleTaskId(session),
+      } : null,
+    );
+    // Lowering what the upgrade seeded from already double-booked rows is expected, not a shrunk file.
+    if (shrank && !cursor!.seeded) {
+      console.warn(`[usage] ${session.id}: transcript total shrank from ${tokens(booked)} to ${tokens(total)} tokens; nothing booked`);
+    }
+    return hasDelta;
   }
 
   /** True for a session the sampler should never sample: an Agent Run (role==='run', accounted separately
@@ -194,9 +176,16 @@ export class UsageSampler {
     return s.role === "run" || !s.engineSessionId;
   }
 
+  private async sample(session: Session, now: Date): Promise<void> {
+    const { cursor, notBefore } = this.cursorFor(session, now);
+    // The incremental reader parses only appended bytes, off the event loop.
+    const cum = await this.incrementalReader.read(session.id, session.cwd, session.engineSessionId!, notBefore);
+    if (cum) this.book(session, cursor, notBefore, cum, now.toISOString()); // missing/unreadable → nothing moves
+  }
+
   /**
    * One sampler pass: for every LIVE session, read its transcript → cumulative, append the per-interval
-   * DELTA (reset-aware, zero skipped), then prune samples past retention. Never throws (the start() timer
+   * DELTA (zero skipped), then prune samples past retention. Never throws for one session (the start() timer
    * also guards). `now` is injectable so a test drives the tick directly with no real wait.
    */
   tick(now: Date = new Date()): Promise<void> {
@@ -205,68 +194,53 @@ export class UsageSampler {
   }
 
   private async tickLocked(now: Date): Promise<void> {
-    const nowIso = now.toISOString();
+    this.ensureCursorsSeeded(now);
     for (const s of this.deps.db.listLiveSessions()) {
       if (this.skip(s)) continue;
       // One session's failure must never keep the sessions after it, or the pruning, from running.
       try {
-        // await PER SESSION: the incremental reader parses only appended bytes off the event loop, and the
-        // await between sessions is exactly what un-blocks the loop (no synchronous whole-fleet read burst).
-        const cum = await this.incrementalReader.read(s.id, s.cwd, s.engineSessionId!);
-        if (!cum) continue; // missing/unreadable transcript — skip this session
-        this.recordDelta(s, cum, s.engineSessionId!, nowIso);
+        await this.sample(s, now); // await PER SESSION: no synchronous whole-fleet read burst
       } catch (e) {
         console.warn(`[usage] ${s.id}: not sampled this tick: ${(e as Error)?.message ?? e}`);
       }
     }
     // Retention (each tick — cheap; a second prune at the same cutoff is a no-op): drop samples older
-    // than `retentionDays` so the append-only table stays bounded.
+    // than `retentionDays` so the append-only table stays bounded. Cursors are never aged out.
     const cutoff = new Date(now.getTime() - this.deps.retentionDays * 86_400_000).toISOString();
     try { this.deps.db.pruneUsageSamples(cutoff); } catch { /* never let prune kill the tick */ }
   }
 
   /**
    * Teardown sample: on a session's exit, take ONE final delta so the tail of its billed usage isn't lost
-   * (the periodic tick may have missed the last segment). Reuses the same delta/reset logic, then drops
-   * the in-memory last-seen entry (an exited session never ticks again). Skips run / no-transcript
-   * sessions. Best-effort — the caller wraps it; this never throws on a normal path.
+   * (the periodic tick may have missed the last segment), then free its parse cache. Skips run /
+   * no-transcript sessions. Best-effort — the caller wraps it.
    */
   onSessionExit(session: Session, now: Date = new Date()): Promise<void> {
-    // Serialized behind any in-flight tick (never dropped): it waits its turn on the chain, then runs — so
-    // its load-bearing tail delta can't interleave with a tick's read→recordDelta and re-trigger first-sight.
+    // Serialized behind any in-flight tick (never dropped): it waits its turn on the chain, then runs.
     return this.enqueue(() => this.onSessionExitLocked(session, now));
   }
 
   private async onSessionExitLocked(session: Session, now: Date): Promise<void> {
-    if (this.skip(session)) { this.lastSeen.delete(session.id); this.incrementalReader.drop(session.id); return; }
-    // Final read through the SAME incremental reader: it returns the full cumulative (incl. the tail
-    // appended since the last tick), so the delta captures the last segment exactly.
-    const cum = await this.incrementalReader.read(session.id, session.cwd, session.engineSessionId!);
-    if (cum) this.recordDelta(session, cum, session.engineSessionId!, now.toISOString());
-    this.lastSeen.delete(session.id);
+    this.ensureCursorsSeeded(now);
+    if (!this.skip(session)) await this.sample(session, now);
     this.incrementalReader.drop(session.id); // an exited session never ticks again — free its parse cache
   }
 
   /**
    * One-shot CORRECTIVE RESET (idempotent via the `usage_samples_reset_v1` app_meta marker) — the boot that
    * first deploys the restart-double-count fix. Every prior daemon restart re-emitted each still-live
-   * session's whole cumulative (first-sight before the DB-aware fix), so the historical
-   * `session_usage_samples` is inflated (≈ N× for a session that survived N restarts). Because that table is
-   * pure DERIVED data — re-seedable from the on-disk transcripts via the backfill — the clean fix is to
-   * scrub it and rebuild: clear the samples + clear the `usage_backfill_done` marker so the (now-corrected)
-   * `backfillOnce` re-runs and repopulates from scratch, then ticks accrue exactly from there. MUST run
-   * BEFORE `backfillOnce` at boot. Runs exactly once (marker checked FIRST, stamped LAST → a throw simply
-   * retries next boot; a second boot is a no-op). Touches ONLY the derived table + the two markers. Returns
-   * the number of inflated rows cleared.
+   * session's whole cumulative, so the historical `session_usage_samples` is inflated (≈ N× for a session
+   * that survived N restarts). It clears the samples, their cursors and the `usage_backfill_done` marker so
+   * that `backfillOnce` rebuilds from the transcripts still on disk. MUST run BEFORE `backfillOnce` at boot.
+   * Runs exactly once (marker checked FIRST, stamped LAST → a throw simply retries next boot; a second boot
+   * is a no-op). Returns the number of inflated rows cleared.
    */
   correctiveResetOnce(now: Date = new Date()): number {
     const db = this.deps.db;
     if (db.getMeta(RESET_MARKER_KEY) !== undefined) return 0; // already corrected (one-shot)
     const cleared = db.clearUsageSamples();          // scrub the inflated derived data
     db.deleteMeta(BACKFILL_MARKER_KEY);              // let backfillOnce re-seed clean from transcripts
-    this.lastSeen.clear();                           // drop any stale in-memory snapshots
-    this.incrementalReader.clear();                  // force a fresh full parse on the next tick (mirrors lastSeen)
-    this.persistedBaseline = null;                   // force a fresh baseline snapshot after the rebuild
+    this.incrementalReader.clear();                  // force a fresh full parse on the next tick
     db.setMeta(RESET_MARKER_KEY, now.toISOString()); // stamp LAST — the one-shot guarantee
     return cleared;
   }
@@ -275,59 +249,42 @@ export class UsageSampler {
    * One-time boot backfill (idempotent via the `usage_backfill_done` app_meta marker): so the Usage page
    * isn't empty on day one, scan transcripts STILL ON DISK for every known session and seed ONE coarse
    * historical sample per session — the whole transcript's cumulative as a single delta at the session's
-   * last_activity (honest about the coarser-than-live granularity). Also seeds `lastSeen` for each
-   * backfilled session so a still-LIVE one's first live tick is incremental (no double count). Marker is
-   * checked FIRST and stamped LAST, so a throw simply retries next boot; a second boot is a no-op.
+   * last_activity (honest about the coarser-than-live granularity). Marker is checked FIRST and stamped
+   * LAST, so a throw simply retries next boot, and the cursors keep the retry from booking twice.
    */
   backfillOnce(now: Date = new Date()): number {
     const db = this.deps.db;
     if (db.getMeta(BACKFILL_MARKER_KEY) !== undefined) return 0; // already run (one-shot)
+    this.ensureCursorsSeeded(now);
     const nowIso = now.toISOString();
     let seeded = 0;
     for (const s of db.listSessionsWithEngineId()) {
       if (this.skip(s)) continue;
-      const cum = readRunUsage(s.cwd, s.engineSessionId!);
+      const { cursor, notBefore } = this.cursorFor(s, now);
+      const cum = readTranscriptUsage(s.cwd, s.engineSessionId!, notBefore);
       if (!cum) continue; // transcript already pruned from disk — nothing to seed
-      if (
-        cum.inputTokens === 0 && cum.outputTokens === 0 &&
-        cum.cacheCreationTokens === 0 && cum.cacheReadTokens === 0
-      ) continue; // a zero-usage transcript contributes no sample
-      const costUsd = computeRunCostUsd({ ...cum, model: cum.model });
-      db.insertUsageSample({
-        id: randomUUID(),
-        sessionId: s.id,
-        projectId: s.projectId,
-        agentId: s.agentId ?? null,
-        model: cum.model,
-        ts: s.lastActivity || nowIso,
-        inputTokens: cum.inputTokens,
-        outputTokens: cum.outputTokens,
-        cacheCreationTokens: cum.cacheCreationTokens,
-        cacheReadTokens: cum.cacheReadTokens,
-        costUsd,
-        taskId: sampleTaskId(s),
-      });
-      this.lastSeen.set(s.id, {
-        engineSessionId: s.engineSessionId!,
-        inputTokens: cum.inputTokens,
-        outputTokens: cum.outputTokens,
-        cacheCreationTokens: cum.cacheCreationTokens,
-        cacheReadTokens: cum.cacheReadTokens,
-      });
-      seeded++;
+      if (this.book(s, cursor, notBefore, cum, s.lastActivity || nowIso)) seeded++;
     }
     db.setMeta(BACKFILL_MARKER_KEY, nowIso); // stamp LAST — the one-shot guarantee
     return seeded;
   }
 
+  /** Boot: upgrade the cursors before sessions run (it holds the event loop once), then tick on the interval. */
   start(): void {
+    try {
+      this.ensureCursorsSeeded(new Date());
+    } catch (e) {
+      console.warn(`[usage] cursor upgrade failed, retried by the next sample: ${(e as Error)?.message ?? e}`);
+    }
     this.timer = setInterval(
       () => {
         // Re-entrancy skip: if a periodic tick is still running (a tick outlasting intervalMs at fleet
         // scale), skip this fire rather than stacking overlapping ticks. The next fire catches up.
         if (this.ticking) return;
         this.ticking = true;
-        this.tick().catch(() => { /* never let a bad tick kill the loop */ }).finally(() => { this.ticking = false; });
+        this.tick()
+          .catch((e) => console.warn(`[usage] tick failed: ${(e as Error)?.message ?? e}`))
+          .finally(() => { this.ticking = false; });
       },
       this.deps.intervalMs,
     );

@@ -189,6 +189,20 @@ export type PairingRedeemResult =
   | ({ outcome: "bound"; sessionId: string; scope: "dm" | "group"; flaggedNonPrivate: boolean } & CompanionRoute)
   | { outcome: "sender-added"; sessionId: string };
 
+/** How much of one engine transcript is already booked into `session_usage_samples`. */
+export interface UsageCursor {
+  engineSessionId: string;
+  sessionId: string;
+  projectId: string;
+  /** Epoch ms: usage lines older than this are copied history. Fixed when the cursor is created. */
+  notBefore: number;
+  /** The booked cumulative totals. */
+  booked: { inputTokens: number; outputTokens: number; cacheCreationTokens: number; cacheReadTokens: number };
+  lastLineAt: number | null;
+  /** Written by the upgrade and not yet read: lowering it is not a shrink of the transcript. */
+  seeded: boolean;
+}
+
 /**
  * A durable Companion RUN config row (Companion epic Phase 3) as stored/read at the DB layer. Carries the
  * ENCRYPTED bot token (`botTokenBlob`, envelope ciphertext) for the boot resolver to decrypt — this shape
@@ -558,6 +572,21 @@ CREATE TABLE IF NOT EXISTS session_usage_samples (
   cache_read_tokens INTEGER NOT NULL DEFAULT 0,
   cost_usd REAL NOT NULL DEFAULT 0                     -- best-effort priced delta (unpriced model ⇒ 0)
 );
+-- How much of each engine transcript is already booked into session_usage_samples (card bc4c1e59). Keyed by
+-- the TRANSCRIPT, not the row. Never pruned by age.
+CREATE TABLE IF NOT EXISTS usage_cursors (
+  engine_session_id TEXT PRIMARY KEY COLLATE NOCASE,
+  session_id TEXT NOT NULL,                            -- the row that first booked it
+  project_id TEXT NOT NULL,
+  not_before INTEGER NOT NULL,                         -- epoch ms: older usage lines are copied history
+  input_tokens INTEGER NOT NULL,
+  output_tokens INTEGER NOT NULL,
+  cache_creation_tokens INTEGER NOT NULL,
+  cache_read_tokens INTEGER NOT NULL,
+  last_line_at INTEGER,                               -- epoch ms of the newest usage line counted
+  seeded INTEGER NOT NULL DEFAULT 0                    -- written by the upgrade, not yet read
+);
+CREATE INDEX IF NOT EXISTS idx_usage_cursors_session ON usage_cursors(session_id);
 -- A session's first prompt: held in memory only, so a restart can lose it (card 96c8bd32). NEVER any text,
 -- and not part of Session: no REST or MCP answer carries it.
 CREATE TABLE IF NOT EXISTS first_prompts (
@@ -5760,6 +5789,9 @@ export class Db {
       // removes the project itself, so this must be cascaded explicitly or the transaction aborts.
       this.db.prepare("DELETE FROM delivered_credentials WHERE project_id = ?").run(id);
       this.db.prepare("DELETE FROM sessions WHERE project_id = ?").run(id);
+      // After the sessions: a cursor another project's row still names must stay, or that row books it all again.
+      this.db.prepare(`DELETE FROM usage_cursors WHERE project_id = ? AND NOT EXISTS
+        (SELECT 1 FROM sessions s WHERE s.engine_session_id = usage_cursors.engine_session_id COLLATE NOCASE)`).run(id);
       this.db.prepare("DELETE FROM agents WHERE project_id = ?").run(id);
       this.db.prepare("DELETE FROM projects WHERE id = ?").run(id);
       applyPause = this.planPauseAfterDelete(sessionIds);
@@ -8040,42 +8072,101 @@ export class Db {
     return { totalTokens: Number(r.total) || 0, sampleCount: r.n };
   }
 
-  /**
-   * The sampler's RESTART-SAFE baseline: the already-persisted token SUM per session (one GROUP BY scan).
-   * `lastSeen` is in-memory and wiped on every daemon restart, so without this the sampler's FIRST-sight
-   * delta after a restart would re-emit a still-live session's whole transcript cumulative — double-counting
-   * everything already recorded. With it, first-sight delta = `transcript_cumulative − this[sessionId]`: a
-   * session resumed across the restart (plain `--resume` REUSES its engine id + the SAME transcript, which
-   * still holds the full pre-restart cumulative) counts only the UNCOUNTED remainder, while a genuinely new
-   * session (no prior rows) still counts its full cumulative-so-far. Each row is already a per-interval delta,
-   * so the per-session total is a plain SUM (epic c9924bcd, card B).
-   */
-  usagePersistedTotalsBySession(): Map<string, { inputTokens: number; outputTokens: number; cacheCreationTokens: number; cacheReadTokens: number }> {
-    const rows = this.db.prepare(
-      `SELECT session_id AS sessionId,
-              COALESCE(SUM(input_tokens), 0) AS inputTokens,
-              COALESCE(SUM(output_tokens), 0) AS outputTokens,
-              COALESCE(SUM(cache_creation_tokens), 0) AS cacheCreationTokens,
-              COALESCE(SUM(cache_read_tokens), 0) AS cacheReadTokens
-       FROM session_usage_samples GROUP BY session_id`,
-    ).all() as Row[];
-    const out = new Map<string, { inputTokens: number; outputTokens: number; cacheCreationTokens: number; cacheReadTokens: number }>();
-    for (const r of rows) {
-      out.set(r.sessionId as string, {
-        inputTokens: Number(r.inputTokens) || 0,
-        outputTokens: Number(r.outputTokens) || 0,
-        cacheCreationTokens: Number(r.cacheCreationTokens) || 0,
-        cacheReadTokens: Number(r.cacheReadTokens) || 0,
-      });
-    }
-    return out;
+  /** The cursor of one engine transcript, or null when nothing has been booked from it. */
+  getUsageCursor(engineSessionId: string): UsageCursor | null {
+    const r = this.db.prepare("SELECT * FROM usage_cursors WHERE engine_session_id = ?").get(engineSessionId) as Row | undefined;
+    if (!r) return null;
+    return {
+      engineSessionId: r.engine_session_id as string, sessionId: r.session_id as string, projectId: r.project_id as string,
+      notBefore: Number(r.not_before), lastLineAt: r.last_line_at == null ? null : Number(r.last_line_at), seeded: r.seeded === 1,
+      booked: {
+        inputTokens: Number(r.input_tokens), outputTokens: Number(r.output_tokens),
+        cacheCreationTokens: Number(r.cache_creation_tokens), cacheReadTokens: Number(r.cache_read_tokens),
+      },
+    };
   }
 
-  /** Truncate the derived usage-samples table (returns rows removed). Used ONLY by the one-shot corrective
-   *  reset (UsageSampler.correctiveResetOnce) that rebuilds inflated telemetry from scratch — this table is
-   *  pure derived data (re-seedable from the on-disk transcripts via the boot backfill). */
+  /** The newest usage line counted under any OTHER transcript of this row (epoch ms), or null. */
+  usageLastLineElsewhere(sessionId: string, engineSessionId: string): number | null {
+    const r = this.db.prepare("SELECT MAX(last_line_at) AS t FROM usage_cursors WHERE session_id = ? AND engine_session_id <> ?")
+      .get(sessionId, engineSessionId) as { t: number | null };
+    return r.t;
+  }
+
+  /** Write a sample and the cursor that accounts for it, or neither. An existing cursor keeps its owner and bound. */
+  bookUsage(cursor: UsageCursor, sample: UsageSample | null): void {
+    this.runInTransaction(() => {
+      if (sample) this.insertUsageSample(sample);
+      this.db.prepare(
+        `INSERT INTO usage_cursors
+           (engine_session_id,session_id,project_id,not_before,input_tokens,output_tokens,cache_creation_tokens,cache_read_tokens,last_line_at,seeded)
+         VALUES
+           (@engineSessionId,@sessionId,@projectId,@notBefore,@inputTokens,@outputTokens,@cacheCreationTokens,@cacheReadTokens,@lastLineAt,@seeded)
+         ON CONFLICT(engine_session_id) DO UPDATE SET input_tokens = @inputTokens, output_tokens = @outputTokens,
+           cache_creation_tokens = @cacheCreationTokens, cache_read_tokens = @cacheReadTokens, last_line_at = @lastLineAt, seeded = @seeded`,
+      ).run({
+        engineSessionId: cursor.engineSessionId, sessionId: cursor.sessionId, projectId: cursor.projectId,
+        notBefore: cursor.notBefore, lastLineAt: cursor.lastLineAt, seeded: cursor.seeded ? 1 : 0,
+        ...cursor.booked,
+      });
+    });
+  }
+
+  /**
+   * The one-time upgrade to cursors, all or nothing: each row's current transcript starts at what that
+   * transcript's rows already have stored. A row created before `historyPrunedBefore` may have lost history to
+   * retention, so it starts at zero with the upgrade as its bound: only lines from now on count. A no-op once
+   * `markerKey` is stored.
+   *
+   * @decision bc4c1e59 — seed only from stored samples: a transcript total read here would drop every
+   * row's unsampled tail.
+   */
+  seedUsageCursorsOnce(markerKey: string, historyPrunedBefore: string | null, nowIso: string): void {
+    if (this.getMeta(markerKey) !== undefined) return;
+    this.runInTransaction(() => {
+      const stored = new Map((this.db.prepare(
+        `SELECT lower(s.engine_session_id) AS eng, MAX(u.ts) AS lastTs, SUM(u.input_tokens) AS inputTokens,
+                SUM(u.output_tokens) AS outputTokens, SUM(u.cache_creation_tokens) AS cacheCreationTokens,
+                SUM(u.cache_read_tokens) AS cacheReadTokens
+         FROM session_usage_samples u JOIN sessions s ON s.id = u.session_id
+         WHERE s.engine_session_id IS NOT NULL GROUP BY eng`,
+      ).all() as Row[]).map((r) => [r.eng as string, r]));
+      const rows = this.db.prepare(
+        "SELECT id, project_id, engine_session_id, created_at FROM sessions WHERE engine_session_id IS NOT NULL ORDER BY created_at, id",
+      ).all() as Row[];
+      for (const s of rows) {
+        const eng = s.engine_session_id as string;
+        if (this.getUsageCursor(eng)) continue;
+        const sum = stored.get(eng.toLowerCase());
+        const old = historyPrunedBefore !== null && (s.created_at as string) < historyPrunedBefore;
+        if (!old && !sum) continue; // never booked: its whole transcript counts
+        // An old row's stored sum may be short, and its lines before now are not counted: nothing to subtract.
+        const subtract = old ? undefined : sum;
+        this.bookUsage({
+          engineSessionId: eng, sessionId: s.id as string, projectId: s.project_id as string,
+          notBefore: Date.parse(old ? nowIso : s.created_at as string) || 0,
+          // Old row: everything up to now is uncounted history, which bounds its next transcript too.
+          lastLineAt: old ? Date.parse(nowIso) : sum ? Date.parse(sum.lastTs as string) || null : null,
+          seeded: true,
+          booked: {
+            inputTokens: Number(subtract?.inputTokens ?? 0), outputTokens: Number(subtract?.outputTokens ?? 0),
+            cacheCreationTokens: Number(subtract?.cacheCreationTokens ?? 0), cacheReadTokens: Number(subtract?.cacheReadTokens ?? 0),
+          },
+        }, null);
+      }
+      this.setMeta(markerKey, nowIso);
+    });
+  }
+
+  /** Truncate the derived usage-samples table and its cursors (returns sample rows removed). Used ONLY by the
+   *  one-shot corrective reset (UsageSampler.correctiveResetOnce), which rebuilds both from the transcripts. */
   clearUsageSamples(): number {
-    return this.db.prepare("DELETE FROM session_usage_samples").run().changes;
+    let removed = 0;
+    this.runInTransaction(() => {
+      removed = this.db.prepare("DELETE FROM session_usage_samples").run().changes;
+      this.db.prepare("DELETE FROM usage_cursors").run();
+    });
+    return removed;
   }
 
   // --- Agent Runs follow-up #1: the run-scoped audit trail (cap-rejections) -------------------------
