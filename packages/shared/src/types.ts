@@ -1462,6 +1462,8 @@ export type OrchestrationEventKind =
   | "resume_held_told"
   | "worker_may_have_worked"
   | "first_prompt_lost_read"
+  // Card c4734171: a first prompt recorded as taken whose conversation is not there. Audit-only, as above.
+  | "first_prompt_lost_after_taken"
   | "worker_held_by_pause"
   | "worker_pause_hold_ended"
   // A respawn on the same card took the held worker's place: off the held lists, still never started automatically.
@@ -2732,7 +2734,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   worker_parked: true,
   worker_unparked: true,
   worker_park_wake_deferred: true,
-  session_claimed_by_hand: true, resume_held_told: true, worker_may_have_worked: true, first_prompt_lost_read: true,
+  session_claimed_by_hand: true, resume_held_told: true, worker_may_have_worked: true, first_prompt_lost_read: true, first_prompt_lost_after_taken: true,
   worker_held_by_pause: true, worker_pause_hold_ended: true, worker_pause_hold_replaced: true, worker_pause_lift_notified: true,
   manager_session_barred: true,
   vault_index_lock_stale: true,

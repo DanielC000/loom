@@ -53,7 +53,8 @@ const now = new Date().toISOString();
 const transcript = (cwd, id) => {
   const d = path.join(os.homedir(), ".claude", "projects", encodeProjectDir(path.resolve(cwd)));
   fs.mkdirSync(d, { recursive: true });
-  fs.writeFileSync(path.join(d, `${id}.jsonl`), "");
+  // A header record, no turn: an EMPTY file is no conversation to the real engine or to Loom (card c4734171).
+  fs.writeFileSync(path.join(d, `${id}.jsonl`), '{"type":"mode"}\n');
 };
 
 let worlds = 0;

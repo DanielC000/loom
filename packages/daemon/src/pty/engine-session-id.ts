@@ -58,6 +58,17 @@ export function engineIdSignatureParts(id: string): { len: number; hash: string 
 /** `SessionService.resume`'s STATIC refusal for an invalid stored id — static so it can sit on the fleet-nudge allowlist. */
 export const RESUME_INVALID_ENGINE_ID_ERROR = "session is no longer resumable (stored engine session id is invalid)";
 
+/**
+ * `resume()`'s STATIC refusal of a claude transcript that holds no conversation. The step comes first: a resume
+ * reason is cut at 200 characters.
+ * @decision c4734171 — it ends a waiting resume and marks nothing `dead`.
+ */
+export const EMPTY_TRANSCRIPT_REFUSAL = "Look at its worktree and commits first. Only if nothing was done and nobody else " +
+  "has its card, start it or spawn its card again; else ask the owner. Not resumed: its transcript holds no conversation.";
+export class EmptyTranscriptRefusal extends Error {
+  constructor() { super(EMPTY_TRANSCRIPT_REFUSAL); this.name = "EmptyTranscriptRefusal"; }
+}
+
 /** Throws (naming only length + hash) unless `id` is safe to put on an engine argv. */
 export function assertEngineSessionIdForArgv(id: unknown, what: string): asserts id is string {
   if (!isValidEngineSessionId(id)) {

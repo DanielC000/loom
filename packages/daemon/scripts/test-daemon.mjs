@@ -1053,6 +1053,12 @@ const TEST_TIMEOUT_OVERRIDES = {
   "first-prompt-rules": 165_000, // 66s
   // card 7080d68c: longest run in 14 days 147s of 150s; about 3x that. Older sizing notes below.
   "first-prompt-turns": 450_000, // 61s
+  // card c4734171, same shape of measurement, on a host already near full load.
+  "first-prompt-silent-cost": 200_000, // 52s
+  "first-prompt-silent-taken": 160_000, // 36s
+  "first-prompt-silent-lift": 160_000, // 35s
+  "first-prompt-silent-notification": 120_000, // 15s
+  "first-prompt-silent-advice": 120_000, // 11s
   // card 81ed9147: real git, three ways of committing per row. Solo maxima on one host, git 2.47/2.54/2.56.
   "vault-commit-routes": 900_000, // 373s
   "vault-commit-gc": 220_000, // 93s

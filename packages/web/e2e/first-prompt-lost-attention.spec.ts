@@ -87,10 +87,31 @@ test("lost first prompts show for down sessions, say what is true, and clear", a
   await expect(rowFor(page, lost)).toHaveCount(0);
   await expect(rowFor(page, stopped)).toContainText("its first prompt did not arrive");
   await expect(rowFor(page, stopped)).not.toContainText("restart");
-  await expect(rowFor(page, stopped)).toContainText("Start the agent again");
+  await expect(rowFor(page, stopped)).toContainText("only if it did none, start the agent again");
   await shot("unchecked-and-stopped");
 
   await rowFor(page, stopped).getByRole("button", { name: /dismiss|hide/i }).click();
   await expect(rowFor(page, stopped)).toHaveCount(0);
   await expect(rowFor(page, unchecked)).toBeVisible();
+});
+
+// Card c4734171: with no conversation, the session may still have done work (it may also never have been asked
+// to, or nobody can tell), so the owner is never told to start it again without a look, or to delete it.
+test("a session with no conversation: look first, keep the record, in every state", async ({ page, loomDaemon }) => {
+  const text = "There is no conversation to resume. First look whether it did any work (its commits and files); "
+    + "only if it did none, start the agent again. Keep this session until then.";
+  // The web cannot tell "never taken" from "taken, and gone now": both arrive as `lost` with no conversation.
+  for (const [state, cause] of [["lost", "stop"], ["lost", "restart"], ["unchecked", "restart"]]) {
+    const id = mintId("nc");
+    await loomDaemon.seedLiveSession({ id, role: "auditor", processState: "exited" });
+    seeded.push(id);
+    await loomDaemon.seedOrchestrationEvent({
+      managerSessionId: id, workerSessionId: id, kind: "manager_kickoff_dropped",
+      detail: { role: "auditor", parentNudged: false, firstPrompt: true, cause, state, hasConversation: false },
+    });
+    await page.goto(`${loomDaemon.baseURL}/home`);
+    await expect(rowFor(page, id)).toContainText(text);
+    await expect(rowFor(page, id)).not.toContainText(/delete/i);
+    await loomDaemon.seedOrchestrationEvent({ managerSessionId: id, workerSessionId: id, kind: "manager_kickoff_dropped_resolved", detail: {} });
+  }
 });

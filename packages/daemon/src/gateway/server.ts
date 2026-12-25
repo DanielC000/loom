@@ -26,6 +26,7 @@ import { batchedDbPolicyEvidence, evaluateProjectCardPolicyStatus, policyIdIsCon
 import { flushMcpCalls, mcpCallStats } from "../mcp/call-record.js";
 import { readTranscript, readArchivedTranscript, archivedTranscriptExists, archivedSnapshotIds, engineTranscriptExists, deleteProjectArchives, pageTranscript, TranscriptNotReadableError, type TranscriptTurn } from "../sessions/transcript.js";
 import { TranscriptContentUnreadableError } from "../pty/transcript-text.js";
+import { EmptyTranscriptRefusal } from "../pty/engine-session-id.js";
 import { buildTimeline, diffTimelines } from "../sessions/audit.js";
 import { sweepDeadSessions } from "../sessions/liveness.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
@@ -551,7 +552,7 @@ export function redactAlertWebhookHistoryEntry(entry: ProjectConfigHistoryEntry)
 
 /** resume()'s own "this session cannot be resumed" refusals — a 409 on every route that resumes (resume, restore). */
 function isResumeRefusal(e: unknown): boolean {
-  if (e instanceof WorktreeReuseRefusal || e instanceof WaitingManagerError || e instanceof WaitingFolderError || e instanceof ResumeLaterError) return true;
+  if (e instanceof WorktreeReuseRefusal || e instanceof WaitingManagerError || e instanceof WaitingFolderError || e instanceof ResumeLaterError || e instanceof EmptyTranscriptRefusal) return true;
   return e instanceof Error && (e.message === "session has no engine id to resume" || e.message.startsWith("session is no longer resumable") || e.message.startsWith(TASK_CLAIM_RESUME_REFUSAL_PREFIX));
 }
 

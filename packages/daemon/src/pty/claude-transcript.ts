@@ -511,6 +511,14 @@ export interface ContextExhaustionMatch {
   matchedText: string;
 }
 
+/** @decision 41950a38 — n=1 (one specimen) — classifies THIS byte-pattern only; never a general loss-
+ *  confirmation. Deliberately NOT a suppression — the "possible LOSS" alarm still fires unchanged, this
+ *  only enriches the wording. */
+export function isEngineTaskNotification(text: string): boolean {
+  const trimmed = text.trim();
+  return trimmed.startsWith("<task-notification>") && trimmed.endsWith("</task-notification>");
+}
+
 /**
  * A genuine new human-authored turn (`type:"user"` whose content is NOT purely tool_result blocks —
  * see `classifyRole`'s identical distinction above). A tool-result submission is also `type:"user"` on
@@ -556,6 +564,12 @@ export function firstUserTurnSince(cwd: string, engineSessionId: string, sinceIs
     const content = (o.message as { content?: unknown } | undefined)?.content;
     const blocks = typeof content === "string" ? [content] : Array.isArray(content) ? content.map((b) => (b as { text?: unknown } | null)?.text) : [];
     const command = blocks.some((t) => typeof t === "string" && t.trimStart().startsWith("<command-name>"));
+    // @decision c4734171 — the engine's own notification is no proof that anything Loom typed arrived.
+    // A record that also holds a block of something else is not skipped. The engine's `origin` stands for the tag
+    // only where there is at most one text block.
+    const texts = blocks.filter((t): t is string => typeof t === "string");
+    if ((texts.length > 0 && texts.every(isEngineTaskNotification))
+      || (texts.length <= 1 && (o.origin as { kind?: unknown } | undefined)?.kind === "task-notification")) continue;
     if (!command && !isGenuineUserTurn(o)) continue;
     const at = typeof o.timestamp === "string" ? Date.parse(o.timestamp) : NaN;
     if (!Number.isNaN(at) && (at < since || at >= before)) continue;

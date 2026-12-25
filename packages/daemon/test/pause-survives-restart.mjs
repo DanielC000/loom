@@ -51,7 +51,7 @@ const count = (text, needle) => text.split(needle).length - 1;
   check("lift: nothing restarts by itself", [live, fresh, parked].every((s) => !w.host.isAlive(s.id)));
   check("lift: the notice names both held workers", lifted.includes(live.id) && lifted.includes(fresh.id), lifted);
   check("lift: it flags only the worker whose first prompt left no trace",
-    lifted.includes(`session ${fresh.id}) never started`) && !lifted.includes(`session ${live.id}`), lifted);
+    lifted.includes(`session ${fresh.id}) never got its first prompt`) && !lifted.includes(`session ${live.id}`), lifted);
   check("lift: the held reason now says to resume it", /worker_resume it/.test(w.svc.pauseHoldReason(live.id) ?? ""), w.svc.pauseHoldReason(live.id));
   w.svc.notifyPauseLifted();
   check("lift: a second pass tells nobody again", w.events("worker_pause_lift_notified").length === 2 && count(w.queued("mgr-a"), "[loom:pause-lifted]") === 1);

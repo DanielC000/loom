@@ -54,8 +54,8 @@ import { checkVaultPathUpdate, checkVaultRepoTripleContainment, checkVaultOnlyOn
 import { foreignRepoContext } from "../projects/foreign-repos.js";
 import { isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
 import { sessionScratchDir, isCodescapeEnabled, CODESCAPE_PROMPT_BLOCK_ASSET, readCodescapePromptBlockAsset, isLogMessageContentEnabled, isLoomDev, WORKTREES_DIR, projectWorkDirEnv, projectWorkDir, daemonHomeEnv } from "../paths.js";
-import { isValidEngineSessionId, untrustedFieldSignature, RESUME_INVALID_ENGINE_ID_ERROR } from "../pty/engine-session-id.js";
-import { engineTranscriptExists, engineTranscriptMayExist, transcriptMayHaveTurns, transcriptTurnState, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath, TranscriptLook, TranscriptNotReadableError, transcriptInDoubt } from "./transcript.js";
+import { isValidEngineSessionId, untrustedFieldSignature, RESUME_INVALID_ENGINE_ID_ERROR, EMPTY_TRANSCRIPT_REFUSAL, EmptyTranscriptRefusal } from "../pty/engine-session-id.js";
+import { engineTranscriptExists, engineTranscriptMayExist, transcriptMayHaveTurns, transcriptTurnState, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath, TranscriptLook, TranscriptNotReadableError, transcriptInDoubt, type TranscriptVerdict } from "./transcript.js";
 import { DeferredResumes, type DeferredPending, type DeferredResume } from "./deferred-resume.js";
 import { keepForOwner } from "../orchestration/refused-payload.js";
 import { findResumeHold, newerWorker, UNCHECKED_HOLD, type ResumeAsk, type ResumeHold, type ResumeHoldDeps } from "./resume-hold.js";
@@ -110,8 +110,8 @@ import { isRetirableAssistantExhaustionTitle, CONTEXT_RECYCLE_NUDGE_PREFIX, CONT
 import { isSupersededByRecycle, currentHaltedSuccessor, isSanctionedHaltedPartner, retiredCallerMessage, latestMatchingUnresolvedSettleEvent, openUnresolvedRecycleFleetAlert, type CrashOrphanedWorker } from "../orchestration/crash-orphaned-workers.js";
 import { deriveAwaitingReview } from "../orchestration/report-resolution.js";
 import {
-  adoptCarriedFirstPrompt, applyFirstPromptEvent, firstPromptNoticeId, firstPromptReportId, hasConversation, isFirstPromptNotice,
-  judgeFirstPrompt, managerFirstPromptNotice, managerNotCheckedNotice, REPORT_PREFIX, sessionFirstPromptNotice, workerFirstPromptLine,
+  adoptCarriedFirstPrompt, applyFirstPromptEvent, conversationState, lostAfterTaken, firstPromptNoticeId, firstPromptReportId, hasConversation, isFirstPromptNotice,
+  judgeFirstPrompt, managerFirstPromptNotice, managerNotCheckedNotice, NO_SPAWN_IF, REPORT_PREFIX, sessionFirstPromptNotice, workerFirstPromptLine,
   type FirstPromptSubject, type FirstPromptVerdict,
 } from "./first-prompt.js";
 import { firstUserTurnSince } from "../pty/claude-transcript.js";
@@ -2992,9 +2992,14 @@ export class TaskClaimResumeError extends Error {
   }
 }
 
+/** What the input a wait owed came to: a notice to whoever has the session now, or none. */
+type HandOver = "told" | "quiet";
+
 /** The only refusals that end a waiting resume: the transcript is proven gone, or there never was a usable id. */
 const FINAL_DEFERRED_REFUSALS: ReadonlySet<string> = new Set([
   "session is no longer resumable (engine transcript missing)", "session has no engine id to resume", RESUME_INVALID_ENGINE_ID_ERROR,
+  // An empty file does not fill by itself (card c4734171). Unlike the others it marks nothing dead.
+  EMPTY_TRANSCRIPT_REFUSAL,
 ]);
 
 /**
@@ -5836,11 +5841,15 @@ export class SessionService {
       }
       // Backstop dead-ID detection: if the engine transcript is gone, this id is unresumable.
       // @decision 20ddf9da — only "absent" marks it; a look that gave no answer refuses and changes nothing.
-      const verdict = (opts.transcripts ?? this.transcriptLook()).of(session);
+      const look = opts.transcripts ?? this.transcriptLook();
+      const verdict = look.of(session);
       if (verdict.state === "absent") {
         this.db.setResumability(session.id, "dead");
         throw new Error("session is no longer resumable (engine transcript missing)");
       }
+      // @decision c4734171 — `--resume` refuses an empty claude transcript: refuse, and never mark it dead for that
+      // (20ddf9da). Asked only while no turn has completed.
+      if (this.hasEmptyTranscript(session, verdict, look)) throw new EmptyTranscriptRefusal();
       // A missing worktree/cwd is its own answer and comes first: the guard below marks the row for it.
       if (verdict.state !== "present" && folder !== "gone") throw new TranscriptNotReadableError(verdict);
     }
@@ -6375,9 +6384,8 @@ export class SessionService {
           const long = Date.now() - miss.since >= (UNRESUMABLE_CHECKS_BEFORE_FINAL - 1) * this.deferredRetryTiming.intervalMs;
           if (miss.count < UNRESUMABLE_CHECKS_BEFORE_FINAL || !long) { out.waiting.push(id); continue; }
           this.worktreeMisses.delete(id);
-          this.endDeferredWaitForGood(s, gone);
           // With no input to hand over, nothing else tells the manager that the wait it was told of is over.
-          if (entry.pending.length === 0 && s.role === "worker" && s.parentSessionId) this.tellWaitEnded(s, gone);
+          if (this.endDeferredWaitForGood(s, gone) === "quiet" && s.role === "worker" && s.parentSessionId) this.tellWaitEnded(s, gone);
           continue;
         }
         // @decision 20ddf9da — an entry goes only once its input is stored or delivered. A hold already recorded counts
@@ -6427,8 +6435,14 @@ export class SessionService {
             }
             continue;
           }
-          this.endDeferredWaitForGood(s, reason, handedOn ? (e as TaskClaimResumeError).holderId : undefined);
-          if (handedOn && entry.pending.length === 0 && s.parentSessionId) this.tellWaitEnded(s, reason, "its card is with the newer worker");
+          // A spawn for the card may still fail: stay listed, and the next retry sees a worker or none.
+          if (s.taskId && this.inFlightSpawnTaskIds.has(s.taskId)) { out.waiting.push(id); continue; }
+          // A transcript refusal comes before resume() asks about the card, so it never says "handed on" itself.
+          const moved = handedOn || this.cardHasNewerWorker(s);
+          // The empty transcript's refusal names a spawn, which is not to be advised beside a newer worker.
+          const said = moved && e instanceof EmptyTranscriptRefusal ? "its transcript holds no conversation" : reason;
+          const input = this.endDeferredWaitForGood(s, said, handedOn ? (e as TaskClaimResumeError).holderId : undefined);
+          if (input) this.tellEndOfWait(s, said, input === "told", moved);
         }
       }
       if (out.waiting.length > 0 && why) this.announceDeferredResumes(out.waiting, why);
@@ -6535,6 +6549,17 @@ export class SessionService {
     return new TranscriptLook((h) => this.db.listStoredEngineSessionIds?.(h) ?? []);
   }
 
+  private passLook: TranscriptLook | null = null;
+
+  /** The first-prompt judge's look: one for everything asked in the same synchronous run (20ddf9da). */
+  private firstPromptLook(): TranscriptLook {
+    if (!this.passLook) {
+      this.passLook = this.transcriptLook();
+      queueMicrotask(() => { this.passLook = null; });
+    }
+    return this.passLook;
+  }
+
   /** Listed as waiting to be resumed: the retry owns it, and no other automatic path starts or marks it. */
   isWaitingResume(sessionId: string): boolean {
     return !!this.deferredResumes.get(sessionId);
@@ -6626,9 +6651,11 @@ export class SessionService {
    * @decision 20ddf9da — a `stopped` wait ENDS even when the hand-over fails: the carried input goes to an event, and
    * the retry never brings back what was stopped. Never drop the entry without that event.
    */
-  private endDeferredWait(sessionId: string, why: string, stopped = false): void {
+  private endDeferredWait(sessionId: string, why: string, stopped = false): HandOver | undefined {
     const entry = this.deferredResumes.get(sessionId);
-    if (!entry || this.handOverDeferredInput(entry, why, true) || !stopped) return;
+    if (!entry) return;
+    const handed = this.handOverDeferredInput(entry, why, true);
+    if (handed || !stopped) return handed || undefined;
     this.stoppedWaits.add(sessionId);
     try {
       this.db.runInTransaction(() => {
@@ -6650,9 +6677,9 @@ export class SessionService {
     return entry;
   }
 
-  /** A wait the retry ends for good: no later look can change the answer. */
-  private endDeferredWaitForGood(s: Session, reason: string, handedTo?: string): void {
-    this.endDeferredWait(s.id, reason);
+  /** A wait the retry ends for good: no later look can change the answer. Undefined while it stays listed. */
+  private endDeferredWaitForGood(s: Session, reason: string, handedTo?: string): HandOver | undefined {
+    const handed = this.endDeferredWait(s.id, reason);
     console.warn(`[deferred-resume] ${s.id} will not be resumed: ${reason}`);
     this.db.appendEvent({
       id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.parentSessionId ?? s.id,
@@ -6660,6 +6687,40 @@ export class SessionService {
       kind: "fleet_resume_entry_failed", detail: { role: s.role, reason, resumeFailed: true, ...(handedTo ? { handedTo } : {}) },
     });
     this.tellNeitherIsBack(s, reason);
+    return handed;
+  }
+
+  /**
+   * After a refusal ended a wait: the first prompt is judged and told, and the manager hears of the ending if nothing
+   * else reached it. `moved`: a newer worker has the card.
+   *
+   * @decision c4734171 — no boot took this session down, so nothing later would judge it. No loss is told once the card moved.
+   */
+  private tellEndOfWait(s: Session, reason: string, inputTold: boolean, moved: boolean): void {
+    let told = inputTold;
+    if (!moved) {
+      this.judgeFirstPromptOf(s);
+      const due = this.untoldFirstPrompts().some((i) => i.sessionId === s.id);
+      this.tellFirstPrompts([s.id]);
+      told ||= due;
+    }
+    if (told || s.role !== "worker" || !s.parentSessionId) return;
+    // The folder is still there, so work may be in it. The empty transcript's reason says to look already.
+    this.tellWaitEnded(s, reason, moved ? "Its card is with the newer worker" : reason === EMPTY_TRANSCRIPT_REFUSAL ? "Its seat is free"
+      : "Its seat is free. Look at its worktree and commits first; only if nothing was done and nobody else has its card, spawn the card again; else ask the owner");
+  }
+
+  /** Has a newer worker the card or the folder, running or since exited. A failed read says no. */
+  private cardHasNewerWorker(s: Session): boolean {
+    if (s.role !== "worker") return false;
+    try {
+      const live = s.taskId ? this.db.liveSessionIdForTask(s.taskId) : undefined;
+      if (live && live !== s.id && (this.db.getSession(live)?.createdAt ?? "") > s.createdAt) return true;
+      return newerWorker(s, this.resumeHoldDeps()) !== undefined;
+    } catch (e) {
+      console.warn(`[deferred-resume] could not check who has the card of ${s.id}: ${(e as Error)?.message ?? e}`);
+      return false; // the loss is told: its own advice says not to spawn beside another worker
+    }
   }
 
   /** The older of two that waited ended for this one, which has now failed for good too: say that neither is back. */
@@ -6685,7 +6746,7 @@ export class SessionService {
     const parentId = s.parentSessionId!;
     try {
       this.enqueueDurableNudge(parentId, this.db.getSession(parentId)?.role ?? "manager",
-        `[loom:resume-waiting] worker ${s.id}${s.taskId ? ` (task ${s.taskId})` : ""} no longer waits and will not be resumed: ${reason}. ${after}.`,
+        `[loom:resume-waiting] worker ${s.id}${s.taskId ? ` (task ${s.taskId})` : ""} no longer waits and will not be resumed: ${reason.replace(/\.+$/, "")}. ${after}.`,
         s.taskId ?? null);
     } catch (e) {
       console.warn(`[deferred-resume] could not tell the manager that the wait of ${s.id} ended: ${(e as Error)?.message ?? e}`);
@@ -6702,8 +6763,9 @@ export class SessionService {
    * @decision 20ddf9da — input a waiting entry carried has no other copy: never drop it. Keep the removal, the durable
    * notice and the closing of the rows in ONE transaction, so a crash or a failed write leaves all of them undone.
    */
-  private handOverDeferredInput(entry: DeferredResume, why: string, forGood: boolean): boolean {
+  private handOverDeferredInput(entry: DeferredResume, why: string, forGood: boolean): HandOver | false {
     const id = entry.sessionId;
+    let handed: HandOver = "quiet";
     try {
       this.db.runInTransaction(() => {
         const rows = forGood && entry.role === "worker" ? this.db.listUnresolvedQueuedMessagesForWorker(id) : [];
@@ -6726,6 +6788,7 @@ export class SessionService {
             `delivered; a later resume will not deliver it either. Decide yourself whether any of it still needs doing.\n` +
             items.map((i, n) => `--- ${n + 1} of ${items.length}, ${i.from} ---\n${neutraliseLoomFrames(i.text)}`).join("\n"),
             { kind: "warning", taskId: s?.taskId ?? null });
+          handed = "told";
         }
         for (const sender of new Set(items.map((i) => i.sender))) {
           if (!sender || sender === to || sender === id || !this.db.getSession(sender)) continue;
@@ -6744,7 +6807,7 @@ export class SessionService {
       console.warn(`[deferred-resume] could not hand over the input owed to ${id}, it stays listed: ${(e as Error)?.message ?? e}`);
       return false;
     }
-    return true;
+    return handed;
   }
 
   private describeSender(sender: string): string {
@@ -11883,7 +11946,7 @@ export class SessionService {
       try {
         const s = this.db.getSession(id);
         if (!s) continue;
-        const adopted = adoptCarriedFirstPrompt(this.db, s);
+        const adopted = adoptCarriedFirstPrompt(this.db, s, this.firstPromptLook());
         if (adopted.drop) this.intentDrops.set(id, first.index);
         else this.intentFirstPrompts.set(id, { index: first.index, logicalId: adopted.logicalId });
       } catch (e) {
@@ -11921,8 +11984,11 @@ export class SessionService {
   private judgeFirstPromptOf(s: Session): FirstPromptVerdict | null {
     try {
       const row = this.db.getFirstPrompt(s.id);
-      const verdict = row ? judgeFirstPrompt(this.db, s, this.intentFirstPrompts.has(s.id)
-        || (row.state === "given" && (this.pty.canStillDeliver?.(s.id, row.logicalId) === true || this.hasDurableCopy(s.id, row.logicalId)))) : null;
+      const alive = this.pty.isAlive(s.id);
+      // @decision c4734171 — a queued copy for a session that is down with no conversation can never be delivered.
+      const carried = row !== undefined && (alive || hasConversation(s, this.firstPromptLook())) && (this.intentFirstPrompts.has(s.id)
+        || (row.state === "given" && (this.pty.canStillDeliver?.(s.id, row.logicalId) === true || this.hasDurableCopy(s.id, row.logicalId))));
+      const verdict = row ? judgeFirstPrompt(this.db, s, carried, alive, this.firstPromptLook()) : null;
       this.firstPromptWasRead(s.id);
       return verdict;
     } catch (e) {
@@ -12033,7 +12099,8 @@ export class SessionService {
           line: workerFirstPromptLine(i.verdict, {
             name: neutraliseOneLineText(this.db.getAgent(i.s.agentId)?.name ?? "worker"), taskId: i.s.taskId ?? null,
             sessionId: i.sessionId, predecessorId: i.s.recycledFrom ?? null,
-            conversation: hasConversation(i.s), alive: this.pty.isAlive(i.sessionId),
+            conversation: hasConversation(i.s, this.firstPromptLook()), alive: this.pty.isAlive(i.sessionId),
+            takenThenGone: lostAfterTaken(this.db, i.sessionId),
           }),
         }];
       } catch (e) {
@@ -12078,14 +12145,24 @@ export class SessionService {
     const item = this.untoldFirstPrompts().find((i) => i.sessionId === sessionId);
     if (!item) return;
     const { s, verdict } = item;
-    const conversation = hasConversation(s);
+    const conversation = hasConversation(s, this.firstPromptLook());
     const predecessorId = s.recycledFrom ?? null;
     let lead: { leadNotified: boolean; leadBoardTaskId?: string } = { leadNotified: false };
     if (s.role === "manager") {
       try {
         const what = verdict === "unchecked" ? "could not be checked for its first prompt" : "lost its first prompt";
         const handoff = predecessorId ? ` It replaced session ${predecessorId}, whose transcript holds the handoff.` : "";
-        const body = `Manager session ${s.id} ${what}.${handoff} Send it its brief again.`;
+        // @decision c4734171 — nothing here may send a manager's work out a second time without a look first.
+        const running = conversation || this.pty.isAlive(s.id);
+        const next = running
+          ? (verdict === "lost" ? "Send it its brief again."
+            : "Read its transcript and look at its workers and board; send the brief again only if none of that shows the work.")
+          : verdict === "unchecked"
+            ? "It has no conversation to resume and Loom cannot tell whether it did any work: look at its workers and board before anything is started again."
+            : `${lostAfterTaken(this.db, s.id) ? "Loom had recorded its brief as taken, but no conversation is there now."
+              : "It never got its brief and has no conversation to resume."} Look at its workers, their commits and the board ` +
+              "first; the owner starts that manager again only for what was not done.";
+        const body = `Manager session ${s.id} ${what}.${handoff} ${next}`;
         lead = this.notifyLeadOfParentlessManagerIssue(s.id, "manager_kickoff_dropped", `[Manager first prompt] ${s.id.slice(0, 8)}`, body,
           (taskId) => `[loom:manager-kickoff-dropped] ${body} Filed as Platform task ${taskId}.`);
       } catch (e) {
@@ -12201,7 +12278,7 @@ export class SessionService {
       try {
         const s = this.db.getSession(id);
         if (!s || id === requesterId || s.role === "run" || (s.turnSeq ?? 0) > 0 || this.db.getFirstPrompt(id)) return false;
-        try { return !hasConversation(s) || firstUserTurnSince(s.cwd, s.engineSessionId!, new Date(0).toISOString()) === "none"; }
+        try { return !hasConversation(s, this.firstPromptLook()) || firstUserTurnSince(s.cwd, s.engineSessionId!, new Date(0).toISOString()) === "none"; }
         catch { return true; }
       } catch (e) {
         // Said as not checked instead, and the list is left to be made again at the next boot.
@@ -12315,10 +12392,67 @@ export class SessionService {
   /** Why `worker_list` shows this worker as held, or undefined when it is not. */
   pauseHoldReason(workerId: string): string | undefined {
     if (!this.db.isWorkerPauseHeld(workerId) || this.pty.isAlive(workerId)) return undefined; // the durable check first: an unheld row asks nothing of the pty
-    const parent = this.db.getSession(workerId)?.parentSessionId;
-    return this.control.isPaused?.(parent ?? workerId)
-      ? "held by the owner's pause since the last restart; do not resume it until the pause is lifted"
-      : "held at the last restart by a pause that is now lifted; worker_resume it";
+    const s = this.db.getSession(workerId);
+    if (this.control.isPaused?.(s?.parentSessionId ?? workerId)) return "held by the owner's pause since the last restart; do not resume it until the pause is lifted";
+    const stuck = s ? this.unresumableFirstPrompt(s) : null;
+    const held = "held at the last restart by a pause that is now lifted";
+    if (!stuck) return `${held}; worker_resume it`;
+    if (stuck === "unchecked") {
+      return `${held}; its first prompt could not be checked and it has no conversation to resume: look at its worktree and commits, and ask the owner how to go on`;
+    }
+    const what = stuck === "never" ? "it never got its first prompt and cannot be resumed"
+      : "Loom had recorded its first prompt as taken, but no conversation is there now";
+    return `${held}; ${what}: look at its worktree and commits first, and only if nothing was done, worker_spawn its card again. ${NO_SPAWN_IF}`;
+  }
+
+  /** A claude transcript file with nothing in it, under a session whose first prompt is in doubt (card c4734171). */
+  private hasEmptyTranscript(session: Session, verdict: TranscriptVerdict, look: TranscriptLook): boolean {
+    return verdict.state === "present" && session.harness !== "codex" && this.hasFirstPromptRow(session.id)
+      && conversationState(session, look) === "none";
+  }
+
+  /** A read that fails says false: it must never stop a resume (card 96c8bd32's rule). */
+  private hasFirstPromptRow(sessionId: string): boolean {
+    try {
+      return this.db.getFirstPrompt(sessionId) !== undefined;
+    } catch (e) {
+      console.warn(`[first-prompt] could not read the record of ${sessionId}: ${(e as Error)?.message ?? e}`);
+      return false;
+    }
+  }
+
+  /**
+   * A worker whose first prompt is in doubt and that has no conversation to resume, or null (also when a read fails).
+   * @decision c4734171 — "never got" only for a row never recorded as taken; `unchecked` is not a loss.
+   */
+  private unresumableFirstPrompt(s: Session): "never" | "taken" | "unchecked" | null {
+    try {
+      const row = this.db.getFirstPrompt(s.id);
+      if (!row || row.state === "ended" || hasConversation(s, this.firstPromptLook())) return null;
+      return row.state !== "lost" ? "unchecked" : lostAfterTaken(this.db, s.id) ? "taken" : "never";
+    } catch (e) {
+      this.noteFirstPromptNotChecked(s.id, e, s);
+      return null;
+    }
+  }
+
+  /** What the lift notice tells a manager to do with its held workers. */
+  private pauseLiftStep(workers: Session[]): string {
+    const stuck = workers.map((w) => ({ w, why: this.unresumableFirstPrompt(w) }));
+    if (stuck.every((x) => !x.why)) return "worker_resume these if their work should continue; worktree, branch and queued messages are kept.";
+    const named = (why: "never" | "taken" | "unchecked" | null) =>
+      stuck.filter((x) => x.why === why).map((x) => `${x.w.id}${why && x.w.taskId ? ` (card ${x.w.taskId})` : ""}`).join(", ");
+    const parts: string[] = [];
+    if (named(null)) parts.push(`worker_resume ${named(null)} if their work should continue; their worktree, branch and queued messages are kept.`);
+    if (named("never")) parts.push(`These never got their first prompt and cannot be resumed: ${named("never")}.`);
+    if (named("taken")) parts.push(`These had their first prompt recorded as taken, but no conversation is there now: ${named("taken")}.`);
+    if (named("never") || named("taken")) {
+      parts.push("For each of those, look at its worktree and commits first; only if nothing was done, worker_spawn the same card again with its full direction; its folder is reused. " + NO_SPAWN_IF);
+    }
+    if (named("unchecked")) {
+      parts.push(`These could not be checked and have no conversation to resume: ${named("unchecked")}. Look at their worktrees and commits, and ask the owner how to go on.`);
+    }
+    return parts.join(" ");
   }
 
   /** How long each pause on `sessionId` (or, without one, every pause) has stood, for a note to an agent or the owner. */
@@ -12366,10 +12500,12 @@ export class SessionService {
       try {
         for (const w of workers) this.judgeFirstPromptOf(w);
         const lines = this.claimFirstPromptLines(managerId);
+        // @decision c4734171 — never tell a manager to resume a worker that has no conversation: name it apart.
+        const step = this.pauseLiftStep(workers);
         const lift = (leaveOut?: string): void => this.db.runInTransaction(() => {
           this.enqueueSystemNudge(managerId,
             `[loom:pause-lifted] The owner lifted the pause. These workers of yours were held at a restart and were NOT restarted: ` +
-            `${workers.map((w) => w.id).join(", ")}. worker_resume these if their work should continue; worktree, branch and queued messages are kept.` +
+            `${workers.map((w) => w.id).join(", ")}. ${step}` +
             (lines.text && !leaveOut ? ` ${lines.text}` : ""),
             { kind: "warning", rootMsgId: leaveOut ? undefined : lines.rootMsgId });
           for (const w of workers) this.db.appendEvent({
@@ -15752,7 +15888,7 @@ export class SessionService {
     catch (e) { this.noteFirstPromptNotChecked(worker.id, e, worker); }
     const lost = !own && (firstPrompt === "lost" || firstPrompt === "given");
     // With no record, only a completed turn shows there was a context to keep.
-    const intact = firstPrompt === "unchecked" || (!firstPrompt && (worker.turnSeq ?? 0) === 0) ? "" : "your context is intact. ";
+    const intact = firstPrompt === "unchecked" || ((!firstPrompt || firstPrompt === "ended") && (worker.turnSeq ?? 0) === 0) ? "" : "your context is intact. ";
     const text = own || (wasParked
       ? `your manager resumed you from a park; ${intact}Continue where you left off.`
       : `your manager resumed you after a stop; ${intact}Continue where you left off.`);
@@ -18317,9 +18453,11 @@ export class SessionService {
     if (!isForcedRoleFreshStart(session)) {
       if (!session.engineSessionId) return "it has no engine session id to resume";
       if (!isValidEngineSessionId(session.engineSessionId)) return RESUME_INVALID_ENGINE_ID_ERROR;
-      const verdict = this.transcriptLook().of(session);
+      const look = this.transcriptLook();
+      const verdict = look.of(session);
       if (verdict.state === "absent") return "its engine transcript is missing, so it cannot be resumed";
       if (verdict.state !== "present" && lookAtWorktree(session.cwd) !== "gone") return new TranscriptNotReadableError(verdict).message;
+      if (this.hasEmptyTranscript(session, verdict, look)) return EMPTY_TRANSCRIPT_REFUSAL;
     }
     const folder = lookAtWorktree(session.cwd);
     if (folder !== "there") return folder === "gone" ? "its worktree/cwd is missing" : "its folder could not be read";

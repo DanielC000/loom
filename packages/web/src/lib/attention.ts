@@ -813,7 +813,10 @@ export function useAttention(): { items: AttentionItem[]; count: number; resolve
           + `${detail.leadNotified ? " (Platform Lead notified)" : ""}. `
           + (detail.hasConversation
             ? "Send it its brief (resume it from the Archive first if it is not running)."
-            : "Start the agent again; delete this one in the Archive."),
+            // @decision c4734171 — one text for lost, unchecked and taken-then-gone: it may have worked, so never
+            // "start again" without a look, and never advise deleting the record.
+            : "There is no conversation to resume. First look whether it did any work (its commits and files); "
+              + "only if it did none, start the agent again. Keep this session until then."),
       });
       continue;
     }

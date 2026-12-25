@@ -41,7 +41,7 @@ import { injectSkills } from "../skills/inject.js";
 import { scanCwdSkillsForPermissionFrontmatter, CWD_SKILLS_SCAN_SCOPE, skillPermissionFindingPath, SKILL_PERMISSION_FIELD_LABEL } from "../skills/permission-scan.js";
 import { readContextStats, type ContextStats, isToolResultOnly, userTurnText } from "../sessions/context.js";
 import { engineTranscriptExists, engineTranscriptPath } from "../sessions/transcript.js";
-import { transcriptRootReadDenyRules, otherProjectTranscriptDenyRules } from "./claude-transcript.js";
+import { transcriptRootReadDenyRules, otherProjectTranscriptDenyRules, isEngineTaskNotification as isEngineTaskNotificationReport } from "./claude-transcript.js";
 import { withLoomHomeWriteDenyForSpawn } from "./loom-home-deny.js";
 import { detectUsageLimit, isWeeklyUsageLimitSentinel, rateLimitedUntil } from "../orchestration/usage-limit.js";
 import { detectBarePastePlaceholderTripwire, isPasteRecoveryAttempt, buildPasteRecoveryText, PASTE_RECOVERY_TAG, detectPastePlaceholderLengthLoss, PASTE_LOSS_CALIBRATED_BYTES_PER_LINE, PASTE_LOSS_EXPLAIN_WINDOW, computeWrittenLineCounts, matchEmbeddedPlaceholderToken, PASTE_TRIPWIRE_TOKEN_WINDOW, type PasteLengthLossCandidate, type WrittenLineCountEntry, type SeenPlaceholderTokenEntry } from "../orchestration/paste-tripwire.js";
@@ -380,6 +380,15 @@ function isPureWrapFramingOfEntry(reported: string, entryText: string): boolean 
   return isRecognizedPastedContentWrap(`${trimmed}\n`, entryText);
 }
 
+/** The mismatch detector's own reading of a re-rendered report: line ends and runs of space carry nothing. */
+const normalizeForMismatchNotice = (s: string) => s.replace(/\r\n/g, "\n").replace(/\t/g, " ").replace(/ +/g, " ");
+
+/** Is `reported` this very write: as written, re-rendered, or in one of the engine's recognised framings. */
+function reportsThisWrite(reported: string, written: string): boolean {
+  return normalizeForMismatchNotice(reported) === normalizeForMismatchNotice(written)
+    || isPureWrapFramingOfEntry(reported, written) || isRecognizedEscapedPastedContentTagReport(reported, written);
+}
+
 /** @decision d005f55b — names a recognized write, confirms nothing (§2); never pass the current gen's own
  *  just-pushed entry inside `window` — it would trivially self-match — and never treat a hit (or a
  *  miss) as confirmation.
@@ -508,14 +517,6 @@ function detectAnsiEscapeStripDeficit(reported: string, intended: string): { str
   if (stripped === intended) return null; // no ANSI/CSI escape sequence was present to strip
   if (stripped !== reported) return null;
   return { strippedAnsiLen: intended.length - stripped.length };
-}
-
-/** @decision 41950a38 — n=1 (one specimen) — classifies THIS byte-pattern only; never a general loss-
- *  confirmation. Deliberately NOT a suppression — the "possible LOSS" alarm still fires unchanged, this
- *  only enriches the wording. */
-function isEngineTaskNotificationReport(reported: string): boolean {
-  const trimmed = reported.trim();
-  return trimmed.startsWith("<task-notification>") && trimmed.endsWith("</task-notification>");
 }
 
 /** Card 7c1487c8 — the id-backreferenced pasted-content wrap shape, shared by `isRecognizedPastedContentWrap`
@@ -4070,6 +4071,8 @@ interface Live {
   // check only trusts it when `submitWasOutstanding` is true (i.e. it is reading the CURRENT write's own,
   // not-yet-superseded origin).
   giveUpOrigin: QueuedMessage[] | null;
+  /** An engine notification's prompt hook consumed the outstanding submit: the next prompt hook is credited it. */
+  notificationTookSubmit?: boolean;
   // @decision 49b382d9 — never re-derive this via `joinSubmittedText(origin, gen-1)` (unstripped) —
   // read ONLY this recorded, post-strip value, or a late-confirm content-match silently double-delivers.
   giveUpOriginWrittenText: string | null;
@@ -11188,10 +11191,21 @@ export class PtyHost {
         {
           const ours = submitWasOutstanding && (!resolvedByContentMatch || purgeResult.declinedButCurrentGeneration === true) ? submittedEntries : [];
           const late = queuedEntries.filter((m) => purgeResult.contentMatchedLogicalIds.includes(m.logicalId));
-          this.firstPromptEvent(sessionId, {
-            type: "confirmed", logicalIds: [...ours.map((m) => m.logicalId), ...purgeResult.contentMatchedLogicalIds],
-            entries: [...ours, ...late], typedByPerson: typedAtTerminal,
-          });
+          // @decision c4734171 — an engine notification's hook is nobody's turn: it credits no prompt and marks none,
+          // and the submit it consumed stays owed to the next prompt hook.
+          if (typeof hook.prompt === "string" && isEngineTaskNotificationReport(hook.prompt)) {
+            if (submitWasOutstanding) live.notificationTookSubmit = true;
+          } else {
+            // Only the hook that reports what was written takes it; any other prompt leaves it owed.
+            const owed = live.notificationTookSubmit && typeof hook.prompt === "string" && live.lastPrompt !== null
+              && reportsThisWrite(hook.prompt, live.lastPrompt) ? submittedEntries : [];
+            if (owed.length > 0) live.notificationTookSubmit = false;
+            const credited = [...new Set([...ours, ...owed])];
+            this.firstPromptEvent(sessionId, {
+              type: "confirmed", logicalIds: [...credited.map((m) => m.logicalId), ...purgeResult.contentMatchedLogicalIds],
+              entries: [...credited, ...late], typedByPerson: typedAtTerminal,
+            });
+          }
         }
         // @decision 3ce3fa39 — GATED reset: only when this hook's submitGeneration matches
         // composerDirtyLenClearedByGen — an unrelated hook can flip enterConfirmed without
@@ -11588,7 +11602,6 @@ export class PtyHost {
               // @decision cf2fef73 — before treating this as notice-worthy, check whether `reported`/
               // `intended` reconcile once whitespace is normalized, or `reported` is `intended` with a
               // stale paste-placeholder run stripped from the front — either FAIL-CLOSED: suppresses only.
-              const normalizeForMismatchNotice = (s: string) => s.replace(/\r\n/g, "\n").replace(/\t/g, " ").replace(/ +/g, " ");
               const isBenignWhitespaceRerender = normalizeForMismatchNotice(reported) === normalizeForMismatchNotice(intended);
               const stalePlaceholderPrefixMatch = /^(?:\[Pasted text #\d+(?: \+\d+ lines)?\])+/.exec(reported);
               const isStalePlaceholderPrefix = stalePlaceholderPrefixMatch !== null && reported.slice(stalePlaceholderPrefixMatch[0].length) === intended;
@@ -14845,6 +14858,7 @@ export class PtyHost {
     // instead of reopening either as a silent drop). (Card 25813ecc: this comment previously listed both
     // callers as origin-less — stale since 0050a17e; see `Live.giveUpOrigin`'s own doc, kept current.)
     live.giveUpOrigin = origin ?? null;
+    live.notificationTookSubmit = false; // a new submit owes nothing from the one before
     // Before the first byte: from here only the transcript can say whether it arrived.
     if (origin && origin.length > 0) this.firstPromptEvent(sessionId, { type: "written", logicalIds: origin.map((m) => m.logicalId) });
     // @decision 49b382d9 — record the ACTUAL (post-strip) text alongside `giveUpOrigin`, same lifecycle —

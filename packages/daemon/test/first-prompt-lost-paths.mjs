@@ -271,7 +271,8 @@ const DIES = {
   "after the write, before Enter": { set: "written_at = given_at, state = 'given'", t: "header", expect: "lost" },
   "the engine took it, before it was recorded": { set: "written_at = given_at, state = 'given'", t: "userturn", expect: null },
   "recorded taken, before the turn completed": { set: "written_at = given_at, state = 'taken'", t: "userturn", expect: null },
-  "recorded taken, but the transcript shows no turn": { set: "written_at = given_at, state = 'taken'", t: "header", expect: "unchecked" },
+  // Card c4734171: the hook is not a saved prompt, and the session is down when it is judged.
+  "recorded taken, but the transcript shows no turn": { set: "written_at = given_at, state = 'taken'", t: "header", expect: "lost" },
 };
 for (const [name, cell] of Object.entries(DIES)) {
   const w = await makeWorld();
@@ -302,6 +303,11 @@ for (const later of ["none", "userturn", "turn after the filing"]) {
   await reboot(w, { path: "crash" });
   if (later !== "userturn") check(`rejudged ${later}: now seen as lost, and the manager is told`, row(w, s.id)?.state === "lost" && got(w, "mgr-a").includes("send the kickoff again"), { row: row(w, s.id), m: got(w, "mgr-a") });
   else check("rejudged: the turn is there after all, so it is closed", !row(w, s.id) && !TAG.test(fresh(w, s.id)), row(w, s.id));
+  if (later === "turn after the filing") {
+    // The first filing time stays the bound, so that turn never reads as one from before the loss.
+    await reboot(w, { path: "crash" });
+    check(`rejudged ${later}: and it stays lost at the next look`, row(w, s.id)?.state === "lost", row(w, s.id));
+  }
   w.db.close();
 }
 

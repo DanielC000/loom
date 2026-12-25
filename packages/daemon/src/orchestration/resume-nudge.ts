@@ -1,4 +1,4 @@
-import { RESUME_INVALID_ENGINE_ID_ERROR } from "../pty/engine-session-id.js";
+import { RESUME_INVALID_ENGINE_ID_ERROR, EMPTY_TRANSCRIPT_REFUSAL } from "../pty/engine-session-id.js";
 import { MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 
 /**
@@ -132,6 +132,8 @@ export const RESUME_KNOWN_SAFE_REASONS: ReadonlySet<string> = new Set([
   // resume()'s static, identity-free refusal of a planted/invalid stored engine id; without this entry it would be
   // masked as RESUME_UNKNOWN_REASON_FALLBACK (same masking as the barred-manager case above). The length/hash goes to the daemon log only.
   RESUME_INVALID_ENGINE_ID_ERROR,
+  // resume()'s static refusal of an empty transcript (card c4734171): it names its own next step.
+  EMPTY_TRANSCRIPT_REFUSAL,
   // @decision 4b2e0146 — a manager's own resume() throws this verbatim (identity-free); without this
   // entry it was silently rewritten to RESUME_UNKNOWN_REASON_FALLBACK, masking a barred-project resume
   // as a generic fault in fleet_resume_failed/manager_crash_resume_failed and the Lead's nudge.

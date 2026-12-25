@@ -67,7 +67,7 @@ for (const [name, cell] of Object.entries(CELLS)) {
           }
         } else {
           check(`${label}: a worker that is down had no conversation`, !!cell.noConversation, refused);
-          check(`${label}: and the advice is never worker_message`, manager.includes("spawn it again with its full direction") && !manager.includes("worker_message"), manager);
+          check(`${label}: and the advice is never worker_message`, manager.includes("worker_spawn the same card again with its full direction") && !manager.includes("worker_message"), manager);
         }
       }
       w.db.close();

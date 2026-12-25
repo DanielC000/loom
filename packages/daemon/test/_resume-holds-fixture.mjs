@@ -16,7 +16,8 @@ export const exited = (w, id) => waitUntil(() => w.db.getSession(id).processStat
 export const transcript = (cwd, eng) => {
   const d = path.join(os.homedir(), ".claude", "projects", encodeProjectDir(path.resolve(cwd)));
   fs.mkdirSync(d, { recursive: true });
-  fs.writeFileSync(path.join(d, `${eng}.jsonl`), "");
+  // A header record, no turn: an EMPTY file is no conversation to the real engine or to Loom (card c4734171).
+  fs.writeFileSync(path.join(d, `${eng}.jsonl`), '{"type":"mode"}\n');
 };
 export const watcher = (w) => new CrashRecoveryWatcher({
   db: w.db, control: w.control, pty: w.host,
