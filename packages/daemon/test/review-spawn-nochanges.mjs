@@ -27,8 +27,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // read the STAMPED session row back off the db:
 //   (C) FRESH — a taskless spawnWorker(reviewOfTaskId:...) cuts a genuine fresh forkFrom branch ⇒ the
 //       stamped reviewBaseSha equals the reviewed tip.
-//   (D) ALIASED — spawnWorker(taskId:T, reviewOfTaskId:T) resolves to T's OWN existing worktree/branch
-//       (createWorktree's reuse path, forkFrom never consulted) ⇒ the stamped reviewBaseSha is null.
+//   (D) ALIASED — spawnWorker(taskId:T, reviewOfTaskId:T) would reuse T's OWN worktree ⇒ refused, no row.
 // Run: 1) build daemon (pnpm build), 2) node test/review-spawn-nochanges.mjs
 import fs from "node:fs";
 import os from "node:os";
@@ -189,18 +188,15 @@ try {
   db.setProcessState(C.id, "exited");
   db.setProcessState(E.id, "exited");
 
-  // ── (D) ALIASED, via REAL spawnWorker (round 3 test gap, the exact CR-round-2 aliasing scenario): a
-  //    TASKED spawnWorker(taskId:T, reviewOfTaskId:T) resolves to T's OWN existing worktree/branch
-  //    (createWorktree's reuse path — forkFrom never consulted), so the stamped reviewBaseSha must be
-  //    null, exactly like a non-review spawn — never the aliased tip. ────────────────────────────────
-  const D = await sessionsSpawn.spawnWorker(mgrId, { taskId: authorTaskId, agentId, kickoffPrompt: "REVIEW_D", reviewOfTaskId: authorTaskId });
-  const dRow = db.getSession(D.id);
-  check("(D) ALIASED spawnWorker review spawn: resolves to the author's OWN existing worktree (reuse, not a fresh fork)", D.worktreePath === authorWt);
-  check("(D) ALIASED spawnWorker review spawn: resolves to the author's OWN existing branch", dRow.branch === authorBranch);
-  check("(D) ALIASED spawnWorker review spawn: reviewBaseSha stamped to null (never the aliased tip — CR round 2's fix)", dRow.reviewBaseSha === null);
-  // Card aaacafe4: reviewOfTaskId still resolves here (redundant with the real taskId, but harmless) —
-  // the usage sampler's own fallback reads taskId FIRST, so this never actually changes attribution.
-  check("(D) ALIASED spawnWorker review spawn: reviewOfTaskId still stamped (redundant with taskId, harmless)", dRow.reviewOfTaskId === authorTaskId);
+  // ── (D) ALIASED, via REAL spawnWorker (the CR-round-2 aliasing scenario): a TASKED
+  //    spawnWorker(taskId:T, reviewOfTaskId:T) would land on T's OWN worktree. It is refused, so no second
+  //    row is written for the author's path at all. ──────────────────────────────────────────────────
+  const rowsBefore = db.listAllSessionsIncludingArchived().length;
+  const refusal = await sessionsSpawn.spawnWorker(mgrId, { taskId: authorTaskId, agentId, kickoffPrompt: "REVIEW_D", reviewOfTaskId: authorTaskId })
+    .then(() => undefined, (e) => e);
+  check("(D) a review spawn onto the author's OWN worktree is refused", refusal?.name === "ReviewWorktreeRefusedError" && refusal.found === "worktree");
+  check("(D) ...and writes no session row", db.listAllSessionsIncludingArchived().length === rowsBefore);
+  check("(D) ...and leaves the author's worktree where it was", fs.existsSync(path.join(authorWt, "feature.txt")));
 } finally {
   db.close();
   for (const dir of cleanupDirs) {
@@ -210,6 +206,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — a review spawn's ahead-of-base check now compares against Session.reviewBaseSha (the reviewed branch's tip), not mainline HEAD: a reviewer that authors nothing can report noChanges:true and auto-retires; one that DID author a commit is still refused, with a message naming the real base instead of sending it hunting for uncommitted work or leaving merge status ambiguous. A REAL spawnWorker review spawn (fresh AND aliased) stamps reviewBaseSha correctly either way. Both review-target forms (reviewOfTaskId and reviewOfWorkerSessionId) also stamp reviewOfTaskId for usage attribution, stay taskless, leave the reviewed card unmoved, and never take its one-live-worker mutex."
+  ? "\n✅ ALL PASS — a review spawn's ahead-of-base check now compares against Session.reviewBaseSha (the reviewed branch's tip), not mainline HEAD: a reviewer that authors nothing can report noChanges:true and auto-retires; one that DID author a commit is still refused, with a message naming the real base instead of sending it hunting for uncommitted work or leaving merge status ambiguous. A REAL spawnWorker review spawn stamps reviewBaseSha on a fresh cut and is refused onto a kept worktree. Both review-target forms (reviewOfTaskId and reviewOfWorkerSessionId) also stamp reviewOfTaskId for usage attribution, stay taskless, leave the reviewed card unmoved, and never take its one-live-worker mutex."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

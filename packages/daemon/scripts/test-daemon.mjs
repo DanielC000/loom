@@ -1010,6 +1010,8 @@ const TEST_TIMEOUT_OVERRIDES = {
   // same card; solo once, one host: 62s, 60s, 77s (held files and repeated landings)
   "canonical-landing-half-written": 160_000,
   "canonical-landing-open-op": 150_000,
+  // card 053a87c3: some forty real-git worlds, one after another; solo 112s once, one host
+  "review-spawn-kept-worktree": 270_000,
   // card 7080d68c: longest run in 14 days 147s of 180s; about 3x that. Older sizing notes below.
   "canonical-landing-owner-files": 450_000,
   // same card; solo maxima, one host: cleanup 169s, in-the-way 93s, refusals-not-cached 107s, known-states 110s

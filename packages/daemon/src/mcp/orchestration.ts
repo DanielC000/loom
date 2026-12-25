@@ -4019,7 +4019,8 @@ export class OrchestrationMcpRouter {
           "`taskId` (convention: a TASKLESS spawn, e.g. a Code Reviewer profile). The server resolves the " +
           "reviewed branch + its CURRENT tip and cuts this worker's fresh branch FROM that tip instead of HEAD, " +
           "so its worktree is byte-identical to what's under review; the branch+sha is injected into its " +
-          "kickoff. An unresolvable `reviewOf*` id is a hard `{error}`, never a silent HEAD-forked spawn. It is " +
+          "kickoff. An unresolvable `reviewOf*` id is a hard `{error}`, never a silent HEAD-forked spawn. A review " +
+          "is REFUSED when the card in `taskId` already has a worktree or branch from before: omit `taskId`. It is " +
           "a PINNED SNAPSHOT: later pushes to the reviewed branch need a fresh review spawn. The result carries " +
           "`reviewOf:{branch,headSha}` (absent otherwise). " +
           "WASTED-DISPATCH ADVISORY (tasked spawns only): if the card's title appears verbatim (coerced to a " +

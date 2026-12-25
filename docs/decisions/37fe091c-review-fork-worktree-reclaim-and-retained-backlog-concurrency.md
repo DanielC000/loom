@@ -142,7 +142,7 @@ inherited commits would otherwise have tripped a non-review-aware check.
   through `reviewBaseShaConsensusByPath` first — a worktree PATH can be aliased by more than one session
   row, and the two rows' own `reviewBaseSha` values can disagree.
 - Do not assume `createWorktree`'s `forkFrom` parameter was actually consulted just because it was passed
-  — check `WorktreeInfo.forkedFromReviewed` (reuse/reattach silently ignores it).
+  — check `WorktreeInfo.forkedFromReviewed` (reuse/reattach leaves it unconsulted).
 - Do not duplicate `reviewBaseShaToStamp`'s gating expression inline at a new call site — route through the
   shared function so a test exercising it tests the REAL code, not a copy that can drift.
 - Do not treat this as closed by fix (1) alone "because it prevents the bad stamp at the source" — fix (2)
@@ -255,6 +255,30 @@ the check loudly (never a silent hang) if a future regression ever stops item 2 
   deliberately uncached (unlike the `commitsAheadOfBase` numeric result itself, which IS memoized per
   archived session, since a frozen archived branch's ahead-count never changes, but the SET of sibling
   rows sharing a path could, if another sibling is spawned/archived/deleted later).
+
+## Kept worktrees: a review is refused (card 053a87c3)
+
+Round 2 made a review that reused a worktree stamp no `reviewBaseSha`. It did not stop the spawn. The review block of the worker's prompt still said the branch had been cut from the reviewed tip, so a reviewer could read other code and call it ready. Run through the real `spawnWorker`, a tasked review spawn reached a kept worktree after a stop, a failed engine start, a `retryOpId` replay, a late refusal and a cap-queue drain, and also on the author's own card, on a card with earlier work, and by re-attaching a kept branch. Loom also re-cut such a worktree, or merged main into it, before the reviewer started. A taskless spawn always cut fresh.
+
+Even at the right commit such a review could not finish: with no `reviewBaseSha`, `noChanges:true` was refused and the review did not count toward a required Code Review.
+
+So a review runs only on a worktree cut from the reviewed tip. `spawnWorker` sets `ProvisionDeps.reviewOfBranch`, and `createWorktree` refuses with `ReviewWorktreeRefusedError` where reuse and re-attach part from the fresh cut, after a killed add's residue is set aside and before anything else writes. A `worktree add -b` that was killed leaves its branch, so that case is refused too and the text names the set-aside folder. The way on is a spawn without `taskId`.
+
+`merge_batch` also passes a `forkFrom`, which is why the refusal has its own flag.
+
+### Do not (kept review)
+
+- Do not let a review spawn reuse a kept worktree or re-attach a kept branch, at the reviewed commit or not.
+- Do not take a folder or branch that cannot be looked at as absent. `for-each-ref` lists a broken ref as if there were none.
+- Do not offer a replay or a queue place for this refusal; only "could not look" may be tried again.
+- Do not cut the refusal to the failed-spawn notice's length limit: it ends in its remedy.
+- Do not key the refusal on `forkFrom`: `merge_batch` passes one without `reviewOfBranch`, on purpose, and keeps re-use and re-attach.
+- Do not let a review past the second branch look inside the lock: it throws even when that look finds nothing.
+- Do not say "nothing there was changed" after a folder was set aside, by `createWorktree` or by the caller: name it.
+- Do not count ENOTDIR as "could not look" for the branch's ref file: in a reftable repository `refs/heads` is a file, and every review would be refused on Linux and macOS. For the worktree folder it stays "could not look".
+- Do not offer a tasked review a replay, a queue place or "re-spawn on the card" once this call has left a worktree or branch: whatever the error, the next one is refused. Say to call again without `taskId`.
+- Do not decide that by whether `createWorktree` returned: a `worktree add -b` that fails halfway leaves its branch. Look, and count "could not look" as there.
+- Do not let a drained review that hit a usage limit answer anything but "usage-limit": a halted manager pair would park its other half too.
 
 ## Source
 

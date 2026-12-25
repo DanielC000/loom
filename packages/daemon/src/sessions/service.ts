@@ -34,7 +34,7 @@ import { agentUpdatePromptWarning } from "../agents/promptLint.js";
 import { resolveStartupPromptEdit, resolveAgentRename, slugifyAgentName } from "../agents/validate.js";
 import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
-import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, type NulFilledScan } from "../git/worktrees.js";
+import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, ReviewWorktreeRefusedError, reviewCardKeeps, isFinalReviewRefusal, type NulFilledScan } from "../git/worktrees.js";
 import { INTERRUPTED_FOR_WORKER, NOTED_REFUSAL, notedRefusal } from "../git/recut-marker.js";
 import { standingNoteIn, createWorktree, canonicalOpenOperation, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
@@ -1327,6 +1327,21 @@ const SPAWN_OP_RETAIN_MS = 10 * 60_000; // 10 minutes
 /** Card 69246a6e — bounds the thrown error text embedded in a `[loom:spawn-failed]` completion nudge; a
  *  thrown Error's `.message` has no size limit of its own. */
 const SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS = 300;
+
+/** The one way on for a tasked review whose attempt may have left the card a worktree or branch: a replay is refused then. */
+const withReviewWayOut = (message: string) =>
+  `${message} — a review cannot run on a worktree or branch an attempt has left on this card: call worker_spawn again with a worker agent and reviewOf*, WITHOUT taskId.`;
+/** Errors {@link spendReview} marked, each with its message from before the way out. */
+const spentReviews = new WeakMap<Error, string>();
+
+/** Marks a tasked review's post-cut failure and says the way out in it; a kill or card cause invites no spawn. */
+function spendReview(e: unknown): Error {
+  const err = e instanceof Error ? e : new Error(String(e));
+  if (err instanceof SpawnHaltedError && err.haltCause !== "pause") return err;
+  spentReviews.set(err, err.message);
+  err.message = withReviewWayOut(err.message);
+  return err;
+}
 /** How long a FAILED spawn's kickoff stays replayable via `worker_spawn({retryOpId})`. */
 export const FAILED_SPAWN_RETRY_TTL_MS = 30 * 60_000;
 /** Hard cap on retained failed-spawn kickoffs (oldest evicted first). */
@@ -13782,6 +13797,7 @@ export class SessionService {
     // in this function's own outer `finally` (not right after createWorktree) — the claim must stay live
     // through the window up to the session row's own insertion, not just through createWorktree.
     let releaseWorktreePathClaim: (() => void) | undefined;
+    let tookReviewCut = false; // this call left a tasked review's card a worktree or branch: a replay is refused
     try {
       // @decision 503cd822 — a noCommit/read-only rig never runs a build GATE, but that no longer means
       // the monorepo BUILD phase is unconditionally skipped for it — see `runBuild` below.
@@ -13803,7 +13819,12 @@ export class SessionService {
         : false);
       // @decision a5d9c458 — clear any stale wedged-worktree tracking for this exact path BEFORE createWorktree can claim it.
       await this.keepWedgedWorktreeWithOpenOperation(targetRepo.path, resolveWorktreePath(project.id, taskId ?? claimKey, targetRepo.key));
-      releaseWorktreePathClaim = this.reclaimWedgedWorktreePathForSpawn(project.id, taskId ?? claimKey, targetRepo.key).release;
+      const wedge = this.reclaimWedgedWorktreePathForSpawn(project.id, taskId ?? claimKey, targetRepo.key);
+      releaseWorktreePathClaim = wedge.release;
+      let reviewElsewhere = false; // the card's own repo is not the reviewed one (an unknown card repo counts)
+      if (reviewForkFrom && taskId) {
+        try { reviewElsewhere = resolveRepo(project, this.db.getTask(taskId)).key !== targetRepo.key; } catch { reviewElsewhere = true; }
+      }
       // @decision 2a6a292a round 4 — bracket the fresh-cut window so project_checkout_branch's own
       // courtesy pre-check can see a spawn-in-flight; see cuttingWorktreeRepoPaths' own doc.
       this.markCuttingWorktree(targetRepo.path);
@@ -13812,14 +13833,22 @@ export class SessionService {
         // @decision 46addc1a — pass the already-resolved headSha, never reviewForkFrom.branch: the cut
         // and the reviewBaseSha stamped below (also from headSha) must read the identical sha, never a
         // branch name re-resolved independently at cut time.
-        cutResult = await createWorktree(targetRepo.path, project.id, taskId ?? claimKey, { timeoutMs: this.provisionMs, runBuild }, targetRepo.key, reviewForkFrom?.headSha, {
+        // @decision 37fe091c — `reviewOfBranch` refuses a kept worktree or branch, so `reviewForkFrom` set means cut from there.
+        cutResult = await createWorktree(targetRepo.path, project.id, taskId ?? claimKey, { timeoutMs: this.provisionMs, runBuild, reviewOfBranch: reviewForkFrom?.branch, reviewWedgeSetAside: wedge.setAside, reviewElsewhere }, targetRepo.key, reviewForkFrom?.headSha, {
           ...this.spawnCreateWorktreeTestDeps,
           // @decision 009976a4 — the deferred add-cleanup retry never deletes a dir any session row (any state) or in-flight claim references.
           ownsWorktreePath: (p) => this.isWorktreePathOwnedForInitializingSweep(p),
         });
+      } catch (e) {
+        // @decision 37fe091c — decide by what is left, not by whether createWorktree returned; its own refusal cut nothing.
+        if (reviewForkFrom && taskId && !(e instanceof ReviewWorktreeRefusedError)) {
+          tookReviewCut = await reviewCardKeeps(targetRepo.path, project.id, taskId, targetRepo.key);
+        }
+        throw e;
       } finally {
         this.unmarkCuttingWorktree(targetRepo.path);
       }
+      tookReviewCut = !!reviewForkFrom && taskId !== null;
       const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, recutCopies, recutMarkerNote, setAsideWorktree, setAsideLinkNotNeutralised, staleBase, recutBlocked, unprotected, inProgress, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
       // Opt-in current-plan block (orchestration.kickoffPlanFile), read ASYNC here — before the synchronous
       // insert → live → pty.spawn window below — from the PRIMARY canonical checkout at send time. null when
@@ -13844,7 +13873,8 @@ export class SessionService {
       } catch (e) {
         const halt = e instanceof SpawnHaltedError ? e : undefined;
         // A kill or a card cause must not invite a re-spawn; a pause, usage limit or config change may.
-        let aftermath = halt && halt.haltCause !== "pause" ? "the worktree is kept" : "the worktree is kept and a re-spawn on the same task reuses it";
+        // A review says its own way out (spendReview): a re-spawn on the card with reviewOf* is refused.
+        let aftermath = reviewForkFrom || (halt && halt.haltCause !== "pause") ? "the worktree is kept" : "the worktree is kept and a re-spawn on the same task reuses it";
         if (!taskId) {
           releaseWorktreePathClaim?.(); // the removal path refuses a claimed dir
           aftermath = await this.discardRefusedTasklessCut(targetRepo.path, worktreePath, branch, forkedFromReviewed ? reviewForkFrom!.headSha : cutBaseMainSha);
@@ -13913,13 +13943,12 @@ export class SessionService {
         // Card b866ab64: review-spawn fork point (the reviewed branch's tip, NOT mainline HEAD) — stamped
         // once so the done-report ahead-of-base precheck can compare against the worker's REAL base
         // instead of mainline. null for every normal (non-review) spawn — see Session.reviewBaseSha's doc.
-        // @decision 37fe091c — gated on `forkedFromReviewed`, not merely `reviewForkFrom` being set: an
-        // aliased taskId/reviewOf* silently takes the reuse/reattach path (forkFrom never consulted).
+        // @decision 37fe091c — gated on `forkedFromReviewed`, not merely `reviewForkFrom` being set: a stamp on a
+        // worktree that was not cut from the reviewed tip reads an author's real work as 0-ahead.
         reviewBaseSha: reviewBaseShaToStamp(forkedFromReviewed, reviewForkFrom?.headSha),
         cutBaseSha, // the worker's recorded fork point — see Session.cutBaseSha's doc
         // @decision aaacafe4 — usage-attribution ONLY (Session.reviewOfTaskId's doc); null for every
-        // non-review spawn. Never gated on forkedFromReviewed: an aliased taskId/reviewOf* still reviewed
-        // a real task, and mis-attributing its usage costs nothing a mutex/lane depends on.
+        // non-review spawn. Never gated on forkedFromReviewed: no mutex or lane depends on it.
         reviewOfTaskId: reviewOfTaskIdToStamp,
         repoKey: targetRepo.key === "primary" ? null : targetRepo.key, // stamped once — see Session.repoKey's doc
       };
@@ -14116,6 +14145,9 @@ export class SessionService {
       // be FALSE DATA claiming the fleet is full when it's really just unreadable right now).
       const capacity = this.bestEffortPostSpawnResultSync("computing worker capacity", worker.id, () => this.getWorkerCapacity(ownerSessionId), null);
       return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, setAsideWorktree, setAsideLinkNotNeutralised, discardedOnRecut, recutCopies, recutMarkerNote, staleBase, recutBlocked, unprotected, inProgress, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
+    } catch (e) {
+      // @decision 37fe091c — decided by whether THIS call cut the worktree, not by the kind of error.
+      throw tookReviewCut ? spendReview(e) : e;
     } finally {
       // Release the per-taskId (or taskless per-call) claim. By here the row is either live (liveHolder now
       // rejects re-spawns for a real task) or the spawn threw before any persistent state — either way the
@@ -14486,10 +14518,13 @@ export class SessionService {
       (outcome, opId) => {
         if (outcome.ok) return;
         const target = this.resolveSettleNudgeTarget(managerSessionId);
-        const rawError = outcome.error instanceof Error ? outcome.error.message : String(outcome.error);
-        const lastError = rawError.length > SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS ? `${rawError.slice(0, SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS)}…` : rawError;
+        const spent = outcome.error instanceof Error ? spentReviews.get(outcome.error) : undefined; // its message before the way out
+        const rawError = spent ?? (outcome.error instanceof Error ? outcome.error.message : String(outcome.error));
+        // A review refusal ends in its remedy and is bounded by a branch and a path, so it goes through whole.
+        const shown = rawError.length > SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS && !(outcome.error instanceof ReviewWorktreeRefusedError) ? `${rawError.slice(0, SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS)}…` : rawError;
+        const lastError = spent === undefined ? shown : withReviewWayOut(shown); // the way out is never cut off
         // @decision 35564f3c — a killed, held, deleted or closed-card spawn is never offered for replay.
-        const noReplay = outcome.error instanceof SpawnHaltedError && outcome.error.haltCause !== "pause";
+        const noReplay = (outcome.error instanceof SpawnHaltedError && outcome.error.haltCause !== "pause") || isFinalReviewRefusal(outcome.error) || spent !== undefined;
         if (!noReplay) this.rememberFailedSpawn(opId, managerSessionId, taskRef, opts);
         const replayHint = noReplay ? "" : `; re-call worker_spawn with {retryOpId:"${opId}"} to replay the same kickoff (kept ~${Math.round(FAILED_SPAWN_RETRY_TTL_MS / 60_000)} min), no need to re-paste it`;
         try {
@@ -15323,14 +15358,16 @@ export class SessionService {
           if (oneStep) return "progress";
           continue;
         }
-        if (e instanceof UsageLimitError) {
+        // A tasked review that failed after its cut can only be refused if replayed: never put it back.
+        const spent = e instanceof Error && spentReviews.has(e);
+        if (e instanceof UsageLimitError && !spent) {
           // Transient/recoverable — the manager itself just got parked on a usage cap, not a broken entry.
           // Put it back at the front so it isn't dropped or reshuffled behind newer arrivals.
           requeue();
           return "usage-limit";
         }
         // @decision 35564f3c — only a plain PAUSE re-queues; re-queueing a killed spawn would restart it on resume.
-        if (e instanceof SpawnHaltedError && e.haltCause === "pause") {
+        if (e instanceof SpawnHaltedError && e.haltCause === "pause" && !spent) {
           if (!requeue()) {
             if (oneStep) return "progress";
             continue;
@@ -15343,6 +15380,7 @@ export class SessionService {
         // A kill-all since the pop: whatever the spawn then threw, the entry is the kill's, not a failure to report.
         if (this.control.killCount() !== killsAtPop) {
           requeue(); // drops it, with the kill-all's notice
+          if (e instanceof UsageLimitError) return "usage-limit";
           if (oneStep) return "progress";
           continue;
         }
@@ -15352,7 +15390,7 @@ export class SessionService {
         // Card ccb407eb: this is a ONE-SHOT TERMINAL notification (the entry is already dropped from the
         // cap queue — never re-sent), so it goes through enqueueDurableMessage like the merge/gate settle
         // nudges, instead of a bare enqueueStdin that a give-up could silently discard.
-        const followUp = e instanceof SpawnHaltedError
+        const followUp = e instanceof SpawnHaltedError || isFinalReviewRefusal(e) || spent
           ? "dropped from the queue and will NOT be retried."
           : "dropped from the queue; re-call worker_spawn yourself if it's still needed.";
         try {
@@ -15362,6 +15400,14 @@ export class SessionService {
             { sender: "system", taskId: entry.taskId ?? null, kind: "agent" },
           );
         } catch { /* best-effort — never let the notification disturb the drain */ }
+        // Only a spent review gets here with a usage limit or a pause: not put back, but the drain answers as for any.
+        // @decision 37fe091c — "usage-limit" stops the scope drain, so the other half is not parked by the same limit.
+        if (e instanceof UsageLimitError) return "usage-limit";
+        if (e instanceof SpawnHaltedError && e.haltCause === "pause") {
+          const owner = this.resolveSpawnOwner(managerSessionId);
+          if (!this.pauseRefusal(owner)) queueMicrotask(() => this.drainCapQueueAfterResume(owner));
+          return "blocked";
+        }
         if (oneStep) return "progress";
       }
     }
@@ -35053,7 +35099,7 @@ export class SessionService {
    */
   private reclaimWedgedWorktreePathForSpawn(
     projectId: string, taskId: string, repoKey?: string | null,
-  ): { worktreePath: string; release: () => void } {
+  ): { worktreePath: string; release: () => void; setAside?: string } {
     const worktreePath = resolveWorktreePath(projectId, taskId, repoKey);
     const normPath = normForCompare(worktreePath);
     // @decision a5d9c458 — MUTUAL EXCLUSION: a removal in flight against an OVERLAPPING path
@@ -35074,6 +35120,7 @@ export class SessionService {
     // @decision 40b63f1c — wedge lookups are identity-keyed inside db.ts (card 1243e342), never raw
     // `===`; this call is unaffected either way, it just passes `worktreePath` straight through.
     if (!this.db.getWedgedWorktree(worktreePath)) return { worktreePath, release };
+    let setAside: string | undefined;
     if (fs.existsSync(worktreePath)) {
       // @decision ceeb188b — never rename this dir aside without checking for a live nested worktree
       // underneath it first (same signature as c994ffeb's createWorktree check) — never gate this on
@@ -35094,9 +35141,10 @@ export class SessionService {
       }
       // eslint-disable-next-line no-console
       console.warn(`[worktree] ${worktreePath} was on the wedged-retry list and still exists on disk — renamed aside to ${rename.staleAside} (never deleted) before cutting a fresh worktree at the original path.`);
+      setAside = rename.staleAside;
     }
     this.db.clearWedgedWorktree(worktreePath);
-    return { worktreePath, release };
+    return { worktreePath, release, ...(setAside ? { setAside } : {}) };
   }
 
   /** Arm the low-frequency background wedge-retry sweep if it isn't already running. Self-disarms (see

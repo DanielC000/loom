@@ -125,8 +125,8 @@ export interface WorktreeInfo {
   recutMarkerNote?: string;
   /**
    * True ONLY when this call actually cut a FRESH `-b branch forkFrom` worktree — never for a reuse or a
-   * reattach (either case silently ignores `forkFrom`). A caller must gate `Session.reviewBaseSha`
-   * stamping on THIS, never on "a `reviewOf*` option was passed".
+   * reattach (either case leaves `forkFrom` unconsulted; a review spawn is refused there instead). A caller
+   * must gate `Session.reviewBaseSha` stamping on THIS, never on "a `reviewOf*` option was passed".
    *
    * @decision 37fe091c — an aliased reuse/reattach spawn must stamp `reviewBaseSha: null`, never the
    * reviewed tip, or boot-reconcile reads the author's real unmerged work as 0-ahead.
@@ -798,6 +798,106 @@ export interface ProvisionDeps {
    *  gates the BUILD phase on `reviewDiffNeedsBuild` (does the reviewed diff touch a test-shaped file?) —
    *  building every no-commit review worktree unconditionally would defeat runBuild:false's latency win. */
   runBuild?: boolean;
+  /**
+   * The branch under review. Set, the call only ever cuts a FRESH branch from `forkFrom`: a kept worktree or branch
+   * throws {@link ReviewWorktreeRefusedError}. A `forkFrom` alone does not ask for this (`merge_batch` passes one too).
+   * @decision 37fe091c — a review runs only on a worktree cut from the reviewed tip; never reuse or re-attach one.
+   */
+  reviewOfBranch?: string;
+  /** Where the caller moved a folder a failed removal had left at this worktree's path, for the refusal to say. */
+  reviewWedgeSetAside?: string;
+  /** The reviewing card's own repo is not the reviewed one, so a plain spawn on the card would not reach what is kept. */
+  reviewElsewhere?: boolean;
+}
+
+/** A review spawn's refusal, worded for the manager. `unreadable` is the only one a later try can change. */
+export class ReviewWorktreeRefusedError extends Error {
+  constructor(readonly found: "worktree" | "branch" | "unreadable", message: string) {
+    super(message);
+    this.name = "ReviewWorktreeRefusedError";
+  }
+}
+
+/** A refusal no later try of the same call can change: never offered for replay or re-queued. */
+export const isFinalReviewRefusal = (e: unknown): boolean => e instanceof ReviewWorktreeRefusedError && e.found !== "unreadable";
+
+/** Is something at `p`? Only ENOENT is "no": any other failure throws, so it is never taken as absent. */
+function entryExists(p: string): boolean {
+  try { fs.lstatSync(p); return true; }
+  catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw e;
+  }
+}
+
+/**
+ * Is there a ref FILE at `p`? A directory there is not one, and git decides about it.
+ * @decision 37fe091c — ENOTDIR is "no" here only: reftable makes `refs/heads` a file, and POSIX answers it below one.
+ */
+function refFileExists(p: string): boolean {
+  try { return !fs.lstatSync(p).isDirectory(); }
+  catch (e) {
+    const { code } = e as NodeJS.ErrnoException;
+    if (code === "ENOENT" || code === "ENOTDIR") return false;
+    throw e;
+  }
+}
+
+/** What a review spawn's refusal has to say: the branch under review, its tip, and any folder moved before it. */
+interface ReviewCut { branch: string; sha: string; setAside?: string; wedgeSetAside?: string; orphanSetAside?: string; elsewhere?: boolean }
+
+function reviewRefusals(review: ReviewCut) {
+  const what = `worker_spawn refused: a review of \`${review.branch}\` at \`${review.sha}\` was not started`;
+  const moved = [
+    review.wedgeSetAside && `The folder a failed removal had left at that path was first set aside to \`${review.wedgeSetAside}\``,
+    review.setAside && `The leftover of a killed \`git worktree add\` at that path was first set aside to \`${review.setAside}\``,
+    review.orphanSetAside && `The folder with no \`.git\` link at that path was first set aside to \`${review.orphanSetAside}\``,
+  ].filter(Boolean);
+  const touched = moved.length > 0 ? `${moved.join(". ")} (nothing deleted); nothing else there was changed.` : "Nothing there was changed.";
+  const unreadable = (why: string) => new ReviewWorktreeRefusedError("unreadable",
+    `${what}, because Loom could not look at whether this card already has a worktree or branch from before (${why.split("\n")[0]?.slice(0, 200)}). ${touched} ` +
+    "Try again; if it keeps failing, call worker_spawn with the same agentId and reviewOf* and WITHOUT taskId.");
+  const kept = (found: "worktree" | "branch", named: string) => new ReviewWorktreeRefusedError(found,
+    `${what}, because this card already has ${named} from before, and a review has to run on a fresh worktree cut from the reviewed commit. ${touched} ` +
+    "Call worker_spawn again with the same agentId and reviewOf* and WITHOUT taskId." +
+    (review.elsewhere ? "" : " To go on with the work already there, spawn on the card without reviewOf*."));
+  return { unreadable, kept };
+}
+
+/**
+ * Throws unless a review spawn would get a fresh cut: no worktree at `worktreePath` and no branch `branch`. Writes
+ * nothing. A folder with no `.git` link and no branch is let through (the caller sets it aside and cuts fresh).
+ */
+async function refuseKeptForReview(
+  repoPath: string, worktreePath: string, branch: string, review: ReviewCut, deps: BoundedGitDeps,
+): Promise<void> {
+  const { unreadable, kept } = reviewRefusals(review);
+  let link: boolean;
+  try { link = entryExists(worktreePath) && entryExists(path.join(worktreePath, ".git")); }
+  catch (e) { throw unreadable((e as Error).message); }
+  if (link) throw kept("worktree", `a worktree (\`${worktreePath}\`)`);
+  const tip = await resolveBranchTipChecked(repoPath, branch, deps);
+  if (tip.ok) throw kept("branch", `a branch (\`${branch}\`)`);
+  if (tip.kind !== "missing") throw unreadable(tip.detail);
+  // git lists a broken ref as if there were none (a warning, exit 0), so the ref file is looked for too.
+  let refFile: boolean;
+  try {
+    const { git, timeoutMs } = boundedGit(repoPath, deps);
+    const commonDir = (await withTimeout(git.raw(["rev-parse", "--git-common-dir"]), timeoutMs, "git rev-parse --git-common-dir")).trim();
+    refFile = refFileExists(path.resolve(repoPath, commonDir, "refs", "heads", ...branch.split("/")));
+  } catch (e) { throw unreadable((e as Error).message); }
+  if (refFile) throw unreadable(`git does not list \`${branch}\` although its ref file is there`);
+}
+
+/**
+ * After a tasked review's cut threw: is a worktree or branch of the card there now, so that the next one is refused?
+ * A failed `worktree add -b` leaves the branch. What cannot be looked at counts as there.
+ */
+export async function reviewCardKeeps(repoPath: string, projectId: string, taskId: string, repoKey?: string | null, deps: BoundedGitDeps = {}): Promise<boolean> {
+  try {
+    await refuseKeptForReview(repoPath, resolveWorktreePath(projectId, taskId, repoKey), `loom/${taskKey(taskId)}`, { branch: "", sha: "" }, deps);
+    return false;
+  } catch { return true; }
 }
 
 /**
@@ -2242,9 +2342,9 @@ export async function createWorktree(
    * branch under review, so its worktree's content is byte-identical to what's being reviewed at spawn
    * time, instead of ~mainline. Omitted (every caller before this existed, and every non-review spawn)
    * is BYTE-IDENTICAL to before — the branch still forks the repo's current HEAD. Only consulted on the
-   * FRESH branch-cut path (worktree dir doesn't exist AND the branch name doesn't already exist) — a
-   * review spawn always keys off a brand-new claimKey, so it can never hit the reuse/reattach paths below,
-   * which stay untouched. `mainSha` in the returned {@link WorktreeInfo} is STILL the repo's actual current
+   * FRESH branch-cut path (worktree dir doesn't exist AND the branch name doesn't already exist). A review
+   * spawn on a card can reach the other two, so it also sets `deps.reviewOfBranch`, which refuses them; a
+   * caller that does not (`merge_batch`) gets them as before. `mainSha` in the returned {@link WorktreeInfo} is STILL the repo's actual current
    * HEAD either way (used by the staleness machinery below), not `forkFrom`'s own tip — callers that need
    * the review branch's tip resolve it themselves before calling (see `spawnWorker`'s `reviewForkFrom`).
    */
@@ -2419,6 +2519,12 @@ export async function createWorktree(
     if (healFailure) throw healFailure;
     if (setAsideTo) { setAsideWorktree = setAsideTo; setAsideLinkNotNeutralised = linkNotNeutralised; }
   }
+  // Here reuse and re-attach part from the fresh cut: after the residue above, before anything below writes.
+  // @decision 37fe091c — keep it ahead of the set-aside, the recut, the merge and the install below.
+  const reviewing = deps.reviewOfBranch !== undefined && forkFrom
+    ? { branch: deps.reviewOfBranch, sha: forkFrom, setAside: setAsideWorktree, wedgeSetAside: deps.reviewWedgeSetAside, elsewhere: deps.reviewElsewhere, orphanSetAside: undefined as string | undefined }
+    : undefined;
+  if (reviewing) await refuseKeptForReview(repoPath, worktreePath, branch, reviewing, gitDeps);
   if (fs.existsSync(worktreePath) && !worktreeHasGitLink(worktreePath)) {
     // @decision a5d9c458 — never reuse/recut a dir with no `.git` link as if it were a retained
     // worktree; rename it aside (never delete) and fresh-cut instead.
@@ -2428,6 +2534,7 @@ export async function createWorktree(
     }
     // eslint-disable-next-line no-console
     console.warn(`[worktree] ${worktreePath} existed with no .git link (half-removed orphan) — renamed aside to ${rename.staleAside} (never deleted) and cutting a fresh worktree at the original path.`);
+    if (reviewing) reviewing.orphanSetAside = rename.staleAside; // the second look's refusal names it
     // falls through to the fresh branch-cut path below — worktreePath is now clear.
   } else if (fs.existsSync(worktreePath)) {
     // Retained worktree → reuse (already provisioned). Re-cut an empty/stale branch onto current main
@@ -2538,6 +2645,11 @@ export async function createWorktree(
     // @decision 7eac6366 — `--end-of-options` must sit immediately before the bare `branch` token, never
     // before `--list`/`-D` themselves (there it is swallowed as the branch name instead, measured).
     const exists = (await boundedLockedRaw(["branch", "--list", "--end-of-options", branch], "git branch --list")).trim() !== "";
+    // @decision 37fe091c — past this line a review never re-attaches: it throws even when the second look finds nothing.
+    if (exists && reviewing) {
+      await refuseKeptForReview(repoPath, worktreePath, branch, reviewing, gitDeps);
+      throw reviewRefusals(reviewing).unreadable(`git listed \`${branch}\` and then did not find it`);
+    }
     if (gitDeps.addWorktreeTimeoutMs === undefined) {
       // @decision 091be55d — size the add's bound from the index's tracked-file count (NUL count of
       // `ls-files -z`), bounded by the ordinary ref-op ceiling; any failure keeps the 60s floor.
