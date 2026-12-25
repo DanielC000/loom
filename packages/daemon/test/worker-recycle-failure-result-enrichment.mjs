@@ -100,6 +100,7 @@ function insertWorker(id, { worktreePath } = {}) {
 const posttdAttempted = new Set();
 const POSTTD_IDS = new Set(["wkr-posttd", "wkr-posttd-gone"]);
 const sessions = {
+  recycleHold: () => undefined, // the card of taskR1 is not on hold
   async recycleWorker(managerSessionId, workerSessionId) {
     if (POSTTD_IDS.has(workerSessionId)) {
       if (!posttdAttempted.has(workerSessionId)) {

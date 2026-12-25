@@ -1,5 +1,5 @@
 /**
- * Who else holds a worker's folder or card, asked by `resume()` before it starts that worker.
+ * Who else holds a worker's folder or card, and what its card says, asked by `resume()` before it starts that worker.
  *
  * @decision 717ac173 — never let a resume, by anyone, bring a worker in beside a live, parked, pause-held or
  * waiting one outside its fork family, and never treat a read that fails as "nobody there": it refuses.
@@ -8,8 +8,52 @@ import path from "node:path";
 import type { Session } from "@loom/shared";
 import type { Db } from "../db.js";
 import { containmentForms, normForCompare } from "../git/worktrees.js";
+import { isSupersededByRecycle } from "../orchestration/crash-orphaned-workers.js";
 import { resolveRepoByKey, UnknownRepoKeyError } from "../projects/resolve-repo.js";
 import { NOTICE_PREFIX } from "./first-prompt.js";
+
+/** What a card can say against bringing its worker back, the final ones first: only a hold can pass. */
+export type CardState = "gone" | "moved-project" | "moved-repo" | "done" | "held";
+
+const CARD_SAYS: Record<CardState, string> = {
+  gone: "is gone (the card was deleted)",
+  "moved-project": "was moved to another project",
+  "moved-repo": "was moved to another repository",
+  done: "is finished (its card is in the done column)",
+  held: "is on hold (the owner's brake)",
+};
+
+/**
+ * Everything the worker's card says, empty for a worker without one. A missing row is "gone"; a read that fails
+ * THROWS and is never "gone".
+ */
+export function cardState(session: Session, db: Db): CardState[] {
+  if (!session.taskId) return [];
+  const task = db.getTask(session.taskId);
+  if (!task) return ["gone"];
+  const out: CardState[] = [];
+  if (task.projectId !== session.projectId) out.push("moved-project");
+  if ((task.repoKey ?? "primary") !== (session.repoKey ?? "primary")) out.push("moved-repo");
+  if (db.isSessionCardDone(session)) out.push("done");
+  if (task.held === true) out.push("held");
+  return out;
+}
+
+/** For a resume by hand that goes ahead: what the card says, in words. Never throws. */
+export function cardWarning(session: Session, db: Db): string | undefined {
+  try {
+    const states = cardState(session, db);
+    if (states.length === 0) return undefined;
+    // A wake is an automatic start: a hold keeps it, every other state refuses it for good, also after this resume.
+    const wakes = states.some((s) => s !== "held")
+      ? "its own wakes will not start it again while that is so: resume it by hand again"
+      : "its own wakes are kept and start it once the hold is lifted";
+    return `its task ${states.map((s) => CARD_SAYS[s]).join(" and ")}; ${wakes}`;
+  } catch (e) {
+    console.warn(`[resume-hold] ${session.id}: ${(e as Error)?.message ?? e}`);
+    return "its card could not be read";
+  }
+}
 
 export interface ResumeHold {
   message: string;
@@ -20,6 +64,8 @@ export interface ResumeHold {
   since?: number;
   /** Should the refused worker's manager (or, without one, the owner's side) be told? */
   tell?: boolean;
+  /** The card is what refuses: its state, or "unread" when it could not be read. */
+  card?: CardState | "unread";
 }
 
 export interface ResumeHoldDeps {
@@ -38,7 +84,7 @@ export interface ResumeHoldDeps {
 
 export interface ResumeAsk {
   /** The owner or the worker's manager asked, by hand. */
-  byHand?: boolean;
+  by?: "owner" | "manager";
   /** It was working when the daemon stopped (or is working now): bringing it back changes nothing. */
   wasRunning?: boolean;
 }
@@ -58,9 +104,10 @@ export function findResumeHold(session: Session, deps: ResumeHoldDeps, ask: Resu
     const mates = others(session, deps); // read once: both questions are about the same rows
     const holder = holderOf(session, deps, listed, mates);
     if (holder) return holder;
-    if (ask.byHand || ask.wasRunning || listed) return undefined;
-    const newer = newerWorker(session, deps, mates);
-    if (!newer) return undefined;
+    // @decision 4f72d214 — never ask the card about the owner or about what was running: neither is ever held back by it.
+    if (ask.by === "owner" || ask.wasRunning) return undefined;
+    const newer = ask.by || listed ? undefined : newerWorker(session, deps, mates);
+    if (!newer) return cardHold(session, deps, ask.by ?? (listed ? "waiting" : "automatic"));
     const id = newer.worker.id;
     const byHand = "only the owner or its manager can resume this one, by hand";
     // A message still on its way passes: it is delivered or closed, and then the question is asked again.
@@ -70,6 +117,26 @@ export function findResumeHold(session: Session, deps: ResumeHoldDeps, ask: Resu
   } catch (e) {
     return unchecked(session, e);
   }
+}
+
+/**
+ * The card's own say: a manager is held back by a hold only, a waiting worker by a finished card only, every
+ * automatic start by all of it. A retired or recycled worker is refused but not reported: `resume()` refuses it anyway.
+ *
+ * @decision 4f72d214 — never read a failed look at the card as "gone": it refuses for now, and the wake is kept.
+ */
+function cardHold(session: Session, deps: ResumeHoldDeps, who: "manager" | "waiting" | "automatic"): ResumeHold | undefined {
+  let states: CardState[];
+  try {
+    states = cardState(session, deps.db);
+  } catch (e) {
+    console.warn(`[resume-hold] ${session.id}: ${(e as Error)?.message ?? e}`);
+    return { message: "card could not be read; nothing was changed, try again", transient: true, card: "unread", tell: true };
+  }
+  const card = states.find((s) => who === "automatic" || s === (who === "manager" ? "held" : "done"));
+  if (!card) return undefined;
+  const tell = !deps.db.isWorkerRetirementActive(session.id) && !isSupersededByRecycle(deps.db, session.id);
+  return { message: `${CARD_SAYS[card]}; it was not resumed`, transient: card === "held", card, tell };
 }
 
 /**

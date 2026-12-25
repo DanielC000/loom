@@ -155,7 +155,7 @@ const watcher = (w) => new CrashRecoveryWatcher({ db: w.db, control: w.control, 
   check("done card: a webhook delivery leaves it down", delivered.statusCode === 200 && /held since a pause/.test(refused.join()) && !w.host.isAlive(live.id), [delivered.statusCode, refused]);
   await app.close();
 
-  w.svc.resume(live.id);
+  w.svc.resume(live.id, { by: "owner" }); // as the REST route: a finished card stops only what nobody asked for by hand
   await wakes.tick();
   await wakes.tick();
   check("done card: an explicit resume works, and its wake then fires once", w.host.isAlive(live.id) && w.queued(live.id).split("DONE-CARD-WAKE").length === 2 && !w.db.getWake(wakeId), w.queued(live.id));
@@ -613,7 +613,7 @@ for (const [name, value] of [["no global in the store", JSON.stringify({ v: 1, p
   heldThenLifted(w);
   const move = (columnKey) => sql(w, `UPDATE tasks SET column_key = '${columnKey}' WHERE id = '${live.taskId}'`);
   move("done");
-  w.svc.resume(live.id);
+  w.svc.resume(live.id, { by: "owner" });
   await w.stopProcess(live.id);
   move("in_progress");
   check("reopened card: the resume had ended the hold", !w.db.isWorkerPauseHeld(live.id) && !w.db.isWorkerPauseStartBlocked(live.id));

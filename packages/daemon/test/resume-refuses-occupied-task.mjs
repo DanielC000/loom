@@ -64,6 +64,10 @@ const now = new Date().toISOString();
 const db = new Db();
 db.insertProject({ id: "pW", name: "pW", repoPath: repo, vaultPath: repo, config: {}, createdAt: now, archivedAt: null, reserved: false });
 db.insertAgent({ id: "agentW", projectId: "pW", name: "W", startupPrompt: "WORK", position: 0, profileId: null });
+// The workers below have cards: a worker whose card is gone is not resumed by itself.
+for (const [i, id] of ["taskA", "taskC", "taskD", "taskE-other", "taskF", "taskI", "taskJ"].entries()) {
+  db.insertTask({ id, projectId: "pW", title: id, body: "", columnKey: "backlog", position: i, priority: "p2", createdAt: now, updatedAt: now });
+}
 
 class SeamHost extends createSeamHost(PtyHost) {
   constructor(events) { super(events); this.spawned = []; }

@@ -327,7 +327,7 @@ for (const wake of [true, false]) {
   const transcripts = path.join(os.homedir(), ".claude", "projects", encodeProjectDir(path.resolve(worktreePath)));
   fs.mkdirSync(transcripts, { recursive: true });
   fs.writeFileSync(path.join(transcripts, "eng-merged-w.jsonl"), "");
-  await svc.resume("merged-w", { allowSuperseded: true, origin: "rest", caller: { kind: "human" } });
+  await svc.resume("merged-w", { allowSuperseded: true, by: "owner", origin: "rest", caller: { kind: "human" } });
   check("(merged) precondition: the owner's resume lifted the bar and it runs", host.isAlive("merged-w") && !barred("merged-w"));
   db.insertWake({ id: "wake-merged", sessionId: "merged-w", wakeAt: new Date(Date.now() + 3_600_000).toISOString(), note: "later", createdAt: now, route: null });
   host.stop("merged-w", "hard");

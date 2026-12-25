@@ -58,7 +58,7 @@ import { isValidEngineSessionId, untrustedFieldSignature, RESUME_INVALID_ENGINE_
 import { engineTranscriptExists, engineTranscriptMayExist, transcriptMayHaveTurns, transcriptTurnState, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath, TranscriptLook, TranscriptNotReadableError, transcriptInDoubt, type TranscriptVerdict } from "./transcript.js";
 import { DeferredResumes, type DeferredPending, type DeferredResume } from "./deferred-resume.js";
 import { keepForOwner } from "../orchestration/refused-payload.js";
-import { findResumeHold, newerWorker, UNCHECKED_HOLD, type ResumeAsk, type ResumeHold, type ResumeHoldDeps } from "./resume-hold.js";
+import { cardWarning, findResumeHold, newerWorker, UNCHECKED_HOLD, type ResumeAsk, type ResumeHold, type ResumeHoldDeps } from "./resume-hold.js";
 import { isDurablyResumable, type RecycleSettleEarlyResult } from "./recycle-settle-reconcile.js";
 import type { HaltedRecycleEarlyResult } from "./halted-recycle-reconcile.js";
 import { deleteAgentCore } from "./delete-agent-core.js";
@@ -3962,7 +3962,7 @@ export class SessionService {
   private tellResumeHeld(session: Session, hold: ResumeHold): void {
     try {
       const ran = this.db.listEventsForWorker(session.id).filter((e) => e.kind === "session_spawned").at(-1)?.ts;
-      const key = JSON.stringify([hold.holderId ?? "unchecked", hold.since ?? null, ran ?? null]);
+      const key = JSON.stringify([hold.holderId ?? (hold.card ? `card:${hold.card}` : "unchecked"), hold.since ?? null, ran ?? null]);
       const memoryKey = `${session.id}:${key}`;
       const to = session.parentSessionId ? this.resolveSpawnOwner(session.parentSessionId) : "";
       if (this.heldTold.get(memoryKey) === to || this.heldNoticeStands(session.id, key, to)) return;
@@ -4038,8 +4038,21 @@ export class SessionService {
     const cutting = (!!s.taskId && this.inFlightSpawnTaskIds.has(s.taskId)) || (!!s.worktreePath && this.worktreeRemovalInFlight(s.worktreePath));
     if (folder === "gone" && !cutting) return undefined;
     const hold = this.resumeTaskClaimRefusalDetail(s);
-    if (hold?.tell) this.tellResumeHeld(s, hold);
+    // @decision 4f72d214 — only the watcher stays quiet about a worker Loom gave up on: a wake or a trigger would still
+    // start that worker, so their refusals are told.
+    if (hold?.tell && !this.recoveryGivenUp(s.id)) this.tellResumeHeld(s, hold);
     return hold?.message;
+  }
+
+  /** Has the crash watcher given up on this worker, with no recovery since? A failed read says no, so it is told. */
+  private recoveryGivenUp(sessionId: string): boolean {
+    try {
+      const kinds = this.db.listEventsForWorker(sessionId).map((e) => e.kind);
+      return kinds.lastIndexOf("session_recovery_abandoned") > kinds.lastIndexOf("session_recovered");
+    } catch (e) {
+      console.warn(`[resume-hold] could not read whether ${sessionId} was given up on: ${(e as Error)?.message ?? e}`);
+      return false;
+    }
   }
   /**
    * @decision 641cc62c — THE shared REVERSE-direction predicate: confirmWorkerMergeTracked's `onOpMinted`
@@ -6015,14 +6028,14 @@ export class SessionService {
     // @decision 936dd348 — one live worker per task holds across a resume too: the SAME predicate
     // worker_spawn/worker_recycle use, judged on VERIFIED `pty.isAlive` (like 39b58667, never the raw DB
     // flag) and never lifted by allowSuperseded — a human stops the other worker first.
-    const claimRefusal = this.resumeTaskClaimRefusalDetail(session, { byHand: !!opts.by, wasRunning: !!opts.atBoot });
+    const claimRefusal = this.resumeTaskClaimRefusalDetail(session, { by: opts.by, wasRunning: !!opts.atBoot });
     if (claimRefusal) {
       // A person who asked reads the error; anything else would leave the manager not knowing.
       if (claimRefusal.tell && !opts.by && opts.caller?.kind !== "human") this.tellResumeHeld(session, claimRefusal);
       throw new TaskClaimResumeError(`${TASK_CLAIM_RESUME_REFUSAL_PREFIX} ${claimRefusal.message}`, claimRefusal.transient, claimRefusal.holderId);
     }
     // Asked BEFORE this resume is recorded as by hand, which makes this worker the card's latest.
-    const resumeWarning = opts.by && session.role === "worker" ? this.newerWorkerWarning(session) : undefined;
+    const resumeWarning = opts.by && session.role === "worker" ? this.byHandWarning(session) : undefined;
     const config = resolveConfig(project.config);
     // @decision e98877b1 — on agent-row-missing resume, still apply the role-keyed pin via
     // withRolePermissionModeCyclesPin(config.permission, session.role), keyed off the row's PINNED role
@@ -6282,6 +6295,12 @@ export class SessionService {
     }
   }
 
+  /** What a resume by hand that goes ahead should know: a newer worker, and what the card says. */
+  private byHandWarning(session: Session): string | undefined {
+    const parts = [this.newerWorkerWarning(session), cardWarning(session, this.db)].filter(Boolean);
+    return parts.length > 0 ? parts.join("; ") : undefined;
+  }
+
   private newerWorkerWarning(session: Session): string | undefined {
     try {
       const newer = newerWorker(session, this.resumeHoldDeps())?.worker;
@@ -6433,12 +6452,18 @@ export class SessionService {
         if (!entry) continue;
         const s = this.db.getSession(id);
         if (!s) { this.dropDeferredEntry(id); continue; }
+        const merged = s.role === "worker" && this.db.listEventsForWorker(id).some((e) => e.kind === "merge_done");
         const ended = isSupersededByRecycle(this.db, id) ? "a successor has taken over from it"
           : s.role !== "worker" ? undefined
           : this.db.isWorkerRetirementActive(id) ? "it was stopped"
-          : this.db.listEventsForWorker(id).some((e) => e.kind === "merge_done") || this.sessionTaskIsTerminal(s) ? "its card is finished"
+          : merged || this.sessionTaskIsTerminal(s) ? "its card is finished"
           : undefined;
-        if (ended) { this.endDeferredWait(id, ended, ended === "it was stopped"); continue; }
+        if (ended) {
+          const handed = this.endDeferredWait(id, ended, ended === "it was stopped");
+          // @decision 4f72d214 — a card finished by hand ends a wait the manager was told of: with no input, say it once.
+          if (handed === "quiet" && ended === "its card is finished" && !merged && s.parentSessionId) this.tellWaitEnded(s, ended, "Its seat is free");
+          continue;
+        }
         if (this.pty.isAlive(id)) { this.stoppedWaits.delete(id); this.settleDeferredResume(s, false); continue; }
         if (this.stoppedWaits.has(id)) { this.endDeferredWait(id, "it was stopped", true); continue; }
         // @decision 20ddf9da — a worktree not seen there never reaches resume(), which would mark the row dead for it.
@@ -13583,15 +13608,15 @@ export class SessionService {
    * the session" bug. `allowSuperseded` mirrors the manual REST /resume endpoint: a human restoring from
    * the Archive may deliberately force-resurrect a recycled predecessor.
    */
-  restoreSession(sessionId: string): { restored: string } {
+  restoreSession(sessionId: string): { restored: string; resumeWarning?: string } {
     const s = this.db.getSession(sessionId);
     if (!s) throw new Error("session not found");
     if (s.resumability === "dead") {
       this.db.restoreSession(sessionId);
       return { restored: sessionId };
     }
-    this.resume(sessionId, { allowSuperseded: true, by: "owner" });
-    return { restored: sessionId };
+    const { resumeWarning } = this.resume(sessionId, { allowSuperseded: true, by: "owner" });
+    return { restored: sessionId, ...(resumeWarning ? { resumeWarning } : {}) };
   }
 
   /**
@@ -15926,8 +15951,10 @@ export class SessionService {
       if (!(await branchExistsInRepo(repoPath, worker.branch, { timeoutMs: this.gitOpMs }))) return refuse("branch-gone", "that worker's branch no longer exists");
     }
     if ((worker.taskId && this.mergeInFlightOpIdForTask(worker.taskId)) || this.hasLiveGateForSession(worker.id)) return refuse("merge-in-flight", "a merge or gate for that worker's task is in flight; retry after it settles");
-    const claim = this.resumeTaskClaimRefusal(worker, { byHand: true });
-    if (claim) return refuse("task-claimed", `that worker's task ${claim}`);
+    const claim = this.resumeTaskClaimRefusalDetail(worker, { by: "manager" });
+    if (claim) {
+      return refuse(claim.card === "held" ? "card-held" : claim.card === "unread" ? "not-now" : "task-claimed", `that worker's task ${claim.message}`);
+    }
     // --- synchronous from here: cap check immediately followed by the resume (no await between) ---
     // The git await above can interleave a second concurrent resume of this SAME worker; re-verify liveness.
     if (this.pty.isAlive(worker.id)) return refuse("already-live", "that worker is already live");
@@ -16047,7 +16074,8 @@ export class SessionService {
     }
     if (s && s.role === "worker" && s.parentSessionId && this.db.isWorkerParked(s.id)) {
       const cap = this.getWorkerCapacity(s.parentSessionId, s.id);
-      if (cap.free <= 0) {
+      // @decision 4f72d214 — ask the refusal before the cap: "free a seat" is false advice for a worker that may not start.
+      if (cap.free <= 0 && !this.resumeTaskClaimRefusalDetail(s)) {
         if (!this.parkWakeDeferredNotified.has(s.id)) {
           this.parkWakeDeferredNotified.add(s.id);
           this.db.appendEvent({
@@ -22130,6 +22158,25 @@ export class SessionService {
     return { carriedForwarded, carriedDropped, carriedContentCut, carriedTruncated, carriedDurableUndelivered };
   }
 
+  /** What the card says about starting a stopped worker on it by a recycle. A failed read is never "free". */
+  recycleHold(taskId: string | null | undefined): "held" | "unread" | undefined {
+    if (!taskId) return undefined;
+    try {
+      return this.db.getTask(taskId)?.held === true ? "held" : undefined;
+    } catch (e) {
+      console.warn(`[recycle] could not read the card ${taskId}: ${(e as Error)?.message ?? e}`);
+      return "unread";
+    }
+  }
+
+  private recycleHoldRefusal(taskId: string | null | undefined): string | undefined {
+    const hold = this.recycleHold(taskId);
+    if (!hold) return undefined;
+    return hold === "held"
+      ? `Its task '${taskId}' is HELD (owner brake): release the hold first.`
+      : `Its task '${taskId}' could not be read; nothing was changed, try again.`;
+  }
+
   /**
    * Recycle a worker whose context has grown too large (phase-2 §A4). Close the old worker and
    * spawn a FRESH one in the SAME retained worktree, seeded with the manager-supplied handoff:
@@ -22137,6 +22184,7 @@ export class SessionService {
    * (never --resume), so the bloated context is dropped rather than carried on. Same task/branch;
    * gen+1; recycledFrom = the old session. The task is NOT moved (work continues, in_progress).
    */
+
   async recycleWorker(
     managerSessionId: string, workerSessionId: string, handoffSummary: string,
   ): Promise<Session> {
@@ -22152,6 +22200,10 @@ export class SessionService {
     const wasRunning = this.pty.isAlive(old.id) && !this.db.isWorkerRetirementActive(old.id);
     const pausedAtEntry = wasRunning ? undefined : this.pauseRefusal(managerSessionId);
     if (pausedAtEntry) throw new Error(`worker_recycle refused: that worker isn't running. ${pausedAtEntry}`);
+    // @decision 4f72d214 — the owner's hold refuses a recycle that would START a worker, as a pause does: ask here and
+    // again after the last await before `recycle_begin`. A running worker may still be replaced.
+    const heldAtEntry = wasRunning ? undefined : this.recycleHoldRefusal(old.taskId);
+    if (heldAtEntry) throw new Error(`worker_recycle refused: that worker isn't running. ${heldAtEntry}`);
     // Opt-in current-plan block — read ASYNC here, BEFORE every check below, so the whole pre-spawn block (the
     // successor/park/claim checks, flush, mutex, hard-stop and sibling sweep) keeps its no-interleaving shape and
     // no new await sits after the predecessor's teardown has begun. null when unset.
@@ -22191,6 +22243,8 @@ export class SessionService {
       const reuseRefusal = this.worktreeReuseRefusalFor(project, old.repoKey, old.worktreePath);
       if (reuseRefusal) throw new WorktreeReuseRefusal(reuseRefusal.kind, `worker_recycle: ${reuseRefusal.message}`);
     }
+    const heldNow = wasRunning ? undefined : this.recycleHoldRefusal(taskId);
+    if (heldNow) throw new Error(`worker_recycle refused: that worker isn't running. ${heldNow}`);
     const newGen = (old.gen ?? 0) + 1;
 
     this.db.appendEvent({
