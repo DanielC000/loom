@@ -258,7 +258,7 @@ try {
 
   let removeDirCallsForF = 0;
   const sessionsF = new SessionService(dbF, {}, new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === pathF) removeDirCallsForF++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === pathF) removeDirCallsForF++; fs.renameSync(from, to); },
   });
   await sessionsF.sweepWedgedWorktreesOnce();
   check("(F) a 'starting' claimant protects the path — the sweep never attempted removal", removeDirCallsForF === 0);
@@ -318,12 +318,12 @@ try {
   let removeDirCallsH = 0;
   let reclaimRaceResult = null; // filled by the racing reclaim attempt below
   const sessionsH = new SessionService(dbH, {}, new OrchestrationControl(), {
-    removeDir: async (target, ms) => {
-      if (target !== pathH) return { removed: true, killed: false };
+    moveDir: (from, to) => {
+      if (from !== pathH) return fs.renameSync(from, to);
       removeDirCallsH++;
       if (removeDirCallsH === 1) {
-        // Race a respawn's reclaim in WHILE removeWorktree's own clean-reject retry delay is running —
-        // scheduled well inside the real 500ms delay window, never awaited directly (fire-and-forget,
+        // Race a respawn's reclaim in WHILE removeWorktree's own move-retry delay is running —
+        // scheduled well inside the real 250ms delay window, never awaited directly (fire-and-forget,
         // mirroring the real concurrency: the sweep and a respawn are two independent call stacks).
         setTimeout(() => {
           try {
@@ -333,9 +333,9 @@ try {
             reclaimRaceResult = { threw: true, message: e.message };
           }
         }, 50);
-        return { removed: false, killed: false }; // a clean reject — triggers the retry delay
+        throw new Error("EBUSY"); // a failed move — triggers the retry delay
       }
-      return killableRemoveDir(target, ms); // second attempt: the removal actually succeeds
+      fs.renameSync(from, to); // second try: the move succeeds
     },
   });
 

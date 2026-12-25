@@ -443,10 +443,10 @@ const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), {
   // Fails the removal unless the injected reap ran FIRST for this exact path — proves ORDER, not just
   // that both got called somewhere. A real handle-holder would make removal genuinely fail if reaping
   // hadn't happened yet; this simulates that dependency deterministically.
-  removeDir: async (target, ms) => {
-    removeDirAttempts.push(target);
-    if (!reapedBeforeRemove.get(target)) return { removed: false, killed: false };
-    return killableRemoveDir(target, ms);
+  moveDir: (from, to) => {
+    removeDirAttempts.push(from);
+    if (!reapedBeforeRemove.get(from)) throw new Error("EBUSY (not reaped yet)");
+    fs.renameSync(from, to);
   },
 });
 

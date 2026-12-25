@@ -51,6 +51,7 @@ const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
 const { createWorktree, removeWorktree, killableRemoveDir, normForCompare } = await import("../dist/git/worktrees.js");
 const { WORKTREES_DIR } = await import("../dist/paths.js");
+const { listWorktreeTrash } = await import("../dist/git/worktree-trash.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -62,14 +63,19 @@ const db = new Db();
 // confirmWorkerMerge only calls pty.stop / pty.isAlive / pty.enqueueStdin on this path. A no-pty
 // worker row (processState 'exited') means isAlive is false anyway; a stub keeps it hermetic.
 const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-// removeDir seam: a CLEAN reject (settled, not removed, not killed) for X's worktree, a genuinely KILLED
-// reject (wedged) for W's — everything else (H's happy path) goes through the real killable removal
-// unchanged. `X.worktreePath`/`W.worktreePath` are read lazily at call time (assigned later by
-// setupBusyWorker), so declaring the closure before they exist is fine.
+// Seams: X's folder cannot be MOVED (held); W's moves, but deleting the moved copy gets stuck until
+// `stuckDelete` is cleared. Everything else goes through unchanged. The paths are read lazily at call time
+// (assigned later by setupBusyWorker), so declaring the closures before they exist is fine.
+let movedW = null;
+let stuckDelete = true;
 const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), {
+  moveDir: (from, to) => {
+    if (from === X.worktreePath) throw new Error("EBUSY (stand-in for a held folder)");
+    if (from === W.worktreePath) movedW = to;
+    fs.renameSync(from, to);
+  },
   removeDir: async (target, ms) => {
-    if (target === X.worktreePath) return { removed: false, killed: false };
-    if (target === W.worktreePath) return { removed: false, killed: true };
+    if (target === movedW && stuckDelete) return { removed: false, killed: true };
     return killableRemoveDir(target, ms);
   },
 });
@@ -83,7 +89,7 @@ function seed(p) {
   db.insertAgent({ id: p.agentId, projectId: p.projId, name: "t", startupPrompt: "", position: 0 });
   db.insertTask({ id: p.taskId, projectId: p.projId, title: "MFR-TASK", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
   db.insertSession({ id: p.mgrId, projectId: p.projId, agentId: p.agentId, engineSessionId: null, title: null, cwd: p.repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
-  db.insertSession({ id: p.workerId, projectId: p.projId, agentId: p.agentId, engineSessionId: null, title: null, cwd: p.worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: p.mgrId, taskId: p.taskId, worktreePath: p.worktreePath, branch: p.branch });
+  db.insertSession({ id: p.workerId, projectId: p.projId, agentId: p.agentId, engineSessionId: null, title: null, cwd: p.worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: new Date().toISOString(), lastError: null, role: "worker", parentSessionId: p.mgrId, taskId: p.taskId, worktreePath: p.worktreePath, branch: p.branch });
 }
 
 // HAPPY worker: a real worktree with a committed file on its branch (a clean, mergeable change),
@@ -180,13 +186,11 @@ try {
   check("(happy) NEGATIVE CONTROL: a clean removal carries NO worktree-GC wording in `warning`",
     !confirmH.warning || !/WEDGED|left on disk|needsHuman|worktree.*not removed|worker_reap/i.test(confirmH.warning));
 
-  // --- (2) BUSY-DIR path: force worktree removal to fail, prove the merge still finalizes. ---
-  // removeWorktree tries `git worktree remove` (swallowed), then falls back to the killable removal —
-  // the removeDir seam returns a CLEAN reject for X's worktree only (see the SessionService construction
-  // above), simulating the busy-handle race. removeWorktree SWALLOWS that (after its bounded clean-reject
-  // retries) and warns `[worktree] could not remove dir … left on disk for a later GC`, so finalizeMerge
-  // runs to completion; its own try/catch is the second guard. The merge bookkeeping must finish AND a
-  // warning about the un-removed dir must fire. Scoped to this one call, then restored.
+  // --- (2) HELD path: the folder cannot be moved aside, prove the merge still finalizes. ---
+  // The moveDir seam throws for X's folder only (see the SessionService construction above), standing for
+  // a held folder. removeWorktree retries the move, gives up with the folder whole and warns, so
+  // finalizeMerge runs to completion. The merge bookkeeping must finish AND a warning about the folder
+  // must fire. Scoped to this one call, then restored.
   const warnings = [];
   const realWarn = console.warn;
   console.warn = (...a) => { warnings.push(a.join(" ")); };
@@ -202,21 +206,23 @@ try {
   check("(busy) branch STILL deleted (bookkeeping continued past the throw)", git(X.repo, `branch --list ${X.branch}`) === "");
   check("(busy) task STILL moved to done", db.getTask(X.taskId).columnKey === "done");
   check("(busy) merge_done event STILL recorded (exactly 1)", mergeDoneCount(X.mgrId) === 1);
-  check("(busy) worktree dir LEFT on disk for boot-reconcile Pass B to GC", fs.existsSync(X.worktreePath));
-  check("(busy) a warning about the un-removed worktree (left on disk for GC) was emitted",
-    warnings.some((w) => w.includes(X.worktreePath) && /left on disk|boot-reconcile|Pass B|GC/i.test(w)));
+  check("(busy) worktree dir LEFT on disk, whole", fs.existsSync(path.join(X.worktreePath, "leftover.txt")));
+  check("(busy) the folder is listed for a later try, marked whole", db.getWedgedWorktree(X.worktreePath)?.whole === true);
+  check("(busy) a warning saying nothing was removed was emitted",
+    warnings.some((w) => w.includes(X.worktreePath) && /nothing in it was removed/i.test(w)));
   // POSITIVE CONTROL (task 035fb673, DoD-2): the wedge is no longer console.warn-only — it's now on the
   // RETURN VALUE of worker_merge_confirm itself (confirmWorkerMerge here is that same code path), the
   // surface a manager actually polls. Names the path AND says what to do (DoD-3).
   check("(busy) worker_merge_confirm's RETURN now carries a warning (not just console.warn)",
     typeof confirmX.warning === "string" && confirmX.warning.includes(X.worktreePath));
+  check("(busy) the warning is worded as WEDGED and says the folder was not touched",
+    /\(wedged\)/.test(confirmX.warning) && /NOTHING in it was removed/.test(confirmX.warning));
   check("(busy) the warning says what the manager should DO",
-    /worker_reap|delete .* yourself|boot-reconcile/i.test(confirmX.warning));
+    /no action needed|needsHuman|background sweep/i.test(confirmX.warning));
 
-  // --- (3) WEDGED path: worktree removal comes back genuinely KILLED (not just a clean reject). ---
-  // Same shape as (2), but the seam returns { removed:false, killed:true } for W — proving the OTHER
-  // gcWorktreeDir outcome (task 035fb673's own title: "surface a WEDGED worktree-removal") also reaches
-  // the return value, worded distinctly from the clean-reject case above.
+  // --- (3) STUCK AFTER THE MOVE: the move works, deleting the moved copy does not. ---
+  // The worktree path is free, so this is a removal as far as the manager is concerned: no warning, and the
+  // copy waits in the trash for the trash pass.
   let confirmW;
   const warningsW = [];
   console.warn = (...a) => { warningsW.push(a.join(" ")); };
@@ -225,21 +231,19 @@ try {
   } finally {
     console.warn = realWarn;
   }
-  check("(wedged) confirmWorkerMerge STILL returns merged:true despite the wedge", confirmW.merged === true);
-  check("(wedged) branch STILL deleted (bookkeeping continued past the wedge)", git(W.repo, `branch --list ${W.branch}`) === "");
-  check("(wedged) task STILL moved to done", db.getTask(W.taskId).columnKey === "done");
-  check("(wedged) merge_done event STILL recorded (exactly 1)", mergeDoneCount(W.mgrId) === 1);
-  check("(wedged) worktree dir LEFT on disk (genuinely wedged, never removed)", fs.existsSync(W.worktreePath));
-  // The pre-existing console.warn is UNCHANGED (task 035fb673 DoD-4: purely additive, keep it — tests may
-  // count on it).
-  check("(wedged) the pre-existing console.warn still fires (unchanged, purely additive)",
-    warningsW.some((w) => w.includes(W.worktreePath)));
-  check("(wedged) worker_merge_confirm's RETURN carries a warning naming the path",
-    typeof confirmW.warning === "string" && confirmW.warning.includes(W.worktreePath));
-  check("(wedged) the warning is worded as WEDGED, distinct from the busy/clean-reject case above",
-    /WEDGED/.test(confirmW.warning) && confirmW.warning !== confirmX.warning);
-  check("(wedged) the warning says what the manager should DO",
-    /no action needed|needsHuman|background sweep/i.test(confirmW.warning));
+  check("(stuck-after-move) confirmWorkerMerge returns merged:true", confirmW.merged === true);
+  check("(stuck-after-move) branch deleted", git(W.repo, `branch --list ${W.branch}`) === "");
+  check("(stuck-after-move) the worktree path is free", !fs.existsSync(W.worktreePath));
+  check("(stuck-after-move) not listed for a later try", db.getWedgedWorktree(W.worktreePath) === undefined);
+  check("(stuck-after-move) no worktree warning on the return",
+    !confirmW.warning || !confirmW.warning.includes(W.worktreePath));
+  check("(stuck-after-move) the log says the moved copy waits for the trash pass",
+    warningsW.some((w) => /could not be deleted yet/.test(w)));
+  check("(stuck-after-move) the copy is in the trash with its content",
+    listWorktreeTrash(WORKTREES_DIR).some((d) => fs.existsSync(path.join(d, "leftover.txt"))));
+  stuckDelete = false;
+  await sessions.sweepWorktreeTrashOnce();
+  check("(stuck-after-move) the trash pass deletes it once it can", listWorktreeTrash(WORKTREES_DIR).length === 0);
 
   // --- (4) CLAIMED path (card f487a493): a NEW spawn claims this EXACT worktree path while finalizeMerge's
   // own (non-staleKnowledge) removal is in flight. Injected directly into `claimedWorktreePaths` — the

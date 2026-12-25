@@ -49,6 +49,13 @@ function makeRepo(tag) {
 
 const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {}, purgeQueuedWorkerReportNudgesOnMerge() {}, purgeQueuedWorkerIdleNudges() {} };
 
+// Wait until the clock is past every stamp of `file` by more than the grain a later removal allows for (card 5e7ad920).
+async function clockPast(file) {
+  const st = fs.statSync(file);
+  const mark = Math.max(st.mtimeMs, st.ctimeMs, st.birthtimeMs) + 20;
+  while (Date.now() <= mark) await new Promise((r) => setTimeout(r, 5));
+}
+
 async function batchScenario(mode) {
   const tag = mode;
   const repo = makeRepo(tag);
@@ -162,12 +169,21 @@ try {
     check("(fin) control: a worktree with only daemon-injected .claude/ noise is removed", !fs.existsSync(noisy.worktreePath) && nres.dirtyWorktreeRetained === undefined);
 
     // Dead leftover (the Windows busy-handle case): the dir survives but has NO `.git` link, so `git status` would fail "not a git
-    // repository". It has nothing git can lose and must reach removal (the re-finalize paths exist for exactly this), NOT be retained as "unknown".
+    // repository". Git can lose nothing there, so it must reach removal (the re-finalize paths exist for exactly this), NOT be retained
+    // as "unknown". Card 5e7ad920: a file written after the last session activity at the path keeps it all the same.
     const dead = await mk("dead");
     fs.rmSync(path.join(dead.worktreePath, ".git"), { force: true });
     fs.writeFileSync(path.join(dead.worktreePath, "leftover-untracked.txt"), "x\n");
+    await clockPast(path.join(dead.worktreePath, "leftover-untracked.txt"));
+    db.setBusy(dead.wId, false); // stamps last_activity: the file is now older than the session's last activity
     const dres = await sessions.finalizeMerge(dead.args);
-    check("(fin) control: a leftover dir with NO .git link is NOT retained as unknown — it proceeds to removal", dres.dirtyWorktreeRetained === undefined && !fs.existsSync(dead.worktreePath));
+    check("(fin) control: a leftover dir with NO .git link and only OLD files is NOT retained as unknown — it proceeds to removal", dres.dirtyWorktreeRetained === undefined && !fs.existsSync(dead.worktreePath));
+
+    const late = await mk("late");
+    fs.rmSync(path.join(late.worktreePath, ".git"), { force: true });
+    fs.writeFileSync(path.join(late.worktreePath, "written-later.txt"), "x\n"); // long after the session row's lastActivity (`now` above)
+    const lres = await sessions.finalizeMerge(late.args);
+    check("(fin) a leftover dir with NO .git link and a file NEWER than the last session activity is kept", lres.worktreeGcOutcome === "changed-retained" && lres.dirtyWorktreeRetained === undefined && fs.existsSync(path.join(late.worktreePath, "written-later.txt")));
 
     // node_modules control: an UNTRACKED node_modules/ install (repo without a .gitignore for it) is provisioned noise, not work.
     const nm = await mk("nm");

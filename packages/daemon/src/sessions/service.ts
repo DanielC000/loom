@@ -36,7 +36,7 @@ import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_S
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
 import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, ReviewWorktreeRefusedError, reviewCardKeeps, isFinalReviewRefusal, type NulFilledScan } from "../git/worktrees.js";
 import { INTERRUPTED_FOR_WORKER, NOTED_REFUSAL, notedRefusal } from "../git/recut-marker.js";
-import { standingNoteIn, createWorktree, canonicalOpenOperation, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findProvenLandedSquash, lookUpLandedSquash, findIntroducingSquashCommit,findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type LandedSquashLookup, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
+import { standingNoteIn, createWorktree, getWorktreeHeadSha, canonicalOpenOperation,sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findProvenLandedSquash, lookUpLandedSquash, findIntroducingSquashCommit,findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, lookBeforeRetry, headReached, sweepWorktreeTrash, type RetryLook, taskKey,resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type LandedSquashLookup, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
 import type { RecutCopies } from "../git/recut-copy.js";
 import { formatPaths } from "../git/forward-preflight.js";
@@ -87,7 +87,9 @@ import {
   type MemoryScope,
 } from "./project-memory-recall.js";
 import { resolveCurrentPlanBlock, resolveCurrentPlan, sliceByCodePoints, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
-import { quoteLines } from "../security/mask-credentials.js";
+import { maskCredentials, quoteLines } from "../security/mask-credentials.js";
+import { showName } from "../git/reuse-look.js";
+import { NEWER_FILES_NAMED } from "../git/worktree-trash.js";
 import { answerChecklist, buildChecklistBlock, checklistGate, checklistNudgeTag, dedupeStub, matchTriggerChecklists, openFiringsForWorker, recentFiring, recordFiring } from "./trigger-checklist.js";
 import type { AnswerResult } from "./trigger-checklist.js";
 import { SpawnHaltedError, OrchestrationControl } from "../orchestration/control.js";
@@ -1946,30 +1948,72 @@ const IN_FLIGHT_SPAWN_CLAIMANT = "in-flight-spawn-claim";
 /** {@link SessionService.gcWorktreeDir}'s result. `nestedRepoPaths`/`scanTruncated` are only ever set
  *  alongside `outcome: "nested-repo-blocked"` — see that outcome's doc on gcWorktreeDir. */
 type GcOutcomeResult = {
-  outcome: "removed" | "wedged" | "left-on-disk" | "needs-human-skip" | "nested-repo-blocked" | "dirty-retained" | "path-refused" | "quarantined" | "reclaimed-by-live-session" | "wedge-entry-superseded" | "claimed" | "removal-in-progress";
+  outcome: "removed" | "wedged" | "left-on-disk" | "needs-human-skip" | "parked-overlap" | "nested-repo-blocked" | "dirty-retained" | "changed-retained" | "parked-retained" |"path-refused" | "quarantined" | "reclaimed-by-live-session" | "wedge-entry-superseded" | "claimed" | "removal-in-progress";
   nestedRepoPaths?: string[];
   scanTruncated?: boolean;
   /** Only with `outcome: "dirty-retained"` (card 6796c9ea): the uncommitted paths, or `unverified:true` when the status read failed (fail closed). */
   dirtyWorktree?: DirtyWorktreeRetained;
+  /** Only with `outcome: "changed-retained"`: what the look found, already safe to put into a prompt. */
+  keptHolds?: string;
 };
 
 /** Card 6796c9ea — a merge finalize KEPT the worktree because it holds uncommitted work (or its status could not be read). The merge itself landed. */
-type DirtyWorktreeRetained = { files: string[]; truncated: boolean; unverified: boolean; /** Set when a git operation (open or unreadable) is why it was kept. */ operation?: InProgressGitOp; /** Set when the removal stopped for another reason and the operation then kept the branch ref. */ notRemoved?: string };
+type DirtyWorktreeRetained = { files: string[]; truncated: boolean; unverified: boolean; /** The folder is one Loom stopped retrying. */ parked?: true;/** Set when a git operation (open or unreadable) is why it was kept. */ operation?: InProgressGitOp; /** Set when the removal stopped for another reason and the operation then kept the branch ref. */ notRemoved?: string };
 const DIRTY_WORKTREE_FILES_CAP = 20;
 /** Appended to a "move it out, then force-remove" warning when the worktree holds a submodule's git data. */
 const saveCommitsNote = (worktreePath: string): string => worktreeHoldsModuleData(worktreePath)
   ? " BEFORE that: a folder here whose `.git` is a file holds commits that exist only in this worktree, and moving the folder or removing the worktree (forceRemoveWorktree:true) loses them."
   : "";
+/** A file name, or git's own words, from a folder anybody may write into: masked, cut, then neutralised. */
+const foreignName = (s: string): string => showName(sliceByCodePoints(maskCredentials(s), 200));
+
+/** At most one note about a kept folder in this long. */
+const KEPT_NOTE_MIN_GAP_MS = 24 * 60 * 60_000;
+
+/** What a look found in a kept folder, in words safe to put into a prompt: at most {@link NEWER_FILES_NAMED} names. */
+function keptFolderHolds(look: Extract<RetryLook, { keep: true }>): string {
+  if (look.unverified) return `Loom could not check what is in it (${lookFailure(look)}), so it is kept.`;
+  return [
+    look.total > 0 ? `It holds what Loom would otherwise lose (${look.why}): ${foundNames(look)}.` : "",
+    look.truncated ? "Loom did not finish looking, so there may be more." : "",
+    look.headOff ? "HEAD is off its branch and no branch or tag holds the commit it stands on, so commits made here would go with the folder: give that commit a branch of its own, which is for the owner or the manager to decide." : "",
+  ].filter(Boolean).join(" ");
+}
+
+const lookFailure = (look: Extract<RetryLook, { keep: true }>): string => neutraliseOneLineText(sliceByCodePoints(maskCredentials(look.why), 200));
+const foundNames = (look: Extract<RetryLook, { keep: true }>): string =>
+  `${look.files.map(foreignName).join(", ")}${look.total > look.files.length ? ` and ${look.total - look.files.length} more` : ""}`;
+
+/** What a FORCED removal takes: the folder goes, so it never says "kept" and never asks for something to be done in it. */
+function forcedAwayHeld(look: Extract<RetryLook, { keep: true }>, head: string | null): string {
+  const back = head ? ` The commit is still in the repository: \`git branch <name> ${head}\` brings it back.` : "";
+  if (look.unverified) return `Loom could not check what was in it (${lookFailure(look)}) before it went.${head ? ` HEAD stood at ${head}.${back}` : ""}`;
+  return [
+    look.total > 0 ? `It held (${look.why}): ${foundNames(look)}.` : "",
+    look.truncated ? "Loom did not finish looking, so there may have been more." : "",
+    look.headOff ? `HEAD was off its branch and no branch or tag held the commit it stood on.${back}` : "",
+  ].filter(Boolean).join(" ");
+}
+
+/** What to do about a kept folder; empty when the only thing found is a detached HEAD, which no move ends. */
+function keptFolderAdvice(look: Extract<RetryLook, { keep: true }>): string {
+  return look.headOff && look.total === 0 && !look.truncated ? "" : " What is there may belong to a person: move it to a place outside the folder.";
+}
+
+/** The way on for a folder Loom stopped retrying. A commit made since the landing is landed by that call. */
+const PARKED_WAY_ON = "run worker_merge_confirm again, without forceRemoveWorktree: it looks first. Commits made on the branch since the landing would land with this call: look at them with worker_merge first.";
+
 function dirtyWorktreeRetainedWarning(d: DirtyWorktreeRetained, worktreePath: string): string {
+  const again = d.parked ? PARKED_WAY_ON : "re-run worker_merge_confirm with forceRemoveWorktree:true to remove the worktree and branch (removing the directory by hand leaks the loom/* branch ref forever).";
   if (d.operation && d.notRemoved) {
-    return `worktree ${worktreePath} was NOT removed (${d.notRemoved}) and has ${inProgressOpName(d.operation)}, so its branch ref was KEPT. The merge itself landed. ${inProgressOpRemedy(d.operation)} Do not delete the directory or the branch while the operation is open.`;
+    return `worktree ${worktreePath} was NOT removed (${d.notRemoved}) and has ${inProgressOpName(d.operation)}, so its branch ref was KEPT. The merge itself landed. ${inProgressOpRemedy(d.operation)} Do not delete the directory or the branch while the operation is open.${d.notRemoved === "needs-human-skip" || d.notRemoved === "parked-retained" ? " Once it is ended, worker_merge_confirm makes one more try." : ""}`;
   }
   if (d.operation) {
-    return `worktree ${worktreePath} RETAINED — it has ${inProgressOpName(d.operation)}, which Loom did not start, so it was NOT removed (its state and any commits only it reaches would be lost). The merge itself landed. ${inProgressOpRemedy(d.operation)} Keep anything you need, then re-run worker_merge_confirm with forceRemoveWorktree:true to remove the worktree and branch (removing the directory by hand leaks the loom/* branch ref forever).`;
+    return `worktree ${worktreePath} RETAINED — it has ${inProgressOpName(d.operation)}, which Loom did not start, so it was NOT removed (its state and any commits only it reaches would be lost). The merge itself landed. ${inProgressOpRemedy(d.operation)} Keep anything you need, then ${again}`;
   }
   return d.unverified
-    ? `worktree ${worktreePath} RETAINED — its uncommitted-work status could not be read (git error/timeout), so it was NOT removed (fail closed). The merge itself landed. Inspect it; to clean up, move any work out and re-run worker_merge_confirm with forceRemoveWorktree:true (removing the directory by hand leaks the loom/* branch ref forever).${saveCommitsNote(worktreePath)}`
-    : `worktree ${worktreePath} RETAINED — it holds uncommitted work made after the merge was built (${d.files.join(", ")}${d.truncated ? ", …" : ""}); that work is NOT on main. The merge itself landed. Move it out, then re-run worker_merge_confirm with forceRemoveWorktree:true to remove the worktree and branch (removing the directory by hand leaks the loom/* branch ref forever).${saveCommitsNote(worktreePath)}`;
+    ? `worktree ${worktreePath} RETAINED — its uncommitted-work status could not be read (git error/timeout), so it was NOT removed (fail closed). The merge itself landed. Inspect it; to clean up, move any work out and ${again}${saveCommitsNote(worktreePath)}`
+    : `worktree ${worktreePath} RETAINED — it holds uncommitted work made after the merge was built (${d.files.map(foreignName).join(", ")}${d.truncated ? ", …" : ""}); that work is NOT on main. The merge itself landed. Move it out, then ${again}${saveCommitsNote(worktreePath)}`;
 }
 
 /** The manager-facing `warning` text for a `worker_merge_confirm` whose worktree removal was blocked by
@@ -1992,16 +2036,31 @@ function nestedRepoBlockWarning(block: { paths: string[]; truncated: boolean }, 
  *  polling `worker_merge_confirm` would ever see. Shared by the Green path and the ALREADY_MERGED path
  *  ({@link SessionService.finishAlreadyMerged}) so the two can't drift. In every case the MERGE itself
  *  already landed successfully — this is purely additive cleanup reporting, never a failure. */
-function worktreeGcWarning(outcome: "wedged" | "left-on-disk" | "needs-human-skip" | "path-refused" | "quarantined", worktreePath: string): string {
+function worktreeGcWarning(outcome: WorktreeGcLeftover, worktreePath: string, forced?: boolean, keptHolds?: string): string {
+  const forceNote = forced && (outcome === "wedged" || outcome === "changed-retained")
+    ? " forceRemoveWorktree was NOT remembered: the folder is still there, and a later try keeps it if it holds anything new. Run worker_merge_confirm with forceRemoveWorktree:true again to discard it."
+    : "";
+  return worktreeGcText(outcome, worktreePath) + (keptHolds ? ` ${keptHolds}` : "") + forceNote;
+}
+
+type WorktreeGcLeftover = "wedged" | "left-on-disk" | "changed-retained" | "parked-retained" | "needs-human-skip" | "parked-overlap" | "path-refused" | "quarantined";
+
+function worktreeGcText(outcome: WorktreeGcLeftover, worktreePath: string): string {
   switch (outcome) {
+    case "changed-retained":
+      return `worktree ${worktreePath} was NOT removed — something in it would be lost, or could not be checked. The merge itself landed successfully. Move any file there that may belong to a person to a place outside the folder; Loom removes the folder by itself once nothing is left in it that would be lost.`;
+    case "parked-retained":
+      return `worktree ${worktreePath} was NOT removed — something in it would be lost, or could not be checked. The merge itself landed successfully. Loom has stopped retrying this folder by itself: move any file there that may belong to a person to a place outside, then ${PARKED_WAY_ON}`;
     case "path-refused":
       return `worktree ${worktreePath} was NOT removed — it is not strictly under the worktrees root or it is/contains a registered repo checkout, so Loom refuses to delete it (card e21cfd5f). Non-blocking: the merge itself landed successfully. Check why the session row points at that path; nothing was touched.`;
     case "wedged":
-      return `worktree ${worktreePath} could not be removed — a held OS file handle survived a force-kill retry (genuinely WEDGED). Non-blocking: the merge itself landed successfully. Loom retries this automatically (a low-frequency background sweep, plus every daemon boot) until it either clears on its own or crosses a give-up bound, at which point it flips to needsHuman and stops retrying — no action needed for now.`;
+      return `worktree ${worktreePath} could not be removed — something holds the folder, so it could not be moved aside and NOTHING in it was removed (wedged). Non-blocking: the merge itself landed successfully. Loom retries this automatically (a low-frequency background sweep, plus every daemon boot) until it either clears on its own or crosses a give-up bound, at which point it flips to needsHuman and stops retrying — no action needed for now.`;
     case "left-on-disk":
       return `worktree ${worktreePath} could not be removed — a transient handle-lag outlasted a few short in-call retries (not tracked as wedged). Non-blocking: the merge itself landed successfully. It is NOT retried by the background sweep, but the NEXT daemon restart's boot-reconcile pass will retry it. To clear it sooner: try worker_reap first (harmless if there's nothing to kill), then delete ${worktreePath} yourself — safe, the merge already landed.`;
     case "needs-human-skip":
-      return `worktree ${worktreePath} has been wedged across many attempts and Loom has GIVEN UP automatic retry. Non-blocking: the merge itself landed successfully. This one needs a HUMAN: reboot (or otherwise force-release the stuck handle), then delete ${worktreePath} manually.`;
+      return `worktree ${worktreePath} has been wedged across many attempts and Loom has GIVEN UP automatic retry. Non-blocking: the merge itself landed successfully. This one needs a HUMAN: reboot (or otherwise force-release the stuck handle), move out of ${worktreePath} anything that belongs to somebody, then run worker_merge_confirm again, which makes one more try.`;
+    case "parked-overlap":
+      return `worktree ${worktreePath} was NOT removed — it stands parked because it overlaps the worktree of a running session, and Loom does not try while that is so. Non-blocking: the merge itself landed successfully. A HUMAN should look at why the two paths overlap.`;
     case "quarantined":
       // Round 4: an extremely narrow race (the repo was quarantined AFTER finalizeMerge's own top-level
       // check passed but BEFORE this removal call ran) — finalizeMerge's own check normally catches this
@@ -3282,6 +3341,10 @@ export class SessionService {
    * `fs.promises.rm` — can no longer be faked into by monkeypatching a Node fs API).
    */
   private readonly removeDirOverride: ((target: string, timeoutMs: number) => Promise<{ removed: boolean; killed: boolean }>) | undefined;
+  private readonly moveDirOverride: ((from: string, to: string) => void) | undefined;
+  private readonly moveRetryDelaysMs: readonly number[] | undefined;
+  /** Kept-folder notes already logged while nobody could be told, so the log says it once. */
+  private readonly keptNotesLogged = new Set<string>();
   /**
    * Injectable seam for {@link reapProcessesRootedInWorktree} (task 8e5a7a5e — the dangling-worktree
    * PREVENTION: kill an escaped build/dev-server process rooted in the worktree BEFORE the removal below
@@ -4266,6 +4329,10 @@ export class SessionService {
     opts?: {
       gitOpMs?: number; provisionMs?: number; runWebhookPost?: RunWebhookPoster; runWebhookTimeoutMs?: number; runTimeoutMs?: number;
       removeDir?: (target: string, timeoutMs: number) => Promise<{ removed: boolean; killed: boolean }>;
+      /** Test seam for the rename that moves a worktree into the trash; throwing stands for a held folder. */
+      moveDir?: (from: string, to: string) => void;
+      /** Test seam: shorter waits between move tries. */
+      moveRetryDelaysMs?: readonly number[];
       reapWorktreeProcesses?: (worktreePath: string, opts?: { excludePids?: number[]; abortIfClaimed?: () => boolean }) => Promise<{ killedPids: number[]; aborted?: boolean }>;
       /** Test seam for {@link isSkillSourceRepo} (the skill-liveness warning's landed-repo predicate). */
       isSkillSourceRepo?: (repoPath: string) => boolean;
@@ -4354,6 +4421,8 @@ export class SessionService {
     this.gitOpMs = opts?.gitOpMs == null ? undefined : Math.max(GIT_TIMEOUT_FLOOR_MS, opts.gitOpMs);
     this.provisionMs = opts?.provisionMs;
     this.removeDirOverride = opts?.removeDir;
+    this.moveDirOverride = opts?.moveDir;
+    this.moveRetryDelaysMs = opts?.moveRetryDelaysMs;
     this.reapWorktreeProcesses = opts?.reapWorktreeProcesses;
     this.isSkillSourceRepoFn = opts?.isSkillSourceRepo;
     this.findNestedGitReposOverride = opts?.findNestedGitRepos;
@@ -29114,7 +29183,7 @@ export class SessionService {
     // WORKTREE-GC WARNING (task 035fb673): the worktree removal itself came back wedged/left-on-disk/
     // needs-human — distinct from the nested-repo BLOCK above (which retains the worktree deliberately).
     // Purely additive: `undefined` on a clean removal, so this never fires on the common path.
-    const worktreeWarning = [finalizeResult.dirtyWorktreeRetained ? dirtyWorktreeRetainedWarning(finalizeResult.dirtyWorktreeRetained, worktreePath) : undefined, finalizeResult.worktreeGcOutcome ? worktreeGcWarning(finalizeResult.worktreeGcOutcome, worktreePath) : undefined].filter((w): w is string => !!w).join(" ") || undefined;
+    const worktreeWarning = [finalizeResult.dirtyWorktreeRetained ? dirtyWorktreeRetainedWarning(finalizeResult.dirtyWorktreeRetained, worktreePath) : undefined, finalizeResult.worktreeGcOutcome ? worktreeGcWarning(finalizeResult.worktreeGcOutcome, worktreePath, forceRemoveWorktree, finalizeResult.keptHolds) : finalizeResult.keptHolds].filter((w): w is string => !!w).join(" ") || undefined;
     // @decision 8363e602 — with no gateCommand configured for the target repo, a merge still lands
     //  unconditionally; `gateWarning` carries that forward explicitly instead of rubber-stamping a merge
     //  that was never verified by any build/DoD check.
@@ -29599,7 +29668,7 @@ export class SessionService {
     const nestedWarning = finalizeResult.nestedRepoBlock ? nestedRepoBlockWarning(finalizeResult.nestedRepoBlock, args.worktreePath) : undefined;
     // Task 035fb673: same additive worktree-GC warning as the Green path (confirmWorkerMerge) — see its
     // own comment for why this is purely additive and never a failure signal.
-    const worktreeWarning = [finalizeResult.dirtyWorktreeRetained ? dirtyWorktreeRetainedWarning(finalizeResult.dirtyWorktreeRetained, args.worktreePath) : undefined, finalizeResult.worktreeGcOutcome ? worktreeGcWarning(finalizeResult.worktreeGcOutcome, args.worktreePath) : undefined].filter((w): w is string => !!w).join(" ") || undefined;
+    const worktreeWarning = [finalizeResult.dirtyWorktreeRetained ? dirtyWorktreeRetainedWarning(finalizeResult.dirtyWorktreeRetained, args.worktreePath) : undefined, finalizeResult.worktreeGcOutcome ? worktreeGcWarning(finalizeResult.worktreeGcOutcome, args.worktreePath, args.forceRemoveWorktree, finalizeResult.keptHolds) : finalizeResult.keptHolds].filter((w): w is string => !!w).join(" ") || undefined;
     // Card e1ac691b — same non-blocking surfacing as the Green path (confirmWorkerMerge) — see
     // composerIntegrityWarning's own doc. An ALREADY_MERGED confirm is still a real merge-confirm ACTION
     // against this same worker, so the same signal is just as relevant here.
@@ -31118,7 +31187,14 @@ export class SessionService {
           // own return; re-check the LIVE state right before removal via the shared helper (this is
           // `removeWorktree`'s OTHER caller — `gcWorktreeDir` already re-checks fresh at its own call).
           if (batchWorktreePath && safeToRemoveBatchWorktree(finalRepoPath, batchQuarantined)) {
-            await removeWorktree(finalRepoPath, batchWorktreePath, { timeoutMs: this.gitOpMs }).catch(() => {});
+            const triedAt = new Date().toISOString();
+            const removal = await removeWorktree(finalRepoPath, batchWorktreePath, { timeoutMs: this.gitOpMs, moveDir: this.moveDirOverride, moveRetryDelaysMs: this.moveRetryDelaysMs }).catch(() => null);
+            // @decision 5e7ad920 — no session row leads to this folder: unlisted, nothing would ever retry it.
+            if (removal?.wedged) {
+              this.db.recordWorktreeWedgeAttempt(batchWorktreePath, finalRepoPath, "the batch folder could not be moved aside (something holds it)", triedAt);
+              this.db.updateWedgedWorktree(batchWorktreePath, { whole: true });
+              this.armWedgeSweep();
+            }
           }
           // @decision a5d9c458 — release the worktree-path claim here too: a batch worktree never gets a
           // session row to hand the release off to, so this finally is its only release point.
@@ -33815,6 +33891,11 @@ export class SessionService {
         // 1555e361 to cover the until-superseded dedupe too: that escalation must never be served from a
         // cache built by an earlier, unforced call.
         bypassRetained: forceRemoveWorktree === true,
+        // @decision 5e7ad920 — while this worker's folder is listed, a cached MERGED answer is not served (it would not
+        // look, and its note points at force): the call runs for real, without force.
+        // While a removal of that folder is running it IS served: a run beside it can meet the landed branch just
+        // deleted, and answer merged:false for a landed card.
+        rerunInsteadOfServing: (v) => v.merged === true && this.hasListedWorktree(workerSessionId) && !(worktreePath && this.worktreeRemovalInFlight(worktreePath)),
         // @decision e3e40167 — originated by card edc1ec12, generalized here: mints the durable tombstone
         // row the MOMENT this op is created, covering the fast path too, not just surfaced-pending.
         onOpMinted: (opId) => {
@@ -34957,16 +35038,22 @@ export class SessionService {
        * (`WedgedWorktreeEntry` is advisory metadata only, repoPath+worktreePath) and simply omits it.
        */
       branch?: string;
-      /** Card 6796c9ea: retain (never remove) a worktree holding uncommitted work or whose status is unreadable. Set ONLY by `finalizeMerge`; the boot-Pass-B and wedge-sweep callers never set it. */
+      /** Card 6796c9ea: retain (never remove) a worktree holding uncommitted work or whose status is unreadable. Set ONLY by `finalizeMerge`; the boot-Pass-B and wedge-sweep callers never set it (a later try has `lookBeforeRetry`, card 5e7ad920). */
       retainIfUncommitted?: boolean;
+      /** Set ONLY by `finalizeMerge`: somebody asked for this removal, which a given-up folder needs. */
+      confirmed?: boolean;
       // @decision a5d9c458 — set ONLY by a caller acting on STALE, path-only knowledge (the wedge sweep;
       // boot Pass B). NEVER set by finalizeMerge — its own just-merged worker is typically still live.
       staleKnowledge?: boolean;
       /** @decision a5d9c458 — the WedgedWorktreeEntry snapshot this retry acts on, enabling the
        *  "gone or superseded since snapshotted" bail. Boot Pass B has none to hand in and omits it. */
       wedgeSnapshot?: WedgedWorktreeEntry;
+      /** Set ONLY by `finalizeMerge`, for a landed branch: an entry released for an open operation must keep it. */
+      landedRun?: { branch: string; tip: string };
     },
   ): Promise<GcOutcomeResult> {
+    // Taken before the first look: a later try compares file times with it.
+    const triedAt = new Date().toISOString();
     // QUARANTINE CHECK — the SAME convergence-point discipline `dea6728e`/`b6d41db1` already established
     // for the nested-repo guard below applies here too: this is the ONE removal chokepoint every caller
     // shares (`finalizeMerge`, the wedge-retry sweep, both boot-reconcile Pass B sites), so a guard placed
@@ -34987,16 +35074,31 @@ export class SessionService {
       if (wedge && !wedge.needsHuman) this.db.markWorktreeNeedsHuman(worktreePath);
       return { outcome: "path-refused" };
     }
+    // @decision 5e7ad920 — nothing retries a parked folder by itself, so no text about one may say so.
+    const wasParked = !!this.db.getWedgedWorktree(worktreePath)?.needsHuman;
+    const keptOutcome = wasParked ? "parked-retained" : "changed-retained";
+    const parkedMark = wasParked ? { parked: true as const } : {};
     const retainForOperation = (operation: InProgressGitOp): GcOutcomeResult => {
       // eslint-disable-next-line no-console
       console.warn(`[worktree] ${worktreePath} RETAINED — it has ${inProgressOpName(operation)}`);
-      this.releaseWedgeForOperation(worktreePath, operation);
-      return { outcome: "dirty-retained", dirtyWorktree: { files: [], truncated: false, unverified: operation.state === "unreadable", operation } };
+      this.releaseWedgeForOperation(worktreePath, operation, opts?.landedRun);
+      return { outcome: "dirty-retained", dirtyWorktree: { files: [], truncated: false, unverified: operation.state === "unreadable", operation, ...parkedMark } };
     };
-    if (this.db.getWedgedWorktree(worktreePath)?.needsHuman) {
-      // A forced removal stays parked (never widened here); its caller still reads the operation before dropping a ref.
-      const held = opts?.forceRemoveWorktree ? undefined : await this.openOperationIn(repoPath, worktreePath);
-      return held ? retainForOperation(held) : { outcome: "needs-human-skip" };
+    const parked = this.db.getWedgedWorktree(worktreePath);
+    // What a forced removal of a given-up folder takes with it.
+    let forcedAway: string | undefined;
+    if (parked?.needsHuman) {
+      // @decision 5e7ad920 — a parked folder, marked as a give-up or not, gets one real try from a confirm (with the
+      // looks) or under force: the path refusal above and the overlap check here both run first, and never past an
+      // open operation.
+      const held = await this.openOperationIn(repoPath, worktreePath);
+      const asked = !!(opts?.confirmed || opts?.forceRemoveWorktree);
+      const claim = asked ? this.findLiveSessionClaimingWorktreePath(worktreePath) : null;
+      if (claim && !claim.exact) return { outcome: "parked-overlap" };
+      if (!asked || held) {
+        if (opts?.forceRemoveWorktree) return { outcome: "needs-human-skip" };
+        return held ? retainForOperation(held) : { outcome: "needs-human-skip" };
+      }
     }
     // @decision a5d9c458 — `opts.staleKnowledge`-only; see that record for why this must never apply to
     // finalizeMerge. Round 2: checked TWICE (here, and again right before removeWorktree below) — see
@@ -35084,19 +35186,55 @@ export class SessionService {
     //  detached commits die with the worktree. Only a human's forceRemoveWorktree skips it; unreadable counts as open.
     const openOp = opts?.forceRemoveWorktree ? undefined : await this.openOperationIn(repoPath, worktreePath);
     if (openOp?.state === "in-progress") return retainForOperation(openOp);
-    if (opts?.retainIfUncommitted && !opts.forceRemoveWorktree) {
+    // What a look compares file times with: fixed here, so that the looks between tries use the same time.
+    let since = Date.parse(triedAt);
+    // The dirty check, or null when nothing would be lost.
+    const retainIfDirty = async (): Promise<GcOutcomeResult | null> => {
       const st = await readWorktreeUncommittedState(repoPath, worktreePath, { timeoutMs: this.gitOpMs });
-      if (st.state !== "clean") {
-        const dirtyWorktree: DirtyWorktreeRetained = st.state === "dirty"
-          ? { files: st.files.slice(0, DIRTY_WORKTREE_FILES_CAP), truncated: st.files.length > DIRTY_WORKTREE_FILES_CAP, unverified: false }
-          : { files: [], truncated: false, unverified: true };
-        // eslint-disable-next-line no-console
-        console.warn(`[worktree] ${worktreePath} RETAINED — ${st.state === "dirty" ? `uncommitted work: ${dirtyWorktree.files.join(", ")}` : `uncommitted-work status unreadable (${st.reason})`}`);
-        return { outcome: "dirty-retained", dirtyWorktree };
+      // @decision 5e7ad920 — a detached HEAD nothing else holds keeps the folder like any later find: listed and told.
+      if (st.state !== "unknown" && st.headOff && !(await headReached(repoPath, worktreePath, { timeoutMs: this.gitOpMs }))) {
+        const files = st.state === "dirty" ? st.files : [];
+        const look = { keep: true as const, files: files.slice(0, NEWER_FILES_NAMED), total: files.length, truncated: false, headOff: true, unverified: false, why: "uncommitted work" };
+        this.noteKeptWorktree(repoPath, worktreePath, since, look);
+        this.db.updateWedgedWorktree(worktreePath, { whole: true });
+        return { outcome: keptOutcome, keptHolds: keptFolderHolds(look) };
       }
+      if (st.state === "clean") {
+        // Without a `.git` link git was not asked.
+        if (worktreeHasGitLink(worktreePath)) this.gitCalledClean(worktreePath);
+        return null;
+      }
+      const dirtyWorktree: DirtyWorktreeRetained = st.state === "dirty"
+        ? { files: st.files.slice(0, DIRTY_WORKTREE_FILES_CAP), truncated: st.files.length > DIRTY_WORKTREE_FILES_CAP, unverified: false, ...parkedMark }
+        : { files: [], truncated: false, unverified: true, ...parkedMark };
+      // eslint-disable-next-line no-console
+      console.warn(`[worktree] ${worktreePath} RETAINED — ${st.state === "dirty" ? `uncommitted work: ${dirtyWorktree.files.map(foreignName).join(", ")}` : `uncommitted-work status unreadable (${st.reason})`}`);
+      return { outcome: "dirty-retained", dirtyWorktree };
+    };
+    // Whether the dirty check (or the look below, which holds it) has just run, with no await since.
+    let lookedAtWork = false;
+    if (opts?.retainIfUncommitted && !opts.forceRemoveWorktree) {
+      const dirty = await retainIfDirty();
+      if (dirty) return dirty;
+      lookedAtWork = true;
     }
     // Unreadable is reported after the dirty read so that read's own wording wins when it also fails.
     if (openOp) return retainForOperation(openOp);
+    // @decision 5e7ad920 — a LATER try (the path is listed, or has no `.git` link left) never deletes without this
+    // look. Only a human's forceRemoveWorktree skips it; a failed look keeps the folder and counts no attempt.
+    if (!opts?.forceRemoveWorktree && fs.existsSync(worktreePath)) {
+      const entry = this.db.getWedgedWorktree(worktreePath);
+      if (entry || !worktreeHasGitLink(worktreePath)) {
+        since = entry ? entry.newerThanMs ?? Date.parse(entry.firstWedgedAt) : this.lastSessionActivityAt(worktreePath);
+        const look = await lookBeforeRetry(repoPath, worktreePath, since, { timeoutMs: this.gitOpMs, notClean: entry?.notClean });
+        if (look.keep) {
+          this.noteKeptWorktree(repoPath, worktreePath, since, look);
+          return { outcome: keptOutcome, keptHolds: keptFolderHolds(look) };
+        }
+        if (worktreeHasGitLink(worktreePath) && !look.olderUntold) this.gitCalledClean(worktreePath);
+        lookedAtWork = true;
+      }
+    }
     // @decision a5d9c458 — repeat the staleKnowledge guard one LAST time, immediately before the actual
     // removal: a claim or a wedge-entry supersession can arrive during the scan/reap awaits above, and
     // this is the last chance to catch it before the dir is actually destroyed.
@@ -35123,9 +35261,52 @@ export class SessionService {
       // here because the check just above confirmed no reclaiming spawn can be mid-flight against this
       // exact path.
       this.fireCodescapeDrop(codescapeCtx);
-      const { removed, wedged, aborted } = await removeWorktree(repoPath, worktreePath, {
+      // @decision 5e7ad920 — a forced removal, of a listed folder or not, looks first and names what goes BEFORE it goes.
+      if (opts?.forceRemoveWorktree && fs.existsSync(worktreePath)) {
+        const entry = this.db.getWedgedWorktree(worktreePath);
+        const newerThan = entry ? entry.newerThanMs ?? Date.parse(entry.firstWedgedAt) : this.lastSessionActivityAt(worktreePath);
+        const look = await lookBeforeRetry(repoPath, worktreePath, newerThan, { timeoutMs: this.gitOpMs, notClean: entry?.notClean });
+        const operation = await this.openOperationIn(repoPath, worktreePath);
+        // The commit outlives the folder, so its id is what brings it back.
+        const head = look.keep && (look.headOff || look.unverified) ? await getWorktreeHeadSha(worktreePath, { timeoutMs: this.gitOpMs }) : null;
+        const untold = look.olderUntold ? " Git could not be asked about this folder: only files changed since Loom first tried to remove it, or since its last session, could be told, and older unsaved work in it could not." : "";
+        const goes = `${look.keep ? forcedAwayHeld(look, head) : ""}${untold}${operation ? ` It has ${inProgressOpName(operation)}.` : ""}`.trim();
+        if (goes) {
+          // eslint-disable-next-line no-console
+          console.warn(`[worktree] ${worktreePath}: forceRemoveWorktree:true takes the folder. ${goes}`);
+          forcedAway = `forceRemoveWorktree:true took the folder. ${goes}`;
+        }
+      }
+      // @decision 5e7ad920 — every try to move looks first; only a forced removal does not. Ignored files count
+      // from the second try on: at the first, a dying helper's log would keep an ordinary landing's folder.
+      let keptLook: Extract<RetryLook, { keep: true }> | undefined;
+      let keptOperation: InProgressGitOp | undefined;
+      let keptDirty: GcOutcomeResult | null = null;
+      const keepBeforeMove = opts?.forceRemoveWorktree ? undefined : async (first: boolean): Promise<boolean> => {
+        // @decision 5e7ad920 — a look that throws is a look that could not check: listed and told like one.
+        try {
+          if (first) {
+            if (lookedAtWork) return false;
+            keptDirty = await retainIfDirty();
+            return keptDirty !== null;
+          }
+          keptOperation = await this.openOperationIn(repoPath, worktreePath);
+          if (keptOperation) return true;
+          const look = await lookBeforeRetry(repoPath, worktreePath, since, { timeoutMs: this.gitOpMs, notClean: this.db.getWedgedWorktree(worktreePath)?.notClean });
+          if (look.keep) keptLook = look;
+          else if (worktreeHasGitLink(worktreePath) && !look.olderUntold) this.gitCalledClean(worktreePath);
+          return look.keep;
+        } catch (e) {
+          keptLook = { keep: true, files: [], total: 0, truncated: false, headOff: false, unverified: true, why: (e as Error).message.split("\n", 1)[0]! };
+          return true;
+        }
+      };
+      const { removed, wedged, aborted, kept } = await removeWorktree(repoPath, worktreePath, {
+        keepBeforeMove,
         timeoutMs: this.gitOpMs,
         removeDir: this.removeDirOverride,
+        moveDir: this.moveDirOverride,
+        moveRetryDelaysMs: this.moveRetryDelaysMs,
         // Belt and braces: removeWorktree's OWN retry loop re-checks this before every attempt. Per the
         // pre-check above, this should be structurally unreachable today — kept as a defensive backstop
         // in case a future change to the claim mutual-exclusion ever reopens a window here.
@@ -35138,8 +35319,19 @@ export class SessionService {
         console.warn(`[worktree] ${worktreePath} not removed — a new spawn claimed this path for reuse while removal was in flight (expected, safe). Nothing further was touched.`);
         return { outcome: "claimed" };
       }
+      if (kept) {
+        if (keptOperation) return retainForOperation(keptOperation);
+        if (keptDirty) return keptDirty;
+        if (keptLook) this.noteKeptWorktree(repoPath, worktreePath, since, keptLook);
+        // Its move failed, so it is whole, as after a last failed try.
+        this.db.updateWedgedWorktree(worktreePath, { whole: true });
+        return { outcome: keptOutcome, ...(keptLook ? { keptHolds: keptFolderHolds(keptLook) } : {}) };
+      }
       if (removed) {
-        this.db.clearWedgedWorktree(worktreePath);
+        const landed = this.db.getWedgedWorktree(worktreePath)?.landed;
+        // @decision 5e7ad920 — an unread worktree list keeps the entry, or its landed branch stays for good.
+        if (!landed || await this.deleteLandedBranch(repoPath, landed, worktreePath)) this.db.clearWedgedWorktree(worktreePath);
+        else this.armWedgeSweep();
         // Purge any leftover gate-timeout breaker streak for this branch (see opts.branch's doc) — the
         // worktree it was tracking is gone, so an abandoned-while-tripped branch can't leak the entry forever.
         if (opts?.branch) this.gateTimeoutStreak.delete(opts.branch);
@@ -35147,16 +35339,21 @@ export class SessionService {
         // check can never reach again — prune it. Best-effort, fire-and-forget.
         removeClaudeConfigEntryForWorktree(worktreePath);
         // Codescape C3: the drop itself already fired BEFORE removeWorktree, above — see card 73cc6d06.
-        return { outcome: "removed" };
+        return { outcome: "removed", ...(forcedAway ? { keptHolds: forcedAway } : {}) };
       }
       if (wedged) {
-        const entry = this.db.recordWorktreeWedgeAttempt(worktreePath, repoPath, "killable removal was force-killed on timeout (handle still held)");
+        const entry = this.db.recordWorktreeWedgeAttempt(worktreePath, repoPath, "the folder could not be moved aside (something holds it)", triedAt);
+        // A forced removal did not ask whether the folder is clean.
+        this.db.updateWedgedWorktree(worktreePath, { whole: true, ...(opts?.forceRemoveWorktree ? { notClean: true } : {}) });
         const ageMs = Date.now() - new Date(entry.firstWedgedAt).getTime();
-        if (entry.attempts >= this.wedgeGiveUpAttempts || ageMs >= this.wedgeGiveUpMs) {
+        // Already parked (a give-up from before the mark, say): the one try it got failed, so it stays a give-up.
+        if (entry.needsHuman || entry.attempts >= this.wedgeGiveUpAttempts || ageMs >= this.wedgeGiveUpMs) {
           this.db.markWorktreeNeedsHuman(worktreePath);
+          this.db.updateWedgedWorktree(worktreePath, { gaveUp: true });
           // eslint-disable-next-line no-console
           console.warn(`[worktree] ${worktreePath} has been wedged for ${Math.round(ageMs / 86_400_000)} day(s) across ${entry.attempts} attempt(s) — ` +
-            `giving up automatic retry. Needs a human to investigate (reboot to force-release a stuck handle) and delete it manually.`);
+            `giving up automatic retry. Needs a human to investigate (reboot to force-release a stuck handle).`);
+          this.tellGaveUp(repoPath, worktreePath);
           // This IS the pass that crossed the give-up bound — report it as the give-up outcome directly
           // (not "wedged") so the caller's aggregate counts it as a give-up on the SAME pass it happened,
           // rather than under-counting it as one more ordinary retry.
@@ -35172,6 +35369,134 @@ export class SessionService {
     } finally {
       this.removingWorktreePaths.delete(normPath);
     }
+  }
+
+  /** The newest `lastActivity` of any session row at `worktreePath`, in epoch ms; 0 when there is none. */
+  private lastSessionActivityAt(worktreePath: string): number {
+    const times = this.db.listSessionsAtWorktreePath(worktreePath, "").map((s) => Date.parse(s.lastActivity)).filter((t) => Number.isFinite(t));
+    return times.length > 0 ? Math.max(...times) : 0;
+  }
+
+  /** A look through git found nothing to keep: the entry's `notClean` mark no longer holds. */
+  private gitCalledClean(worktreePath: string): void {
+    if (this.db.getWedgedWorktree(worktreePath)?.notClean) this.db.updateWedgedWorktree(worktreePath, { notClean: false });
+  }
+
+  /**
+   * A folder kept for what it holds: keep it listed (so the wedge sweep looks again) and tell a session once per
+   * set of files. The owning manager's live successor, else any live manager of the project; `told` is stored only
+   * when one got it, so a later pass tells the next.
+   * @decision 5e7ad920 — the note never suggests deleting: the reader may be an agent, the files may be a person's.
+   */
+  private noteKeptWorktree(repoPath: string, worktreePath: string, sinceMs: number, look: Extract<RetryLook, { keep: true }>): void {
+    // @decision 5e7ad920 — a commit nothing holds is older than any later try: mark it, or times alone would lose it.
+    this.db.updateWedgedWorktree(worktreePath, { newerThanMs: sinceMs, ...(look.headOff ? { notClean: true } : {}) }, { repoPath, reason: "kept for what it holds" });
+    this.armWedgeSweep();
+    // @decision 5e7ad920 — key a failed look by its KIND (its words carry numbers and times), and send at most one
+    // note per folder in 24 h whatever changed.
+    const key = look.unverified ? "could-not-look" : createHash("sha256").update(JSON.stringify([[...look.files].sort(), look.total, look.headOff])).digest("hex").slice(0, 16);
+    const told = this.db.getWedgedWorktree(worktreePath)?.told;
+    if (told && (told.key === key || Date.now() - told.at < KEPT_NOTE_MIN_GAP_MS)) return;
+    const advice = keptFolderAdvice(look);
+    const next = this.db.getWedgedWorktree(worktreePath)?.needsHuman
+      ? ` Loom has stopped retrying this folder by itself. For a merged card, once nothing in it would be lost, ${PARKED_WAY_ON}`
+      : look.anyFile
+        ? " Loom cannot tell which of its files are saved elsewhere, so it removes the folder by itself only once no file is left in it."
+        : " Loom removes the folder by itself once nothing is left in it that would be lost.";
+    const text = `worktree ${worktreePath} is KEPT, not removed. ${keptFolderHolds(look)}${advice}${next}`;
+    if (this.tellAboutFolder(repoPath, worktreePath, `[loom:worktree-kept] ${text}`)) {
+      this.db.updateWedgedWorktree(worktreePath, { told: { key, at: Date.now() } });
+      return;
+    }
+    if (this.keptNotesLogged.has(`${worktreePath} ${key}`)) return;
+    this.keptNotesLogged.add(`${worktreePath} ${key}`);
+    // eslint-disable-next-line no-console
+    console.warn(`[worktree] ${text}`);
+  }
+
+  /** A note about a worktree folder, to the owning manager's live successor, else any live manager of the
+   *  project. True only when a session got it. */
+  private tellAboutFolder(repoPath: string, worktreePath: string, text: string): boolean {
+    const rows = this.db.listSessionsAtWorktreePath(worktreePath, "").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+    const parent = rows.find((s) => s.parentSessionId)?.parentSessionId;
+    const projectId = rows[0]?.projectId ?? this.db.listAllProjects().find((p) => p.repoPath === repoPath || p.repos.some((r) => r.path === repoPath))?.id;
+    const target = (parent ? liveLineageSuccessor(this.db, parent) : null)
+      ?? this.db.listLiveSessions().find((s) => s.role === "manager" && s.projectId === projectId)
+      ?? null;
+    if (!target) return false;
+    try {
+      const sent = this.enqueueDurableMessage(target.id, text, { sender: "system", taskId: rows[0]?.taskId ?? null, kind: "warning" });
+      return !!(sent.delivered || sent.queued || sent.position !== undefined);
+    } catch {
+      return false; // not told: a later pass tries again
+    }
+  }
+
+  /** @decision 5e7ad920 — giving up is said to a session once, and counted only when one got it. */
+  private tellGaveUp(repoPath: string, worktreePath: string): void {
+    const entry = this.db.getWedgedWorktree(worktreePath);
+    if (!entry?.gaveUp || entry.gaveUpTold) return;
+    const days = Math.round((Date.now() - Date.parse(entry.firstWedgedAt)) / 86_400_000);
+    const text = `[loom:worktree-kept] worktree ${worktreePath} could not be removed after ${entry.attempts} ${entry.attempts === 1 ? "try" : "tries"} over ${days} day(s), so Loom has stopped trying by itself. Nothing in it was removed. Release what holds the folder (a restart of this computer releases everything) and move anything in it that may belong to a person to a place outside. Then, for a merged card, worker_merge_confirm makes one more try: it looks first, and keeps the folder if anything in it would be lost. Commits made on the branch since the landing would land with this call: look at them with worker_merge first.`;
+    if (this.tellAboutFolder(repoPath, worktreePath, text)) this.db.updateWedgedWorktree(worktreePath, { gaveUpTold: true });
+  }
+
+  /** @decision 5e7ad920 — a give-up is what is MARKED as one; never derive it from age or tries (623a7a62). */
+  private gaveUpOn(entry: WedgedWorktreeEntry): boolean {
+    return entry.needsHuman && !!entry.gaveUp;
+  }
+
+  /** Entries Loom gave up on: tell somebody who has not been told, and drop one whose folder is gone. */
+  private async tidyGivenUpWorktrees(): Promise<void> {
+    for (const entry of this.db.listWedgedWorktrees().filter((e) => this.gaveUpOn(e))) {
+      if (fs.existsSync(entry.worktreePath)) { this.tellGaveUp(entry.repoPath, entry.worktreePath); continue; }
+      if (!assertRepoNotQuarantined(entry.repoPath).ok) continue;
+      await removeWorktree(entry.repoPath, entry.worktreePath, { timeoutMs: this.gitOpMs });
+      if (!entry.landed || await this.deleteLandedBranch(entry.repoPath, entry.landed, entry.worktreePath)) this.db.clearWedgedWorktree(entry.worktreePath);
+    }
+  }
+
+  /** Delete a landed branch whose folder stayed past the landing. Compare-and-swap, so a moved tip keeps it.
+   *  False when git could not be read, or still lists the branch as checked out: the caller keeps the entry. */
+  private async deleteLandedBranch(repoPath: string, landed: { branch: string; tip: string }, worktreePath: string): Promise<boolean> {
+    try {
+      // @decision 5e7ad920 — still listed as checked out (the gone folder's record not pruned, say) is not finished.
+      if ((await listCheckedOutBranches(repoPath, { timeoutMs: this.gitOpMs })).has(landed.branch)) return false;
+      if (await deleteBranch(repoPath, landed.branch, { timeoutMs: this.gitOpMs, expectedTip: landed.tip })) return true;
+      const liveTip = (await resolveBranchTip(repoPath, landed.branch, { timeoutMs: this.gitOpMs })) ?? null;
+      if (!liveTip || liveTip === landed.tip) return true;
+      // Somebody committed in the folder after the landing: hold the branch and say so, as a landing does.
+      const what = describeSoloRetained(landed.branch, landed.tip, liveTip, "ref-kept-after-finalize");
+      const owner = this.db.listSessionsAtWorktreePath(worktreePath, "").filter((s) => s.parentSessionId).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))[0];
+      if (owner?.parentSessionId) {
+        this.db.appendEvent({
+          id: randomUUID(), ts: new Date().toISOString(), managerSessionId: owner.parentSessionId, kind: "merge_branch_retained",
+          workerSessionId: owner.id, taskId: owner.taskId ?? null,
+          detail: { branch: landed.branch, landedTip: landed.tip, liveTip, phase: "ref-kept-after-finalize", source: "solo", repoKey: owner.repoKey ?? null },
+        });
+      }
+      // eslint-disable-next-line no-console
+      console.warn(`[worktree] ${what}`);
+      // Without a worker row there is no event, so nothing holds the branch: do not say that something does.
+      this.tellAboutFolder(repoPath, worktreePath, `[loom:branch-kept] ${owner ? what : what.replace(" (the branch stays HELD until then)", "")}`);
+      return true;
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.warn(`[worktree] landed branch ${landed.branch} NOT deleted: ${(e as Error).message.split("\n", 1)[0]}`);
+      return false;
+    }
+  }
+
+  /** Card 5e7ad920 — whether this worker's folder is still on the list of folders to remove. */
+  hasListedWorktree(workerSessionId: string): boolean {
+    const row = this.db.getSession(workerSessionId);
+    const folder = row?.worktreePath ?? row?.cwd;
+    return !!folder && this.db.getWedgedWorktree(folder) !== undefined;
+  }
+
+  /** Delete what earlier removals moved aside and could not delete. Boot and the periodic worktree sweep. */
+  async sweepWorktreeTrashOnce(): Promise<{ removed: number; left: number }> {
+    return sweepWorktreeTrash(WORKTREES_DIR, { removeDir: this.removeDirOverride, timeoutMs: this.gitOpMs });
   }
 
   /** The in-flight removal overlapping `worktreePath` (equal, inside or containing it), or null. Shared by the GC's own back-off and the resume/recycle refusals (card 69b631b8). */
@@ -35224,13 +35549,18 @@ export class SessionService {
   }
 
   /**
-   * A worktree kept for a git operation is not wedged: drop its wedge entry so nothing retries it, or renames it
-   * aside, for as long as the operation is open. One log line and one manager notice per entry dropped.
+   * A worktree kept for a git operation is not wedged: nothing may retry it, or rename it aside, while the
+   * operation is open. One log line and one manager notice each time.
    * @decision fba7a773 — clear the entry, never mark it needsHuman.
+   * @decision 5e7ad920 — an entry of a LANDED folder stays, marked: without `landed` a re-spawn reuses the folder.
    */
-  private releaseWedgeForOperation(worktreePath: string, operation: InProgressGitOp): void {
-    if (!this.db.getWedgedWorktree(worktreePath)) return;
-    this.db.clearWedgedWorktree(worktreePath);
+  private releaseWedgeForOperation(worktreePath: string, operation: InProgressGitOp, landedRun?: { branch: string; tip: string }): void {
+    const entry = this.db.getWedgedWorktree(worktreePath);
+    if (!entry || entry.heldForOperation) return;
+    // An entry written before `landed` existed learns it from the confirm that is finishing the landing.
+    const landed = entry.landed ?? landedRun;
+    if (landed) this.db.updateWedgedWorktree(worktreePath, { heldForOperation: true, landed });
+    else this.db.clearWedgedWorktree(worktreePath);
     const text = `worktree ${worktreePath} was on the wedged-removal list but has ${inProgressOpName(operation)}, so it is kept and no longer retried as wedged. ${inProgressOpRemedy(operation)}`;
     // eslint-disable-next-line no-console
     console.warn(`[worktree] ${text}`);
@@ -35247,9 +35577,36 @@ export class SessionService {
    *  directory in place and `createWorktree` takes its ordinary reuse path, which reports the operation.
    *  @decision fba7a773 — never rename aside a directory without reading its operation first. */
   private async keepWedgedWorktreeWithOpenOperation(repoPath: string, worktreePath: string): Promise<void> {
-    if (!this.db.getWedgedWorktree(worktreePath)) return;
+    const entry = this.db.getWedgedWorktree(worktreePath);
+    if (!entry) return;
+    // @decision 5e7ad920 — never hand a LANDED folder to the reuse: its branch holds commits main has only as a
+    // squash, and whatever was written into it since would be committed and landed by the next worker.
+    if (entry.landed) {
+      if (fs.existsSync(worktreePath)) {
+        const look = await lookBeforeRetry(repoPath, worktreePath, entry.newerThanMs ?? Date.parse(entry.firstWedgedAt), { timeoutMs: this.gitOpMs, notClean: entry.notClean });
+        if (look.keep && look.headOff) this.db.updateWedgedWorktree(worktreePath, { notClean: true });
+        const operation = await this.openOperationIn(repoPath, worktreePath);
+        const open = operation ? ` It has ${inProgressOpName(operation)}. ${inProgressOpRemedy(operation)}` : "";
+        const next = entry.needsHuman
+          ? "Loom has given up retrying: once a person has released what holds the folder, worker_merge_confirm (without forceRemoveWorktree) on the landed worker makes one more try."
+          : `Loom removes the folder by itself once nothing holds it and ${look.keep && look.anyFile ? "no file is left in it" : "nothing new is in it"}; start the card again after that.`;
+        throw new Error(`cannot start this card: ${worktreePath} still holds the worktree of its LANDED run, which Loom could not remove. ${look.keep ? `${keptFolderHolds(look)}${keptFolderAdvice(look)}` : "Nothing new is in it."}${open} ${next} A follow-up card gets a folder of its own.`);
+      }
+      // @decision 5e7ad920 — no git call and no entry dropped under a quarantine, or nothing knows the branch landed.
+      const quarantine = assertRepoNotQuarantined(repoPath);
+      if (!quarantine.ok) throw new Error(`cannot start this card yet: ${worktreePath} held the worktree of its LANDED run, and nothing of that run is cleared up while the repository is blocked. ${quarantine.reason}`);
+      // Gone by other hands: drop git's record of it, then the landed branch, so the cut below is a fresh one.
+      await removeWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs });
+      if (!await this.deleteLandedBranch(repoPath, entry.landed, worktreePath)) {
+        throw new Error(`cannot start this card yet: the branch of its LANDED run is still there, because the list of worktrees of ${repoPath} could not be read, or still shows it checked out. \`git worktree list\` there says where. Try again once it is released.`);
+      }
+      this.db.clearWedgedWorktree(worktreePath);
+      return;
+    }
     const operation = await this.openOperationIn(repoPath, worktreePath);
     if (operation) this.releaseWedgeForOperation(worktreePath, operation);
+    // @decision 5e7ad920 — a folder whose MOVE failed is whole: hand it to the ordinary reuse, never set it aside.
+    else if (entry.whole && worktreeHasGitLink(worktreePath)) this.db.clearWedgedWorktree(worktreePath);
   }
 
   /**
@@ -35397,17 +35754,24 @@ export class SessionService {
    * sweep deterministically instead of waiting on a real timer.
    */
   async sweepWedgedWorktreesOnce(): Promise<void> {
+    await this.tidyGivenUpWorktrees();
     const pending = this.db.listWedgedWorktrees().filter((e) => !e.needsHuman);
     for (const entry of pending) {
       // Codescape C3: a wedge entry carries no projectId/taskId (WedgedWorktreeEntry is repoPath +
       // worktreePath only) — the drop hook is skipped for a retry that succeeds via THIS path. Advisory
       // metadata only (never correctness-critical, same as baseRef), so a stale registration lingering a
       // bit longer here is an accepted gap, not a bug.
+      // @decision 5e7ad920 — while its operation is open, not even a try: a try reaps the processes in the folder.
+      if (entry.heldForOperation) {
+        if (await this.openOperationIn(entry.repoPath, entry.worktreePath)) continue;
+        this.db.updateWedgedWorktree(entry.worktreePath, { heldForOperation: false });
+      }
       // @decision a5d9c458 — staleKnowledge:true + wedgeSnapshot:entry (round 2): re-validate this entry
       // isn't now a live claim, and hasn't itself been cleared/superseded, before touching it.
       await this.gcWorktreeDir(entry.repoPath, entry.worktreePath, undefined, { staleKnowledge: true, wedgeSnapshot: entry });
     }
-    const stillPending = this.db.listWedgedWorktrees().some((e) => !e.needsHuman);
+    // A given-up entry keeps the sweep armed until it is dropped, so that a cleared folder is tidied.
+    const stillPending = this.db.listWedgedWorktrees().some((e) => !e.needsHuman || this.gaveUpOn(e));
     if (!stillPending && this.wedgeSweepTimer) {
       clearInterval(this.wedgeSweepTimer);
       this.wedgeSweepTimer = null;
@@ -35441,6 +35805,8 @@ export class SessionService {
      * `finalizeMerge`'s own call too since card ed2d878e — both callers set it now.
      */
     skipDeleteWhenBranchGone?: boolean;
+    /** See `gcWorktreeDir`'s `confirmed`. */
+    confirmed?: boolean;
     /** Card e34d475c (round 5, NIT): lets the cleanup-only caller log under `[reconcile]` instead of
      *  `[finalizeMerge]` — this tail runs for both callers, and the old hardcoded prefix mislabeled every
      *  Pass A warning as coming from a manager-facing merge confirm. Defaults to `[finalizeMerge]`,
@@ -35458,13 +35824,15 @@ export class SessionService {
   }): Promise<{
     nestedRepoBlock?: { paths: string[]; truncated: boolean };
     dirtyWorktreeRetained?: DirtyWorktreeRetained;
-    worktreeGcOutcome?: "wedged" | "left-on-disk" | "needs-human-skip" | "path-refused" | "quarantined";
+    worktreeGcOutcome?: WorktreeGcLeftover;
+    keptHolds?: string;
     worktreeRemoved: boolean;
   }> {
     const logPrefix = args.logPrefix ?? "[finalizeMerge]";
     let nestedRepoBlock: { paths: string[]; truncated: boolean } | undefined;
     let dirtyWorktreeRetained: DirtyWorktreeRetained | undefined;
-    let worktreeGcOutcome: "wedged" | "left-on-disk" | "needs-human-skip" | "path-refused" | "quarantined" | undefined;
+    let worktreeGcOutcome: WorktreeGcLeftover | undefined;
+    let keptHolds: string | undefined;
     let worktreeRemoved = false;
     try {
       // The nested-git-repo guard (card b6d41db1) lives IN gcWorktreeDir — the single removal
@@ -35475,7 +35843,9 @@ export class SessionService {
       const result = await this.gcWorktreeDir(args.repoPath, args.worktreePath, {
         projectId: args.projectId,
         worktreeId: codescapeWorktreeId(args.taskId),
-      }, { forceRemoveWorktree: args.forceRemoveWorktree, branch: args.branch, retainIfUncommitted: true });
+      }, { forceRemoveWorktree: args.forceRemoveWorktree, branch: args.branch, retainIfUncommitted: true, confirmed: args.confirmed,
+        ...(args.expectedBranchTip ? { landedRun: { branch: args.branch, tip: args.expectedBranchTip } } : {}) });
+      if (result.outcome === "removed") keptHolds = result.keptHolds;
       worktreeRemoved = result.outcome === "removed";
       if (result.outcome === "dirty-retained") {
         dirtyWorktreeRetained = result.dirtyWorktree;
@@ -35502,6 +35872,7 @@ export class SessionService {
         // reached. Either way this gets no manager-facing warning (gcWorktreeDir already logged it,
         // non-alarmingly).
         worktreeGcOutcome = result.outcome;
+        keptHolds = result.keptHolds;
         // eslint-disable-next-line no-console
         console.warn(`${logPrefix} worktree ${args.worktreePath} not removed (${result.outcome}); ` +
           `merge already landed — finishing bookkeeping regardless.`);
@@ -35530,6 +35901,8 @@ export class SessionService {
         };
         worktreeGcOutcome = undefined; // its wording tells the human to delete the directory
         args.onWorktreeRetainedDirty?.(dirtyWorktreeRetained);
+        // @decision 5e7ad920 — a listed folder of a landed branch says so whatever keeps it (no entry: no write).
+        if (args.expectedBranchTip) this.db.updateWedgedWorktree(args.worktreePath, { landed: { branch: args.branch, tip: args.expectedBranchTip } });
       }
     }
     // @decision cc9bce38 — skip the CAS delete only while git STILL has the branch checked out ANYWHERE (`update-ref -d`, unlike `branch -D`, would drop it), whether or not THIS
@@ -35542,7 +35915,12 @@ export class SessionService {
     // branch is confirmed gone; the cleanup-only caller sets it since round 5, and `finalizeMerge`'s own
     // call sets it too since card ed2d878e.
     const skipGoneBranchDelete = !!args.skipDeleteWhenBranchGone && !args.expectedBranchTip;
-    if (!nestedRepoBlock && !dirtyWorktreeRetained && args.expectedBranchTip && branchStillCheckedOut) {
+    // @decision 5e7ad920 — while a LISTED folder stays, its branch stays and its entry says it landed, whatever
+    // git lists as checked out (a detached HEAD there lists none).
+    const listedFolderStays = !worktreeRemoved && worktreeHasGitLink(args.worktreePath) && this.db.getWedgedWorktree(args.worktreePath) !== undefined;
+    if (!nestedRepoBlock && !dirtyWorktreeRetained && args.expectedBranchTip && (branchStillCheckedOut || listedFolderStays)) {
+      // Remembered on the folder's entry: whoever removes it later has no branch in hand.
+      this.db.updateWedgedWorktree(args.worktreePath, { landed: { branch: args.branch, tip: args.expectedBranchTip } });
       // `git update-ref -d` (the CAS below) — unlike `branch -D` — DELETES a branch that is still checked out in a live
       // worktree. When the worktree was not actually removed (wedged / left-on-disk / needs-human-skip) skip the delete,
       // matching the solo path's effective refusal: the ref goes on a later confirm once the worktree is genuinely gone.
@@ -35559,7 +35937,7 @@ export class SessionService {
         args.onBranchRetained?.(liveTip, "ref-kept-after-finalize");
       }
     }
-    return { ...(nestedRepoBlock ? { nestedRepoBlock } : {}), ...(dirtyWorktreeRetained ? { dirtyWorktreeRetained } : {}), ...(worktreeGcOutcome ? { worktreeGcOutcome } : {}), worktreeRemoved };
+    return { ...(nestedRepoBlock ? { nestedRepoBlock } : {}), ...(dirtyWorktreeRetained ? { dirtyWorktreeRetained } : {}), ...(worktreeGcOutcome ? { worktreeGcOutcome } : {}), ...(keptHolds ? { keptHolds } : {}), worktreeRemoved };
   }
 
   /**
@@ -35687,7 +36065,8 @@ export class SessionService {
     /** Task 035fb673: the non-"removed"/non-"nested-repo-blocked" gcWorktreeDir outcome, when one
      *  occurred — surfaced by the caller via {@link worktreeGcWarning}. `undefined` on a clean removal,
      *  byte-identical to before this field existed. */
-    worktreeGcOutcome?: "wedged" | "left-on-disk" | "needs-human-skip" | "path-refused" | "quarantined";
+    worktreeGcOutcome?: WorktreeGcLeftover;
+    keptHolds?: string;
   }> {
     // QUARANTINE CHECK (round 4, convergence point) — covers every caller of this shared finalize
     // chokepoint (the solo Green path, batch's own `finishAlreadyMerged`, boot-reconcile): the ref/
@@ -35729,13 +36108,14 @@ export class SessionService {
     // @decision e34d475c — the worktree-removal + branch-delete tail is the shared `finalizeWorktreeAndBranch`
     // helper (also used by boot-reconcile Pass A); never re-inline a second copy of its delete-skip logic.
     let hadPriorMergeDone = false;
-    const { nestedRepoBlock, dirtyWorktreeRetained, worktreeGcOutcome } = await this.finalizeWorktreeAndBranch({
+    const { nestedRepoBlock, dirtyWorktreeRetained, worktreeGcOutcome, keptHolds } = await this.finalizeWorktreeAndBranch({
       repoPath: args.repoPath, worktreePath: args.worktreePath, branch: args.branch,
       projectId: args.projectId, taskId: args.taskId,
       forceRemoveWorktree: args.forceRemoveWorktree,
       expectedBranchTip: args.expectedBranchTip,
       // @decision ed2d878e — never let this call attempt deleteBranch on a confirmed-gone ref.
       skipDeleteWhenBranchGone: true,
+      confirmed: true,
       onWorktreeRetainedDirty: args.onWorktreeRetainedDirty,
       onBranchRetained: args.onBranchRetained,
       betweenRemovalAndDelete: () => {
@@ -35840,7 +36220,7 @@ export class SessionService {
     // redundant second drain from that later onExit is harmless (idempotent — the queue is either already
     // empty or still genuinely has room). Safe on the idempotent ALREADY_MERGED replay path too.
     void this.maybeDrainCapQueue(args.managerSessionId);
-    return { ...(nestedRepoBlock ? { nestedRepoBlock } : {}), ...(dirtyWorktreeRetained ? { dirtyWorktreeRetained } : {}), ...(worktreeGcOutcome ? { worktreeGcOutcome } : {}) };
+    return { ...(nestedRepoBlock ? { nestedRepoBlock } : {}), ...(dirtyWorktreeRetained ? { dirtyWorktreeRetained } : {}), ...(worktreeGcOutcome ? { worktreeGcOutcome } : {}), ...(keptHolds ? { keptHolds } : {}) };
   }
 
   /**
@@ -36495,6 +36875,7 @@ export class SessionService {
     if (this.worktreeGcSweepTimer || this.worktreeGcSweepIntervalMs <= 0) return;
     const timer = setInterval(() => {
       void this.sweepOrphanedWorktreesOnce().catch(() => { /* best-effort; logged inside */ });
+      void this.sweepWorktreeTrashOnce().catch(() => { /* best-effort; logged inside */ });
       void this.sweepSessionFilesOnce().catch(() => { /* best-effort; logged inside */ });
     }, this.worktreeGcSweepIntervalMs);
     timer.unref?.();
@@ -37428,7 +37809,10 @@ export class SessionService {
 
     // Surface what's still wedged-but-retryable (armWedgeSweep already fired per-entry above; this is the
     // aggregate boot-level visibility) and what's been given up on entirely — both logged, never silent.
-    const stillWedged = this.db.listWedgedWorktrees().filter((e) => !e.needsHuman);
+    void this.sweepWorktreeTrashOnce().catch(() => { /* best-effort; logged inside */ });
+    await this.tidyGivenUpWorktrees().catch(() => { /* best-effort; the next boot or sweep tries again */ });
+    if (this.db.listWedgedWorktrees().some((e) => this.gaveUpOn(e))) this.armWedgeSweep();
+    const stillWedged =this.db.listWedgedWorktrees().filter((e) => !e.needsHuman);
     if (stillWedged.length > 0) {
       this.armWedgeSweep(); // belt-and-suspenders: guarantees the sweep is armed after every boot that leaves work pending
       // eslint-disable-next-line no-console
@@ -37439,7 +37823,7 @@ export class SessionService {
       const paths = this.db.listWedgedWorktrees().filter((e) => e.needsHuman).map((e) => e.worktreePath);
       // eslint-disable-next-line no-console
       console.warn(`[reconcile] ${paths.length} worktree(s) gave up automatic retry (wedged too long) — ` +
-        `needs a human to investigate + delete manually. Paths: ${paths.join(", ")}`);
+        `needs a human to investigate what holds them. Paths: ${paths.join(", ")}`);
     }
 
     // Surfaced separately from worktreesPruned (task 8e5a7a5e nit fix: pruned now counts only an ACTUAL
@@ -37495,8 +37879,8 @@ export class SessionService {
     // card 37fe091c: the live set FIRST (a cheap fs.existsSync, no git) — mapWithConcurrency then only
     // ever spends its bounded pool on worktrees actually worth classifying, not ones gone since boot.
     const live = this.retainedWorktreeRecords.filter((rec) => fs.existsSync(rec.worktreePath));
-    const classified = await mapWithConcurrency(live, RETAINED_WORKTREE_CLASSIFY_CONCURRENCY, (rec) =>
-      this.classifyRetainedWorktree(rec.repoPath, rec.worktreePath, rec.branch, rec.reviewBaseSha));
+    const classified = await mapWithConcurrency(live, RETAINED_WORKTREE_CLASSIFY_CONCURRENCY, async (rec) =>
+      this.classifyRetainedWorktree(rec.repoPath, rec.worktreePath, rec.branch, (await this.landedTipOf(rec)) ?? rec.reviewBaseSha));
     const entries: RetainedWorktreeEntry[] = [];
     for (let i = 0; i < live.length; i++) {
       const rec = live[i]!; // i < live.length, by construction
@@ -37733,6 +38117,16 @@ export class SessionService {
    * fail-safe spirit as {@link worktreeHasWork} itself) rather than as zero. Returns null only when BOTH
    * probes cleanly agree the worktree no longer holds work.
    */
+  /** The branch's current tip when Loom's own record says exactly it has landed: nothing up to there is unmerged. */
+  private async landedTipOf(rec: RetainedWorktreeRecord): Promise<string | undefined> {
+    if (!rec.branch) return undefined;
+    const tip = await resolveBranchTip(rec.repoPath, rec.branch, { timeoutMs: this.gitOpMs }).catch(() => null);
+    if (!tip) return undefined;
+    const repoKey = this.db.getSession(rec.sessionId)?.repoKey ?? "primary";
+    const landed = this.db.getLandedCommitByWorkerTip(rec.projectId, repoKey, rec.branch, tip) ?? this.db.getBatchLandedWorkerTip(rec.projectId, repoKey, rec.branch, tip);
+    return landed ? tip : undefined;
+  }
+
   private async classifyRetainedWorktree(
     repoPath: string, worktreePath: string, branch: string | null, reviewBaseSha: string | null,
   ): Promise<{ reason: RetainedWorktreeEntry["reason"]; commitsAhead: number | null; gitOperation?: string; verificationRefused?: boolean; refusalDetail?: string } | null> {

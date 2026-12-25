@@ -136,7 +136,8 @@ for (const force of [false, true]) {
   const [s] = await cleanRepo(["w.txt"]);
   const ids = register(s, {});
   wedge(s, true);
-  const r = await confirm(service({}), ids);
+  // Held: a confirm now makes one real try at a parked folder, and this one fails.
+  const r = await confirm(service({ moveDir: () => { throw new Error("EBUSY (stand-in)"); }, moveRetryDelaysMs: [1, 1, 1, 1] }), ids);
   check("(needsHuman wedge, no operation) still reports the give-up", /GIVEN UP/.test(r?.warning ?? "") && db.getWedgedWorktree(s.wt)?.needsHuman === true);
 }
 

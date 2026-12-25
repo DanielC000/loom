@@ -69,6 +69,8 @@ synchronous rejection there propagates as an unhandled rejection out of an async
 - Do not force `removeWorktree`/`sweepUnresumableScratchDirs`/`removeRunSnapshot`/`sweepAllRunSnapshots`
   onto `removeDirWithCleanRetry` — they keep their own retry/abort semantics (claim-checking,
   "leave it for the next boot sweep") and must only swap their `.catch` for `raceRemoval` directly.
+  Since card `5e7ad920` this holds for `removeWorktree`'s MOVE loop, which keeps the claim check; deleting the
+  already-moved copy is a one-off delete with no claim to ask, and does use the helper.
 - Do not let `removeDirWithCleanRetry` own a caller's warn/log line — each caller's wording (naming its
   own id/path/role) stays with the caller; the helper returns only the structural classification.
 - Do not parallelize `deleteProjectArchives`/`deleteProjectWorkDir` at the `DELETE /api/projects/:id/

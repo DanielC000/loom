@@ -15,6 +15,7 @@ fs.mkdirSync(process.env.LOOM_HOME, { recursive: true });
 const { createWorktree, removeWorktree, deleteBranch, mergeBranch, isBranchMerged, findProvenLandedSquash: findLandedSquashCommit,toConventionalSubject, deriveTasklessSubject, killableRemoveDir, GIT_OP_TIMEOUT_MS, WORKTREE_ADD_TIMEOUT_MS, matchReservedLoomTrailerLine, scanLoomNamespaceLines, stripReservedLoomTrailerLines, verifyLoomTrailersExactAndReadable, parseLoomTrailerBlock } = await import("../dist/git/worktrees.js");
 const { engineTranscriptPath } = await import("../dist/sessions/transcript.js");
 const { WORKTREES_DIR } = await import("../dist/paths.js");
+const { listWorktreeTrash } = await import("../dist/git/worktree-trash.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -476,6 +477,7 @@ try {
     const neverRemoveDir = () => new Promise(() => {}); // a stuck dir handle: this removal never settles
     const tinyMs = 250;
     const stuckPath = path.join(WORKTREES_DIR, "wt-fixture-proj", "stuck-fixture"); // under the worktrees root (e21cfd5f path guard)
+    fs.mkdirSync(stuckPath, { recursive: true }); // an absent target never reaches the removeDir seam
     const t0 = performance.now(); // MONOTONIC (see TIMER_SLACK_MS)
     let resolved = false;
     let outcome;
@@ -483,9 +485,12 @@ try {
       { gitFactory: stubFastGit, removeDir: neverRemoveDir, timeoutMs: tinyMs }).then((r) => { resolved = true; outcome = r; });
     const elapsed = performance.now() - t0;
     check("(l) removeWorktree RETURNS despite a never-resolving removeDir (stuck dir handle, not an infinite hang)", resolved);
-    check(`(l) bounded by the timeout — returned in ${Math.round(elapsed)}ms (fs backstop capped at ${tinyMs}ms, NOT retried)`,
+    check(`(l) bounded by the timeout — returned in ${Math.round(elapsed)}ms (delete capped at ${tinyMs}ms, NOT retried)`,
       elapsed >= tinyMs - TIMER_SLACK_MS && elapsed < tinyMs * 4 + 1500);
-    check("(l) a never-settling removal is reported as WEDGED (killed:true), not a clean reject", outcome.removed === false && outcome.wedged === true);
+    // The delete runs on the moved-aside copy: the worktree is gone, and the copy waits for the trash pass.
+    check("(l) a delete that hangs still leaves the worktree path free (removed, not wedged)", outcome.removed === true && outcome.wedged === false && !fs.existsSync(stuckPath));
+    check("(l) ... and the moved copy stays in the trash for a later pass", listWorktreeTrash(WORKTREES_DIR).length === 1);
+    for (const left of listWorktreeTrash(WORKTREES_DIR)) fs.rmSync(left, { recursive: true, force: true });
   }
 
   // (l2) THE KILLABLE-REMOVAL MECHANISM ITSELF, end-to-end against a REAL never-exiting child process —
@@ -564,12 +569,12 @@ try {
     let result;
     try {
       result = await removeWorktree(repo, claimedPath, {
-        removeDir: async () => {
+        moveDir: () => {
           removeDirCalls++;
-          // Simulate a respawn's claim landing during THIS attempt's own async window — exactly the shape
-          // the retry loop's clean-reject delay otherwise leaves open.
+          // Simulate a respawn's claim landing during THIS try — exactly the shape the retry loop's
+          // move-retry delay otherwise leaves open.
           claimedNow = true;
-          return { removed: false, killed: false }; // a clean reject — would normally trigger the retry delay
+          throw new Error("EBUSY"); // a failed move — would normally be retried
         },
         abortIfClaimed: () => claimedNow,
       });
@@ -593,10 +598,10 @@ try {
     fs.mkdirSync(negPath, { recursive: true });
     let removeDirCallsNeg = 0;
     const resultNeg = await removeWorktree(repo, negPath, {
-      removeDir: async (target, ms) => {
+      moveDir: (from, to) => {
         removeDirCallsNeg++;
-        if (removeDirCallsNeg < 2) return { removed: false, killed: false }; // clean reject, then succeed
-        return killableRemoveDir(target, ms);
+        if (removeDirCallsNeg < 2) throw new Error("EBUSY"); // a failed move, then succeed
+        fs.renameSync(from, to);
       },
       abortIfClaimed: () => false,
     });

@@ -628,10 +628,9 @@ async function assertRegisterBeforeSpawn(orderLog, label, sliceStart) {
   const sessions = new SessionService(db, makeHost(db), new OrchestrationControl(), {
     codescape: fake,
     reapWorktreeProcesses: async () => ({ killedPids: [] }),
-    // A clean (non-"killed") rejection on EVERY attempt — removeWorktree retries
-    // REMOVE_DIR_CLEAN_RETRY_ATTEMPTS times (worktrees.ts) and then gives up with removed:false,
-    // wedged:false ⇒ gcWorktreeDir's outcome is "left-on-disk"; the directory is never actually touched.
-    removeDir: async (_target, _timeoutMs) => ({ removed: false, killed: false }),
+    // The MOVE fails on every try — removeWorktree retries it and then gives up with removed:false ⇒
+    // gcWorktreeDir's outcome is "wedged"; the directory is never touched.
+    moveDir: () => { throw new Error("EBUSY (stand-in for a held folder)"); },
   });
   seedProject(db, F);
   const liveIdsF = [];

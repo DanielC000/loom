@@ -92,8 +92,8 @@ try {
   visit(sourceFile);
   check("(pin) precondition: found at least one removeWorktree( call site in service.ts", removeWorktreeCalls.length > 0);
 
-  // For each call, find its nearest enclosing IfStatement (if any) — a call with no such ancestor (e.g.
-  // gcWorktreeDir's own unconditional call) is not a candidate for this pin.
+  // The batch call site is the one that removes `batchWorktreePath`; other calls (some inside an `if` of their
+  // own) are not what this pins. Its nearest enclosing IfStatement is the guard.
   const nearestEnclosingIf = (node) => {
     let cur = node.parent;
     while (cur) {
@@ -102,10 +102,13 @@ try {
     }
     return undefined;
   };
-  const guardedCalls = removeWorktreeCalls
+  const batchCalls = removeWorktreeCalls
+    .filter((call) => call.arguments.some((a) => ts.isIdentifier(a) && a.text === "batchWorktreePath"));
+  check("(pin) exactly ONE removeWorktree( call site removes batchWorktreePath", batchCalls.length === 1);
+  const guardedCalls = batchCalls
     .map((call) => ({ call, ifStmt: nearestEnclosingIf(call) }))
     .filter((x) => x.ifStmt !== undefined);
-  check("(pin) exactly ONE removeWorktree( call site is guarded by an if-condition (the batch one — gcWorktreeDir's own call is unconditional)", guardedCalls.length === 1);
+  check("(pin) ... and it is guarded by an if-condition", guardedCalls.length === 1);
 
   // Walk the guarding condition's OWN AST subtree for a real CallExpression whose callee is the
   // `safeToRemoveBatchWorktree` identifier — never a text/regex scan (round 1's own nitpick: a comment

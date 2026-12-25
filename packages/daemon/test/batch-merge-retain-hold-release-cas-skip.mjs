@@ -62,7 +62,8 @@ try {
   // the worktree stays on disk (gc outcome is not "removed").
   db2.recordWorktreeWedgeAttempt(worktreePath, repo2, "test: simulated wedged removal");
   db2.markWorktreeNeedsHuman(worktreePath);
-  const stuck = new SessionService(db2, ptyStub, new OrchestrationControl());
+  // The folder is held: a confirm makes one real try at a parked folder (card 5e7ad920), and it fails.
+  const stuck = new SessionService(db2, ptyStub, new OrchestrationControl(), { moveDir: () => { throw new Error("EBUSY (stand-in)"); }, moveRetryDelaysMs: [1, 1, 1, 1] });
   let retained = false;
   await stuck.finalizeMerge({ managerSessionId: mgr2, workerSessionId: w2, taskId: task2, worktreePath, branch, repoPath: repo2, projectId: proj2, mergedSha: tip, repoKey: null, expectedBranchTip: tip, onBranchRetained: () => { retained = true; } });
   check("(cas-skip) the worktree really was NOT removed (setup)", fs.existsSync(worktreePath));

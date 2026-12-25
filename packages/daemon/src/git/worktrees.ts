@@ -27,6 +27,7 @@ import { checkedOutBranch, emptiedMergeOptions, mergeStrategy, squashMergeArgs, 
 import { signatureRule, signatureRefusal, type SignatureRule } from "./signatures.js";
 import { lookForUnprotected, safeStepsText, managerStepsText, awayFromBranchTexts, showName, type AwayFromBranch, type Unprotected } from "./reuse-look.js";
 import { bashName, MOVE_HOW, SHELL_NAME_FACT } from "./shell-name.js";
+import { filesNewerThan, listWorktreeTrash, moveWorktreeToTrash, NEWER_FILES_NAMED, WORKTREE_MOVE_RETRY_DELAYS_MS, WORKTREE_TRASH_DIR_NAME } from "./worktree-trash.js";
 import { lookAtOperation, operationCommits, ownWorkTexts, bisectCommitsTexts, type OperationLook } from "./reuse-operation.js";
 
 import { checkTitleHtmlEntities, CONVENTIONAL_TYPES } from "../tasks/title-guard.js";
@@ -253,6 +254,11 @@ export interface BoundedGitDeps {
    * resolves) and prove removeWorktree still returns within `timeoutMs` either way.
    */
   removeDir?: (target: string, timeoutMs: number) => Promise<RemoveDirResult>;
+  /** TEST SEAM ONLY: the ONE rename that moves a worktree into the trash (defaults to `fs.renameSync`). Throwing
+   *  stands for a held folder. */
+  moveDir?: (from: string, to: string) => void;
+  /** TEST SEAM ONLY: replaces the waits between tries to move (same number of tries, shorter run). */
+  moveRetryDelaysMs?: readonly number[];
   /**
    * Card 7e5b23e7 — TEST SEAM ONLY: overrides {@link mergeMainIntoWorktree}'s own dedicated
    * `UNION_MERGE_TIMEOUT_FLOOR_MS` floor for its two mutating merge calls. Production code never sets
@@ -279,6 +285,11 @@ export interface BoundedGitDeps {
   /** @decision a5d9c458 —do not check this only once before {@link removeWorktree}'s retry loop starts;
    *  re-consult it before EVERY attempt, or a claim arriving mid-retry goes unnoticed until too late. */
   abortIfClaimed?: () => boolean;
+  /** Asked before every try to move (`first` on the first one); `true` (or a throw) ends the tries and keeps
+   *  the folder.
+   *  @decision 5e7ad920 — a look is only good for the try right after it: what is written during a scan, a reap
+   *  or a wait must be seen before the next move. */
+  keepBeforeMove?: (first: boolean) => Promise<boolean>;
   /**
    * Card f2c976ea — TEST SEAM ONLY: overrides {@link createWorktree}'s own `worktree add` call
    * specifically, independent of `timeoutMs` above (which still bounds its sibling `prune`/
@@ -3378,6 +3389,7 @@ export interface RemoveDirCleanRetryOpts {
  * @decision c2fc8d84 — deliberately does NOT own the final warn/log line (each caller keeps its own
  * wording) and must NOT be forced onto `removeWorktree`/`sweepUnresumableScratchDirs`/`removeRunSnapshot`/
  * `sweepAllRunSnapshots` — those keep their own retry semantics; only swap their `.catch` for `raceRemoval`.
+ * (`removeWorktree`'s claim-checking loop is the MOVE, card 5e7ad920; deleting the moved copy does use this.)
  */
 export async function removeDirWithCleanRetry(
   dir: string,
@@ -3494,6 +3506,134 @@ export function pathsOverlap(a: string, b: string): boolean {
   return pathOverlapKind(a, b) !== null;
 }
 
+/** Delete one moved-aside worktree. A failure is only logged: the entry stays for {@link sweepWorktreeTrash}. */
+async function deleteTrashEntry(
+  entry: string, removeDir: (target: string, timeoutMs: number) => Promise<RemoveDirResult>, timeoutMs: number,
+): Promise<boolean> {
+  const { result, kind } = await removeDirWithCleanRetry(entry, {
+    removeDir, timeoutMs, attempts: REMOVE_DIR_CLEAN_RETRY_ATTEMPTS, delayMs: REMOVE_DIR_CLEAN_RETRY_DELAY_MS,
+  });
+  if (!result.removed) {
+    // eslint-disable-next-line no-console
+    console.warn(`[worktree] moved-aside folder ${entry} could not be deleted yet (${kind}); the trash pass tries again`);
+  }
+  return result.removed;
+}
+
+/**
+ * Delete what an earlier removal moved into the trash and could not delete. No look at the content: the move was
+ * the decision, and nobody is given the path.
+ */
+export async function sweepWorktreeTrash(
+  worktreesRoot: string = WORKTREES_DIR, deps: Pick<BoundedGitDeps, "removeDir" | "timeoutMs"> = {},
+): Promise<{ removed: number; left: number }> {
+  const removeDir = deps.removeDir ?? ((p: string, ms: number) => killableRemoveDir(p, ms));
+  const out = { removed: 0, left: 0 };
+  for (const entry of listWorktreeTrash(worktreesRoot)) {
+    if (await deleteTrashEntry(entry, removeDir, deps.timeoutMs ?? GIT_OP_TIMEOUT_MS)) out.removed++;
+    else out.left++;
+  }
+  return out;
+}
+
+/** What a later try found in a folder an earlier one could not remove. */
+export type RetryLook =
+  /** `olderUntold`: git was not asked, file times after a mark judged, so older unsaved work cannot be told. */
+  | { keep: false; olderUntold?: true }
+  /** `files` holds at most {@link NEWER_FILES_NAMED} of the `total` found; `headOff`: HEAD is off its branch and
+   *  no branch or tag holds its commit. `anyFile`: every file counts, because git cannot be asked and had not called
+   *  the folder clean.
+   *  Names and `why` are foreign text: whoever shows them masks, cuts and neutralises them. */
+  | { keep: true; files: string[]; total: number; truncated: boolean; headOff: boolean; unverified: boolean; why: string; olderUntold?: true; anyFile?: true };
+
+/**
+ * Whether a branch or a tag reaches the commit `worktreePath`'s HEAD stands on. Remote-tracking refs do not count
+ * (a fetch that prunes drops them). False when it cannot be read.
+ * @decision 5e7ad920 — a detached HEAD that nothing else holds keeps the folder: its commits go with it.
+ */
+export async function headReached(repoPath: string, worktreePath: string, deps: BoundedGitDeps = {}): Promise<boolean> {
+  const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
+  const makeGit = deps.gitFactory ?? ((p, ms) => canonicalGit(p, ms, undefined, undefined, undefined, deps.trustedMainRoot ?? defaultTrustedMainRoot(repoPath)));
+  try {
+    const out = await withTimeout(
+      makeGit(worktreePath, timeoutMs).raw(["for-each-ref", "--count=1", "--format=%(refname)", "--contains", "HEAD", "refs/heads", "refs/tags"]),
+      timeoutMs, "git for-each-ref (is HEAD held)",
+    );
+    return out.trim() !== "";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Whether a folder Loom already tried to remove holds anything that would be lost now. With a `.git` link: what
+ * `git status` calls work (a deletion alone is not), a detached HEAD that {@link headReached} does not clear, and ignored files and doctrine files
+ * (which the work filter drops) outside node_modules changed after `sinceMs`. Without one, or when the admin entry
+ * it names is provably gone (git can never answer then): any file changed after `sinceMs`. `sinceMs` 0 (no time to
+ * compare with) keeps any folder that holds a file. `notClean` does the same where git cannot be asked, and only
+ * there. A look that fails keeps the folder.
+ */
+export async function lookBeforeRetry(
+  repoPath: string, worktreePath: string, sinceMs: number, deps: BoundedGitDeps & { notClean?: boolean } = {},
+): Promise<RetryLook> {
+  if (!fs.existsSync(worktreePath)) return { keep: false };
+  const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
+  const unverified = (why: string): RetryLook => ({ keep: true, files: [], total: 0, truncated: false, headOff: false, unverified: true, why });
+  const files: string[] = [];
+  let total = 0;
+  let truncated = false;
+  let headOff = false;
+  const add = (names: string[], count: number): void => {
+    files.push(...names.slice(0, NEWER_FILES_NAMED - files.length));
+    total += count;
+  };
+  const found = (why: string): RetryLook =>
+    total > 0 || truncated || headOff ? { keep: true, files, total, truncated, headOff, unverified: false, why } : { keep: false };
+  try {
+    // @decision 5e7ad920 — only a PROVABLY gone admin entry is judged by time; any other unreadable state is a failed look.
+    if (!worktreeHasGitLink(worktreePath)
+      || await worktreeAdminEntryProvablyGone(worktreePath, deps.trustedMainRoot ?? defaultTrustedMainRoot(repoPath))) {
+      // @decision 5e7ad920 — never judge a folder git had not called clean by the first try's time: its work is older.
+      const since = deps.notClean ? 0 : sinceMs;
+      const r = await filesNewerThan(worktreePath, worktreePath, since, { skipNodeModules: false, deadlineMs: timeoutMs });
+      add(r.files, r.total);
+      truncated = r.truncated;
+      const look = found(deps.notClean ? "git cannot be asked, and had not called this folder clean"
+        : since > 0 ? "changed since Loom first tried to remove it, or since its last session" : "Loom has no time to compare with");
+      if (look.keep && deps.notClean) return { ...look, anyFile: true };
+      return since > 0 ? { ...look, olderUntold: true } : look;
+    }
+    const makeGit = deps.gitFactory ?? ((p, ms) => canonicalGit(p, ms, undefined, undefined, undefined, deps.trustedMainRoot ?? defaultTrustedMainRoot(repoPath)));
+    const raw = await withTimeout(
+      makeGit(worktreePath, timeoutMs).raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z", "--branch", "--ignored=matching", "--untracked-files=all"]),
+      timeoutMs, "git status (retry look)",
+    );
+    const headerEnd = raw.indexOf("\0");
+    const header = headerEnd < 0 ? raw : raw.slice(0, headerEnd);
+    if (!header.startsWith("## ")) return unverified("git status gave no branch line");
+    headOff = header.startsWith("## HEAD (no branch)") && !(await headReached(repoPath, worktreePath, deps));
+    const entries =raw.slice(headerEnd < 0 ? raw.length : headerEnd + 1);
+    const work = new Set(filteredWorkEntries(entries).map((e) => e.path));
+    for (const e of parsePorcelainStatusZ(entries)) {
+      const inModules = /(^|\/)node_modules(\/|$)/.test(e.path);
+      // @decision 5e7ad920 — a doctrine file the work filter drops may be a person's: judge it by its time too.
+      if (e.status === "!!" || !work.has(e.path)) {
+        if (inModules) continue;
+        const r = await filesNewerThan(worktreePath, path.join(worktreePath, e.path), sinceMs, { skipNodeModules: true, deadlineMs: timeoutMs });
+        add(r.files, r.total);
+        truncated ||= r.truncated;
+        continue;
+      }
+      if (e.status === " D" || e.status === "D " || (e.untracked && inModules)) continue;
+      if (e.oldPath) add([e.oldPath], 1);
+      add([e.path], 1);
+    }
+    return found("new or changed since the merge or the first try");
+  } catch (e) {
+    return unverified(e instanceof Error ? e.message.split("\n", 1)[0]!.slice(0, 200) : String(e));
+  }
+}
+
 /**
  * The ONE predicate every worktree directory removal must pass (null = allowed, else the refusal reason).
  * @decision e21cfd5f — a removal target must be strictly under the worktrees root and neither equal nor contain a registered repo path;
@@ -3506,8 +3646,10 @@ export function worktreeRemovalRefusal(
 ): string | null {
   const roots = containmentForms(worktreesRoot);
   const targets = containmentForms(target);
+  const trash = containmentForms(path.join(worktreesRoot, WORKTREE_TRASH_DIR_NAME));
   for (const t of targets) {
     if (!roots.some((r) => isStrictlyUnder(t, r))) return `${target} is not strictly under the worktrees root ${worktreesRoot}`;
+    if (trash.some((r) => t === r || isStrictlyUnder(t, r))) return `${target} is in Loom's worktree trash, which only the trash pass empties`;
   }
   for (const repo of repoPaths) {
     if (!repo) continue;
@@ -3536,6 +3678,10 @@ export function worktreeRemovalRefusal(
  * which follows a junction planted inside the tree — see e21cfd5f); a KILLED (wedged) attempt is never retried here, only a
  * clean reject gets short in-session retries. Git's admin record is then unlocked and pruned.
  *
+ * @decision 5e7ad920 — the folder is first MOVED into the trash and only the moved copy is deleted. A move that
+ * fails leaves it whole (`removed:false, wedged:true`, the caller retries); once moved, `removed` is true even if
+ * the delete stuck, and the trash pass finishes it.
+ *
  * Guarded (e21cfd5f) against `worktreePath` itself being outside the worktrees root or being/containing `repoPath`; a junction
  * planted INSIDE the tree is defused by the removal order above, not by that predicate.
  */
@@ -3543,60 +3689,47 @@ export async function removeWorktree(
   repoPath: string,
   worktreePath: string,
   deps: BoundedGitDeps = {},
-): Promise<{ removed: boolean; wedged: boolean; aborted: boolean }> {
+): Promise<{ removed: boolean; wedged: boolean; aborted: boolean; kept: boolean }> {
   const refusal = worktreeRemovalRefusal(worktreePath, [repoPath]);
   if (refusal) {
     // eslint-disable-next-line no-console
     console.warn(`[worktree] REFUSED to remove ${worktreePath} — ${refusal}. Nothing was touched.`);
-    return { removed: false, wedged: false, aborted: false };
+    return { removed: false, wedged: false, aborted: false, kept: false };
   }
   const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
   const removeDir = deps.removeDir ?? ((p, ms) => killableRemoveDir(p, ms));
-  let removed = true;
+  let removed = false;
   let wedged = false;
-  // Distinct from `wedged`/plain `!removed`: the loop was stopped by `deps.abortIfClaimed`, never by a
-  // failed/killed `removeDir` call. The directory itself was never touched on THIS call — a respawn
-  // claimed the path (correct, safe behaviour), not a removal failure.
+  // Distinct from `wedged`: the loop was stopped by `deps.abortIfClaimed`, never by a failed move. Nothing was touched.
   let aborted = false;
-  // Set ONLY on a "rejected" (never-started) outcome — see `raceRemoval`'s own doc (card c2fc8d84) for
-  // why that must never share "genuinely wedged" wording with a real timeout.
-  let rejectionMessage: string | null = null;
-  for (let attempt = 1; attempt <= REMOVE_DIR_CLEAN_RETRY_ATTEMPTS; attempt++) {
-    // @decision a5d9c458 — re-consulted on EVERY iteration (never just once before the loop): a claim
-    // can land during a PRIOR iteration's own removeDir await or retry delay, so only a fresh check right
-    // here catches it before the NEXT attempt actually touches the directory.
-    if (deps.abortIfClaimed?.()) {
-      // This fires on attempt 1 just as readily as on a later retry (the caller's claim can land before
-      // this call's own first removeDir ever runs) — so the wording is CONDITIONAL on which: "Nothing
-      // was touched" is only true on attempt 1 (no removeDir call has run yet); by attempt > 1 one or
-      // more PRIOR attempts already called removeDir (even though each rejected cleanly), so it's
-      // "nothing FURTHER was touched" — this abort itself touches nothing more, but something already did.
-      // eslint-disable-next-line no-console
-      console.warn(`[worktree] aborting removal of ${worktreePath} — the path is now claimed (attempt ${attempt}/${REMOVE_DIR_CLEAN_RETRY_ATTEMPTS}). ${attempt === 1 ? "Nothing was touched." : "Nothing further was touched."}`);
-      removed = false; wedged = false; aborted = true; break;
+  // Stopped by `deps.keepBeforeMove`: the folder is whole and stays.
+  let kept = false;
+  let moved: string | null = null;
+  let moveError = "";
+  for (let attempt = 0; ; attempt++) {
+    if (deps.keepBeforeMove) {
+      try { kept = await deps.keepBeforeMove(attempt === 0); } catch { kept = true; }
+      if (kept) break;
     }
-    // Only skip a RETRY (attempt > 1) if the dir vanished between attempts (e.g. removed some other way) —
-    // the first attempt always calls removeDir unconditionally, mirroring the pre-existing force-remove
-    // semantics (a target that's already gone is simply a no-op removal, not specially short-circuited).
-    if (attempt > 1 && !fs.existsSync(worktreePath)) { removed = true; wedged = false; break; }
-    const outcome = await raceRemoval(removeDir(worktreePath, timeoutMs), timeoutMs);
-    if (outcome.kind === "timeout") { removed = false; wedged = true; break; } // genuinely wedged — hand to the caller's slow-retry policy, NEVER loop a hang HERE
-    if (outcome.kind === "rejected") { removed = false; wedged = true; rejectionMessage = outcome.message; break; } // never-started — never retried either, but logged distinctly below
-    removed = outcome.result.removed;
-    if (removed) { wedged = false; break; }
-    if (outcome.result.killed) { wedged = true; break; } // removeDir's OWN internal timeout won the race — same "genuinely wedged" treatment
-    if (attempt < REMOVE_DIR_CLEAN_RETRY_ATTEMPTS) await delay(REMOVE_DIR_CLEAN_RETRY_DELAY_MS); // clean reject → short bounded retry
+    // @decision a5d9c458 — re-consulted immediately before EVERY move: a claim can land during a retry delay.
+    // Keep it below the look, with no await between it and the move.
+    if (deps.abortIfClaimed?.()) {
+      // eslint-disable-next-line no-console
+      console.warn(`[worktree] aborting removal of ${worktreePath} — the path is now claimed (try ${attempt + 1}). Nothing was touched.`);
+      aborted = true; break;
+    }
+    if (!fs.existsSync(worktreePath)) { removed = true; break; }
+    const move = moveWorktreeToTrash(worktreePath, WORKTREES_DIR, deps.moveDir);
+    if (move.ok) { moved = move.moved; removed = true; break; }
+    moveError = move.error;
+    const wait = (deps.moveRetryDelaysMs ?? WORKTREE_MOVE_RETRY_DELAYS_MS)[attempt];
+    if (wait === undefined) { wedged = true; break; } // held: whole on disk, for the caller's slow retry
+    await delay(wait);
   }
-  if (!removed && !aborted) {
-    // An abort is reported above, distinctly and non-alarmingly — skip this generic "could not remove"
-    // warn for it entirely, so the two logs never contradict each other (the old behaviour logged BOTH
-    // "aborting... nothing further was touched" AND "could not remove dir ... left on disk for a later
-    // GC" for the exact same event).
-    const reason = rejectionMessage !== null
-      ? `removal failed to start: ${rejectionMessage}`
-      : wedged ? "genuinely wedged — caller retries it slowly" : "left on disk for a later GC";
+  if (moved) await deleteTrashEntry(moved, removeDir, timeoutMs);
+  if (wedged) {
     // eslint-disable-next-line no-console
-    console.warn(`[worktree] could not remove dir ${worktreePath} (${reason})`);
+    console.warn(`[worktree] could not move ${worktreePath} aside, so nothing in it was removed (${moveError})`);
   }
   // @decision 65d35189 — every removal drops the worktree's identity record; a stale one must not outlive its directory.
   if (removed) forgetWorktreeIdentity(worktreePath);
@@ -3636,7 +3769,7 @@ export async function removeWorktree(
     // above still ran — same "fs removed, admin record left stale" shape createWorktree's own reuse
     // path already tolerates.
   }
-  return { removed, wedged, aborted };
+  return { removed, wedged, aborted, kept };
 }
 
 /** Cap on filesystem entries visited by {@link measureDirSize} — mirrors {@link
@@ -3920,7 +4053,8 @@ export function listStaleAsideWorktrees(
   for (const projectDir of projectDirs) {
     if (visited >= STALE_ASIDE_SCAN_MAX_ENTRIES) break;
     visited++;
-    if (!projectDir.isDirectory()) continue;
+    // The trash holds what a removal already moved aside: the trash pass's own, never a leftover to offer.
+    if (!projectDir.isDirectory() || projectDir.name === WORKTREE_TRASH_DIR_NAME) continue;
     const projectId = projectDir.name;
     const projectPath = path.join(worktreesRoot, projectId);
     const repoKeys = repoKeysByProject?.get(projectId);
@@ -4290,6 +4424,9 @@ export async function listMergedLoomBranches(repoPath: string, mainlineBranch: s
 export async function listCheckedOutBranches(repoPath: string, deps: BoundedGitDeps = {}): Promise<Set<string>> {
   const { git, timeoutMs } = boundedGit(repoPath, deps);
   const out = await withTimeout(git.raw(["worktree", "list", "--porcelain"]), timeoutMs, "git worktree list --porcelain");
+  // @decision 5e7ad920 — git always lists the main checkout: an answer without one is a failed read (simple-git reports
+  // a git that died without output as success), and must not read as "nothing is checked out".
+  if (!/^worktree /m.test(out)) throw new Error("git worktree list gave no worktree: the read failed");
   const branches = new Set<string>();
   for (const line of out.split("\n")) {
     const m = /^branch (refs\/heads\/.+)$/.exec(line.trim());
@@ -4553,7 +4690,8 @@ export function findNestedWorktreeLikeChild(dirPath: string): string | null {
   }
   return null;
 }
-export type WorktreeUncommittedState = { state: "clean" } | { state: "dirty"; files: string[] } | { state: "unknown"; reason: string };
+/** `headOff`: HEAD is off its branch (whether anything holds its commit is {@link headReached}'s question). */
+export type WorktreeUncommittedState = { state: "clean"; headOff?: true } | { state: "dirty"; files: string[]; headOff?: true } | { state: "unknown"; reason: string };
 /** @decision b4cc7114 — `repoPath` (the real trusted main) is REQUIRED so the dirty-check below can
  *  verify the worktree's own commondir rather than opt out of verifying it; every caller already has it
  *  (finalizeMerge's gcWorktreeDir already takes a repoPath). */
@@ -4567,9 +4705,16 @@ export async function readWorktreeUncommittedState(repoPath: string, worktreePat
   // classified refusal lands in the catch below as state:"unknown", which the caller already retains on.
   const makeGit = deps.gitFactory ?? ((p, ms) => canonicalGit(p, ms, undefined, undefined, undefined, deps.trustedMainRoot ?? defaultTrustedMainRoot(repoPath)));
   try {
-    const porcelainZ = await withTimeout(
-      makeGit(worktreePath, timeoutMs).raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z"]), timeoutMs, "git status --porcelain -z (finalize dirty check)",
+    const raw = await withTimeout(
+      makeGit(worktreePath, timeoutMs).raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z", "--branch"]), timeoutMs, "git status --porcelain -z --branch (finalize dirty check)",
     );
+    // The branch line says, in the same call, whether HEAD is off its branch.
+    // @decision 5e7ad920 — never read a missing branch line as clean: simple-git reports a git that was killed or
+    // failed with no output as a success with "".
+    if (!raw.startsWith("## ")) return { state: "unknown", reason: "git status gave no branch line" };
+    const header = raw.slice(0, raw.indexOf("\0") + 1);
+    const porcelainZ = raw.slice(header.length);
+    const offBranch = header.startsWith("## HEAD (no branch)") ? { headOff: true as const } : {};
     // Untracked `node_modules/` is the worktree's own provisioned dependency install (createWorktree's dep-provisioning), regenerable and never a
     // worker's product — in a repo whose .gitignore lacks it, counting it would retain EVERY worktree. A TRACKED change under node_modules still counts.
     const files: string[] = [];
@@ -4578,7 +4723,7 @@ export async function readWorktreeUncommittedState(repoPath: string, worktreePat
       if (e.oldPath) files.push(e.oldPath);
       files.push(e.path);
     }
-    return files.length > 0 ? { state: "dirty", files } : { state: "clean" };
+    return files.length > 0 ? { state: "dirty", files, ...offBranch } : { state: "clean", ...offBranch };
   } catch (e) {
     return { state: "unknown", reason: e instanceof Error ? e.message : String(e) };
   }

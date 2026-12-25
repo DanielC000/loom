@@ -415,9 +415,12 @@ const refusedTaskless = async (tag, inCut = () => {}) => {
   check("(D3) and the message names why", r.error.includes(r.branches[0]) && /commits of its own/.test(r.error), r.error);
 }
 {
-  svc.removeDirOverride = async () => ({ removed: false, killed: false });
+  // A removal fails when the folder cannot be MOVED aside; deleting the moved copy no longer decides it (card 5e7ad920).
+  svc.moveDirOverride = () => { throw new Error("EBUSY (stand-in for a held folder)"); };
+  svc.moveRetryDelaysMs = [1, 1, 1, 1];
   const r = await refusedTaskless("d-stuck");
-  svc.removeDirOverride = undefined;
+  svc.moveDirOverride = undefined;
+  svc.moveRetryDelaysMs = undefined;
   check("(D4) a failed removal keeps the worktree and branch", r.trees === 1 && r.branches.length === 1, r);
   check("(D4) and the message names it", r.error.includes(r.branches[0]) && /removal did not happen/.test(r.error), r.error);
 }

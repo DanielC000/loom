@@ -2285,6 +2285,22 @@ export interface WedgedWorktreeEntry {
   attempts: number;
   reason: string;
   needsHuman: boolean;
+  /** The last try's MOVE failed, so the folder is whole: a re-spawn reuses it instead of setting it aside. */
+  whole?: boolean;
+  /** Epoch ms a later try compares file times with, when that is not `firstWedgedAt` (0: there is no time). */
+  newerThanMs?: number;
+  /** The landed branch and tip to delete, by compare-and-swap, once the folder is gone. */
+  landed?: { branch: string; tip: string };
+  /** Kept for an open git operation: the sweep leaves it alone, without a try, until that has ended. */
+  heldForOperation?: boolean;
+  /** Set when Loom gave up retrying (an entry parked for another reason has `needsHuman` without it). */
+  gaveUp?: boolean;
+  /** A session got the note about that. */
+  gaveUpTold?: boolean;
+  /** Git has not called this folder clean: where only file times can judge it, every file in it keeps it. */
+  notClean?: boolean;
+  /** The last note about a kept folder and when (epoch ms); set only when a session got it. */
+  told?: { key: string; at: number };
 }
 
 /**
@@ -2313,6 +2329,10 @@ function collapseWedgedByIdentity(entries: WedgedWorktreeEntry[]): WedgedWorktre
     out.push({
       ...earliest,
       needsHuman: group.some((e) => e.needsHuman),
+      // @decision 5e7ad920 — no mark may be lost with the entry that carries it.
+      ...(group.some((e) => e.gaveUp) ? { gaveUp: true } : {}),
+      ...(group.some((e) => e.notClean) ? { notClean: true } : {}),
+      ...(group.some((e) => e.landed) ? { landed: group.find((e) => e.landed)!.landed! } : {}),
       attempts: Math.max(...group.map((e) => e.attempts)),
       lastAttemptAt: latestAttempt.lastAttemptAt,
     });
@@ -6532,14 +6552,14 @@ export class Db {
    * write against a legacy identity-duplicate pair normalizes it fail-closed instead of erasing a park;
    * the write still replaces every RAW row sharing this identity, via `rawWedgedWorktrees()`.
    */
-  recordWorktreeWedgeAttempt(worktreePath: string, repoPath: string, reason: string): WedgedWorktreeEntry {
+  recordWorktreeWedgeAttempt(worktreePath: string, repoPath: string, reason: string, triedAt?: string): WedgedWorktreeEntry {
     const now = new Date().toISOString();
     const key = worktreeIdentityKey(worktreePath);
     const raw = this.rawWedgedWorktrees();
     const existing = this.getWedgedWorktree(worktreePath);
     const updated: WedgedWorktreeEntry = existing
       ? { ...existing, repoPath, lastAttemptAt: now, attempts: existing.attempts + 1, reason }
-      : { worktreePath, repoPath, firstWedgedAt: now, lastAttemptAt: now, attempts: 1, reason, needsHuman: false };
+      : { worktreePath, repoPath, firstWedgedAt: triedAt ?? now, lastAttemptAt: now, attempts: 1, reason, needsHuman: false };
     this.setMeta(WORKTREE_WEDGED_KEY, JSON.stringify([...raw.filter((e) => worktreeIdentityKey(e.worktreePath) !== key), updated]));
     return updated;
   }
@@ -6555,6 +6575,19 @@ export class Db {
     const entry = this.getWedgedWorktree(worktreePath);
     if (!entry) return;
     this.setMeta(WORKTREE_WEDGED_KEY, JSON.stringify([...raw.filter((e) => worktreeIdentityKey(e.worktreePath) !== key), { ...entry, needsHuman: true }]));
+  }
+  /** Set fields on `worktreePath`'s entry. With `create`, a folder kept for what it holds is listed without
+   *  counting an attempt; without it, an untracked path is left alone. */
+  updateWedgedWorktree(
+    worktreePath: string, patch: Partial<Pick<WedgedWorktreeEntry, "whole" | "newerThanMs" | "landed" | "told" | "heldForOperation" | "gaveUp" | "gaveUpTold" | "notClean">>,
+    create?: { repoPath: string; reason: string },
+  ): void {
+    const key = worktreeIdentityKey(worktreePath);
+    const now = new Date().toISOString();
+    const entry = this.getWedgedWorktree(worktreePath)
+      ?? (create ? { worktreePath, repoPath: create.repoPath, firstWedgedAt: now, lastAttemptAt: now, attempts: 0, reason: create.reason, needsHuman: false } : undefined);
+    if (!entry) return;
+    this.setMeta(WORKTREE_WEDGED_KEY, JSON.stringify([...this.rawWedgedWorktrees().filter((e) => worktreeIdentityKey(e.worktreePath) !== key), { ...entry, ...patch }]));
   }
   /** Drop `worktreePath` from wedged tracking (a no-op if it wasn't tracked) — called once a removal
    *  actually succeeds, at any point (first try, a slow retry, or out-of-band). Identity-keyed against

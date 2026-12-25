@@ -48,7 +48,9 @@ function seed(p) {
   db.insertAgent({ id: p.agentId, projectId: p.projId, name: "t", startupPrompt: "", position: 0 });
   db.insertTask({ id: p.taskId, projectId: p.projId, title: "BR-TASK", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
   db.insertSession({ id: p.mgrId, projectId: p.projId, agentId: p.agentId, engineSessionId: null, title: null, cwd: p.repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
-  db.insertSession({ id: p.workerId, projectId: p.projId, agentId: p.agentId, engineSessionId: null, title: null, cwd: p.worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: p.mgrId, taskId: p.taskId, worktreePath: p.worktreePath, branch: p.branch });
+  // lastActivity is stamped NOW, after the folder's files were made: a session works in its folder before it ends,
+  // and a folder without `.git` that holds anything newer than its last session is kept (card 5e7ad920).
+  db.insertSession({ id: p.workerId, projectId: p.projId, agentId: p.agentId, engineSessionId: null, title: null, cwd: p.worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: new Date().toISOString(), lastError: null, role: "worker", parentSessionId: p.mgrId, taskId: p.taskId, worktreePath: p.worktreePath, branch: p.branch });
 }
 
 // --- Scenario 1: a merge whose bookkeeping was interrupted ---
@@ -109,6 +111,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const M = { projId: `br-m-proj-${sfx}`, agentId: `br-m-top-${sfx}`, taskId: `br-m-task-${sfx}`, mgrId: `br-m-mgr-${sfx}`, workerId: `br-m-wkr-${sfx}`, repo: path.join(os.tmpdir(), `loom-br-merged-${sfx}`), file: "merged.txt" };
 const O = { projId: `br-o-proj-${sfx}`, agentId: `br-o-top-${sfx}`, taskId: `br-o-task-${sfx}`, mgrId: `br-o-mgr-${sfx}`, workerId: `br-o-wkr-${sfx}`, repo: path.join(os.tmpdir(), `loom-br-orphan-${sfx}`), file: "orphan.txt" };
 const D = { projId: `br-d-proj-${sfx}`, agentId: `br-d-top-${sfx}`, taskId: `br-d-task-${sfx}`, mgrId: `br-d-mgr-${sfx}`, workerId: `br-d-wkr-${sfx}`, repo: path.join(os.tmpdir(), `loom-br-dead-${sfx}`), file: "dead.txt" };
+const E = { projId: `br-e-proj-${sfx}`, agentId: `br-e-top-${sfx}`, taskId: `br-e-task-${sfx}`, mgrId: `br-e-mgr-${sfx}`, workerId: `br-e-wkr-${sfx}`, repo: path.join(os.tmpdir(), `loom-br-edited-${sfx}`), file: "after.txt" };
 
 try {
   await setupMerged(M);
@@ -164,6 +167,13 @@ try {
   check("(no-op) merged-scenario worker_retired NOT duplicated (still exactly 1)",
     db.listEventsForWorker(M.workerId).filter((e) => e.kind === "worker_retired").length === 1);
 
+  // Scenario 3, the other half: the same dead leftover, with a file written AFTER its last session, is kept.
+  await setupDeadLeftover(E);
+  await new Promise((r) => setTimeout(r, 100)); // past the grain a later try allows file stamps
+  fs.writeFileSync(path.join(E.worktreePath, "after.txt"), "written after the last session\n");
+  await sessions.reconcileOrchestrationOnBoot();
+  check("(3b) a dead leftover holding a file newer than its last session is KEPT", fs.existsSync(path.join(E.worktreePath, "after.txt")));
+
   // --- deleteBranch idempotency: a missing branch is the DESIRED end state → resolve WITHOUT throw and
   //     WITHOUT a warn. Inject a git whose `git branch -D` rejects with git's real not-found message. ---
   const NF_BRANCH = `loom/never-existed-${sfx}`;
@@ -182,7 +192,7 @@ try {
 } finally {
   console.warn = realWarn;
   db.close();
-  for (const p of [M, O, D]) {
+  for (const p of [M, O, D, E]) {
     try { if (p.worktreePath) fs.rmSync(p.worktreePath, { recursive: true, force: true }); } catch { /* ignore */ }
     fs.rmSync(p.repo, { recursive: true, force: true });
   }

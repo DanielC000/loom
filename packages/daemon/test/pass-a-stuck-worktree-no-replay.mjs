@@ -72,7 +72,7 @@ function initRepo(repo) {
 // firing every boot even once the fix stops the bookkeeping replay.
 function makeStuckRemoveDir() {
   const calls = { count: 0 };
-  return { calls, removeDir: async () => { calls.count++; return { removed: false, killed: false }; } };
+  return { calls, moveDir: () => { calls.count++; throw new Error("EBUSY (stand-in for a held folder)"); } };
 }
 
 // Round 5 (card e34d475c): a `gitFactory` spy/seam (not timing) proving `deleteBranch`'s own plain
@@ -110,7 +110,7 @@ const mgrId = `pastuck-mgr-${sfx}`, workerId = `pastuck-wkr-${sfx}`;
 
 const db = new Db();
 const stuck = makeStuckRemoveDir();
-const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl(), { removeDir: stuck.removeDir });
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl(), { moveDir: stuck.moveDir, moveRetryDelaysMs: [10, 10, 10, 10] });
 
 try {
   initRepo(repo);

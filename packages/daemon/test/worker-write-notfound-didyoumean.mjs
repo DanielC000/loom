@@ -118,6 +118,7 @@ const sessionsStub = {
     calls.push(["reviewWorkerMerge", workerSessionId]);
     return { filesChanged: 0, insertions: 0, deletions: 0, diffstat: [] };
   },
+  hasListedWorktree() { return false; }, // asked by worker_merge_confirm before the call above it is made
   async confirmWorkerMergeTracked(managerSessionId, workerSessionId) {
     calls.push(["confirmWorkerMergeTracked", workerSessionId]);
     return { settled: true, ok: true, value: { merged: true, opId: "mc-op-1" } };

@@ -143,7 +143,9 @@ const TIMER_SLACK_MS = 50;
     let processed = 0;
     for (let i = 0; i < N; i++) {
       // Under the worktrees root, or removeWorktree's e21cfd5f path guard refuses the target before the removeDir seam is ever reached.
-      await removeWorktree(repoDummy, path.join(WORKTREES_DIR, "bln-fixture", `stuck-${i}`), { gitFactory: stubFastGit, removeDir: neverRemoveDir, timeoutMs: tinyMs });
+      const stuck = path.join(WORKTREES_DIR, "bln-fixture", `stuck-${i}`);
+      fs.mkdirSync(stuck, { recursive: true }); // an absent target never reaches the removeDir seam
+      await removeWorktree(repoDummy, stuck, { gitFactory: stubFastGit, removeDir: neverRemoveDir, timeoutMs: tinyMs });
       processed++;
     }
     return processed;

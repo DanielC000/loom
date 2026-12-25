@@ -1076,6 +1076,11 @@ const TEST_TIMEOUT_OVERRIDES = {
   "worktree-preflight-odd-names": 700_000, // some 60 real worktrees; solo 330s once, one host
   "worktree-recut-unheld": 340_000, // many re-cuts, forwards and submodule worktrees; solo 151s once, one host
   "worktree-recut-copy": 180_000, // real re-cuts, each with a copy; solo 65-70s (n=2), one loaded win32 host
+  "worktree-leftover-doors": 150_000, // card 5e7ad920: real-git landings; solo 67-68s (n=2), one loaded win32 host
+  "worktree-leftover-giveup": 400_000, // card 5e7ad920: real-git landings; solo 148s (n=1), one loaded win32 host
+  "worktree-leftover-listed": 330_000, // card 5e7ad920: real-git landings; solo 147s (n=1), one loaded win32 host
+  "worktree-leftover-look": 400_000, // card 5e7ad920: real-git landings; 172s with one sibling beside it (n=1), one loaded win32 host
+  "worktree-leftover-tries": 400_000, // card 5e7ad920: real-git landings; 151s with one sibling beside it (n=1), one loaded win32 host
   "worktree-recut-copy-guards": 600_000, // some 55 real worktrees; solo up to 271s, one loaded win32 host
   "worktree-recut-interrupted-landing": 300_000, // real confirms, way outs and a batch; solo 90-128s (n=2), one loaded win32 host
   "worktree-recut-interrupted": 650_000, // real interrupted re-cuts and their way out; solo up to 294s, one loaded win32 host

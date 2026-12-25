@@ -31,6 +31,7 @@ const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
 const { killableRemoveDir, normForCompare } = await import("../dist/git/worktrees.js");
 const { WORKTREES_DIR } = await import("../dist/paths.js");
+const { WORKTREE_MOVE_RETRY_DELAYS_MS, listWorktreeTrash } = await import("../dist/git/worktree-trash.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -135,7 +136,7 @@ const now = new Date().toISOString();
 function seed(db, p) {
   db.insertProject({ id: p.projId, name: "WWR", repoPath: p.repo, vaultPath: p.repo, config: {}, createdAt: now, archivedAt: null });
   db.insertAgent({ id: p.agentId, projectId: p.projId, name: "t", startupPrompt: "", position: 0 });
-  db.insertSession({ id: p.workerId, projectId: p.projId, agentId: p.agentId, engineSessionId: null, title: null, cwd: p.worktreePath, processState: "exited", resumability: "dead", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", worktreePath: p.worktreePath });
+  db.insertSession({ id: p.workerId, projectId: p.projId, agentId: p.agentId, engineSessionId: null, title: null, cwd: p.worktreePath, processState: "exited", resumability: "dead", busy: false, createdAt: now, lastActivity: new Date().toISOString(), lastError: null, role: "worker", worktreePath: p.worktreePath });
 }
 
 function initRepo(repo) {
@@ -167,19 +168,18 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   W.worktreePath = leftoverDir("wedge", sfx);
   seed(db, W);
 
-  let removeDirCalls = 0;
+  let moveCalls = 0;
   let stillWedged = true; // flips to false once we simulate the handle releasing
   const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => {
-      if (target !== W.worktreePath) return { removed: true, killed: false };
-      removeDirCalls++;
-      if (stillWedged) return { removed: false, killed: true };
-      return killableRemoveDir(target, ms); // "handle released" — the real removal now succeeds
+    moveDir: (from, to) => {
+      if (from === W.worktreePath) { moveCalls++; if (stillWedged) throw new Error("EBUSY (stand-in for a held folder)"); }
+      fs.renameSync(from, to); // "handle released" — the move now succeeds
     },
   });
 
   const r1 = await sessions.reconcileOrchestrationOnBoot();
-  check("(wedge) first pass ATTEMPTS the removal", removeDirCalls === 1);
+  const PER_PASS = WORKTREE_MOVE_RETRY_DELAYS_MS.length + 1;
+  check("(wedge) first pass ATTEMPTS the removal", moveCalls === PER_PASS);
   check("(wedge) worktree dir is LEFT ON DISK (killed, not removed)", fs.existsSync(W.worktreePath));
   check("(wedge) is now TRACKED as wedged, attempts:1, NOT needsHuman", db.getWedgedWorktree(W.worktreePath)?.attempts === 1 && db.getWedgedWorktree(W.worktreePath)?.needsHuman === false);
   // worktreesPruned counts only an ACTUAL removal (not merely an attempt) — a still-wedged dir increments
@@ -188,7 +188,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
   // THE CORE REFINEMENT: a SECOND boot-reconcile pass RETRIES it (does NOT skip) — still wedged.
   const r2 = await sessions.reconcileOrchestrationOnBoot();
-  check("(wedge) a SECOND pass RETRIES the removal (NOT skipped forever) — removeDir called again", removeDirCalls === 2);
+  check("(wedge) a SECOND pass RETRIES the removal (NOT skipped forever) — the move is tried again", moveCalls === 2 * PER_PASS);
   check("(wedge) attempts incremented to 2 on the retry", db.getWedgedWorktree(W.worktreePath)?.attempts === 2);
   check("(wedge) second pass STILL attempted but still not actually pruned, not a skip", r2.worktreesPruned === 0 && r2.worktreesNeedsHuman === 0);
 
@@ -216,8 +216,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
   let removeDirCalls = 0;
   const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target) => {
-      if (target !== RJ.worktreePath) return { removed: true, killed: false };
+    removeDir: async () => {
       removeDirCalls++;
       throw new Error("ENOENT: spawn rmdir ENOENT (simulated sync spawn failure)");
     },
@@ -232,19 +231,17 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   } finally {
     console.warn = origWarn;
   }
-  check("(rejected) first pass ATTEMPTS the removal exactly once (never retried within one pass)", removeDirCalls === 1);
-  check("(rejected) worktree dir is LEFT ON DISK (never-started, not removed)", fs.existsSync(RJ.worktreePath));
-  check("(rejected) is tracked as wedged, same as a genuine timeout would be", db.getWedgedWorktree(RJ.worktreePath)?.attempts === 1);
-  check("(rejected) first pass attempted but did NOT actually prune, NOT a give-up", r1.worktreesPruned === 0 && r1.worktreesNeedsHuman === 0);
-  check("(rejected) a warn fires naming the real error message with the 'removal failed to start' wording",
-    warned.some((w) => w.includes("could not remove dir") && w.includes("removal failed to start") && w.includes("ENOENT: spawn rmdir ENOENT")));
-  check("(rejected) the warn NEVER claims 'genuinely wedged' for a rejection that was never a timeout",
-    !warned.some((w) => w.includes("could not remove dir") && w.includes("genuinely wedged")));
+  // At most one more call: boot reconcile also starts a trash pass, which does not await here.
+  check("(rejected) a never-started delete of the moved copy is not retried inside the removal", removeDirCalls >= 1 && removeDirCalls <= 2);
+  check("(rejected) the worktree path is free: it was moved aside before the delete", !fs.existsSync(RJ.worktreePath));
+  check("(rejected) nothing is listed for a worktree retry, and it counts as pruned", db.getWedgedWorktree(RJ.worktreePath) === undefined && r1.worktreesPruned === 1);
+  check("(rejected) a warn says the moved copy waits, and why", warned.some((w) => w.includes("could not be deleted yet") && w.includes("rejected")));
+  check("(rejected) the moved copy is in the trash with its content",
+    listWorktreeTrash(WORKTREES_DIR).some((d) => fs.existsSync(path.join(d, "leftover.txt"))));
+  for (const d of listWorktreeTrash(WORKTREES_DIR)) fs.rmSync(d, { recursive: true, force: true });
 
-  db.clearWedgedWorktree(RJ.worktreePath);
   db.close();
   fs.rmSync(RJ.repo, { recursive: true, force: true });
-  fs.rmSync(RJ.worktreePath, { recursive: true, force: true });
 }
 
 // --- (unit-alias legacy-duplicate) CR 601ab6c2 (round 2 of 3709d686) on card 1243e342 — a pre-fix
@@ -452,7 +449,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForR = 0;
   const sessionsR = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === R.worktreePath) removeDirCallsForR++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === R.worktreePath) removeDirCallsForR++; fs.renameSync(from, to); },
   });
   await sessionsR.sweepWedgedWorktreesOnce();
   check("(reclaim) RED-PROOF SHAPE: the sweep NEVER attempted removal against the now-live path", removeDirCallsForR === 0);
@@ -480,7 +477,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForN = 0;
   const sessionsN = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === N.worktreePath) removeDirCallsForN++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === N.worktreePath) removeDirCallsForN++; fs.renameSync(from, to); },
   });
   await sessionsN.sweepWedgedWorktreesOnce();
   check("(reclaim-genuine-orphan) an unclaimed orphan IS still removed by the sweep", !fs.existsSync(N.worktreePath));
@@ -511,7 +508,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForCL = 0;
   const sessionsCL = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === CL.childPath) removeDirCallsForCL++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === CL.childPath) removeDirCallsForCL++; fs.renameSync(from, to); },
   });
   await sessionsCL.sweepWedgedWorktreesOnce();
   check("(child-of-live) the sweep NEVER attempted removal against a path nested inside a live worktree", removeDirCallsForCL === 0);
@@ -544,7 +541,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForAL = 0;
   const sessionsAL = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === AL.ancestorPath) removeDirCallsForAL++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === AL.ancestorPath) removeDirCallsForAL++; fs.renameSync(from, to); },
   });
   await sessionsAL.sweepWedgedWorktreesOnce();
   check("(ancestor-of-live) the sweep NEVER attempted removal against a path CONTAINING a live worktree", removeDirCallsForAL === 0);
@@ -574,7 +571,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForSL = 0;
   const sessionsSL = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === SL.worktreePath) removeDirCallsForSL++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === SL.worktreePath) removeDirCallsForSL++; fs.renameSync(from, to); },
   });
   await sessionsSL.sweepWedgedWorktreesOnce();
   check("(sibling-of-live) an unrelated sibling IS still removed (the symmetric check isn't over-broad)", !fs.existsSync(SL.worktreePath));
@@ -605,7 +602,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForNE = 0;
   const sessionsNE = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === NE.childPath) removeDirCallsForNE++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === NE.childPath) removeDirCallsForNE++; fs.renameSync(from, to); },
   });
   await sessionsNE.sweepWedgedWorktreesOnce();
   check("(nonexistent-child-of-live) removeDir was NEVER invoked against the non-existent nested path", removeDirCallsForNE === 0);
@@ -640,7 +637,7 @@ if (process.platform === "win32") {
   let scanCalls = 0;
   let removeDirCallsForF = 0;
   const sessionsF = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === F.worktreePath) removeDirCallsForF++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === F.worktreePath) removeDirCallsForF++; fs.renameSync(from, to); },
     findNestedGitRepos: async () => { scanCalls++; return { repos: [], truncated: false }; },
   });
   // The claim is already in place BEFORE the sweep runs — the EARLY staleKnowledge check (before any
@@ -672,7 +669,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForFC = 0;
   const sessionsFC = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === FC.childPath) removeDirCallsForFC++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === FC.childPath) removeDirCallsForFC++; fs.renameSync(from, to); },
   });
   if (sessionsFC.claimedWorktreePaths) sessionsFC.claimedWorktreePaths.add(normForCompare(FC.claimedWorktreePath));
   await sessionsFC.sweepWedgedWorktreesOnce();
@@ -701,7 +698,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForFA = 0;
   const sessionsFA = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === FA.ancestorPath) removeDirCallsForFA++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === FA.ancestorPath) removeDirCallsForFA++; fs.renameSync(from, to); },
   });
   if (sessionsFA.claimedWorktreePaths) sessionsFA.claimedWorktreePaths.add(normForCompare(FA.claimedChildPath));
   await sessionsFA.sweepWedgedWorktreesOnce();
@@ -728,7 +725,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForFS = 0;
   const sessionsFS = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === FS_.worktreePath) removeDirCallsForFS++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === FS_.worktreePath) removeDirCallsForFS++; fs.renameSync(from, to); },
   });
   if (sessionsFS.claimedWorktreePaths) sessionsFS.claimedWorktreePaths.add(normForCompare(FS_.claimedWorktreePath));
   await sessionsFS.sweepWedgedWorktreesOnce();
@@ -766,7 +763,7 @@ if (process.platform === "win32") {
 
   let removeDirCallsForS = 0;
   const sessionsS = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === S.worktreePath) removeDirCallsForS++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === S.worktreePath) removeDirCallsForS++; fs.renameSync(from, to); },
     findNestedGitRepos: async () => {
       // Mid-sweep, BEFORE removal: the path is cleared and re-wedged for a genuinely DIFFERENT reason (a
       // new firstWedgedAt) — simulating a concurrent reclaim/re-wedge racing this same sweep tick.
@@ -800,7 +797,7 @@ if (process.platform === "win32") {
   let scanCallsM = 0;
   let removeDirCallsForM = 0;
   const sessionsM = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => { if (target === M.worktreePath) removeDirCallsForM++; return killableRemoveDir(target, ms); },
+    moveDir: (from, to) => { if (from === M.worktreePath) removeDirCallsForM++; fs.renameSync(from, to); },
     findNestedGitRepos: async () => {
       scanCallsM++;
       // The claim arrives DURING the scan await — AFTER the EARLY check already ran clean.
@@ -830,11 +827,12 @@ if (process.platform === "win32") {
   let removeDirCalls = 0;
   const GIVE_UP_ATTEMPTS = 3; // tiny, test-only bound (production default is much larger)
   const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target) => {
-      if (target !== G.worktreePath) return { removed: true, killed: false };
+    moveDir: (from, to) => {
+      if (from !== G.worktreePath) return fs.renameSync(from, to);
       removeDirCalls++;
-      return { removed: false, killed: true }; // NEVER unwedges — proves the give-up bound, not a lucky release
+      throw new Error("EBUSY"); // NEVER unwedges — proves the give-up bound, not a lucky release
     },
+    moveRetryDelaysMs: [], // one move per pass, so the count below is a count of passes
     wedgeGiveUpAttempts: GIVE_UP_ATTEMPTS,
   });
 
@@ -873,16 +871,16 @@ if (process.platform === "win32") {
 
   let attempts = 0;
   const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
-    removeDir: async (target, ms) => {
-      if (target !== C.worktreePath) return { removed: true, killed: false };
+    moveDir: (from, to) => {
+      if (from !== C.worktreePath) return fs.renameSync(from, to);
       attempts++;
-      if (attempts < 2) return { removed: false, killed: false }; // clean reject: settles, not killed
-      return killableRemoveDir(target, ms); // "handle released" — the real removal now succeeds
+      if (attempts < 2) throw new Error("EBUSY"); // a short handle lag
+      fs.renameSync(from, to); // "handle released" — the move now succeeds
     },
   });
 
   const r = await sessions.reconcileOrchestrationOnBoot();
-  check("(clean-reject) removeDir was retried (more than one attempt) before succeeding", attempts >= 2);
+  check("(clean-reject) the move was retried (more than one try) before succeeding", attempts >= 2);
   check("(clean-reject) worktree was ACTUALLY removed once the handle released", !fs.existsSync(C.worktreePath));
   check("(clean-reject) NEVER tracked as wedged (a clean reject is a different code path entirely)", db.getWedgedWorktree(C.worktreePath) === undefined);
   check("(clean-reject) counted as a normal prune, not a give-up", r.worktreesPruned === 1 && r.worktreesNeedsHuman === 0);

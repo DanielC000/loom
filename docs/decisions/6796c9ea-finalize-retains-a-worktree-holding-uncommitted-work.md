@@ -13,7 +13,7 @@
 - Reported per candidate: the batch's landed row carries `worktreeRetainedDirty: {files, truncated, unverified}`; a solo confirm / ALREADY_MERGED finish folds `dirtyWorktreeRetainedWarning` into its `warning`.
 - FAILS CLOSED: a git error/timeout reading status of a worktree that still has its `.git` link is `unverified:true` and retains (this includes a `.git` that points at a pruned gitdir: git cannot read it, so it may still hold work). A directory that no longer exists, or that has NO `.git` link (the Windows busy-handle leftover: `git worktree remove` dropped the registration but the dir survived), reads clean: git holds nothing there, and the re-finalize paths (stale-confirm retry, ALREADY_MERGED / Pass A replays) exist to retry exactly that removal. The no-`.git` rule is `worktreeHasGitLink`, the same single stat boot Pass B's dead-leftover GC uses (Pass B likewise leaves the pruned-gitdir variant alone).
 - `forceRemoveWorktree:true` (the manager's explicit "disposable" override on `worker_merge_confirm`) skips the check, same semantics as the nested-repo guard.
-- Only `finalizeMerge` sets the flag. Boot Pass B and the wedge sweep call `gcWorktreeDir` without it: they act on worktrees already judged discardable (Pass B ran `worktreeHasWork`) or already mid-removal, where an unreadable status would otherwise retain a half-removed dir forever.
+- Only `finalizeMerge` sets the flag. Boot Pass B and the wedge sweep call `gcWorktreeDir` without it. This record first gave a second reason besides Pass B's own `worktreeHasWork`: a retry acted on a folder already half-removed, which an unreadable status would have kept for ever. Card `5e7ad920` removed that state (a removal is now one move, which either happens or changes nothing), so a later try does look, with its own `lookBeforeRetry`: unlike this predicate it does not count a plain deletion, so a folder half-removed before the change still goes.
 
 ## Do not
 
@@ -21,7 +21,7 @@
 - Do not remove on `unknown`. A status error is neither "clean" nor "dirty"; the worktree is kept.
 - Do not file `batch_merge_branch_retained` / `merge_branch_retained` for this: `isBranchHeld` reads those events and would hold a branch whose tip never moved, so nothing would ever release it.
 - Do not run the branch ref delete while the worktree was retained: `finalizeMerge` skips it (the branch is still checked out in that worktree).
-- Do not set `retainIfUncommitted` from the wedge sweep or boot Pass B.
+- Do not set `retainIfUncommitted` from the wedge sweep or boot Pass B: their later try has `lookBeforeRetry` (`5e7ad920`), which leaves plain deletions out.
 - Do not read the dirty state BEFORE the reap, and do not treat a no-`.git` leftover as `unknown` (it would never be removed, breaking the leftover re-finalize paths).
 - Do not tell a manager to remove a retained worktree by hand: that leaks the `loom/*` ref forever (boot's ref sweep only reclaims `--merged` refs, which squashes and cherry-picks never are). The only cleanup path is re-confirming with `forceRemoveWorktree:true` after moving the work out.
 
