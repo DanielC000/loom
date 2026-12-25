@@ -9020,6 +9020,11 @@ export class Db {
     });
   }
 
+  /** The oldest readiness ever recorded: an older session row may have been ready without saying so. */
+  firstReachedReadyAt(): string | null {
+    return (this.db.prepare("SELECT MIN(reached_ready_at) AS at FROM sessions").get() as Row).at as string | null;
+  }
+
   setReachedReady(id: string): void {
     // Code Review round 3 finding 8 (nit): first-only at the SQL level, matching this method's own doc
     // ("the FIRST time") — a session resumed across multiple restarts re-runs markReady/the codex
@@ -11428,6 +11433,12 @@ export class Db {
     return (this.db.prepare("SELECT * FROM sessions WHERE task_id = ? AND worktree_path IS NOT NULL ORDER BY created_at")
       .all(id) as Row[]).map(toSession);
   }
+  /** Every other worker row's card and folder, unfiltered by path: the caller compares folders the way Loom does. */
+  listOtherWorkerFolders(sessionId: string): { id: string; taskId: string | null; worktreePath: string | null; cwd: string }[] {
+    return (this.db.prepare("SELECT id, task_id, worktree_path, cwd FROM sessions WHERE role = 'worker' AND id != ? ORDER BY created_at").all(sessionId) as Row[])
+      .map((r) => ({ id: r.id as string, taskId: (r.task_id as string | null) ?? null, worktreePath: (r.worktree_path as string | null) ?? null, cwd: r.cwd as string }));
+  }
+
   /**
    * Card e55371c1 — every OTHER session (any `process_state`, any manager/project, `id` excluded) whose
    * `worktree_path` is EXACTLY `worktreePath`. The path-keyed aliasing signal `worker_list`/`worker_status`

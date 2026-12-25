@@ -4,6 +4,7 @@ import type { Db } from "../db.js";
 import type { CompanionRoute, SessionRole, Wake } from "@loom/shared";
 import { isLikelyNearClaudeUsageLimit } from "./usage-awareness.js";
 import { neutraliseLoomFrames } from "../sessions/current-plan.js";
+import { keepForOwner } from "./refused-payload.js";
 
 /** The slice of PtyHost the WakeService needs (injectable so the tick logic unit-tests claude-free). */
 export interface WakePty {
@@ -279,7 +280,26 @@ export class WakeService {
           managerSessionId: w.sessionId, kind: "wake_dropped",
           detail: { wakeId: w.id, wakeAt: w.wakeAt, reason: (e as Error).message },
         });
+        this.handDroppedNoteOn(w, (e as Error).message);
       }
+    }
+  }
+
+  /**
+   * A dropped wake's note goes to the worker's manager in words. Never throws: the drop is already recorded.
+   * @decision 717ac173 — never drop a worker's wake with only an event: the note it carried is owed to somebody.
+   */
+  private handDroppedNoteOn(w: Wake, why: string): void {
+    try {
+      const s = this.deps.db.getSession(w.sessionId);
+      if (s?.role !== "worker") return;
+      if (!s.parentSessionId) { keepForOwner(this.deps.db, s.id, `a wake was dropped: ${why}`, [w.note]); return; }
+      if (!this.deps.enqueueDurableNudge) return;
+      this.deps.enqueueDurableNudge(s.parentSessionId, this.deps.db.getSession(s.parentSessionId)?.role ?? null,
+        `[loom:wake-dropped] worker ${s.id}${s.taskId ? ` (task ${s.taskId})` : ""} could not be woken and the wake is gone: ${why}. ` +
+        `Its note to itself was:\n${neutraliseLoomFrames(w.note)}`, s.taskId ?? null);
+    } catch (e) {
+      console.warn(`[wake] could not hand on the note of dropped wake ${w.id}: ${(e as Error)?.message ?? e}`);
     }
   }
 

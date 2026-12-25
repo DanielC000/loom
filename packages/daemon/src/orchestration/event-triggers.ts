@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { handRefusedPayload } from "./refused-payload.js";
 import { resolveConfig } from "@loom/shared";
 import type { Db } from "../db.js";
 import type { EventTrigger, OrchestrationEvent, SessionRole } from "@loom/shared";
@@ -229,7 +230,13 @@ export class EventTriggerService {
       // keep working unchanged; resolveWakeTarget only runs once THIS check has already said not-alive.
       if (!this.deps.pty.isAlive(sessionId)) {
         if (this.deps.resolveWakeTarget) {
-          const resolved = this.deps.resolveWakeTarget(sessionId);
+          let resolved: { sessionId: string; redirectedFrom?: string };
+          try {
+            resolved = this.deps.resolveWakeTarget(sessionId);
+          } catch (e) {
+            handRefusedPayload(this.deps.db, this.deps.enqueueDurableNudge && ((id, r, text, taskId) => this.deps.enqueueDurableNudge!(id, r, text, taskId)), sessionId, "event trigger", block, (e as Error).message);
+            throw e;
+          }
           sessionId = resolved.sessionId;
           if (resolved.redirectedFrom) {
             this.deps.db.appendEvent({

@@ -35,7 +35,7 @@ import type { PtyHost, HumanDraftDiscardRefusal } from "../pty/host.js";
 import { detectDefaultShell, HUMAN_COMPOSER_SENDER_ID } from "../pty/host.js";
 import { wakeTargetRefusal } from "../sessions/wake-target-guard.js";
 import type { SessionService } from "../sessions/service.js";
-import { filterRetainedWorktreesByProject, CodexForkUnsupportedError, SETUP_SESSION_FORK_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR, TASK_CLAIM_RESUME_REFUSAL_PREFIX, PLATFORM_SESSION_FORK_BARRED_ERROR, SecondLiveManagerError, ForkLiveManagerError, RepinGrantsRefusalError, AdoptOrphanedWorkersRefusalError, WaitingManagerError, WaitingFolderError } from "../sessions/service.js";
+import { filterRetainedWorktreesByProject, CodexForkUnsupportedError, SETUP_SESSION_FORK_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR, TASK_CLAIM_RESUME_REFUSAL_PREFIX, PLATFORM_SESSION_FORK_BARRED_ERROR, SecondLiveManagerError, ForkLiveManagerError, RepinGrantsRefusalError, AdoptOrphanedWorkersRefusalError, WaitingManagerError, WaitingFolderError, ResumeLaterError } from "../sessions/service.js";
 import { deleteAgentCore } from "../sessions/delete-agent-core.js";
 import { findInboundBacklinksBulk } from "../sessions/project-memory-backlinks.js";
 import { neutraliseLoomFrames } from "../sessions/current-plan.js";
@@ -551,7 +551,7 @@ export function redactAlertWebhookHistoryEntry(entry: ProjectConfigHistoryEntry)
 
 /** resume()'s own "this session cannot be resumed" refusals — a 409 on every route that resumes (resume, restore). */
 function isResumeRefusal(e: unknown): boolean {
-  if (e instanceof WorktreeReuseRefusal || e instanceof WaitingManagerError || e instanceof WaitingFolderError) return true;
+  if (e instanceof WorktreeReuseRefusal || e instanceof WaitingManagerError || e instanceof WaitingFolderError || e instanceof ResumeLaterError) return true;
   return e instanceof Error && (e.message === "session has no engine id to resume" || e.message.startsWith("session is no longer resumable") || e.message.startsWith(TASK_CLAIM_RESUME_REFUSAL_PREFIX));
 }
 
@@ -7453,7 +7453,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   app.post("/api/sessions/:id/resume", async (req, reply) => {
     try {
       const resumeId = (req.params as { id: string }).id;
-      return await deps.sessions.resume(resumeId, { allowSuperseded: true, origin: "rest", caller: { kind: "human" }, deployStaleness: await deps.sessions.preReadDeployStalenessForSession(resumeId) });
+      return await deps.sessions.resume(resumeId, { allowSuperseded: true, by: "owner", origin: "rest", caller: { kind: "human" }, deployStaleness: await deps.sessions.preReadDeployStalenessForSession(resumeId) });
     } catch (e) {
       // Card 15806f81: mirrors the /fork route's own honest-4xx mapping below — MANAGER_SESSION_BARRED_ERROR
       // was falling through to a generic 500 here (resume() has thrown it since 6ed0f922).

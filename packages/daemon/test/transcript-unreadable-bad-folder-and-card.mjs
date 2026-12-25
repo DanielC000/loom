@@ -229,7 +229,7 @@ for (const [via, bring] of [
 {
   const { world, A, B } = await pair();
   await world.stopProcess(B.id);
-  world.svc.resume(A.id, { allowSuperseded: true });
+  world.svc.resume(A.id, { allowSuperseded: true, atBoot: true });
   list(world, entryFor(B, ["PENDING-FOR-B"]));
   world.svc.resume("mgr-a", { allowSuperseded: true }); // a worker is only started under a live manager
   const pass = await retry(world);
@@ -238,14 +238,14 @@ for (const [via, bring] of [
   await retry(world);
   check("(3) and B comes back with it once A is gone", world.host.isAlive(B.id) && world.queued(B.id).includes("PENDING-FOR-B"));
 }
-// Two listed on one card: the first listed comes back, the second waits; neither blocks for ever.
+// Two listed on one card: the newest comes back and the older one's wait ends; neither blocks for ever.
 {
   const { world, A, B } = await pair();
   await world.stopProcess(B.id);
   list(world, entryFor(A), entryFor(B));
   world.svc.resume("mgr-a", { allowSuperseded: true });
   await retry(world);
-  check("(3) of two waiting on one card exactly the first listed comes back", world.host.isAlive(A.id) && !world.host.isAlive(B.id) && !!listed(world, B.id));
+  check("(3) of two waiting on one card exactly the newest comes back", world.host.isAlive(B.id) && !world.host.isAlive(A.id) && !listed(world, A.id) && !listed(world, B.id));
 }
 
 // What DOES end the wait: a stop, a kill-all, a finished card. The carried input goes to the manager in words.
@@ -273,6 +273,8 @@ for (const [how, end] of [
   const { world, A, B } = await pair();
   await world.stopProcess(B.id);
   list(world, entryFor(B));
+  // B made the OLDER of the two: a newer one that took the card over would refuse A's wake for good.
+  world.db.db.prepare("UPDATE sessions SET created_at = ? WHERE id = ?").run(new Date(Date.parse(A.createdAt) - 60_000).toISOString(), B.id);
   world.db.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: "mgr-a", workerSessionId: A.id, kind: "worker_parked", detail: {} });
   let deferred;
   try { await world.svc.resumeForWake(A.id); } catch (e) { deferred = e.constructor.name; }

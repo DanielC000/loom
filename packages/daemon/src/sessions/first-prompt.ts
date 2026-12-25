@@ -42,6 +42,12 @@ export function judgeFirstPrompt(db: Db, s: Judged, carried: boolean): FirstProm
   const row = db.getFirstPrompt(s.id);
   if (!row || s.role === "run" || row.state === "ended") return null;
   if (row.state === "lost") return "lost";
+  // Was a "lost" READ from a transcript, or said because there was nothing to look at? Kept for resume-hold.
+  const noteBasis = (): void => {
+    if (!row.writtenAt) return;
+    if (hasConversation(s)) appendWorkerEvent(db, s.id, "first_prompt_lost_read", { logicalId: row.logicalId });
+    else noteMayHaveWorked(db, s.id);
+  };
   const mark = (state: FirstPromptVerdict): FirstPromptVerdict => {
     db.updateFirstPrompt(s.id, { state, lostAt: new Date().toISOString(), toldAt: null, toldVia: null, toldTo: null, askedAt: null });
     return state;
@@ -60,11 +66,13 @@ export function judgeFirstPrompt(db: Db, s: Judged, carried: boolean): FirstProm
     if (!row.writtenAt) return proof(since, row.lostAt) === "turn" ? arrived() : "unchecked";
     // Against turns from before the filing: Loom's own later notice is a turn too.
     const found = proof(since, row.lostAt);
+    if (found === "none") noteBasis();
     return found === "turn" ? arrived() : found === "none" ? mark("lost") : "unchecked";
   }
   if (carried) return null;
   if (!row.writtenAt) return mark("lost"); // never typed anywhere: no transcript needed
   const found = proof(row.writtenAt);
+  if (found === "none") noteBasis();
   return found === "turn" ? arrived() : mark(found === "none" ? "lost" : "unchecked");
 }
 
@@ -82,7 +90,11 @@ export function adoptCarriedFirstPrompt(db: Db, s: Judged): { drop: true } | { d
       return { drop: true };
     }
     // @decision 96c8bd32 — only a transcript with no turn empties the write time; unanswerable keeps it.
-    if (found === "none") db.updateFirstPrompt(s.id, { writtenAt: null });
+    if (found === "none") {
+      // Emptying the write time would read as "never typed": keep that a prompt was, when nothing could be read.
+      if (!hasConversation(s)) noteMayHaveWorked(db, s.id);
+      db.updateFirstPrompt(s.id, { writtenAt: null });
+    }
   }
   return { drop: false, logicalId: row.logicalId };
 }
@@ -193,6 +205,9 @@ export function applyFirstPromptEvent(db: Db, sessionId: string, e: FirstPromptH
   const row = db.getFirstPrompt(sessionId);
   if (!row || row.state === "ended") return;
   if (e.type === "written") {
+    // Something else typed while the first prompt is lost, or was never typed: that one again counts when it is lost.
+    if (e.logicalIds.some((id) => !id.startsWith(NOTICE_PREFIX)
+      && (row.state === "lost" || (row.state === "given" && !row.writtenAt && id !== row.logicalId)))) noteMayHaveWorked(db, sessionId);
     if (row.state === "given" && !row.writtenAt && e.logicalIds.includes(row.logicalId)) db.updateFirstPrompt(sessionId, { writtenAt: new Date().toISOString() });
     // @decision 96c8bd32 — mark another's turn already when it is WRITTEN: its prompt hook may never come.
     else if (row.state === "given" && row.writtenAt && !e.logicalIds.includes(row.logicalId)) db.updateFirstPrompt(sessionId, { otherTurnAt: new Date().toISOString() });
@@ -212,6 +227,8 @@ export function applyFirstPromptEvent(db: Db, sessionId: string, e: FirstPromptH
     db.updateFirstPrompt(sessionId, { state: "taken", otherTurnAt: null });
     return;
   }
+  // A turn began that is not the first prompt's, whoever typed it and also before that prompt was typed.
+  if (row.state === "given" || row.state === "lost") noteMayHaveWorked(db, sessionId);
   // The host knows whose turn it was: not the written first prompt's. Its transcript record is no proof of it.
   if (row.state === "given" && row.writtenAt) db.updateFirstPrompt(sessionId, { otherTurnAt: new Date().toISOString() });
   if (row.state !== "lost" && row.state !== "unchecked") return;
@@ -221,6 +238,26 @@ export function applyFirstPromptEvent(db: Db, sessionId: string, e: FirstPromptH
   else if (row.state === "unchecked" && e.logicalIds.some((id) => id.startsWith(`${NOTICE_PREFIX}${row.logicalId}:`))) {
     db.updateFirstPrompt(sessionId, { askedAt: new Date().toISOString() });
   }
+}
+
+/**
+ * Records that a worker whose first prompt is not known to have arrived may be at work anyway, or cannot be shown
+ * not to have been: something else was typed or confirmed, or its loss was called with nothing to read.
+ *
+ * @decision 717ac173 — keep this mark apart from `otherTurnAt`, which decides what the transcript can prove.
+ */
+function noteMayHaveWorked(db: Db, sessionId: string): void {
+  if (db.hasWorkerEventKind(sessionId, "worker_may_have_worked")) return;
+  appendWorkerEvent(db, sessionId, "worker_may_have_worked", {});
+}
+
+function appendWorkerEvent(db: Db, sessionId: string, kind: "worker_may_have_worked" | "first_prompt_lost_read", detail: Record<string, unknown>): void {
+  const s = db.getSession(sessionId);
+  if (s?.role !== "worker") return;
+  db.appendEvent({
+    id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.parentSessionId ?? s.id, workerSessionId: s.id,
+    taskId: s.taskId ?? null, kind, detail,
+  });
 }
 
 /** The host events of the first-prompt record, wired by index.ts and by the test fixture alike. */

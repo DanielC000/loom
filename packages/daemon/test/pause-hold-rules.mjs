@@ -526,6 +526,7 @@ for (const [name, value] of [["no global in the store", JSON.stringify({ v: 1, p
 {
   const w = await makeWorld();
   const old = await w.worker("a", "replaced");
+  w.db.setReachedReady(old.id); // as on a real daemon, so that a launch that fails can show it never was
   const other = await w.worker("a", "another card");
   const wakeId = randomUUID();
   w.db.insertWake({ id: wakeId, sessionId: old.id, wakeAt: new Date(Date.now() - 1000).toISOString(), note: "OLD-WAKE", createdAt: nowIso() });

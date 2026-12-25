@@ -55,6 +55,8 @@ import { sessionScratchDir, isCodescapeEnabled, CODESCAPE_PROMPT_BLOCK_ASSET, re
 import { isValidEngineSessionId, untrustedFieldSignature, RESUME_INVALID_ENGINE_ID_ERROR } from "../pty/engine-session-id.js";
 import { engineTranscriptExists, engineTranscriptMayExist, transcriptMayHaveTurns, transcriptTurnState, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath, TranscriptLook, TranscriptNotReadableError, transcriptInDoubt } from "./transcript.js";
 import { DeferredResumes, type DeferredPending, type DeferredResume } from "./deferred-resume.js";
+import { keepForOwner } from "../orchestration/refused-payload.js";
+import { findResumeHold, newerWorker, UNCHECKED_HOLD, type ResumeAsk, type ResumeHold, type ResumeHoldDeps } from "./resume-hold.js";
 import { isDurablyResumable, type RecycleSettleEarlyResult } from "./recycle-settle-reconcile.js";
 import type { HaltedRecycleEarlyResult } from "./halted-recycle-reconcile.js";
 import { deleteAgentCore } from "./delete-agent-core.js";
@@ -2967,7 +2969,7 @@ const TOO_MANY_WAKES_REFUSAL = {
  *  is a spawn/recycle or merge IN FLIGHT (it clears on its own), false for a durable holder (another live
  *  worker). The park-wake path keys its defer-vs-drop decision on this, never on the message text. */
 export class TaskClaimResumeError extends Error {
-  constructor(message: string, readonly transient: boolean) {
+  constructor(message: string, readonly transient: boolean, readonly holderId?: string) {
     super(message);
     this.name = "TaskClaimResumeError";
   }
@@ -2985,7 +2987,10 @@ const FINAL_DEFERRED_REFUSALS: ReadonlySet<string> = new Set([
 function lookAtWorktree(worktreePath: string | null | undefined): "there" | "gone" | "unknown" {
   if (!worktreePath) return "there";
   try {
-    fs.lstatSync(worktreePath);
+    if (fs.lstatSync(worktreePath).isSymbolicLink()) {
+      // A link whose target is away is neither there nor gone.
+      try { fs.statSync(worktreePath); } catch { return "unknown"; }
+    }
     return "there";
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code !== "ENOENT") return "unknown";
@@ -3015,9 +3020,19 @@ export class WaitingFolderError extends Error {
   }
 }
 
+/** `resume()` refusing for something that passes by itself: its folder cannot be read, or is being reclaimed. */
+export class ResumeLaterError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ResumeLaterError";
+  }
+}
+
+const FOLDER_UNREADABLE = "cannot resume this session yet: its folder could not be read. Nothing was changed; try again";
+
 /** A `resume()` refusal that says "not yet": the session stays listed (or becomes listed) and its wake is kept. */
 function isResumeLater(e: unknown): boolean {
-  return (e instanceof TranscriptNotReadableError && e.retry) || e instanceof WaitingFolderError;
+  return (e instanceof TranscriptNotReadableError && e.retry) || e instanceof WaitingFolderError || e instanceof ResumeLaterError;
 }
 
 /** `resume()` refusing a manager while another manager of its agent waits to be resumed. */
@@ -3728,64 +3743,216 @@ export class SessionService {
    * @decision 641cc62c — THE shared spawn-side "may I claim this task's worktree?" predicate — spawnWorker
    * and recycleWorker both call this before any side effect, so the two paths can never diverge.
    */
-  private claimTaskWorktreeRefusal(taskId: string | null, excludeSessionId?: string, verifyLive?: (sessionId: string) => boolean): string | undefined {
-    return this.claimTaskWorktreeRefusalDetail(taskId, excludeSessionId, verifyLive)?.message;
+  private claimTaskWorktreeRefusal(taskId: string | null, excludeSessionId?: string): string | undefined {
+    return this.claimTaskWorktreeRefusalDetail(taskId, excludeSessionId)?.message;
   }
   /** The structured form of {@link claimTaskWorktreeRefusal}: `transient` marks an in-flight merge (clears itself). */
-  private claimTaskWorktreeRefusalDetail(taskId: string | null, excludeSessionId?: string, verifyLive?: (sessionId: string) => boolean): { message: string; transient: boolean } | undefined {
+  private claimTaskWorktreeRefusalDetail(taskId: string | null, excludeSessionId?: string): { message: string; transient: boolean } | undefined {
     if (!taskId) return undefined;
-    // @decision 936dd348 — `verifyLive` is passed ONLY by resume() (real pty liveness); never pass it from
-    // spawn/recycle (raw DB flag, "re-spawn" wording) and never drop it from resume().
-    const liveHolder = verifyLive
-      ? this.db.listLiveSessionsForTask(taskId).find((s) => s.id !== excludeSessionId && verifyLive(s.id))?.id
-      : this.db.liveSessionIdForTask(taskId);
+    // @decision 936dd348 — spawn/recycle only (raw DB flag, "re-spawn" wording); resume() asks {@link resumeHold},
+    // on verified pty liveness.
+    const liveHolder = this.db.liveSessionIdForTask(taskId);
     if (liveHolder && liveHolder !== excludeSessionId) {
-      return { message: `already has a live worker (${liveHolder}); stop or recycle it before ${verifyLive ? "resuming" : "re-spawning"}`, transient: false };
+      return { message: `already has a live worker (${liveHolder}); stop or recycle it before re-spawning`, transient: false };
     }
     const mergeInFlightOpId = this.mergeInFlightOpIdForTask(taskId);
     if (mergeInFlightOpId) {
-      return { message: `has a merge for this task in flight [op ${mergeInFlightOpId}]; ${verifyLive ? "resume" : "re-spawn"} after it settles`, transient: true };
+      return { message: `has a merge for this task in flight [op ${mergeInFlightOpId}]; re-spawn after it settles`, transient: true };
     }
-    // @decision e6277d9c — a PARKED worker (not live) still owns the task; spawn/recycle/revive refuse. The
-    // resume caller passes verifyLive and is itself the parked row (excluded), so this is spawn-side only.
-    if (!verifyLive) {
-      const parked = this.db.listParkedSessionsForTask(taskId).find((s) => s.id !== excludeSessionId);
-      if (parked) return { message: `has a PARKED worker (${parked.id}); worker_unpark or worker_stop it first`, transient: false };
-    }
-    // @decision 20ddf9da — a deferred worker still owns its task and worktree: no other worker spawns OR resumes
-    // there. Of two that both wait, only the one listed first may resume, so they never block each other for ever.
-    const listed = this.deferredResumes.list();
-    const own = verifyLive ? listed.findIndex((e) => e.sessionId === excludeSessionId) : -1;
-    const waiting = (own < 0 ? listed : listed.slice(0, own)).find((e) => {
+    // @decision e6277d9c — a PARKED worker (not live) still owns the task; spawn/recycle/revive refuse.
+    const parked = this.db.listParkedSessionsForTask(taskId).find((s) => s.id !== excludeSessionId);
+    if (parked) return { message: `has a PARKED worker (${parked.id}); worker_unpark or worker_stop it first`, transient: false };
+    // @decision 20ddf9da — a deferred worker still owns its task and worktree: no other worker spawns there.
+    const waiting = this.deferredResumes.list().find((e) => {
       if (e.sessionId === excludeSessionId) return false;
       const s = this.db.getSession(e.sessionId);
       return s?.taskId === taskId && !this.sessionTaskIsTerminal(s);
     });
-    if (waiting) return { message: `has a worker (${waiting.sessionId}) waiting to be resumed once its transcript can be read; worker_resume that one then, or worker_stop it first (if it is not your worker, ask the owner to stop it)`, transient: !!verifyLive };
+    if (waiting) return { message: `has a worker (${waiting.sessionId}) waiting to be resumed once its transcript can be read; worker_resume that one then, or worker_stop it first (if it is not your worker, ask the owner to stop it)`, transient: false };
     return undefined;
+  }
+  /** Ids of everything running when the daemon stopped, as this boot and its retries bring them back. */
+  private readonly downAtShutdown = new Set<string>();
+
+  /** @decision 717ac173 — who else holds this worker's folder or card. Every resume asks, the owner's included. */
+  private resumeHold(session: Session, ask: ResumeAsk): ResumeHold | undefined {
+    try {
+      return findResumeHold(session, this.resumeHoldDeps(), ask);
+    } catch (e) {
+      console.warn(`[resume-hold] ${session.id}: ${(e as Error)?.message ?? e}`);
+      return { message: UNCHECKED_HOLD, transient: true, tell: true };
+    }
+  }
+
+  private resumeHoldDeps(): ResumeHoldDeps {
+    const entries = this.deferredResumes.list();
+    const stillWaits = entries.filter((e) => {
+      const s = this.db.getSession(e.sessionId);
+      return !!s && !this.stoppedWaits.has(s.id) && !this.db.isWorkerRetirementActive(s.id)
+        && !isSupersededByRecycle(this.db, s.id) && !this.sessionTaskIsTerminal(s);
+    });
+    return {
+      db: this.db,
+      isAlive: (id) => this.pty.isAlive(id),
+      listed: new Set(entries.map((e) => e.sessionId)),
+      waiting: new Set(stillWaits.map((e) => e.sessionId)),
+      wasRunning: (id) => this.downAtShutdown.has(id),
+      sameForkFamily: (a, b) => {
+        const left = this.lineage(a.id), right = this.lineage(b.id);
+        return (left.forked || right.forked) && left.root === right.root;
+      },
+      // A claim still waiting to be written counts as one on record.
+      claimedAt: (s) => this.db.listEventsForWorker(s.id).reduce(
+        (at, e) => (e.kind === "session_claimed_by_hand" ? Math.max(at, Date.parse(e.ts)) : at),
+        Math.max(Date.parse(s.createdAt), Date.parse(this.unwrittenClaims.get(s.id)?.at ?? s.createdAt))),
+    };
+  }
+
+  /** Where a session's conversation comes from, along its forks and recycles, and whether a fork is among them. */
+  private lineage(sessionId: string): { root: string; forked: boolean } {
+    let at = sessionId, forked = false;
+    const seen = new Set<string>();
+    while (!seen.has(at)) {
+      seen.add(at);
+      const source = this.forkedFrom(at);
+      if (source) { forked = true; at = source; continue; }
+      const predecessor = this.db.getSession(at)?.recycledFrom;
+      if (!predecessor) break;
+      at = predecessor;
+    }
+    return { root: at, forked };
+  }
+
+  private forkedFrom(sessionId: string): string | undefined {
+    for (const e of this.db.listEventsForWorker(sessionId)) {
+      const source = e.kind === "session_spawned" ? (e.detail as { forkedFrom?: unknown } | undefined)?.forkedFrom : undefined;
+      if (typeof source === "string") return source;
+    }
+    return undefined;
+  }
+
+  /** Claims that could not be written: counted from here, and written again at a turn's end or the worker's exit. */
+  private readonly unwrittenClaims = new Map<string, { by: "owner" | "manager"; at: string }>();
+
+  private writeUnwrittenClaim(sessionId: string): void {
+    const claim = this.unwrittenClaims.get(sessionId);
+    if (!claim) return;
+    try {
+      const s = this.db.getSession(sessionId);
+      if (s) this.recordClaimByHand(s, claim.by, claim.at);
+    } catch (e) {
+      console.warn(`[resume-hold] the claim of ${sessionId} is still unwritten: ${(e as Error)?.message ?? e}`);
+    }
+  }
+
+  /**
+   * The owner or the manager resumed this worker and it started: from now it is the latest to have taken its card.
+   * Never throws: a resume that started is not answered with an error because this could not be written.
+   */
+  private recordClaimByHand(session: Session, by: "owner" | "manager", at = new Date().toISOString()): void {
+    if (session.role !== "worker") return;
+    try {
+      this.db.appendEvent({
+        id: randomUUID(), ts: at, managerSessionId: session.parentSessionId ?? session.id, workerSessionId: session.id,
+        taskId: session.taskId ?? null, kind: "session_claimed_by_hand", detail: { by },
+      });
+      this.unwrittenClaims.delete(session.id);
+    } catch (e) {
+      console.warn(`[resume-hold] could not record that ${session.id} was resumed by hand: ${(e as Error)?.message ?? e}`);
+      this.unwrittenClaims.set(session.id, { by, at });
+    }
+  }
+
+  /** Held notices sent in this run: key → who it went to (empty: the owner's side). */
+  private readonly heldTold = new Map<string, string>();
+
+  /**
+   * Tells a refused worker's manager (without one: the owner's side) once for each holder and each time the refused
+   * worker has run. A record on the session counts once the notice was DELIVERED, or while its copy is still queued for
+   * the manager there is now: a daemon stop, a closed copy or a recycled manager gives a second notice, never none.
+   * Covers only the held notice, never a dropped wake's note or a payload. Never throws.
+   */
+  private tellResumeHeld(session: Session, hold: ResumeHold): void {
+    try {
+      const ran = this.db.listEventsForWorker(session.id).filter((e) => e.kind === "session_spawned").at(-1)?.ts;
+      const key = JSON.stringify([hold.holderId ?? "unchecked", hold.since ?? null, ran ?? null]);
+      const memoryKey = `${session.id}:${key}`;
+      const to = session.parentSessionId ? this.resolveSpawnOwner(session.parentSessionId) : "";
+      if (this.heldTold.get(memoryKey) === to || this.heldNoticeStands(session.id, key, to)) return;
+      const mark = (detail: { to: string; msgId?: string; delivered: boolean }): void => {
+        this.db.appendEvent({
+          id: randomUUID(), ts: new Date().toISOString(), managerSessionId: session.parentSessionId ?? session.id, workerSessionId: session.id,
+          taskId: session.taskId ?? null, kind: "resume_held_told", detail: { key, ...detail },
+        });
+      };
+      const why = `its task or folder ${hold.message}`;
+      if (!to) {
+        keepForOwner(this.db, session.id, why);
+        this.heldTold.set(memoryKey, to);
+        mark({ to, delivered: true });
+        return;
+      }
+      this.heldTold.set(memoryKey, to);
+      this.enqueueDurableNudge(to, this.db.getSession(to)?.role ?? "manager",
+        `[loom:resume-held] worker ${session.id}${session.taskId ? ` (task ${session.taskId})` : ""} was not resumed: ${why}. Nothing was changed.`,
+        session.taskId ?? null, {
+          onOutcome: (o) => {
+            if (!o.dispatched) { this.heldTold.delete(memoryKey); return; }
+            // Recycled while the notice waited for its tools: it was stored for the old one, so tell the successor.
+            if (this.resolveSpawnOwner(session.parentSessionId!) !== to) { this.tellResumeHeld(session, hold); return; }
+            mark({ to, msgId: o.result.msgId, delivered: !!o.result.delivered });
+          },
+        });
+    } catch (e) {
+      console.warn(`[resume-hold] could not say that ${session.id} is held: ${(e as Error)?.message ?? e}`);
+    }
+  }
+
+  /** A recorded notice that reached its reader, or still will. A copy closed for a reason did not arrive. */
+  private heldNoticeStands(sessionId: string, key: string, reader: string): boolean {
+    return this.db.listEventsForWorkerKinds(sessionId, ["resume_held_told"]).some((e) => {
+      const d = e.detail as { key?: unknown; to?: string; msgId?: string; delivered?: boolean } | undefined;
+      if (d?.key !== key) return false;
+      if (d.delivered) return true;
+      const closed = this.db.listEventsForWorkerKinds(d.to!, ["session_message_delivered"]).filter((m) => m.detail?.msgId === d.msgId);
+      if (closed.length > 0) return closed.some((m) => typeof m.detail?.reason !== "string");
+      return d.to === reader && this.db.listUndeliveredQueuedMessages().some((m) => m.detail?.msgId === d.msgId && m.workerSessionId === reader);
+    });
   }
   /**
    * @decision 936dd348 — the resume-time task claim for a worker row: a spawn/recycle in flight for the
-   * task (inFlightSpawnTaskIds — the createWorktree window, before any row is live), else the shared
-   * claim predicate on VERIFIED liveness. Undefined for a non-worker / taskless row. THE one source for
-   * resume() and for the crash-recovery watcher's no-attempt skip (via {@link findTaskClaimRefusal}).
+   * task (inFlightSpawnTaskIds — the createWorktree window, before any row is live), then {@link resumeHold}
+   * on VERIFIED liveness, then a merge in flight. Undefined for a non-worker. THE one source for resume(), the
+   * in-place resume's dry run, worker_resume and the crash-recovery watcher (via {@link findTaskClaimRefusal}).
    */
-  private resumeTaskClaimRefusal(session: Session): string | undefined {
-    return this.resumeTaskClaimRefusalDetail(session)?.message;
+  private resumeTaskClaimRefusal(session: Session, ask: ResumeAsk = {}): string | undefined {
+    return this.resumeTaskClaimRefusalDetail(session, ask)?.message;
   }
-  /** Structured twin of {@link resumeTaskClaimRefusal}: `transient` = a spawn/recycle or merge in flight. */
-  private resumeTaskClaimRefusalDetail(session: Session): { message: string; transient: boolean } | undefined {
-    if (session.role !== "worker" || !session.taskId) return undefined;
-    if (this.inFlightSpawnTaskIds.has(session.taskId)) {
+  /** Structured twin of {@link resumeTaskClaimRefusal}: `transient` = something that can pass by itself. */
+  private resumeTaskClaimRefusalDetail(session: Session, ask: ResumeAsk = {}): ResumeHold | undefined {
+    if (session.role !== "worker") return undefined;
+    if (session.taskId && this.inFlightSpawnTaskIds.has(session.taskId)) {
       return { message: `has a spawn or recycle in flight; resume after it settles`, transient: true };
     }
-    return this.claimTaskWorktreeRefusalDetail(session.taskId, session.id, (id) => this.pty.isAlive(id));
+    const hold = this.resumeHold(session, ask);
+    if (hold) return hold;
+    const mergeInFlightOpId = session.taskId ? this.mergeInFlightOpIdForTask(session.taskId) : undefined;
+    if (mergeInFlightOpId) return { message: `has a merge for this task in flight [op ${mergeInFlightOpId}]; resume after it settles`, transient: true };
+    return undefined;
   }
   /** @decision 936dd348 — read-only twin of resume()'s task-claim check, for the crash-recovery watcher:
    *  a refusal here is structural (another worker / a merge holds the task), never a crash. */
   findTaskClaimRefusal(sessionId: string): string | undefined {
     const s = this.db.getSession(sessionId);
-    return s ? this.resumeTaskClaimRefusal(s) : undefined;
+    if (!s) return undefined;
+    const folder = lookAtWorktree(s.cwd);
+    if (folder === "unknown") return "its folder could not be read";
+    // A folder that is gone is resume()'s to answer first: it closes the row. Not while it may be being cut again.
+    const cutting = (!!s.taskId && this.inFlightSpawnTaskIds.has(s.taskId)) || (!!s.worktreePath && this.worktreeRemovalInFlight(s.worktreePath));
+    if (folder === "gone" && !cutting) return undefined;
+    const hold = this.resumeTaskClaimRefusalDetail(s);
+    if (hold?.tell) this.tellResumeHeld(s, hold);
+    return hold?.message;
   }
   /**
    * @decision 641cc62c — THE shared REVERSE-direction predicate: confirmWorkerMergeTracked's `onOpMinted`
@@ -5611,7 +5778,7 @@ export class SessionService {
    *  (`allowSuperseded` stays false), matching every other AUTOMATIC resume caller: a companion-triggered
    *  resume never force-resurrects a recycled session out from under its live successor. Scope/roleFilter/
    *  Primitive-A enforcement live entirely in the lever (companion/capabilities.ts). */
-  resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller; sendingDirection?: boolean; deferFirstPromptTell?: boolean; transcripts?: TranscriptLook } = {}): Session {
+  resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller; sendingDirection?: boolean; deferFirstPromptTell?: boolean; transcripts?: TranscriptLook; atBoot?: boolean; by?: "owner" | "manager" } = {}): Session & { resumeWarning?: string } {
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
     // Already-live short-circuit (latent orphan-pty guard): every automatic caller pre-checks liveness
@@ -5625,9 +5792,12 @@ export class SessionService {
     if (this.pty.isAlive(session.id)) return session;
     // @decision 69b631b8 — the ONE synchronous pre-spawn gate for every resume path (human REST included): a worktree whose automatic
     // removal is mid-flight is about to vanish, so never spawn into it. The gone-cwd check below covers the already-removed case.
-    if (session.worktreePath && this.worktreeRemovalInFlight(session.worktreePath)) throw new Error("session's worktree is being reclaimed right now; retry shortly");
+    if (session.worktreePath && this.worktreeRemovalInFlight(session.worktreePath)) throw new ResumeLaterError("session's worktree is being reclaimed right now; retry shortly");
+    // @decision 717ac173 — only "gone" may mark a row dead: a folder that could not be read is refused and left alone.
+    const folder = lookAtWorktree(session.cwd);
     // @decision 20ddf9da — a WAITING session whose folder is not there is never marked dead for it: only the retry's count ends it.
-    if (sessionCwdMissing(session.cwd) && this.isWaitingResume(sessionId)) throw new WaitingFolderError();
+    if (folder !== "there" && this.isWaitingResume(sessionId)) throw new WaitingFolderError();
+    if (folder === "unknown") throw new ResumeLaterError(FOLDER_UNREADABLE);
     // @decision af165ec7 — unconditional for role==="manager", never gated by allowSuperseded (that
     // flag overrides recycle-retirement bookkeeping, not "accept two live managers"). The one exemption
     // (a still-unreconciled halted recycle partner) is scoped inside the helper itself — see its doc.
@@ -5655,14 +5825,14 @@ export class SessionService {
         throw new Error("session is no longer resumable (engine transcript missing)");
       }
       // A missing worktree/cwd is its own answer and comes first: the guard below marks the row for it.
-      if (verdict.state !== "present" && !sessionCwdMissing(session.cwd)) throw new TranscriptNotReadableError(verdict);
+      if (verdict.state !== "present" && folder !== "gone") throw new TranscriptNotReadableError(verdict);
     }
     // Ghost-resume guard: the engine transcript lives under ~/.claude keyed by cwd, so it SURVIVES the
     // worktree's removal — a worker whose task merged + worktree was GC'd still passes the transcript
     // guard above, but a `--resume` spawn into the now-missing cwd dies code=1. Refuse here so the boot
     // fleet-resume path counts it `failed` instead of spawning a doomed pty. (Also applies to the
     // forced-role fresh start above — a fresh spawn needs the SAME cwd to exist too.)
-    if (sessionCwdMissing(session.cwd)) {
+    if (folder === "gone") {
       this.db.setResumability(session.id, "dead");
       throw new Error("session is no longer resumable (worktree/cwd missing)");
     }
@@ -5748,8 +5918,14 @@ export class SessionService {
     // @decision 936dd348 — one live worker per task holds across a resume too: the SAME predicate
     // worker_spawn/worker_recycle use, judged on VERIFIED `pty.isAlive` (like 39b58667, never the raw DB
     // flag) and never lifted by allowSuperseded — a human stops the other worker first.
-    const claimRefusal = this.resumeTaskClaimRefusalDetail(session);
-    if (claimRefusal) throw new TaskClaimResumeError(`${TASK_CLAIM_RESUME_REFUSAL_PREFIX} ${claimRefusal.message}`, claimRefusal.transient);
+    const claimRefusal = this.resumeTaskClaimRefusalDetail(session, { byHand: !!opts.by, wasRunning: !!opts.atBoot });
+    if (claimRefusal) {
+      // A person who asked reads the error; anything else would leave the manager not knowing.
+      if (claimRefusal.tell && !opts.by && opts.caller?.kind !== "human") this.tellResumeHeld(session, claimRefusal);
+      throw new TaskClaimResumeError(`${TASK_CLAIM_RESUME_REFUSAL_PREFIX} ${claimRefusal.message}`, claimRefusal.transient, claimRefusal.holderId);
+    }
+    // Asked BEFORE this resume is recorded as by hand, which makes this worker the card's latest.
+    const resumeWarning = opts.by && session.role === "worker" ? this.newerWorkerWarning(session) : undefined;
     const config = resolveConfig(project.config);
     // @decision e98877b1 — on agent-row-missing resume, still apply the role-keyed pin via
     // withRolePermissionModeCyclesPin(config.permission, session.role), keyed off the row's PINNED role
@@ -5910,6 +6086,9 @@ export class SessionService {
         kind: "worker_unparked", detail: { reason: "resume" },
       });
     }
+    // Only now does this worker count as the card's latest: a resume by hand that did not start takes nothing. Last,
+    // after the pause hold, the retirement and the park are ended, so that a failed write leaves none of them behind.
+    if (opts.by) this.recordClaimByHand(session, opts.by);
     // A freshly-resumed session has no turn in flight (resume injects no prompt) — clear any stale
     // busy=true carried in the DB across the restart. Without this the session shows/acts "busy"
     // forever, so enqueued worker reports queue instead of submitting and the idle guard can't fire.
@@ -5991,7 +6170,7 @@ export class SessionService {
     this.armHaltedSuccessorReadyObserverIfRevived(session.id);
     this.settleDeferredResume(session, !!opts.sendingDirection);
     if (session.role === "manager") this.armDeferredForManager(session.id);
-    return { ...session, processState: "live", busy: false };
+    return { ...session, processState: "live", busy: false, ...(resumeWarning ? { resumeWarning } : {}) };
   }
 
   private transcriptGivesNoAnswer(sessionId: string, look: TranscriptLook): boolean {
@@ -6003,6 +6182,31 @@ export class SessionService {
     } catch (e) {
       console.warn(`[deferred-resume] could not look at ${sessionId.slice(0, 8)}: ${(e as Error)?.message ?? e}`);
       return false;
+    }
+  }
+
+  private newerWorkerWarning(session: Session): string | undefined {
+    try {
+      const newer = newerWorker(session, this.resumeHoldDeps())?.worker;
+      return newer ? `a newer worker (${newer.id}) had taken over this card; check its work in the folder before going on` : undefined;
+    } catch {
+      return "could not check whether a newer worker had taken over this card";
+    }
+  }
+
+  /** A worker held back at boot gets no replay, so what the restart carried for it goes to its manager in words. */
+  private handOverHeldIntentInput(e: RestartResumeEntry, intent: RestartIntent, why: string): void {
+    const drop = this.intentDrops.get(e.sessionId);
+    const owed = (intent.pending?.[e.sessionId] ?? []).filter((m, i): m is string => typeof m === "string" && i !== drop);
+    if (owed.length === 0) return;
+    try {
+      if (!e.parentSessionId) { keepForOwner(this.db, e.sessionId, why, owed); return; }
+      this.enqueueSystemNudge(this.resolveSpawnOwner(e.parentSessionId),
+        `[loom:resume-input-undelivered] worker ${e.sessionId} was not resumed: ${why}. This input was still owed to it and was not delivered:\n` +
+        owed.map((t, n) => `--- ${n + 1} of ${owed.length} ---\n${neutraliseLoomFrames(t)}`).join("\n"),
+        { kind: "warning" });
+    } catch (err) {
+      console.warn(`[restart] could not hand on the input owed to held worker ${e.sessionId}: ${(err as Error)?.message ?? err}`);
     }
   }
 
@@ -6119,6 +6323,7 @@ export class SessionService {
     if (listed.length === 0) { this.clearDeferredTimer(); return out; }
     this.deferredRetrying = true;
     try {
+      for (const e of listed) this.downAtShutdown.add(e.sessionId);
       const look = await TranscriptLook.preload(
         (h) => this.db.listStoredEngineSessionIds(h),
         listed.map((e) => this.db.getSession(e.sessionId)?.harness),
@@ -6189,13 +6394,15 @@ export class SessionService {
           continue;
         }
         try {
-          this.resume(id, { transcripts: look, origin: "boot-resume", caller: { kind: "daemon" } });
+          this.resume(id, { transcripts: look, origin: "boot-resume", caller: { kind: "daemon" }, atBoot: true });
           out.resumed.push(id);
         } catch (e) {
           const reason = e instanceof WorktreeReuseRefusal ? worktreeReuseResumeReason(e.kind) : (e as Error).message;
           // @decision 20ddf9da — only a refusal that can never change ends a wait; on anything else (a spawn that
           // threw, a busy database, a claim, a missing folder) the entry and its input stay.
-          if (!FINAL_DEFERRED_REFUSALS.has(reason)) {
+          // @decision 717ac173 — a claim refusal that is not transient means a newer worker took over: its input goes on.
+          const handedOn = e instanceof TaskClaimResumeError && !e.transient;
+          if (!handedOn && !FINAL_DEFERRED_REFUSALS.has(reason)) {
             out.waiting.push(id);
             if (this.deferredRefusalLogged.get(id) !== reason) {
               this.deferredRefusalLogged.set(id, reason);
@@ -6203,7 +6410,8 @@ export class SessionService {
             }
             continue;
           }
-          this.endDeferredWaitForGood(s, reason);
+          this.endDeferredWaitForGood(s, reason, handedOn ? (e as TaskClaimResumeError).holderId : undefined);
+          if (handedOn && entry.pending.length === 0 && s.parentSessionId) this.tellWaitEnded(s, reason, "its card is with the newer worker");
         }
       }
       if (out.waiting.length > 0 && why) this.announceDeferredResumes(out.waiting, why);
@@ -6426,21 +6634,41 @@ export class SessionService {
   }
 
   /** A wait the retry ends for good: no later look can change the answer. */
-  private endDeferredWaitForGood(s: Session, reason: string): void {
+  private endDeferredWaitForGood(s: Session, reason: string, handedTo?: string): void {
     this.endDeferredWait(s.id, reason);
     console.warn(`[deferred-resume] ${s.id} will not be resumed: ${reason}`);
     this.db.appendEvent({
       id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.parentSessionId ?? s.id,
       workerSessionId: s.parentSessionId ? s.id : undefined, taskId: s.taskId ?? null,
-      kind: "fleet_resume_entry_failed", detail: { role: s.role, reason, resumeFailed: true },
+      kind: "fleet_resume_entry_failed", detail: { role: s.role, reason, resumeFailed: true, ...(handedTo ? { handedTo } : {}) },
     });
+    this.tellNeitherIsBack(s, reason);
   }
 
-  private tellWaitEnded(s: Session, reason: string): void {
+  /** The older of two that waited ended for this one, which has now failed for good too: say that neither is back. */
+  private tellNeitherIsBack(newer: Session, reason: string): void {
+    const parentId = newer.parentSessionId;
+    if (!parentId) return;
+    try {
+      const older = this.db.listEvents(parentId)
+        .filter((e) => e.kind === "fleet_resume_entry_failed" && (e.detail as { handedTo?: unknown } | undefined)?.handedTo === newer.id)
+        .flatMap((e) => (e.workerSessionId ? [e.workerSessionId] : []));
+      for (const id of older) {
+        const to = this.resolveSpawnOwner(parentId);
+        this.enqueueDurableNudge(to, this.db.getSession(to)?.role ?? "manager",
+          `[loom:resume-neither] neither worker of this card is back: ${newer.id} will not be resumed (${reason}), and ${id} had already made way for it. ${id} can be resumed by hand (worker_resume).`,
+          newer.taskId ?? null);
+      }
+    } catch (e) {
+      console.warn(`[deferred-resume] could not say that neither of two is back: ${(e as Error)?.message ?? e}`);
+    }
+  }
+
+  private tellWaitEnded(s: Session, reason: string, after = "Its seat and its card are free"): void {
     const parentId = s.parentSessionId!;
     try {
       this.enqueueDurableNudge(parentId, this.db.getSession(parentId)?.role ?? "manager",
-        `[loom:resume-waiting] worker ${s.id}${s.taskId ? ` (task ${s.taskId})` : ""} no longer waits and will not be resumed: ${reason}. Its seat and its card are free.`,
+        `[loom:resume-waiting] worker ${s.id}${s.taskId ? ` (task ${s.taskId})` : ""} no longer waits and will not be resumed: ${reason}. ${after}.`,
         s.taskId ?? null);
     } catch (e) {
       console.warn(`[deferred-resume] could not tell the manager that the wait of ${s.id} ended: ${(e as Error)?.message ?? e}`);
@@ -10314,7 +10542,7 @@ export class SessionService {
     const transcripts = this.transcriptLook();
     const notRead = new Set<string>();
     const resumeOne = opts.resumeOne ?? ((id: string): ResumeOneResult => {
-      try { this.resume(id, { deployStaleness, origin: "boot-resume", caller: { kind: "daemon" }, transcripts }); return { ok: true }; } catch (e) {
+      try { this.resume(id, { deployStaleness, origin: "boot-resume", caller: { kind: "daemon" }, transcripts, atBoot: true }); return { ok: true }; } catch (e) {
         if (isResumeLater(e)) notRead.add(id);
         return { ok: false, reason: e instanceof WorktreeReuseRefusal ? worktreeReuseResumeReason(e.kind) : (e as Error).message };
       }
@@ -10340,6 +10568,7 @@ export class SessionService {
       }
       return true;
     });
+    for (const id of [...entries.map((e) => e.sessionId), ...(opts.recoveredSessionIds ?? []), ...this.deferredResumes.list().map((e) => e.sessionId)]) this.downAtShutdown.add(id);
     const reqId = intent.managerSessionId;
     const resumed: string[] = [];
     const skippedParked: string[] = [];
@@ -10658,6 +10887,7 @@ export class SessionService {
           && typeof rawAttempt.reason === "string" && rawAttempt.reason.startsWith(TASK_CLAIM_RESUME_REFUSAL_PREFIX)) {
           taskClaimSkipped.push({ sessionId: e.sessionId, reason: rawAttempt.reason });
           console.log(`[restart] resumeFleetOnBoot: worker ${e.sessionId.slice(0, 8)} NOT resumed (not a failure) — ${rawAttempt.reason}`);
+          this.handOverHeldIntentInput(e, intent, rawAttempt.reason);
           continue;
         }
         if (notRead.has(e.sessionId)) { this.deferRestartEntry(e, intent); continue; }
@@ -11162,7 +11392,7 @@ export class SessionService {
     const transcripts = this.transcriptLook();
     const notRead = new Set<string>();
     const resumeOne = opts.resumeOne ?? ((id: string): ResumeOneResult => {
-      try { this.resume(id, { deferFirstPromptTell: true, transcripts }); return { ok: true }; }
+      try { this.resume(id, { deferFirstPromptTell: true, transcripts, atBoot: true }); return { ok: true }; }
       catch (e) {
         if (isResumeLater(e)) notRead.add(id);
         const message = (e as Error).message;
@@ -11597,6 +11827,7 @@ export class SessionService {
   handleFirstPrompt(sessionId: string, e: FirstPromptHostEvent): void {
     // @decision 96c8bd32 — a written notice holds back a second telling only until its turn ends or its process does.
     if (e.type === "completed") this.firstPromptReportsInFlight.delete(sessionId);
+    if (e.type === "completed") this.writeUnwrittenClaim(sessionId);
     const reports = e.type === "written" ? e.logicalIds.filter((id) => id.startsWith(REPORT_PREFIX)) : [];
     if (reports.length > 0) {
       const live = this.pty.liveIncarnation?.(sessionId) ?? null;
@@ -12228,6 +12459,7 @@ export class SessionService {
     this.db.setProcessState(sessionId, "exited");
     this.db.setBusy(sessionId, false);
     try { this.clearRedriveInFlightForExit(sessionId); } catch { /* never disturb the exit path */ }
+    this.writeUnwrittenClaim(sessionId); // never throws
     // Every pty death (stop, auto-retire, recycle's hard-stop, merge finalize) converges here: a worker that ended must not leave a named job holding a host lane.
     try { this.jobRunsInst?.cancelSession(sessionId, "the worker session ended"); } catch { /* never disturb the exit path */ }
     // @decision 0e742b2a — an offloaded self-check is never reusable at merge, so it must not hold a host lane after its worker ended (a local one stays: its verdict is reusable).
@@ -13134,7 +13366,7 @@ export class SessionService {
       this.db.restoreSession(sessionId);
       return { restored: sessionId };
     }
-    this.resume(sessionId, { allowSuperseded: true });
+    this.resume(sessionId, { allowSuperseded: true, by: "owner" });
     return { restored: sessionId };
   }
 
@@ -15401,7 +15633,7 @@ export class SessionService {
   async resumeWorkerForManager(
     managerSessionId: string, workerSessionId: string, opts: { source: "unpark" | "resume_tool"; nudge?: string },
   ): Promise<
-    | { resumed: true; workerSessionId: string; engineSessionId: string | null; taskId: string | null; branch: string | null; worktreePath: string | null; wasParked: boolean; wasRetired: boolean; nudgeQueued: boolean; capacity: WorkerCapacity }
+    | { resumed: true; workerSessionId: string; engineSessionId: string | null; taskId: string | null; branch: string | null; worktreePath: string | null; wasParked: boolean; wasRetired: boolean; nudgeQueued: boolean; capacity: WorkerCapacity; warning?: string }
     | { resumed: false; refused: true; reason: string; message: string; capacity?: WorkerCapacity }
   > {
     const refuse = (reason: string, message: string, capacity?: WorkerCapacity) => ({ resumed: false as const, refused: true as const, reason, message, ...(capacity ? { capacity } : {}) });
@@ -15419,7 +15651,9 @@ export class SessionService {
     if (opts.source === "unpark" && !wasParked) return refuse("not-parked", "that worker is not parked (use worker_resume for a worker you stopped)");
     if (this.db.listEventsForWorker(worker.id).some((e) => e.kind === "merge_done")) return refuse("merged", "that worker's task already merged; use worker_revive to follow up on it");
     if (this.db.hasSuccessor(worker.id)) return refuse("superseded", "that worker was recycled; its successor owns the task");
-    if (!worker.worktreePath || !fs.existsSync(worker.worktreePath)) return refuse("worktree-gone", "that worker's worktree no longer exists");
+    const worktreeSeen = worker.worktreePath ? lookAtWorktree(worker.worktreePath) : "gone";
+    if (worktreeSeen === "unknown") return refuse("worktree-unreadable", "that worker's worktree could not be read; nothing was changed, try again");
+    if (!worker.worktreePath || worktreeSeen === "gone") return refuse("worktree-gone", "that worker's worktree no longer exists");
     // @decision 69b631b8 — a worktree whose automatic removal is mid-flight is about to vanish; never resume onto it.
     if (this.worktreeRemovalInFlight(worker.worktreePath)) return refuse("worktree-removal-in-progress", "that worker's worktree is being reclaimed right now; retry shortly");
     const project = this.db.getProject(worker.projectId);
@@ -15437,7 +15671,7 @@ export class SessionService {
       if (!(await branchExistsInRepo(repoPath, worker.branch, { timeoutMs: this.gitOpMs }))) return refuse("branch-gone", "that worker's branch no longer exists");
     }
     if ((worker.taskId && this.mergeInFlightOpIdForTask(worker.taskId)) || this.hasLiveGateForSession(worker.id)) return refuse("merge-in-flight", "a merge or gate for that worker's task is in flight; retry after it settles");
-    const claim = this.resumeTaskClaimRefusal(worker);
+    const claim = this.resumeTaskClaimRefusal(worker, { byHand: true });
     if (claim) return refuse("task-claimed", `that worker's task ${claim}`);
     // --- synchronous from here: cap check immediately followed by the resume (no await between) ---
     // The git await above can interleave a second concurrent resume of this SAME worker; re-verify liveness.
@@ -15449,10 +15683,13 @@ export class SessionService {
     const pausedLate = this.pauseRefusal(managerSessionId);
     if (pausedLate) return refuse("paused", pausedLate);
     const own = (opts.nudge ?? "").trim();
+    let warning: string | undefined;
     try {
-      this.resume(worker.id, { liftWorkerRetirement: opts.source === "resume_tool", sendingDirection: !!own });
+      warning = this.resume(worker.id, { liftWorkerRetirement: opts.source === "resume_tool", sendingDirection: !!own, by: "manager" }).resumeWarning;
     } catch (e) {
       if (e instanceof TranscriptNotReadableError) return refuse("transcript-unreadable", e.message);
+      if (e instanceof TaskClaimResumeError) return refuse("task-claimed", e.message);
+      if (isResumeLater(e)) return refuse("not-now", (e as Error).message);
       throw e;
     }
     // (a park's own timed wake was already deleted by resume() itself — it would double-nudge this worker.)
@@ -15482,7 +15719,7 @@ export class SessionService {
     return {
       resumed: true, workerSessionId: worker.id, engineSessionId: after.engineSessionId ?? null, taskId: after.taskId ?? null,
       branch: after.branch ?? null, worktreePath: after.worktreePath ?? null, wasParked, wasRetired, nudgeQueued,
-      capacity: this.getWorkerCapacity(managerSessionId),
+      capacity: this.getWorkerCapacity(managerSessionId), ...(warning ? { warning } : {}),
     };
   }
 
@@ -15507,7 +15744,9 @@ export class SessionService {
       resumed = this.resumeForWakeSync(sessionId);
     } catch (e) {
       // @decision 20ddf9da — a wake is never dropped for a look that gave no answer; it is retried each tick.
-      if (isResumeLater(e) || e instanceof WaitingManagerError) throw new WakeDeferredError(`wake deferred: ${(e as Error).message}`);
+      if (isResumeLater(e) || e instanceof WaitingManagerError || ((e instanceof TaskClaimResumeError || e instanceof WorktreeReuseRefusal) && e.transient)) {
+        throw new WakeDeferredError(`wake deferred: ${(e as Error).message}`);
+      }
       throw e;
     }
     const plan =planProject && parked ? await this.resolvePlanForResume(parked.id, planProject) : null;
@@ -18032,9 +18271,10 @@ export class SessionService {
       if (!isValidEngineSessionId(session.engineSessionId)) return RESUME_INVALID_ENGINE_ID_ERROR;
       const verdict = this.transcriptLook().of(session);
       if (verdict.state === "absent") return "its engine transcript is missing, so it cannot be resumed";
-      if (verdict.state !== "present" && !sessionCwdMissing(session.cwd)) return new TranscriptNotReadableError(verdict).message;
+      if (verdict.state !== "present" && lookAtWorktree(session.cwd) !== "gone") return new TranscriptNotReadableError(verdict).message;
     }
-    if (sessionCwdMissing(session.cwd)) return "its worktree/cwd is missing";
+    const folder = lookAtWorktree(session.cwd);
+    if (folder !== "there") return folder === "gone" ? "its worktree/cwd is missing" : "its folder could not be read";
     // @decision 75336269 — resume() refuses a killed add's residue; dry-run it here too so the refusal never costs a live worker its process.
     const project = this.db.getProject(session.projectId);
     if (project) {
@@ -18044,7 +18284,7 @@ export class SessionService {
     if (isSupersededByRecycle(this.db, session.id)) return "it was recycled; a successor exists";
     if (this.db.hasWorkerEventKind(session.id, "recycle_successor_retired")) return "it was administratively retired (its recycle successor was superseded)";
     if (this.db.isWorkerRetirementActive(session.id)) return "it was administratively retired (stopped/merged/auto-retired)";
-    const claim = this.resumeTaskClaimRefusalDetail(session);
+    const claim = this.resumeTaskClaimRefusalDetail(session, { wasRunning: true });
     if (claim) return `its task claim refuses a resume (${claim.message})`;
     return undefined;
   }
@@ -18164,7 +18404,7 @@ export class SessionService {
       if (parkSnapshot) this.db.applyRateLimitParkSnapshot(sessionId, parkSnapshot); // resume()'s spawn reads the row once
       try {
         this.relinkToRecycleOwner(sessionId, managerId ?? null); // no await between this and resume()
-        this.resume(sessionId);
+        this.resume(sessionId, { atBoot: true }); // it was working a moment ago
       } catch (e) {
         if (parkSnapshot) { this.db.clearRateLimit(sessionId); this.db.clearRateLimitLoopBreakerState(sessionId); }
         // The pty is gone, so the non-durable entries have nowhere to go. They are named (bounded) in the failure notice rather than

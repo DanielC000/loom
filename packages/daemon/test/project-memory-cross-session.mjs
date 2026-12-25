@@ -227,7 +227,8 @@ try {
   const rawEngId = "33333333-4444-5555-6666-777777777777";
   db.insertSession({
     id: rawWorkerId, projectId: projA, agentId: "workerAgentA", engineSessionId: rawEngId, title: null,
-    cwd: repo, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now,
+    // Stamped now, not with the test's start: the card's LATEST worker, which an automatic resume may bring back.
+    cwd: repo, processState: "live", resumability: "unknown", busy: false, createdAt: new Date().toISOString(), lastActivity: now,
     lastError: null, role: "worker", taskId: tA,
   });
   const tpath = engineTranscriptPath(repo, rawEngId);

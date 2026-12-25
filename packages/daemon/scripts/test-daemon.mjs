@@ -1035,6 +1035,12 @@ const TEST_TIMEOUT_OVERRIDES = {
   // 2026-12-24) and 118.6 s in a one-lane run on the loaded host, against the 120 s default; ~2.6x the solo figure.
   // card 7080d68c: longest run in 14 days 133s of 220s; about 3x that. Older sizing notes below.
   "worktree-reuse-follow-losses": 400_000,
+  // card 717ac173: a fresh fleet per case with real-git worktree cuts. 55 s solo (timed, one loaded win32 host,
+  // 2026-12-24); ~2.5x that.
+  "resume-holds": 140_000,
+  // card 717ac173: more such cases, among them two restarts with ten workers. 175 s solo (timed, one win32 host at
+  // ~65% CPU, 2026-12-25, 130 rows); ~2.3x that.
+  "resume-holds-families": 400_000,
   // card 96c8bd32: two-boot scenarios with real-git worktree cuts. Each measured solo, foreground, single lane,
   // n=1, 2026-12-24, one loaded win32 host; limits are ~2.4-2.5x that run.
   "first-prompt-lost-workers": 500_000, // 201s

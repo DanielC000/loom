@@ -11,6 +11,7 @@
  * onRequest hook (gateway/server.ts) never reads an Authorization header at all for a Tier-2 route, so a
  * Tier-1 gateway token has no code path that could matter on this route in the first place.
  */
+import { handRefusedPayload } from "../orchestration/refused-payload.js";
 import { randomUUID } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import type { Db, WebhookEndpointRow } from "../db.js";
@@ -109,7 +110,7 @@ export const REPLAY_COOLDOWN_MS = 60_000;
  *  @decision a21f5c9e — wake mode now converges onto the SAME MCP-seen-gated durable
  *  `SessionService.enqueueDurableNudge` path `EventTriggerService.fire` uses (card 90b9e904); "reject"
  *  here no longer means the same thing it used to — see the decision record for the full rule. */
-async function fireWebhookTarget(deps: WebhookIngressDeps, endpoint: WebhookEndpointRow, kickoff: string, nowIso: string): Promise<void> {
+export async function fireWebhookTarget(deps: WebhookIngressDeps, endpoint: WebhookEndpointRow, kickoff: string, nowIso: string): Promise<void> {
   if (endpoint.mode === "wake") {
     const configuredSessionId = endpoint.targetSessionId!;
     let sessionId = configuredSessionId;
@@ -131,7 +132,13 @@ async function fireWebhookTarget(deps: WebhookIngressDeps, endpoint: WebhookEndp
     // working unchanged; resolveWakeTarget only runs once THIS check has already said not-alive.
     if (!deps.pty.isAlive(sessionId)) {
       if (deps.resolveWakeTarget) {
-        const resolved = deps.resolveWakeTarget(sessionId);
+        let resolved: { sessionId: string; redirectedFrom?: string };
+        try {
+          resolved = deps.resolveWakeTarget(sessionId);
+        } catch (e) {
+          handRefusedPayload(deps.db, (id, r, text, taskId) => deps.sessions.enqueueDurableNudge(id, r, text, taskId), sessionId, "webhook", kickoff, (e as Error).message);
+          throw e;
+        }
         sessionId = resolved.sessionId;
         if (resolved.redirectedFrom) {
           deps.db.appendEvent?.({
