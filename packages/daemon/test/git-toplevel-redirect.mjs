@@ -385,10 +385,13 @@ for (const [name, answer] of [["rejects", () => Promise.reject(new Error("boom")
   check("(8) the remote received nothing", git(remote, "for-each-ref") === "");
 }
 
+// BASH is Git's: the `bash` of the daemon's PATH is WSL's launcher, which cannot follow a `C:/` path.
+const { BASH } = await import("./_follow-bash.mjs");
 // (9) Every command a refusal prints works, on a folder name with a space.
-const shells = process.platform === "win32" ? ["cmd.exe", "pwsh", "powershell.exe", "bash"] : ["/bin/sh", "bash"];
+const shells = process.platform === "win32" ? ["cmd.exe", "pwsh", "powershell.exe", BASH] : ["/bin/sh", BASH];
+const label = (shell) => (shell === BASH ? "bash" : shell);
 for (const shell of shells) {
-  if (spawnSync(shell, shell === "cmd.exe" ? ["/c", "echo 1"] : ["-c", "echo 1"]).status !== 0) { console.log(`SKIP  (9) ${shell} not available`); continue; }
+  if (spawnSync(shell, shell === "cmd.exe" ? ["/c", "echo 1"] : ["-c", "echo 1"]).status !== 0) { console.log(`SKIP  (9) ${label(shell)} not available`); continue; }
   const run = (cmd) => execFileSync(cmd, { shell, encoding: "utf8", cwd: base });
   for (const [name, plant] of Object.entries({ ...REDIRECTS, "core.bare": DENIALS["core.bare"] })) {
     const L = nested();
@@ -408,9 +411,9 @@ for (const shell of shells) {
         run(cmds[isDenial ? 2 : 1].replace("<file>", path.isAbsolute(file) ? file : path.join(base, file)));
         ran = true;
       }
-    } catch (e) { console.log(String(e.message).split("\n")[0]); }
+    } catch (e) { console.log(String(e.message).split("\n")[0], String(e.stderr ?? "").trim()); }
     const answer = git(L.code, "rev-parse", "--show-toplevel");
-    check(`(9) ${shell} ${name}: the printed remedy runs and git answers with the repo again`,
+    check(`(9) ${label(shell)} ${name}: the printed remedy runs and git answers with the repo again`,
       ran && fs.realpathSync.native(answer).toLowerCase() === L.code.toLowerCase());
   }
 }

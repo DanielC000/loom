@@ -3,6 +3,7 @@ import path from "node:path";
 import { LOOM_HOME, isSingleProjectSegmentUnderRoot } from "../paths.js";
 import { SPILL_INLINE_BUDGET_CHARS } from "../spill.js";
 import { isValidEngineSessionId } from "../pty/engine-session-id.js";
+import { TranscriptContentUnreadableError } from "../pty/transcript-text.js";
 import { removeDirWithCleanRetry, type RemoveDirResult } from "../git/worktrees.js";
 import {
   type TranscriptTurn,
@@ -229,6 +230,25 @@ export function readTranscript(
   cwd: string, engineSessionId: string, harness?: TranscriptHarness, opts?: TranscriptParseOpts,
 ): TranscriptTurn[] {
   return transcriptOpsFor(harness).read(cwd, engineSessionId, opts);
+}
+
+/**
+ * For a caller that DECIDES from "did this session ever do anything": `none` only when there is no transcript,
+ * or it was read and holds no turn. `unread` = it is there and cannot be read, so it may hold any number: for
+ * a caller that can ask again.
+ */
+export function transcriptTurnState(cwd: string, engineSessionId: string, harness?: TranscriptHarness): "turns" | "none" | "unread" {
+  try { return readTranscript(cwd, engineSessionId, harness).length > 0 ? "turns" : "none"; }
+  catch (e) {
+    if (!(e instanceof TranscriptContentUnreadableError)) throw e;
+    console.warn(`[transcript] not read: ${e.message}`);
+    return "unread";
+  }
+}
+
+/** {@link transcriptTurnState} for a caller that decides once: an unread transcript counts as having turns. */
+export function transcriptMayHaveTurns(cwd: string, engineSessionId: string, harness?: TranscriptHarness): boolean {
+  return transcriptTurnState(cwd, engineSessionId, harness) !== "none";
 }
 
 // ──────────────────────────────────────────────────────────────────────────────────────────────

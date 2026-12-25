@@ -53,7 +53,7 @@ import { foreignRepoContext } from "../projects/foreign-repos.js";
 import { isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
 import { sessionScratchDir, isCodescapeEnabled, CODESCAPE_PROMPT_BLOCK_ASSET, readCodescapePromptBlockAsset, isLogMessageContentEnabled, isLoomDev, WORKTREES_DIR, projectWorkDirEnv, projectWorkDir, daemonHomeEnv } from "../paths.js";
 import { isValidEngineSessionId, untrustedFieldSignature, RESUME_INVALID_ENGINE_ID_ERROR } from "../pty/engine-session-id.js";
-import { engineTranscriptExists, engineTranscriptMayExist, readTranscript, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath, TranscriptLook, TranscriptNotReadableError, transcriptInDoubt } from "./transcript.js";
+import { engineTranscriptExists, engineTranscriptMayExist, transcriptMayHaveTurns, transcriptTurnState, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath, TranscriptLook, TranscriptNotReadableError, transcriptInDoubt } from "./transcript.js";
 import { DeferredResumes, type DeferredPending, type DeferredResume } from "./deferred-resume.js";
 import { isDurablyResumable, type RecycleSettleEarlyResult } from "./recycle-settle-reconcile.js";
 import type { HaltedRecycleEarlyResult } from "./halted-recycle-reconcile.js";
@@ -1876,6 +1876,11 @@ type MergeLegRun = {
  *  reasoning: long enough that a worker's "did it pass?" re-call lands inside it, short enough that a stale
  *  terminal view doesn't linger. */
 const GATE_OP_RETAIN_MS = 5_000;
+
+/** The wait before a kickoff's transcript that could not be read is asked again; `unread` = times so far.
+ *  Doubling, so a file that stays unreadable is not read in a tight loop; no last attempt, because giving up
+ *  would be the silence this exists to prevent. */
+const kickoffUnreadRecheckMs = (unread: number): number => Math.min(30_000 * 2 ** unread, 600_000);
 
 /** @decision 68920f5b — pins the worker self-gate's own test-lane pool to MATCH the merge gate's default
  *  (currently 3), admitted through the shared gateSemaphore. Do not raise this without re-deriving
@@ -16792,19 +16797,18 @@ export class SessionService {
   // handleGiveUpExhausted's own reasoning (finding [1]) for why an immediate re-hammer is blocked.
   handleKickoffGiveUpExhausted(sessionId: string, msgId: string, rootMsgId: string, kickoffText: string, chainDepth = 0): void {
     const w = this.db.getSession(sessionId);
-    // Round 3 (card ab3c965d) nitpick: lazy + memoized — a platform/setup/auditor/other role bails via
+    // Round 3 (card ab3c965d) nitpick: lazy + memoized — a setup/auditor/other role bails via
     // the generic guard below without ever reaching a `lateConfirmation()` check, so it must never pay
-    // `readTranscript`'s disk read; only a manager or an eligible worker/role-less child does.
+    // the transcript's disk read; only an eligible worker/role-less child does (manager/platform: `look`).
     let transcriptNonEmptyCached: boolean | undefined;
     const transcriptNonEmpty = (): boolean => {
       if (transcriptNonEmptyCached === undefined) {
-        transcriptNonEmptyCached = !!w?.engineSessionId && readTranscript(w.cwd, w.engineSessionId, w.harness).length > 0;
+        transcriptNonEmptyCached = !!w?.engineSessionId && transcriptMayHaveTurns(w.cwd, w.engineSessionId, w.harness);
       }
       return transcriptNonEmptyCached;
     };
-    // Code Review 5f95e7a1 (round 2, BLOCKING): consulted by BOTH the manager branch and the generic
-    // worker branch below — the SAME discriminator for both, never two independent copies, so a manager
-    // whose kickoff actually landed but confirmed LATE is never treated as a genuine drop.
+    // Code Review 5f95e7a1 (round 2, BLOCKING): the manager branch below asks the SAME two things (first turn
+    // started, transcript) in the same order, so a kickoff that confirmed LATE is never treated as a drop.
     const lateConfirmation = (): boolean => !!w && (this.pty.hasFirstTurnStarted(sessionId) || transcriptNonEmpty());
     // Card ab3c965d: a MANAGER kickoff has its own dedicated resolution (durable event + Platform-Lead
     // escalation + owner-attention alert) rather than falling into the generic bail below — see
@@ -16819,9 +16823,13 @@ export class SessionService {
     // step here (late-confirmation suppression, the confirm-window defer/recheck) is shared verbatim.
     if (w?.role === "manager" || w?.role === "platform") {
       const roleLabel = w.role === "platform" ? "PLATFORM LEAD" : "MANAGER";
-      if (lateConfirmation()) {
+      // @decision 7080d68c — an UNREAD transcript is not a late confirmation: defer and ask again. These roles
+      // have no parent and no idle edge to ask a second time, so returning on it is silence for good.
+      const look = (s: Session) => (s.engineSessionId ? transcriptTurnState(s.cwd, s.engineSessionId, s.harness) : "none");
+      const turns = this.pty.hasFirstTurnStarted(sessionId) ? "turns" : look(w);
+      if (turns === "turns") {
         // eslint-disable-next-line no-console
-        console.error(`[give-up] ${sessionId} turn-1 ${roleLabel} kickoff EXHAUSTED its give-up requeue budget, but the session shows real activity (hasFirstTurnStarted=${this.pty.hasFirstTurnStarted(sessionId)} transcriptNonEmpty=${transcriptNonEmpty()}) — this was a LATE confirmation, not a dropped kickoff; suppressing manager_kickoff_dropped`);
+        console.error(`[give-up] ${sessionId} turn-1 ${roleLabel} kickoff EXHAUSTED its give-up requeue budget, but the session shows real activity (hasFirstTurnStarted=${this.pty.hasFirstTurnStarted(sessionId)}) — this was a LATE confirmation, not a dropped kickoff; suppressing manager_kickoff_dropped`);
         return;
       }
       // Round 3 (card ab3c965d): a manager's (and, per card 5c2f8108, a Platform Lead's) kickoff is the
@@ -16832,9 +16840,26 @@ export class SessionService {
       // a second, divergent timer/mechanism for "has the window passed yet" — this reuses that one instead
       // of building a second.
       const pending = withinKickoffConfirmWindow(this.pty, sessionId, w.turnSeq);
-      if (pending) {
+      // `unread` = how often the transcript could not be read; the wait doubles with it.
+      const recheck = (unread: number) => (ww: Session): void => {
+        // The generic stand-down in armKickoffConfirmRecheck already re-checked hasFirstTurnStarted/busy/
+        // turnSeq; this re-checks the ONE discriminator it doesn't cover — the on-disk transcript.
+        const state = look(ww);
+        if (state === "turns") {
+          // eslint-disable-next-line no-console
+          console.error(`[give-up] ${sessionId} turn-1 ${roleLabel} kickoff's re-check found real activity on disk — this was a LATE confirmation, not a dropped kickoff; suppressing manager_kickoff_dropped`);
+          return;
+        }
+        if (state === "unread") {
+          this.armKickoffConfirmRecheck(sessionId, kickoffUnreadRecheckMs(unread), rootMsgId, recheck(unread + 1));
+          return;
+        }
+        this.handleManagerKickoffDropped(sessionId, msgId, rootMsgId, w.role as "manager" | "platform");
+      };
+      if (pending || turns === "unread") {
+        const why = pending ? `is still within its plausible confirm window (up to ~${Math.round(pending.windowMs / 1000)}s)` : "has a transcript that cannot be read now";
         // eslint-disable-next-line no-console
-        console.warn(`[give-up] ${sessionId} turn-1 ${roleLabel} kickoff (root ${rootMsgId}) exhausted its give-up requeue budget, but is still within its plausible confirm window (up to ~${Math.round(pending.windowMs / 1000)}s) — deferring manager_kickoff_dropped and re-checking when the window ends instead of dropping immediately`);
+        console.warn(`[give-up] ${sessionId} turn-1 ${roleLabel} kickoff (root ${rootMsgId}) exhausted its give-up requeue budget, but ${why} — deferring manager_kickoff_dropped and re-checking later instead of dropping immediately`);
         // @decision 3d72900f — record this deferral durably BEFORE arming the in-memory-only recheck
         // timer below, or a restart inside this window loses the drop permanently with nothing for
         // escalateDeferredManagerKickoffAtBoot to resume from.
@@ -16843,18 +16868,7 @@ export class SessionService {
           kind: "session_message_gave_up",
           detail: { msgId, rootMsgId, outcome: "deferred", origin: "kickoff", role: w.role },
         });
-        this.armKickoffConfirmRecheck(sessionId, pending.windowMs - pending.sinceMs, rootMsgId, (ww) => {
-          // The generic stand-down in armKickoffConfirmRecheck already re-checked hasFirstTurnStarted/
-          // busy/turnSeq before calling this callback at all; re-check the ONE discriminator it doesn't
-          // cover — the on-disk transcript — mirroring this method's own `lateConfirmation` compound.
-          const transcriptNonEmptyNow = !!ww.engineSessionId && readTranscript(ww.cwd, ww.engineSessionId, ww.harness).length > 0;
-          if (transcriptNonEmptyNow) {
-            // eslint-disable-next-line no-console
-            console.error(`[give-up] ${sessionId} turn-1 ${roleLabel} kickoff's plausible-confirm window ended, but the session now shows real activity (transcriptNonEmpty=true) — this was a LATE confirmation, not a dropped kickoff; suppressing manager_kickoff_dropped`);
-            return;
-          }
-          this.handleManagerKickoffDropped(sessionId, msgId, rootMsgId, w.role as "manager" | "platform");
-        });
+        this.armKickoffConfirmRecheck(sessionId, pending ? pending.windowMs - pending.sinceMs : kickoffUnreadRecheckMs(0), rootMsgId, recheck(pending ? 0 : 1));
         return;
       }
       this.handleManagerKickoffDropped(sessionId, msgId, rootMsgId, w.role as "manager" | "platform");
@@ -16980,25 +16994,32 @@ export class SessionService {
    *  mechanism instead of building a second one. Only invoked once the generic stand-down below has
    *  already ruled out hasFirstTurnStarted/busy/turnSeq>0 for the CURRENT fire; it does not itself know
    *  about any caller-specific discriminator (e.g. the manager path's own transcript re-check). */
-  private armKickoffConfirmRecheck(sessionId: string, delayMs: number, rootMsgId: string, onExhausted: (w: Session) => void): void {
+  private armKickoffConfirmRecheck(sessionId: string, delayMs: number, rootMsgId: string, onExhausted: (w: Session) => void, failures = 0): void {
     this.clearKickoffConfirmRecheckTimer(sessionId);
     const timer = setTimeout(() => {
       this.kickoffConfirmRecheckTimers.delete(sessionId);
-      // Defensive, on top of the explicit clears at every resolving site: never fire into a session
-      // that was stopped/retired/exited since this was armed.
-      const w = this.db.getSession(sessionId);
-      if (!w || w.archivedAt) return;
-      // @decision 8882e2ca — a turn can start/complete WITHOUT handleGiveUpConfirmed ever firing (a
-      // mismatch/fusion echo, an unresolved ambiguous batch, a manager message, a human Enter) — stand
-      // down, the kickoff resolved by some other route.
-      const hasFirstTurnStarted = typeof this.pty.hasFirstTurnStarted === "function" && this.pty.hasFirstTurnStarted(sessionId);
-      if (hasFirstTurnStarted || w.busy || (w.turnSeq ?? 0) > 0) return;
-      // @decision 8882e2ca — re-check the predicate FRESH at fire time (composerDirtyLen can grow via
-      // a re-mint, or this can fire a hair early); if it STILL reads pending, RE-ARM for the remaining
-      // time rather than silently dropping the ONLY coverage a taskless worker has.
-      const stillPending = withinKickoffConfirmWindow(this.pty, sessionId, w.turnSeq);
-      if (stillPending) { this.armKickoffConfirmRecheck(sessionId, stillPending.windowMs - stillPending.sinceMs, rootMsgId, onExhausted); return; }
-      onExhausted(w);
+      // @decision 7080d68c — nothing may escape this timer (the crash handler ends the daemon), and a failed
+      // check (a busy database) is asked again: returning on it would be silence about a lost kickoff.
+      try {
+        // Defensive, on top of the explicit clears at every resolving site: never fire into a session
+        // that was stopped/retired/exited since this was armed.
+        const w = this.db.getSession(sessionId);
+        if (!w || w.archivedAt) return;
+        // @decision 8882e2ca — a turn can start/complete WITHOUT handleGiveUpConfirmed ever firing (a
+        // mismatch/fusion echo, an unresolved ambiguous batch, a manager message, a human Enter) — stand
+        // down, the kickoff resolved by some other route.
+        const hasFirstTurnStarted = typeof this.pty.hasFirstTurnStarted === "function" && this.pty.hasFirstTurnStarted(sessionId);
+        if (hasFirstTurnStarted || w.busy || (w.turnSeq ?? 0) > 0) return;
+        // @decision 8882e2ca — re-check the predicate FRESH at fire time (composerDirtyLen can grow via
+        // a re-mint, or this can fire a hair early); if it STILL reads pending, RE-ARM for the remaining
+        // time rather than silently dropping the ONLY coverage a taskless worker has.
+        const stillPending = withinKickoffConfirmWindow(this.pty, sessionId, w.turnSeq);
+        if (stillPending) { this.armKickoffConfirmRecheck(sessionId, stillPending.windowMs - stillPending.sinceMs, rootMsgId, onExhausted); return; }
+        onExhausted(w);
+      } catch (e) {
+        console.warn(`[give-up] ${sessionId} kickoff re-check failed, asking again: ${(e as Error)?.message ?? e}`);
+        this.armKickoffConfirmRecheck(sessionId, kickoffUnreadRecheckMs(failures), rootMsgId, onExhausted, failures + 1);
+      }
     }, Math.max(0, delayMs));
     this.kickoffConfirmRecheckTimers.set(sessionId, timer);
   }
@@ -17251,7 +17272,7 @@ export class SessionService {
     if (hasQueuedPending) return false;
     const events = this.db.listEventsForWorker(sessionId);
     if (events.some((e) => e.kind === "worker_report")) return false;
-    if (w.engineSessionId && readTranscript(w.cwd, w.engineSessionId, w.harness).length > 0) return false;
+    if (w.engineSessionId && transcriptMayHaveTurns(w.cwd, w.engineSessionId, w.harness)) return false;
     const parkedKickoff = events.find((e) =>
       e.kind === "session_message_gave_up" && e.detail?.outcome === "parked" && e.detail?.origin === "kickoff");
     if (!parkedKickoff) return false;
@@ -17336,7 +17357,7 @@ export class SessionService {
     const deferredIdx = trail.indexOf(deferred);
     const alreadyDropped = trail.slice(deferredIdx + 1).some((e) => e.kind === "manager_kickoff_dropped" && e.detail?.rootMsgId === rootMsgId);
     if (alreadyDropped) return false;
-    if (w.engineSessionId && readTranscript(w.cwd, w.engineSessionId, w.harness).length > 0) return false;
+    if (w.engineSessionId && transcriptMayHaveTurns(w.cwd, w.engineSessionId, w.harness)) return false;
     this.handleManagerKickoffDropped(sessionId, msgId, rootMsgId, w.role as "manager" | "platform", hadUnsentDraft);
     return true;
   }
@@ -21173,7 +21194,7 @@ export class SessionService {
     if (
       !this.pty.hasFirstTurnStarted(workerSessionId) &&
       !this.db.listEventsForWorker(workerSessionId).some((e) => e.kind === "worker_report") &&
-      readTranscript(w.cwd, w.engineSessionId, w.harness).length === 0
+      !transcriptMayHaveTurns(w.cwd, w.engineSessionId, w.harness)
     ) {
       // BROKEN_SPAWN_HOLDOFF_MS (its own doc, above buildBrokenSpawnMsg): the three conditions above can
       // all be true for a perfectly healthy spawn still inside its normal confirmation window — don't
@@ -21325,7 +21346,7 @@ export class SessionService {
       if (
         !this.pty.hasFirstTurnStarted(workerSessionId) &&
         !everReported &&
-        readTranscript(w.cwd, w.engineSessionId, w.harness).length === 0
+        !transcriptMayHaveTurns(w.cwd, w.engineSessionId, w.harness)
       ) {
         if (pastBrokenSpawnHoldoff(this.pty, w)) {
           return this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, buildBrokenSpawnMsg(this.pty, w))) ? "broken-spawn" : "enqueue-failed";
@@ -26511,9 +26532,9 @@ export class SessionService {
       const checkPassed = hasLastCheck && lastCheck.passed === true && checkLocal;
       const checkHeadCurrent = hasLastCheck && lastCheck.headCurrent === true;
       const freshStamp = await computeWorktreeGateStamp(worktreePath, { timeoutMs: this.gitOpMs });
-      // `computeWorktreeGateStamp` never throws (see its own doc) — an unreadable worktree settles as
-      // `{head:null, dirty:false, dirtyHash:null}` rather than an exception, so `freshStamp.dirty` alone
-      // CANNOT distinguish "genuinely clean" from "couldn't tell" — a silent `dirty:false` there would be
+      // `computeWorktreeGateStamp` never throws (see its own doc) — an unreadable stamp has `head:null`, with
+      // `dirty:false` when HEAD or the status could not be read and `dirty:true` when only the diff could not.
+      // So `freshStamp.dirty` alone CANNOT distinguish "genuinely clean" from "couldn't tell" — a silent `dirty:false` there would be
       // exactly the ambiguous-absence shape the reasons vocabulary below refuses to produce.
       const worktreeReadable = freshStamp.head !== null;
       // CAPTURE-ONCE (card 24cc40f9): resolve main's HEAD a single time and thread that SAME sha into
@@ -33849,9 +33870,14 @@ export class SessionService {
           // branch's own tip durably (the in-memory slot above dies on restart); cancelled/error rows never carry them.
           // `settleHead` is the head the gate was ADMITTED (spawned) against — what it actually ran on — falling back to the settle-time head only when
           // the admit head is unknown; a tree that moved mid-run also stamps `settleWorktreeHead` (a red counts on either head, a green only on `settleHead`).
-          const gatedHead = admitStamp!.head ?? settleStamp.head;
+          // A RED also takes the HEAD read beside an unread diff (`headRead`): a red with no tip lets that tip land
+          // ungated. A GREEN never does — it would clear a red on the strength of a tree nobody could read.
+          const tipOf = (s: WorktreeGateStamp) => s.head ?? (gateResult.passed ? null : s.headRead ?? null);
+          const settleTip = tipOf(settleStamp);
+          // Nor does a green admitted over an unread diff fall back to the settle HEAD: the run may have begun elsewhere.
+          const gatedHead = tipOf(admitStamp!) ?? (gateResult.passed && admitStamp!.headRead ? null : settleTip);
           const settleHeadFields = worker.branch && gatedHead
-            ? { settleHead: gatedHead, ...(settleStamp.head && settleStamp.head !== gatedHead ? { settleWorktreeHead: settleStamp.head } : {}), branch: worker.branch }
+            ? { settleHead: gatedHead, ...(settleTip && settleTip !== gatedHead ? { settleWorktreeHead: settleTip } : {}), branch: worker.branch }
             : {};
           if (gateResult.passed) {
             const durationMs = Date.now() - gateStartedAt;

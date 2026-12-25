@@ -49,19 +49,19 @@ export class MidTurnContextSampler {
       // Snapshot BEFORE the await — this is the value `setContextCountersIfUnchanged` compares against,
       // so a Stop write landing during the read below is correctly detected and never overwritten.
       const expectedCtxUpdatedAt = s.ctxUpdatedAt ?? null;
-      let sample;
+      // One session's failure (read or write) must never abort the tick for the rest of the fleet.
       try {
-        sample = await this.reader.read(s.id, s.cwd, s.engineSessionId);
-      } catch {
-        continue; // never let one session's read failure abort the tick for the rest of the fleet
+        const sample = await this.reader.read(s.id, s.cwd, s.engineSessionId);
+        if (!sample) continue; // nothing NEW this tick (no appended bytes, a still-buffered partial line,
+        // or a complete new line with no usage field yet) — see IncrementalContextStatsReader.read's own
+        // doc for why it returns null rather than a stale cached value in every one of those cases.
+        db.setContextCountersIfUnchanged(
+          s.id, { ctxInputTokens: sample.inputTokens, ctxTurns: sample.turns, model: sample.model },
+          expectedCtxUpdatedAt, (this.deps.now?.() ?? new Date()).toISOString(),
+        );
+      } catch (e) {
+        console.warn(`[context] ${s.id}: not sampled this tick: ${(e as Error)?.message ?? e}`);
       }
-      if (!sample) continue; // nothing NEW this tick (no appended bytes, a still-buffered partial line,
-      // or a complete new line with no usage field yet) — see IncrementalContextStatsReader.read's own
-      // doc for why it returns null rather than a stale cached value in every one of those cases.
-      db.setContextCountersIfUnchanged(
-        s.id, { ctxInputTokens: sample.inputTokens, ctxTurns: sample.turns, model: sample.model },
-        expectedCtxUpdatedAt, (this.deps.now?.() ?? new Date()).toISOString(),
-      );
     }
   }
 

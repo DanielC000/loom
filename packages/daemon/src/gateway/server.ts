@@ -25,6 +25,7 @@ import { MIN_POLL_INTERVAL_MS } from "../orchestration/poll.js";
 import { batchedDbPolicyEvidence, evaluateProjectCardPolicyStatus, policyIdIsConfigured, projectStoresCardPolicies, resolveWrittenCardPolicyIds } from "../orchestration/card-policy.js";
 import { flushMcpCalls, mcpCallStats } from "../mcp/call-record.js";
 import { readTranscript, readArchivedTranscript, archivedTranscriptExists, archivedSnapshotIds, engineTranscriptExists, deleteProjectArchives, pageTranscript, TranscriptNotReadableError, type TranscriptTurn } from "../sessions/transcript.js";
+import { TranscriptContentUnreadableError } from "../pty/transcript-text.js";
 import { buildTimeline, diffTimelines } from "../sessions/audit.js";
 import { sweepDeadSessions } from "../sessions/liveness.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
@@ -178,6 +179,12 @@ export const MAX_TERM_SOCKET_BUFFERED_BYTES = 4 * 1024 * 1024;
  * `PtyHost.resize`/node-pty with a bogus size (0 already refused there; this also rejects a huge or
  * non-finite one node-pty is not guaranteed to handle gracefully). */
 const MAX_TERMINAL_RESIZE_DIMENSION = 2000;
+
+/** A transcript that is there and cannot be read answers with why: the web client shows `error`. */
+function replyUnreadableTranscript(reply: FastifyReply, e: unknown): FastifyReply {
+  if (!(e instanceof TranscriptContentUnreadableError)) throw e;
+  return reply.code(422).send({ error: e.message });
+}
 
 /** A `resize` frame's `cols`/`rows` must be a finite positive integer within `MAX_TERMINAL_RESIZE_DIMENSION`
  * — used at the `/ws/term` handler (card 37d4325d) so a malformed field (null/NaN/string/negative/huge)
@@ -5600,8 +5607,10 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (s) {
       // Card 0bcdd158: this human route (only) carries each turn's engine `ts` for the web MCP strip.
       const withTs = { withTs: true };
-      if (s.archivedAt && archivedTranscriptExists(s.projectId, s.id)) turns = readArchivedTranscript(s.projectId, s.id, s.harness, withTs);
-      else if (s.engineSessionId) turns = readTranscript(s.cwd, s.engineSessionId, s.harness, withTs);
+      try {
+        if (s.archivedAt && archivedTranscriptExists(s.projectId, s.id)) turns = readArchivedTranscript(s.projectId, s.id, s.harness, withTs);
+        else if (s.engineSessionId) turns = readTranscript(s.cwd, s.engineSessionId, s.harness, withTs);
+      } catch (e) { return replyUnreadableTranscript(reply, e); }
     }
     if (offset === undefined && limit === undefined) return turns;
     return pageTranscript(turns, { offset: offset ?? 0, limit });
@@ -7069,8 +7078,10 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (!run || run.projectId !== id) return reply.code(404).send({ error: "run not found" });
     if (!run.sessionId) return []; // a snapshot-failed run never spawned a session — nothing to read
     const s = deps.db.getSession(run.sessionId);
-    if (s?.engineSessionId && engineTranscriptExists(s.cwd, s.engineSessionId, s.harness)) return readTranscript(s.cwd, s.engineSessionId, s.harness);
-    return readArchivedTranscript(run.projectId, run.sessionId, s?.harness); // retained snapshot (transcriptRef); [] if none
+    try {
+      if (s?.engineSessionId && engineTranscriptExists(s.cwd, s.engineSessionId, s.harness)) return readTranscript(s.cwd, s.engineSessionId, s.harness);
+      return readArchivedTranscript(run.projectId, run.sessionId, s?.harness); // retained snapshot (transcriptRef); [] if none
+    } catch (e) { return replyUnreadableTranscript(reply, e); }
   });
   // Human cancel — reuse the same teardown path as the key-authed cancel (cancelRun is idempotent on a
   // terminal run). Project-scoped existence check (a run in another project → 404).

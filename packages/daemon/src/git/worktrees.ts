@@ -5294,9 +5294,12 @@ export async function getWorktreeLatestNonMergeSha(worktreePath: string, deps: B
  * an uncommitted edit). See {@link gateStampsDiffer}.
  */
 export interface WorktreeGateStamp {
-  /** `git rev-parse HEAD` in the worktree, or `null` only if the worktree was unreadable (a git
-   *  error/timeout) — see {@link computeWorktreeGateStamp}'s fail-safe direction. */
+  /** `git rev-parse HEAD` in the worktree, or `null` when the stamp is unreadable (HEAD, the status or the diff
+   *  could not be read) — see {@link computeWorktreeGateStamp}'s fail-safe direction. */
   head: string | null;
+  /** The HEAD that was read when only the diff could not be, else absent. It names a tip (where a RED run is
+   *  recorded, what a refusal says); it never makes a stamp current — {@link gateStampsDiffer} does not read it. */
+  headRead?: string;
   /** Whether the worktree carried any REAL uncommitted work (via {@link uncommittedWorkFiles}'s
    *  daemon-noise filter) at the moment this stamp was taken. */
   dirty: boolean;
@@ -5317,7 +5320,7 @@ export interface WorktreeGateStamp {
   dirtyHash: string | null;
   /** A BOUNDED, content-free listing of the SAME {@link filteredWorkEntries} survivors `dirtyHash` is built from (porcelain status code +
    *  repo-relative path only — never file content or diff text). Purely descriptive: {@link gateStampsDiffer} never reads it. Absent when
-   *  clean or unreadable. */
+   *  clean, or when HEAD or the status could not be read; present beside a `null` head when only the diff could not. */
   dirtyEntries?: GateDirtyEntries;
 }
 
@@ -5375,12 +5378,13 @@ export async function computeWorktreeGateStamp(worktreePath: string, deps: Bound
     // tracked file invisible to this hash. A rename/copy's OLD half is included too (it complicates the
     // path set `dirty` is scoped to, even though it typically diffs to nothing on its own).
     const files = [...new Set(workEntries.flatMap((e) => (e.oldPath ? [e.oldPath, e.path] : [e.path])))];
-    // Best-effort: a `diff HEAD` failure still yields a (slightly weaker, porcelain-only) comparable hash
-    // rather than aborting the whole stamp — the outer try/catch is reserved for a genuinely unreadable
-    // worktree (rev-parse/status themselves failing).
     // @decision 4b559feb — `--end-of-options` before `HEAD`: no risky ref here (HEAD is a literal,
     // `files` are pathspecs after `--`), kept for guard-satisfaction consistency; MEASURED harmless.
-    const diff = await withTimeout(git.raw(["diff", "HEAD", "--end-of-options", "--", ...files]), timeoutMs, "gate-stamp diff HEAD").catch(() => "");
+    const diff = await withTimeout(git.raw(["diff", "HEAD", "--end-of-options", "--", ...files]), timeoutMs, "gate-stamp diff HEAD").catch(() => null);
+    // @decision 7080d68c — never hash a diff that could not be read as an empty one: two different contents
+    // then stamp alike. No `head`, so the stamp is always stale; the tree is still dirty, and these are its files.
+    // Never drop `headRead`: without a tip, a red self-check is forgotten and that tip lands ungated.
+    if (diff === null) return { head: null, headRead: head, dirty: true, dirtyHash: null, dirtyEntries: boundDirtyEntries(workEntries) };
     const canonical = workEntries.map((e) => `${e.status} ${e.oldPath ?? ""}\0${e.path}`).join("\n");
     const dirtyHash = createHash("sha256").update(canonical).update(diff).digest("hex");
     return { head, dirty: true, dirtyHash, dirtyEntries: boundDirtyEntries(workEntries) };

@@ -159,9 +159,9 @@ export class UsageSampler {
       cacheCreationTokens: Math.max(0, cum.cacheCreationTokens - base.cacheCreationTokens),
       cacheReadTokens: Math.max(0, cum.cacheReadTokens - base.cacheReadTokens),
     };
-    // Always advance last-seen to the new cumulative (so the NEXT tick's delta is incremental) — even on a
-    // zero-delta tick, and even on a reset (re-seed to the fresh transcript's cumulative).
-    this.lastSeen.set(session.id, {
+    // Advance last-seen to the new cumulative (so the NEXT tick's delta is incremental) — on a zero-delta tick
+    // too, and on a reset. With a delta, only AFTER its row is written: a failed write is booked next tick.
+    const advance = () => this.lastSeen.set(session.id, {
       engineSessionId: eng,
       inputTokens: cum.inputTokens,
       outputTokens: cum.outputTokens,
@@ -171,7 +171,7 @@ export class UsageSampler {
     if (
       delta.inputTokens === 0 && delta.outputTokens === 0 &&
       delta.cacheCreationTokens === 0 && delta.cacheReadTokens === 0
-    ) return false; // no change → no row
+    ) { advance(); return false; } // no change → no row
     const costUsd = computeRunCostUsd({ ...delta, model: cum.model });
     this.deps.db.insertUsageSample({
       id: randomUUID(),
@@ -184,6 +184,7 @@ export class UsageSampler {
       costUsd,
       taskId: sampleTaskId(session),
     });
+    advance();
     return true;
   }
 
@@ -207,11 +208,16 @@ export class UsageSampler {
     const nowIso = now.toISOString();
     for (const s of this.deps.db.listLiveSessions()) {
       if (this.skip(s)) continue;
-      // await PER SESSION: the incremental reader parses only appended bytes off the event loop, and the
-      // await between sessions is exactly what un-blocks the loop (no synchronous whole-fleet read burst).
-      const cum = await this.incrementalReader.read(s.id, s.cwd, s.engineSessionId!);
-      if (!cum) continue; // missing/unreadable transcript — skip this session
-      this.recordDelta(s, cum, s.engineSessionId!, nowIso);
+      // One session's failure must never keep the sessions after it, or the pruning, from running.
+      try {
+        // await PER SESSION: the incremental reader parses only appended bytes off the event loop, and the
+        // await between sessions is exactly what un-blocks the loop (no synchronous whole-fleet read burst).
+        const cum = await this.incrementalReader.read(s.id, s.cwd, s.engineSessionId!);
+        if (!cum) continue; // missing/unreadable transcript — skip this session
+        this.recordDelta(s, cum, s.engineSessionId!, nowIso);
+      } catch (e) {
+        console.warn(`[usage] ${s.id}: not sampled this tick: ${(e as Error)?.message ?? e}`);
+      }
     }
     // Retention (each tick — cheap; a second prune at the same cutoff is a no-op): drop samples older
     // than `retentionDays` so the append-only table stays bounded.

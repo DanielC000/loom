@@ -1921,15 +1921,16 @@ export async function runBatchedMerge(
   if (preGateStamp.head !== assembledTipSha || preGateStamp.dirty) {
     const preDirtyList = preGateStamp.dirty ? formatGateDirtyEntries(preGateStamp.dirtyEntries) : "";
     if (preDirtyList) console.warn(`[batch-merge] pre-gate refusal — dirty batch worktree entries: ${preDirtyList}`);
+    const preHead = preGateStamp.head ?? preGateStamp.headRead ?? null; // for what is SAID; the refusal stands either way
     return {
       ok: false, landed, dropped, baseMainSha, assemblyMs, batchHeadMoved: true,
       ...(preGateStamp.dirty && preGateStamp.dirtyEntries ? { dirtyEntries: preGateStamp.dirtyEntries } : {}),
-      ...(preGateStamp.head === assembledTipSha ? { headVerified: true } : {}),
+      ...(preHead === assembledTipSha ? { headVerified: true } : {}),
       // Say what was found. HEAD still on the assembled tip with files that differ is what a filter of the
       // repository's does with nobody tampering; a moved HEAD keeps its own warning, dirty or not.
-      reason: preGateStamp.head === assembledTipSha
+      reason: preHead === assembledTipSha
         ? `the batch worktree carries uncommitted changes before the gate even runs (tip ${assembledTipSha.slice(0, 7)})${preDirtyList ? ` [dirty: ${preDirtyList}]` : ""} — refusing: a file's content on disk differs from what was committed. A clean or smudge filter of the repository's can do that, and so can anything else that writes in that worktree`
-        : `the batch worktree's HEAD (${preGateStamp.head ?? "unreadable"}) no longer matches the tip assembly just built (${assembledTipSha.slice(0, 7)}) — refusing before the gate even runs; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
+        : `the batch worktree's HEAD (${preHead ?? "unreadable"}) no longer matches the tip assembly just built (${assembledTipSha.slice(0, 7)}) — refusing before the gate even runs; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
     };
   }
   const gate = await runGate(batchWorktreePath, baseMainSha, landed.length, assemblyMs, assembledTipSha);
@@ -1981,8 +1982,8 @@ export async function runBatchedMerge(
     return {
       ok: false, landed, dropped, baseMainSha, assemblyMs, gatePassed: true, gateDetail: gate, batchHeadMoved: true,
       ...(postGateStamp.dirty && postGateStamp.dirtyEntries ? { dirtyEntries: postGateStamp.dirtyEntries } : {}),
-      ...(postGateStamp.head === assembledTipSha ? { headVerified: true } : {}),
-      reason: `the batch worktree changed during the gate — HEAD now reads ${postGateStamp.head ?? "unreadable"}, expected the gated tip ${assembledTipSha.slice(0, 7)} (or its uncommitted state changed)${postDirtyList ? ` [dirty: ${postDirtyList}]` : ""} — refusing to fast-forward; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
+      ...((postGateStamp.head ?? postGateStamp.headRead) === assembledTipSha ? { headVerified: true } : {}),
+      reason: `the batch worktree changed during the gate — HEAD now reads ${postGateStamp.head ?? postGateStamp.headRead ?? "unreadable"}, expected the gated tip ${assembledTipSha.slice(0, 7)} (or its uncommitted state changed)${postDirtyList ? ` [dirty: ${postDirtyList}]` : ""} — refusing to fast-forward; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
     };
   }
   // @decision 1ac74580 — fire right here, immediately before the fast-forward: the one irreversible write

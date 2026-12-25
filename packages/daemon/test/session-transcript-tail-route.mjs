@@ -89,6 +89,18 @@ try {
   const missing = await app.inject({ method: "GET", url: "/api/sessions/nope/transcript" });
   check("unknown session without a param is still [] (unchanged)", missing.statusCode === 200 && missing.body === "[]");
 
+  // A folder in the snapshot's place: there, and unreadable.
+  fs.rmSync(file);
+  fs.mkdirSync(file);
+  const unreadable = await get();
+  check("an unreadable transcript says so in `error`, never [] and never a bare 500",
+    unreadable.statusCode === 422 && /could not be read \(EISDIR\)/.test(JSON.parse(unreadable.body).error));
+
+  db.insertRun({ id: "rT", projectId: "pT", agentId: "aT", sessionId: "sT", keyId: null, status: "completed", input: null, schema: null, result: null, usage: null, transcriptRef: file, error: null, webhookUrl: null, idempotencyKey: null, createdAt: now, startedAt: now, endedAt: now });
+  const runUnreadable = await app.inject({ method: "GET", url: "/api/projects/pT/runs/rT/transcript" });
+  check("the run transcript route says why too, never a bare 500",
+    runUnreadable.statusCode === 422 && /could not be read \(EISDIR\)/.test(JSON.parse(runUnreadable.body).error));
+
   console.log(`MEASURE bytes/poll on a ${N}-turn fixture: full=${full.body.length}  tail(2 held-overlap turns)=${tail.body.length}  ratio=${(full.body.length / tail.body.length).toFixed(0)}x`);
 } finally {
   await app.close();

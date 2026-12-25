@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempManaged } from "./_tmp-fixture.mjs";
 
 // Never the `bash` of PATH: on Windows that can be WSL's.
-const BASH = process.platform === "win32"
+export const BASH = process.platform === "win32"
   ? path.resolve(spawnSync("git", ["--exec-path"], { encoding: "utf8" }).stdout.trim(), "..", "..", "..", "bin", "bash.exe")
   : "bash";
 export const scripts = mkdtempManaged("lm-sh-");

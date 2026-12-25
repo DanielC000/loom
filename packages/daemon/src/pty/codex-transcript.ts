@@ -7,6 +7,7 @@ import { archivedTranscriptPath } from "../sessions/transcript.js";
 import { realCodexHome } from "./codex-doctrine.js";
 import { isValidEngineSessionId, untrustedFieldSignature, rolloutFileNamesConversation } from "./engine-session-id.js";
 import { codexRolloutArchiveRoot } from "./codex-rollout-archive.js";
+import { readTranscriptText } from "./transcript-text.js";
 
 /**
  * HarnessAdapter seam (multi-harness epic df1f94b0, Phase 1, card 353f6dc4): the codex adapter's
@@ -466,7 +467,8 @@ export function snapshotExistingConversationIdsForSpawn(cwd: string): Set<string
 function extractContentText(content: unknown): string {
   if (!Array.isArray(content)) return "";
   const parts: string[] = [];
-  for (const block of content as Array<Record<string, unknown>>) {
+  for (const block of content as Array<Record<string, unknown> | null>) {
+    if (typeof block !== "object" || block === null) continue;
     if ((block.type === "input_text" || block.type === "output_text") && typeof block.text === "string") {
       parts.push(block.text);
     }
@@ -492,14 +494,16 @@ function classifyRole(role: unknown): TranscriptTurn["role"] {
  * whose reply is captured by both a real response_item AND task_complete's own echo renders twice.
  */
 export function parseTranscriptFile(file: string, opts: TranscriptParseOpts = {}): TranscriptTurn[] {
-  let raw: string;
-  try { raw = fs.readFileSync(file, "utf8"); } catch { return []; }
+  const raw = readTranscriptText(file); // throws when the file is there and cannot be read
+  if (raw === null) return [];
   const turns: TranscriptTurn[] = [];
   let sawAssistantResponseThisTurn = false;
   for (const line of raw.split("\n")) {
     if (!line.trim()) continue;
     let o: Record<string, unknown>;
     try { o = JSON.parse(line); } catch { continue; }
+    // A line may be JSON `null`, and a throw here reaches callers that run in a timer.
+    if (typeof o !== "object" || o === null) continue;
     const payload = o.payload as Record<string, unknown> | undefined;
     // Every rollout record carries a top-level ISO `timestamp` (card 0bcdd158; opt-in only).
     const ts = opts.withTs ? lineTimestamp(o) : undefined;

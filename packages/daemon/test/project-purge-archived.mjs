@@ -85,6 +85,7 @@ function seedProject(pid, { archived }) {
   seed("wakes", { session_id: s });
   seed("mcp_call_log", { session_id: s });
   seed("mail_send_events", { session_id: s }); // card 20eee6b2: the agent mail-send ledger is session-keyed with no FK
+  seed("first_prompts", { session_id: s }); // card 96c8bd32: the first-prompt record is session-keyed with no FK
   // compute_hosts is GLOBAL (not project-owned, survives a purge), so ONE host is seeded outside this helper; only the per-project setting row cascades.
   seed("project_host_settings", { project_id: pid, host_id: "shared-host", role: "extra-leg" });
   db.setMeta(`mainline-watermark:${pid}:primary`, "x");

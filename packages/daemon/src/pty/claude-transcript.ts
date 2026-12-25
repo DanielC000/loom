@@ -1,4 +1,5 @@
 import { holdsNothing, holdsNothingSync } from "./listed-entry.js";
+import { readTranscriptText } from "./transcript-text.js";
 import fs from "node:fs";
 import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
@@ -406,7 +407,8 @@ function extractText(content: unknown): string {
   // read on Windows too, where a downstream char-slice / print of the text crashes if it carries non-ASCII
   // glyphs that don't round-trip cp1252 (the old "⚙"/"↳" markers did exactly that). Keeping OUR injected
   // markup ASCII removes that hazard from the part of the transcript Loom controls.
-  for (const c of content as Array<Record<string, unknown>>) {
+  for (const c of content as Array<Record<string, unknown> | null>) {
+    if (typeof c !== "object" || c === null) continue; // not a block
     if (c.type === "text" && typeof c.text === "string") parts.push(c.text);
     // NOT truncated (card 68d85015 — previously a fixed 200-char slice, which silently ate a large
     // tool-call argument such as a worker_report body). A fixed cap here has no size that's ever right —
@@ -461,14 +463,15 @@ function classifyRole(engineType: "user" | "assistant", content: unknown): Trans
  * `readArchivedTranscript`, which imports this).
  */
 export function parseTranscriptFile(file: string, opts: TranscriptParseOpts = {}): TranscriptTurn[] {
-  let raw: string;
-  try { raw = fs.readFileSync(file, "utf8"); } catch { return []; }
+  const raw = readTranscriptText(file); // throws when the file is there and cannot be read
+  if (raw === null) return [];
   const turns: TranscriptTurn[] = [];
   for (const line of raw.split("\n")) {
     if (!line.trim()) continue;
     let o: Record<string, unknown>;
     try { o = JSON.parse(line); } catch { continue; }
-    if (o.type !== "user" && o.type !== "assistant") continue; // skip system/meta/summary
+    // `o?.`: a line may be JSON `null`, and a throw here reaches callers that run in a timer.
+    if (o?.type !== "user" && o?.type !== "assistant") continue; // skip system/meta/summary and non-objects
     const msg = o.message as { content?: unknown } | undefined;
     const text = extractText(msg?.content);
     if (!text.trim()) continue;

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import { engineTranscriptPath, resolveTranscriptFile } from "./transcript.js";
 
 export interface ContextStats {
@@ -39,10 +40,24 @@ function num(x: unknown): number {
 function textOnlyContent(content: unknown): string | null {
   if (!Array.isArray(content)) return null;
   const parts: string[] = [];
-  for (const c of content as Array<Record<string, unknown>>) {
-    if (c.type === "text" && typeof c.text === "string") parts.push(c.text);
+  for (const c of content as Array<Record<string, unknown> | null>) {
+    if (c?.type === "text" && typeof c.text === "string") parts.push(c.text);
   }
   return parts.length ? parts.join("\n") : null;
+}
+
+/**
+ * A transcript line as an entry, or `null` for a line to skip: blank, not JSON, or JSON that is not an object
+ * (`null`, a list, a number). Every fold reads lines through this.
+ *
+ * @decision 7080d68c — a fold must never throw on a line's content: the line stays in the file, so the throw
+ * comes back on every read and takes the other sessions' sampling with it.
+ */
+function parseEntry(line: string): Record<string, unknown> | null {
+  if (!line.trim()) return null;
+  let o: unknown;
+  try { o = JSON.parse(line); } catch { return null; }
+  return typeof o === "object" && o !== null && !Array.isArray(o) ? (o as Record<string, unknown>) : null;
 }
 
 /** True iff `content` is a non-empty array of ONLY `tool_result` blocks (mirrors transcript.ts's classifyRole).
@@ -63,8 +78,8 @@ export function userTurnText(content: unknown): string | null {
   if (typeof content === "string") return content;
   if (!Array.isArray(content)) return null;
   const parts: string[] = [];
-  for (const c of content as Array<Record<string, unknown>>) {
-    if (c.type === "text" && typeof c.text === "string") parts.push(c.text);
+  for (const c of content as Array<Record<string, unknown> | null>) {
+    if (c?.type === "text" && typeof c.text === "string") parts.push(c.text);
   }
   return parts.length ? parts.join("\n") : null;
 }
@@ -101,18 +116,16 @@ export function userTurnText(content: unknown): string | null {
 export function readContextStats(cwd: string, engineSessionId: string): ContextStats | null {
   const file = resolveTranscriptFile(cwd, engineSessionId);
   if (!file) return null; // not found at the computed path OR anywhere under ~/.claude/projects
-  let raw: string;
-  try { raw = fs.readFileSync(file, "utf8"); } catch { return null; } // exists but unreadable (race/permissions)
+  let readFailed = false;
 
   let turns = 0;
   let lastUsage: Record<string, unknown> | null = null;
   let lastModel: string | null = null;
   let lastText: string | null = null;
   let lastUserTurnText: string | null = null;
-  for (const line of raw.split("\n")) {
-    if (!line.trim()) continue;
-    let o: Record<string, unknown>;
-    try { o = JSON.parse(line); } catch { continue; }
+  for (const line of transcriptLines(file, () => { readFailed = true; })) {
+    const o = parseEntry(line);
+    if (!o) continue;
     if (o.type === "user" && o.message) {
       const msg = o.message as { content?: unknown };
       if (!isToolResultOnly(msg.content)) {
@@ -145,7 +158,60 @@ export function readContextStats(cwd: string, engineSessionId: string): ContextS
     num(lastUsage.input_tokens) +
     num(lastUsage.cache_read_input_tokens) +
     num(lastUsage.cache_creation_input_tokens);
+  if (readFailed) return null; // a part of the file is not its last turn
   return { inputTokens, turns, model: lastModel, lastAssistantText: lastText, lastUserText: lastUserTurnText };
+}
+
+/** Both readers say this once for each line they leave out. */
+function warnLineLeftOut(file: string, maxLineBytes: number): void {
+  console.warn(`[transcript] ${path.basename(file)}: a line over ${maxLineBytes} bytes is left out`);
+}
+
+/**
+ * Every line of `file`, the way `split("\n")` gives them, read a piece at a time: a transcript can be larger
+ * than one string holds. A line over `maxLineBytes` is left out. A file that cannot be opened or read ends
+ * the lines early and calls `onFailed`.
+ *
+ * @decision 7080d68c — never read a whole transcript into one string: over about 512 MiB it throws, and the
+ * context counters and run costs went quiet.
+ */
+export function* transcriptLines(
+  file: string, onFailed: () => void, bounds: { pieceBytes: number; maxLineBytes: number } = { pieceBytes: TAIL_PIECE_BYTES, maxLineBytes: TAIL_MAX_LINE_BYTES },
+): Generator<string> {
+  let fd: number;
+  try { fd = fs.openSync(file, "r"); } catch { onFailed(); return; }
+  try {
+    let rest: Buffer[] = []; // the unterminated line so far
+    let restBytes = 0;
+    let skipping = false;
+    // Most transcripts are small: no larger buffer than the file needs.
+    let size: number;
+    try { size = fs.fstatSync(fd).size; } catch { onFailed(); return; }
+    const piece = Buffer.alloc(Math.max(1, Math.min(bounds.pieceBytes, size + 1)));
+    for (;;) {
+      let got: number;
+      try { got = fs.readSync(fd, piece, 0, piece.length, null); } catch { onFailed(); return; }
+      if (got === 0) break;
+      let start = 0;
+      for (let nl = piece.indexOf(0x0a); nl !== -1 && nl < got; nl = piece.indexOf(0x0a, start)) {
+        if (!skipping) {
+          if (restBytes + nl - start > bounds.maxLineBytes) warnLineLeftOut(file, bounds.maxLineBytes);
+          else yield rest.length === 0 ? piece.toString("utf8", start, nl) : Buffer.concat([...rest, piece.subarray(start, nl)]).toString("utf8");
+        }
+        rest = [];
+        restBytes = 0;
+        skipping = false;
+        start = nl + 1;
+      }
+      if (skipping || start === got) continue;
+      restBytes += got - start;
+      if (restBytes > bounds.maxLineBytes) { warnLineLeftOut(file, bounds.maxLineBytes); rest = []; skipping = true; }
+      else rest.push(Buffer.from(piece.subarray(start, got))); // copied: the next read overwrites `piece`
+    }
+    if (!skipping) yield Buffer.concat(rest).toString("utf8");
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 /** Cumulative usage summed across ALL of a run's turns (Agent Runs #2 — the per-run cost meter source). */
@@ -196,10 +262,8 @@ function newUsageAccumulator(): UsageAccumulator {
  * lines, non-JSON, and non-assistant lines are no-ops (matching the original loop's `continue`s).
  */
 function accumulateUsageLine(acc: UsageAccumulator, line: string): void {
-  if (!line.trim()) return;
-  let o: Record<string, unknown>;
-  try { o = JSON.parse(line); } catch { return; }
-  if (o.type !== "assistant" || !o.message) return;
+  const o = parseEntry(line);
+  if (!o || o.type !== "assistant" || !o.message) return;
   const msg = o.message as { id?: unknown; usage?: Record<string, unknown>; model?: string };
   if (typeof msg.model === "string") acc.model = msg.model; // last assistant model wins (matches readContextStats)
   if (!msg.usage) return;
@@ -242,11 +306,10 @@ function statsFromAccumulator(acc: UsageAccumulator): RunUsageStats {
  * byte-identical to this via the shared {@link accumulateUsageLine} fold.
  */
 export function readRunUsageFromFile(file: string): RunUsageStats | null {
-  let raw: string;
-  try { raw = fs.readFileSync(file, "utf8"); } catch { return null; } // missing transcript
+  let readFailed = false; // a missing transcript included
   const acc = newUsageAccumulator();
-  for (const line of raw.split("\n")) accumulateUsageLine(acc, line);
-  if (!acc.sawUsage) return null;
+  for (const line of transcriptLines(file, () => { readFailed = true; })) accumulateUsageLine(acc, line);
+  if (readFailed || !acc.sawUsage) return null;
   return statsFromAccumulator(acc);
 }
 
@@ -272,6 +335,8 @@ interface IncrementalUsageCache {
   offset: number;
   /** Raw trailing bytes past `offset` that don't yet end in `\n` — a partial line buffered for next tick. */
   partialBytes: Buffer;
+  /** A line over {@link TAIL_MAX_LINE_BYTES} is being dropped; its newline has not been read yet. */
+  skippingLine?: boolean;
   /** Running cumulative (incl. the message.id dedup `seen` set) — PERSISTED across ticks; the straddle guard. */
   acc: UsageAccumulator;
 }
@@ -290,8 +355,10 @@ export interface IncrementalTailReadResult {
    * from byte 0, so they're ready to apply as-is once that reset happens.
    */
   truncated: boolean;
-  /** The new offset — REPLACES the caller's own `offset` in full (always a `\n` boundary). */
+  /** The new offset — REPLACES the caller's own `offset` in full (a `\n` boundary, except while `skippingLine`). */
   offset: number;
+  /** REPLACES the caller's own flag: true while an over-long line's newline is still to come. */
+  skippingLine: boolean;
   /** The new trailing partial-line buffer — REPLACES the caller's own `partialBytes` in full. */
   partialBytes: Buffer;
   /**
@@ -300,14 +367,35 @@ export interface IncrementalTailReadResult {
    */
   lines: string[];
   /**
-   * True iff the chunk read (the bounded open/read-loop/close below) threw — `lines` is always empty in
-   * this case. `offset`/`partialBytes` are still safe to apply verbatim: unchanged from the caller's own
-   * prior values when `truncated` is false, or already reset to 0/empty when `truncated` is true — a
-   * truncation's reset happens regardless of whether the follow-up read then fails, matching the two
-   * readers' original reset-before-attempt ordering (a truncation discards stale totals even if nothing
-   * fresh can be read this same tick).
+   * True iff opening or reading the file threw. `offset`/`partialBytes` are still safe to apply verbatim:
+   * they stand after the last piece that WAS read and handed on (the caller's prior values when none was;
+   * 0/empty when this tick was also a truncation, which discards stale totals even if nothing can be read).
    */
   readFailed: boolean;
+}
+
+export const TAIL_PIECE_BYTES = 16 * 1024 * 1024;
+/** A longer line is dropped, not collected. With one piece on top it must still decode: V8's strings end near 512 MiB. */
+export const TAIL_MAX_LINE_BYTES = 256 * 1024 * 1024;
+export const TAIL_LOG_BYTES = 64 * 1024 * 1024;
+
+/** Where a read stands: what a reader stores and passes to the next call. */
+export interface TailPosition {
+  offset: number;
+  partialBytes: Buffer;
+  skippingLine: boolean;
+}
+
+export interface IncrementalTailOptions {
+  /** Takes each piece's lines as it is read, so that no two pieces are held; the result's `lines` is then empty.
+   *  `at` is where the read stands AFTER those lines: store it before folding them, so that a throw on a later
+   *  piece folds none of them twice. `reset` runs before any line when the file shrank: drop the totals and the
+   *  stored position there. Without a sink every line comes back in `lines`. */
+  sink?: { reset(): void; lines(batch: string[], at: TailPosition): void };
+  /** The `skippingLine` the last call returned. */
+  skippingLine?: boolean;
+  /** TEST-ONLY: small sizes. */
+  bounds?: { pieceBytes: number; maxLineBytes: number; logBytes: number };
 }
 
 /**
@@ -321,20 +409,21 @@ export interface IncrementalTailReadResult {
  * Each caller still owns its OWN line-handling semantics entirely — this function does not parse a line
  * or decide what counts as a "fresh" one; it only decides WHICH complete lines exist. {@link
  * IncrementalRunUsageReader} dedupes-and-sums via {@link accumulateUsageLine}; {@link
- * IncrementalContextStatsReader} overwrites last-wins via `foldContextLine` — both fold `result.lines`
- * through their own callback after applying `result.offset`/`result.partialBytes` (and, on `truncated`,
- * resetting their own extra state) exactly as before this extraction; this function never calls a fold
- * callback itself, by design, so neither reader's fold semantics live inside shared code.
+ * IncrementalContextStatsReader} overwrites last-wins via `foldContextLine` — each hands its fold in as
+ * `options.sink`, so neither reader's fold semantics live inside shared code.
  *
  * • `size === priorOffset + priorPartialBytes.length` ⇒ no new bytes ⇒ `{truncated:false, lines:[]}`
  *   with `offset`/`partialBytes` unchanged, no IO at all.
  * • `size < priorOffset + priorPartialBytes.length` ⇒ truncation/shrink ⇒ `truncated:true`, and the read
  *   below proceeds as if `priorOffset`/`priorPartialBytes` were `0`/empty (a fresh read of the whole
  *   current file) — the caller applies its OTHER reset (accumulator/turns/model) around this result.
- * • else: reads ONLY `[lastReadEnd, size)` (looping on a POSIX short `pread` so nothing is silently
- *   dropped nor zero-fill-corrupted), PREPENDS the carried `partialBytes`, splits on the LAST `\n`, and
- *   returns the complete-lines slice (as parsed `string[]`, already split on `\n`) plus the new trailing
- *   partial remainder.
+ * • else: reads ONLY `[lastReadEnd, size)`, {@link TAIL_PIECE_BYTES} at a time through ONE open handle
+ *   (looping on a POSIX short `pread` so nothing is silently dropped nor zero-fill-corrupted), PREPENDS the
+ *   carried partial line to each piece, splits on its LAST `\n`, hands on the complete lines and carries the
+ *   rest. A file that shrinks under the read ends it early; the next call sees the shrink.
+ *
+ * @decision 7080d68c — never read or decode the whole unread tail at once: one read over 2 GiB ABORTS node,
+ * one decode over 512 MiB throws and the offset never moves again.
  *
  * UTF-8 safe: `offset` only ever advances to a `\n` boundary (0x0A never appears inside a multibyte UTF-8
  * sequence), and the partial remainder is carried as raw BYTES — a multibyte character split across a
@@ -353,49 +442,87 @@ export async function readIncrementalTail(
   size: number,
   priorOffset: number,
   priorPartialBytes: Buffer,
+  options: IncrementalTailOptions = {},
 ): Promise<IncrementalTailReadResult> {
+  const { pieceBytes, maxLineBytes, logBytes } = options.bounds ?? { pieceBytes: TAIL_PIECE_BYTES, maxLineBytes: TAIL_MAX_LINE_BYTES, logBytes: TAIL_LOG_BYTES };
   let offset = priorOffset;
   let partialBytes = priorPartialBytes;
+  let skippingLine = options.skippingLine === true;
   let truncated = false;
-  let lastReadEnd = offset + partialBytes.length;
-  if (size < lastReadEnd) {
+  let pos = offset + partialBytes.length;
+  if (size < pos) {
     // Truncation/shrink of the same file → the byte offsets are meaningless → re-read from 0.
     truncated = true;
     offset = 0;
     partialBytes = Buffer.alloc(0);
-    lastReadEnd = 0;
+    skippingLine = false;
+    pos = 0;
+    options.sink?.reset();
   }
-  if (size === lastReadEnd) return { truncated, offset, partialBytes, lines: [], readFailed: false };
+  const kept: string[] = [];
+  // `split` of text ending in "\n" ends in "", and callers without a sink get the lines as one split would.
+  const done = (readFailed: boolean): IncrementalTailReadResult =>
+    ({ truncated, offset, skippingLine, partialBytes, lines: kept.length > 0 ? [...kept, ""] : kept, readFailed });
+  if (size === pos) return done(false);
 
-  const len = size - lastReadEnd;
-  const buf = Buffer.alloc(len);
-  let got = 0;
+  // The session id is the file's name; the folders above it are the owner's.
+  if (size - pos > logBytes) console.log(`[transcript] ${path.basename(file)}: ${size - pos} unread bytes, read in pieces`);
+  let fh: fs.promises.FileHandle;
+  try { fh = await fs.promises.open(file, "r"); }
+  catch { return done(true); }
   try {
-    const fh = await fs.promises.open(file, "r");
-    try {
-      // FileHandle.read is a single `pread` — a POSIX short read can return FEWER than `len` bytes,
-      // leaving the buffer tail zero-filled. Loop until `len` is filled so we never account bytes we
-      // didn't read (silent undercount + mid-message JSON corruption); stop on 0 (EOF/concurrent shrink)
-      // and carry ONLY the bytes actually read — the remainder is re-read on the next tick.
-      while (got < len) {
-        const { bytesRead } = await fh.read(buf, got, len - got, lastReadEnd + got);
-        if (bytesRead === 0) break;
-        got += bytesRead;
+    while (pos < size) {
+      const want = Math.min(pieceBytes, size - pos);
+      const buf = Buffer.alloc(want);
+      let got = 0;
+      try {
+        // A read may return FEWER bytes than asked; loop, and stop on 0 (EOF, the file shrank).
+        while (got < want) {
+          const { bytesRead } = await fh.read(buf, got, want - got, pos + got);
+          if (bytesRead === 0) break;
+          got += bytesRead;
+        }
+      } catch { return done(true); }
+      if (got === 0) break;
+      pos += got;
+      let data = buf.subarray(0, got);
+      if (skippingLine) {
+        const end = data.indexOf(0x0A);
+        if (end === -1) { offset = pos; continue; }
+        skippingLine = false;
+        data = data.subarray(end + 1);
+        offset = pos - data.length;
       }
-    } finally { await fh.close(); }
-  } catch { return { truncated, offset, partialBytes, lines: [], readFailed: true }; }
-
-  // Prepend the buffered partial line, then split on the LAST newline: everything up to it is complete
-  // lines; the remainder is the next partial (buffer as bytes). `got` may be < `len` on a truncating
-  // read — only the bytes actually read are folded in.
-  const combined = Buffer.concat([partialBytes, got === len ? buf : buf.subarray(0, got)]);
-  const lastNl = combined.lastIndexOf(0x0A);
-  if (lastNl === -1) {
-    return { truncated, offset, partialBytes: combined, lines: [], readFailed: false }; // still no complete line
+      const combined = partialBytes.length === 0 ? data : Buffer.concat([partialBytes, data]);
+      const lastNl = combined.lastIndexOf(0x0A);
+      if (lastNl === -1) {
+        if (combined.length > maxLineBytes) {
+          warnLineLeftOut(file, maxLineBytes);
+          skippingLine = true;
+          partialBytes = Buffer.alloc(0);
+          offset = pos;
+        } else {
+          partialBytes = combined;
+        }
+        continue;
+      }
+      // Copied: a view would keep the whole piece alive until the next call.
+      partialBytes = Buffer.from(combined.subarray(lastNl + 1));
+      offset += lastNl + 1;
+      // Decoded only up to a "\n", which is never inside a multibyte character.
+      const batch: string[] = [];
+      for (let start = 0, nl = combined.indexOf(0x0A); start <= lastNl; start = nl + 1, nl = combined.indexOf(0x0A, start)) {
+        // A line that crossed the limit and ended inside one piece is left out too.
+        if (nl - start > maxLineBytes) warnLineLeftOut(file, maxLineBytes);
+        else batch.push(combined.toString("utf8", start, nl));
+      }
+      if (options.sink) options.sink.lines(batch, { offset, partialBytes, skippingLine });
+      else for (const line of batch) kept.push(line);
+    }
+    return done(false);
+  } finally {
+    await fh.close().catch(() => {});
   }
-  const complete = combined.subarray(0, lastNl + 1);
-  const rest = combined.subarray(lastNl + 1);
-  return { truncated, offset: offset + complete.length, partialBytes: rest, lines: complete.toString("utf8").split("\n"), readFailed: false };
 }
 
 /**
@@ -430,6 +557,9 @@ export async function readIncrementalTail(
 export class IncrementalRunUsageReader {
   private cache = new Map<string, IncrementalUsageCache>();
 
+  /** `bounds` is TEST-ONLY: small sizes. */
+  constructor(private bounds?: IncrementalTailOptions["bounds"]) {}
+
   /**
    * Return `sessionId`'s current cumulative transcript usage, parsing only newly-appended bytes since the
    * last call. `cwd`+`engineSessionId` resolve the file exactly like {@link readRunUsage}. Never rejects —
@@ -450,13 +580,24 @@ export class IncrementalRunUsageReader {
       this.cache.set(sessionId, entry);
     }
 
-    const result = await readIncrementalTail(file, size, entry.offset, entry.partialBytes);
-    if (result.truncated) entry.acc = newUsageAccumulator(); // byte offsets meaningless → fresh accumulator too
-    entry.offset = result.offset;
-    entry.partialBytes = result.partialBytes;
-    for (const line of result.lines) accumulateUsageLine(entry.acc, line);
+    const state = entry;
+    const result = await readIncrementalTail(file, size, state.offset, state.partialBytes, {
+      skippingLine: state.skippingLine,
+      bounds: this.bounds,
+      sink: {
+        // byte offsets meaningless → fresh accumulator and position
+        reset: () => { Object.assign(state, { acc: newUsageAccumulator(), offset: 0, partialBytes: Buffer.alloc(0), skippingLine: false }); },
+        lines: (batch, at) => { Object.assign(state, at); for (const line of batch) accumulateUsageLine(state.acc, line); },
+      },
+    });
+    state.offset = result.offset;
+    state.partialBytes = result.partialBytes;
+    state.skippingLine = result.skippingLine;
+    // A read that failed part way has folded only part of the file: a total below the recorded one would
+    // be booked as a fresh start by the sampler's delta. The next call goes on from where this one stopped.
+    if (result.readFailed && result.offset + result.partialBytes.length < size) return null;
 
-    return entry.acc.sawUsage ? statsFromAccumulator(entry.acc) : null;
+    return state.acc.sawUsage ? statsFromAccumulator(state.acc) : null;
   }
 
   /** Drop ONE session's cache entry (on session exit — it never ticks again). Mirrors `lastSeen.delete`. */
@@ -488,6 +629,7 @@ interface IncrementalContextCache {
   filePath: string;
   offset: number;
   partialBytes: Buffer;
+  skippingLine?: boolean;
   turns: number;
   /** Last-seen `inputTokens` (input + cache_read + cache_creation) from an assistant line carrying usage;
    *  null until the first such line is seen — the null-vs-measured discipline `readContextStats` itself
@@ -522,10 +664,8 @@ const TRANSCRIPT_MISS_NEGATIVE_CACHE_TTL_MS = 3 * 60_000;
  * since it then stays non-null forever regardless of what the current call's own lines were.
  */
 function foldContextLine(state: { turns: number; lastInputTokens: number | null; lastModel: string | null }, line: string): boolean {
-  if (!line.trim()) return false;
-  let o: Record<string, unknown>;
-  try { o = JSON.parse(line); } catch { return false; }
-  if (o.type !== "assistant" || !o.message) return false;
+  const o = parseEntry(line);
+  if (!o || o.type !== "assistant" || !o.message) return false;
   if (o.isApiErrorMessage === true) return false; // synthetic API-error line — see readContextStats's own doc
   state.turns++;
   const msg = o.message as { usage?: Record<string, unknown>; model?: string };
@@ -580,6 +720,9 @@ export class IncrementalContextStatsReader {
    * `engineSessionId` as no cache hit at all.
    */
   private missCache = new Map<string, { engineSessionId: string; missedAt: number }>();
+
+  /** `bounds` is TEST-ONLY: small sizes. */
+  constructor(private bounds?: IncrementalTailOptions["bounds"]) {}
 
   /**
    * Return `sessionId`'s mid-turn occupancy IF (and only if) this call actually folded in a new, complete
@@ -644,23 +787,28 @@ export class IncrementalContextStatsReader {
       this.cache.set(sessionId, entry);
     }
 
-    const result = await readIncrementalTail(file, size, entry.offset, entry.partialBytes);
-    if (result.truncated) { entry.turns = 0; entry.lastInputTokens = null; entry.lastModel = null; }
-    entry.offset = result.offset;
-    entry.partialBytes = result.partialBytes;
-    if (result.lines.length === 0) return null; // no new bytes, still-partial, or the read itself failed
+    const state = entry;
+    let foldedUsage = false;
+    const result = await readIncrementalTail(file, size, state.offset, state.partialBytes, {
+      skippingLine: state.skippingLine,
+      bounds: this.bounds,
+      sink: {
+        reset: () => { Object.assign(state, { turns: 0, lastInputTokens: null, lastModel: null, offset: 0, partialBytes: Buffer.alloc(0), skippingLine: false }); },
+        lines: (batch, at) => { Object.assign(state, at); for (const line of batch) if (foldContextLine(state, line)) foldedUsage = true; },
+      },
+    });
+    state.offset = result.offset;
+    state.partialBytes = result.partialBytes;
+    state.skippingLine = result.skippingLine;
 
     // Card c5b234aa, Code Review round 2: track whether THIS call's own batch of new lines folded in a
     // fresh usage reading — `entry.lastInputTokens == null` alone cannot tell that apart from "a PRIOR
     // call already set it and this batch was a user line / tool_result / API-error line that changed
     // nothing," which would silently re-report an old reading as fresh (a false ctxMidTurn:true, and
     // churn on every such line with no new usage to report).
-    let foldedUsage = false;
-    for (const line of result.lines) {
-      if (foldContextLine(entry, line)) foldedUsage = true;
-    }
-    if (!foldedUsage) return null; // this batch had nothing usage-bearing — nothing new to report
-    return { inputTokens: entry.lastInputTokens!, turns: entry.turns, model: entry.lastModel };
+    // Nothing usage-bearing read, or a read that stopped part way (its last reading may be an old one).
+    if (!foldedUsage || (result.readFailed && result.offset + result.partialBytes.length < size)) return null;
+    return { inputTokens: state.lastInputTokens!, turns: state.turns, model: state.lastModel };
   }
 
   /** Drop ONE session's cache entry (on session exit — it never ticks again). */

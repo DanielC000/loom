@@ -147,23 +147,26 @@ for (const [name, make] of Object.entries(BROKEN)) {
   });
 }
 
+// BASH is Git's: the `bash` of the daemon's PATH is WSL's launcher, which cannot follow a `C:/` path.
+const { BASH } = await import("./_follow-bash.mjs");
 // (d) A lost HEAD: the remedy names the branches, and its command works as printed in every shell.
-const shells = process.platform === "win32" ? ["cmd.exe", "pwsh", "powershell.exe", "bash"] : ["/bin/sh", "bash"];
+const shells = process.platform === "win32" ? ["cmd.exe", "pwsh", "powershell.exe", BASH] : ["/bin/sh", BASH];
+const label = (shell) => (shell === BASH ? "bash" : shell);
 const has = (shell) => spawnSync(shell, shell === "cmd.exe" ? ["/c", "echo 1"] : ["-c", "echo 1"]).status === 0;
 const commandIn = (text) => /`(node [^`]+)`/.exec(text)?.[1] ?? "";
 for (const shell of shells) {
-  if (!has(shell)) { console.log(`SKIP  (d) ${shell} not available`); continue; }
-  await block(`(d) ${shell}`, async () => {
+  if (!has(shell)) { console.log(`SKIP  (d) ${label(shell)} not available`); continue; }
+  await block(`(d) ${label(shell)}`, async () => {
     const d = repo(dir("head"));
     git(d, "branch", "packed-one");
     git(d, "pack-refs", "--all");
     git(d, "branch", "feature/loose");
     fs.rmSync(path.join(gitDirOf(d), "HEAD"));
     const text = redirectRemedy(d);
-    check(`(d) ${shell}: names the loose and the packed branches`, ['"feature/loose"', '"main"', '"packed-one"'].every((b) => text.includes(b)));
-    check(`(d) ${shell}: says to take the one last used`, text.includes("the one you last worked on"));
+    check(`(d) ${label(shell)}: names the loose and the packed branches`, ['"feature/loose"', '"main"', '"packed-one"'].every((b) => text.includes(b)));
+    check(`(d) ${label(shell)}: says to take the one last used`, text.includes("the one you last worked on"));
     execFileSync(commandIn(text).replace("<branch>", "feature/loose"), { shell, cwd: base, stdio: "pipe" });
-    check(`(d) ${shell}: the command puts HEAD back on the chosen branch`, git(d, "symbolic-ref", "HEAD") === "refs/heads/feature/loose");
+    check(`(d) ${label(shell)}: the command puts HEAD back on the chosen branch`, git(d, "symbolic-ref", "HEAD") === "refs/heads/feature/loose");
   });
 }
 await block("(d) one branch", async () => {
