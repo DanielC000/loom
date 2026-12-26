@@ -1012,7 +1012,9 @@ const TEST_TIMEOUT_OVERRIDES = {
   "merge-landed-work-gone-solo": 540_000,
   // card cb762c4b: many real-git landings, four at a time; solo 133s once, one host
   "canonical-landing-steering": 330_000,
-  // same card; solo once, one host: 62s, 60s, 77s (held files and repeated landings)
+  // card b992a91a: generated text, 1 MiB to 16 MiB linearity runs and real gate steps; 59s once, one host
+  "mask-rows": 150_000,
+  // same card as canonical-landing-steering; solo once, one host: 62s, 60s, 77s (held files and repeated landings)
   "canonical-landing-half-written": 160_000,
   "canonical-landing-open-op": 150_000,
   // card 053a87c3: some forty real-git worlds, one after another; solo 112s once, one host

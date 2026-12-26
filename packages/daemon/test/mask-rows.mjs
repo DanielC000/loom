@@ -14,7 +14,7 @@ import { finishAndExit, mkdtempManaged, useOwnLoomHome } from "./_tmp-fixture.mj
 useOwnLoomHome("loom-mask-rows-");
 
 const mask = await import("../dist/security/mask-credentials.js");
-const { createFailingTestTracker, createFailureBlockTracker, createFirstFailureWindowTracker, extractFailingTest } = await import("../dist/orchestration/gate-runner.js");
+const { createFailingTestTracker, createFailureBlockTracker, createFirstFailureWindowTracker, extractFailingTest, runGateStep } = await import("../dist/orchestration/gate-runner.js");
 const { gitError, GitWriter } = await import("../dist/git/writer.js");
 const { formatDistImporterBuildFailureReason } = await import("../dist/orchestration/dist-importer-check.js");
 const { assertNoLiveMergeDrivers, canonicalRaw } = await import("../dist/git/bounded.js");
@@ -218,8 +218,8 @@ for (const [given, shown] of [
   [`#access_token="${green}"INVENTEDSECRET`, `#access_token="${green}"***`],
 ]) check(`ahead of the Rust table: ${JSON.stringify(given)}`, mask.maskCredentials(given) === shown, mask.maskCredentials(given));
 for (const [given, shown] of [
-  // only `m` ends a colour code: another sequence is the value's start
-  [`_authToken=${ESC}[2K"kept"`, `_authToken=***"kept"`],
+  // any CSI in front of a quote is passed over (card b992a91a)
+  [`_authToken=${ESC}[2K"INVENTEDSECRET"`, `_authToken=${ESC}[2K"***"`],
   [`;token=${ESC}[1m${green} INVENTEDSECRET`, `;token=${ESC}[1m${green} ***`],
   [`#access_token=${ESC}[1m${green} INVENTEDSECRET`, `#access_token=${ESC}[1m${green} ***`],
 ]) check(`colour rule: ${JSON.stringify(given)}`, mask.maskCredentials(given) === shown, mask.maskCredentials(given));
@@ -241,8 +241,246 @@ for (const [label, shown, expected] of [
   ["a quote before `]` ends an authority", mask.maskCredentials('["//x"]a@b'), '["//x"]a@b'],
 ]) check(label, shown === expected, shown);
 
-// --- 5: 1 MiB in linear time, the gate runner's path included ---
+// --- 4f: a credential that a return or a terminal code cut off (card b992a91a). TypeScript only, so far ---
 const sgr = (t) => t.replace(/\x1b\[[0-9;]*[a-zA-Z]/g, "");
+const same = (label, fn, given) => check(`unchanged, ${label}: ${JSON.stringify(given)}`, mask[fn](given) === given, mask[fn](given));
+const turns = (label, fn, given, shown) => check(`${label}: ${fn} ${JSON.stringify(given)}`, mask[fn](given) === shown, mask[fn](given));
+const CR_URL = "https://bot:PLUM77";
+const PADDED = "        \rremote: ";
+// the `@` behind the return
+turns("a password in front of a return", "maskCredentials", `${CR_URL}\r@host.example/x`, "https://***\r@host.example/x");
+turns("...before the returns become line feeds", "scrubLines", `${CR_URL}\r@host.example/x`, "https://***\n@host.example/x");
+turns("a token in front of a return", "maskCredentials", "https://PLUM77\r@host.example/x", "https://***\r@host.example/x");
+// git's padding, `remote: ` and clear-line code between
+turns("behind git's blanks and remote:", "maskCredentials", `remote: ${CR_URL}${PADDED}@host.example/x`, `remote: https://***${PADDED}@host.example/x`);
+turns("behind a clear-line code after the return", "maskCredentials", `${CR_URL}${ESC}[K\rremote: ${ESC}[K@host.example/x`, `https://***\rremote: ${ESC}[K@host.example/x`);
+turns("behind blanks and a clear-line code", "maskCredentials", `${CR_URL}  ${ESC}[K\r@host.example/x`, `https://***  ${ESC}[K\r@host.example/x`);
+check("gitError: the line a remote hook's push gives", gitError(new Error(`remote: error: cannot reach ${CR_URL}${PADDED}@host.example/x        \nTo ../remote.git`)) === "remote: error: cannot reach https://***", gitError(new Error(`remote: error: cannot reach ${CR_URL}${PADDED}@host.example/x`)));
+// a user name from a CRLF file: the password stands behind the return
+turns("a return behind the user name", "maskCredentials", "https://bot\r:PLUM77@host.example/x", "https://bot\r:***@host.example/x");
+turns("...through git's remote:", "scrubLines", `https://bot${PADDED}:PLUM77@host.example/x`, "https://bot        \nremote: :***@host.example/x");
+turns("a return behind both", "maskCredentials", "https://bot\r:PLUM77\r@host.example/x", "https://bot\r:***\r@host.example/x");
+// nothing behind the return: the text was cut, or its stream closed
+for (const tail of ["\r", "  \r  ", `${PADDED}`, "\r\r"]) {
+  turns("nothing behind the return", "maskCredentials", `${CR_URL}${tail}`, `https://***${tail}`);
+}
+// a code in front of the return is part of the authority, and goes with it
+turns("nothing behind a clear-line code and the return", "maskCredentials", `${CR_URL}${ESC}[K\r`, "https://***\r");
+check("a cut start in front of an ordinary return is not shown again", mask.maskCut("a", "b\r_auth=S3CRET") === "b\r_auth=***", mask.maskCut("a", "b\r_auth=S3CRET"));
+check("a cut line that ends at its return is judged with its start", mask.maskCut("https://bo", "t:PLUM77\r") === "https://***\r", mask.maskCut("https://bo", "t:PLUM77\r"));
+turns("nothing behind the return, a cut line", "maskCredentials", `GET ${CR_URL}\r`, "GET https://***\r");
+for (const kept of [
+  "http://127.0.0.1:8080\r", "at http://localhost:443.\r", '"http://a.example:80"\r', "http://[::1]\r", "http://[::1]:8080\r",
+  "https://host.example\r", "https://host.example:\r", "http://127.0.0.1:${port}\r\n", "http://127.0.0.1:${port}\r\nnext", "//TODO: ratio\r",
+  `${CR_URL}\r\n`, `${CR_URL}`,
+]) same("nothing behind, or a CRLF", "maskCredentials", kept);
+check("unchanged: a CRLF line judged with its cut start", mask.maskCut("http://127.0.0.1:", "${port}\r\nnext") === "${port}\r\nnext", mask.maskCut("http://127.0.0.1:", "${port}\r\nnext"));
+check("a password cut off, judged with its cut start", mask.maskCut("https://bo", "t:PLUM77\r@host.example/x") === "https://***\r@host.example/x", mask.maskCut("https://bo", "t:PLUM77\r@host.example/x"));
+// what must stay readable in front of a return
+for (const kept of [
+  "see https://host.example:8080\rdone", "remote: https://host.example:8080        \rremote: ok", "Receiving https://host.example\r 45% (9/20)\r100% done",
+  "at https://host.example 12:30:05\r@ 12:31", "//ratio 3:2\r: ok", "cannot open //server/share\r\nC:\\Users\\x\\a.txt:12:3", "git@host.example:owner/repo.git\r@next",
+  "ssh://git@host.example/o/r\r@next", "//git\r@host.example", "+url = https://a.example\r\n@@ -3 +3 @@", "// see https://a.example\r\n@Component()",
+  "a;token = next(); b#access_token = x",
+]) same("harmless", "maskCredentials", kept);
+turns("the price: a port in front of a return and an @", "maskCredentials", "https://host.example:8080\r@scope/pkg", "https://***\r@scope/pkg");
+// a password that holds an `@` in front of the return: with an `@` behind it, all in front is userinfo
+for (const [label, given, shown] of [
+  ["a password with an @", "https://bot:PL@UM77\r@host.example/x", "https://***\r@host.example/x"],
+  ["...in git's wire form", `https://bot:PL@UM77${PADDED}@host.example/x`, `https://***${PADDED}@host.example/x`],
+  ["...behind a split user name", "https://bot\r:PL@UM77\r@host.example/x", "https://bot\r:***\r@host.example/x"],
+  ["...a split user name, its @ on the same line", "https://bot\r:PL@UM77@host.example/x", "https://bot\r:***@host.example/x"],
+  ["the price: a userinfo loses its host in front of a return and an @", "https://bot:x@host.example\r@scope/pkg", "https://***\r@scope/pkg"],
+]) turns(label, "maskCredentials", given, shown);
+same("a userinfo in front of a return and no @", "maskCredentials", "ssh://git@host.example\rdone");
+// a user name that is an e-mail address, from a CRLF file: the `@` in front does not say where the password stands
+const MAIL = "https://me@corp.example";
+for (const [label, given, shown] of [
+  ["an e-mail user name", `${MAIL}\r:PLUM77@host.example/x`, "https://***\r:***@host.example/x"],
+  ["...in git's wire form", `remote: ${MAIL}${PADDED}:PLUM77@host.example/x`, `remote: https://***${PADDED}:***@host.example/x`],
+  ["...and a return behind the password", `${MAIL}\r:PL@UM77\r@host.example/x`, "https://***\r:***\r@host.example/x"],
+]) turns(label, "maskCredentials", given, shown);
+turns("a userinfo keeps a port behind the return", "maskCredentials", "https://bot:x@host.example\r:80 retry", "https://***@host.example\r:80 retry");
+// a zone name holds letters
+for (const kept of ["http://[fe80::1%eth0]:80\r", "http://[fe80::1%25en-0.1]\r"]) same("an address with a zone", "maskCredentials", kept);
+// a port has five digits at most, and a code behind it is no part of it
+turns("six digits are a password", "maskCredentials", "https://bot:123456\r", "https://***\r");
+same("a port with a code behind it", "maskCredentials", `http://localhost:8080${ESC}[0m\r`);
+turns("remote: with no blank behind it", "maskCredentials", `${CR_URL}\rremote:@host.example/x`, "https://***\rremote:@host.example/x");
+turns("another ESC designation than G0", "maskCredentials", `_auth=${ESC})0"PLUM77"`, `_auth=${ESC})0"***"`);
+// codes in front of a value
+turns("two blanks behind a code after ;", "maskCredentials", `a;refresh_token=${ESC}[4m  PLUM77`, `a;refresh_token=${ESC}[4m  ***`);
+for (const fn of ["scrubLines", "scrub", "scrubLastWritten"]) {
+  turns("a code that is stripped still counts", fn, `a;refresh_token=${ESC}[4m PLUM77`, "a;refresh_token= ***");
+  turns("...after # too", fn, `#access_token=${ESC}[4m  PLUM77`, "#access_token=  ***");
+  turns("tput sgr0 before a quoted value", fn, `_auth=${ESC}(B${ESC}[m"PLUM77"`, '_auth="***"');
+}
+turns("an ESC( designation", "maskCredentials", `_authToken=${ESC}(B "PLUM77"`, `_authToken=${ESC}(B "***"`);
+turns("tput sgr0 with SI", "maskCredentials", `_auth=${ESC}[m\u000f"PLUM77"`, `_auth=${ESC}[m\u000f"***"`);
+turns("another CSI than a colour", "maskCredentials", `_auth=${ESC}[2K"PLUM77"`, `_auth=${ESC}[2K"***"`);
+check("a code is kept through a gate line's own stripping", mask.maskCutStripped("", `a;token=${green} PLUM77`, sgr) === "a;token= ***", mask.maskCutStripped("", `a;token=${green} PLUM77`, sgr));
+check("...one split by a cut", mask.maskCutStripped("a;token=", `${green}  PLUM77`, sgr) === "a;token=  ***", mask.maskCutStripped("a;token=", `${green}  PLUM77`, sgr));
+// a code whose final character is an `@`, which the gate's own stripping leaves in: a mark would take the sign
+for (const [label, given] of [
+  ["a code that is the sign of a userinfo", `https://bot:PLUM77=${ESC}[@ x`],
+  ["...and a real sign behind a code", `https://bot:PLUM77=${ESC}[m"@ x`],
+]) check(label, mask.maskCutStripped("", given, sgr) === "https://***@ x", mask.maskCutStripped("", given, sgr));
+same("a code with no quote or blank behind it", "maskCredentials", `x=${ESC}[32m ok${ESC}[0m;y`);
+// the marks that stand for a code take no character of the text with them
+const marks = ["\ufffe", ...Array.from({ length: 32 }, (_, i) => String.fromCharCode(0xfdd0 + i))];
+turns("a text's own noncharacter stays, and the value is still hidden", "scrubLines", `\ufffe \ufdd0 a;token=${ESC}[4m  PLUM77`, "\ufffe \ufdd0 a;token=  ***");
+same("noncharacters and no secret", "scrubLines", `x=${marks[0]} y ${marks[1]}= "z"`);
+check("a text that holds every mark keeps them all", mask.scrubLines(`${marks.join("")} _auth=${ESC}[m"PLUM77"`) === `${marks.join("")} _auth="***"`, mask.scrubLines(`${marks.join("")} x`));
+// a cut that took the key and left a code, or a piece of one
+for (const code of [`${ESC}[36m`, "[36m", "36m", "6m", "m", "\u009b36m", `${ESC}(B${ESC}[m`]) {
+  check(`lost start, code first: ${JSON.stringify(code)}`, mask.maskCut(null, `${code} "PLUM77" end`) === "*** end", mask.maskCut(null, `${code} "PLUM77" end`));
+}
+check("lost start: a blank is enough", mask.maskCut(null, "36m PLUM77 end") === "*** end", mask.maskCut(null, "36m PLUM77 end"));
+check("lost start: a word that is no code takes no second word", mask.maskCut(null, 'item "kept" end') === '*** "kept" end', mask.maskCut(null, 'item "kept" end'));
+
+// A mark must not stand in for a code whose ESC ended something, or whose `=` the strip takes away
+for (const [label, given, shown] of [
+  ["a code that ends a title, then a key", `${ESC}]0;x=${ESC}[32m "a" _authToken=${ESC}[32mPLUM77`, '[32m "a" _authToken=***'],
+  ["...a quoted key and a BEL", `${ESC}]0;x=${ESC}[m "_authToken=\u0007PLUM77`, '[m "_authToken=***'],
+  ["...a URL", `${ESC}]0;x=${ESC}[32m "a" https://bot:${ESC}[1mPLUM77@host.example/x`, '[32m "a" https://***@host.example/x'],
+  ["an `=` inside an unfinished sequence", `_authToken${ESC}[=${ESC}[m =PLUM77`, "_authToken =***"],
+  ["a harmless line behind a title is not lost", `${ESC}]0;x=${ESC}[32m "a" https://bot:PLUM77@host.example/x`, '[32m "a" https://***@host.example/x'],
+]) for (const fn of ["scrubLines", "scrub", "scrubLastWritten"]) turns(label, fn, given, shown);
+
+// The rule itself, on generated text: what is hidden when no code is marked stays hidden when codes are marked. A
+// text that already holds every mark gets none, so the same text behind all of them is the reference.
+{
+  const atoms = [`${ESC}]0;`, `${ESC}]`, "\u009d", `${ESC}[`, "\u009b", `${ESC}[32m`, `${ESC}[m`, `${ESC}(B`, `${ESC}(`, "\u000f", "\u0007", `${ESC}\\`,
+    "\r", "\n", " ", " ", " ", "  ", '"', '"', "'", "=", "=", "=", ";", "#", "?", "&", "token", "_auth", "Token", "_authToken=", "_auth=", ";token=",
+    "?token=", "#id_token=", "https://", "//", "bot", ":", "@host", "x", "m", "[", "/",
+    // the shapes that need several pieces in a row: an `=` with a code behind it, and what a code can end or finish
+    `=${ESC}[32m `, `=${ESC}[m "`, `=${ESC}(B "`, `=${ESC}[m `, `${ESC}]0;x`, `${ESC}[=`, "_authToken", "https://bot:", `${ESC}[1m`];
+  let seed = 0x992a91a;
+  const random = (below) => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) % below;
+  };
+  const readers = {
+    scrubLines: mask.scrubLines,
+    scrub: mask.scrub,
+    scrubLastWritten: mask.scrubLastWritten,
+    maskCutStripped: (t) => mask.maskCutStripped("", t, sgr),
+  };
+  const leaks = [];
+  let hidden = 0;
+  const started = performance.now();
+  for (let run = 0; run < 6000; run++) {
+    let secrets = 0;
+    let text = Array.from({ length: 3 + random(16) }, () => (random(6) ? atoms[random(atoms.length)] : `PLUM${secrets++}Z`)).join("");
+    if (!random(4)) text = text.slice(random(6), text.length - random(6));
+    for (const [name, read] of Object.entries(readers)) {
+      const reference = read(`${marks.join("")}\n${text}`);
+      const shown = read(text);
+      for (let i = 0; i < secrets; i++) {
+        const secret = `PLUM${i}Z`;
+        if (!text.includes(secret) || reference.includes(secret)) continue;
+        hidden++;
+        if (shown.includes(secret)) leaks.push([name, text, reference.replaceAll(marks.join(""), ""), shown]);
+      }
+    }
+  }
+  const ms = Math.round(performance.now() - started);
+  check("generated text: the corpus hides secrets to lose", hidden > 500, hidden);
+  check("generated text: no mark shows what was hidden without it", leaks.length === 0, [leaks.length, ...leaks.sort((a, b) => a[1].length - b[1].length).slice(0, 3)]);
+  check("generated text: in time", ms < 30_000, ms);
+}
+
+// --- 4g: the same through the real gate runner: its ring, its splitter and its trackers ---
+{
+  const dir = mkdtempManaged("loom-mask-gate-");
+  fs.writeFileSync(path.join(dir, "emit.js"), `const {parts,code,delay}=JSON.parse(require("fs").readFileSync(process.argv[2],"utf8"));let i=0;
+(function next(){if(i>=parts.length){process.exitCode=code;return;}process.stdout.write(Buffer.from(parts[i++],"base64"),()=>setTimeout(next,delay));})();`);
+  let runs = 0;
+  const gate = async (parts, code, delay = 60) => {
+    const file = `parts${runs++}.json`;
+    fs.writeFileSync(path.join(dir, file), JSON.stringify({ code, delay, parts: parts.map((part) => Buffer.from(part).toString("base64")) }));
+    let chunks = 0;
+    const result = await runGateStep(`node emit.js ${file}`, dir, 120_000, undefined, false, undefined, { onOutput: () => chunks++ });
+    return { ...result, chunks };
+  };
+
+  // the FAILURES: block of a long run, each password cut off by a return and the two halves cut at every offset
+  const line = `error: cannot reach ${CR_URL}${PADDED}@host.example/x\n`;
+  const cuts = Array.from({ length: line.length - 1 }, (_, at) => [line.slice(0, at + 1), line.slice(at + 1)]).flat();
+  const block = await gate(["ok\n".repeat(1500), "FAILURES:\n", ...cuts], 1);
+  check("the pieces arrived apart", block.chunks > line.length, block.chunks);
+  const shown = block.outputTail.split("\n").filter((part) => part.includes("cannot reach"));
+  check("gate block: every cut of the line is there", shown.length === line.length - 1, shown.length);
+  check("gate block: no cut shows the password", !block.outputTail.includes("PLUM77"), shown.find((part) => part.includes("PLUM77")));
+
+  const window = await gate(["ok\n".repeat(1500), "thread 't' panicked at src/a.rs:1:1:\n", `${CR_URL}\r`, "@host.example/x\n"], 1);
+  check("gate window: the password is hidden", window.outputTail.includes("panicked") && window.outputTail.includes("https://***") && !window.outputTail.includes("PLUM77"), window.outputTail);
+  const named = await gate([`FAIL ${CR_URL}\r`, "@host.example/x\n"], 1);
+  check("gate failing test: the password is hidden", named.failingTest?.startsWith("FAIL https://***") === true && !named.failingTest.includes("PLUM77"), named.failingTest);
+  const closed = await gate(["ok\n".repeat(1500), "FAILURES:\n", `error: cannot reach ${CR_URL}\r`], 1);
+  check("gate block: the stream closed behind the return", closed.outputTail === "FAILURES:\nerror: cannot reach https://***", closed.outputTail);
+  const marker = await gate([`FAIL lone-return.mjs\r`], 1);
+  check("a marker the stream left behind a return is read without it", marker.failingTest === "FAIL lone-return.mjs", marker.failingTest);
+
+  // the splitter keeps a return in its line in front of ":" and of a code, however the chunks fall
+  for (const [label, printed] of [
+    ["a split user name", "https://bot\r:PLUM77@host.example/x"],
+    ["a clear-line code behind remote:", `${CR_URL}\rremote: ${ESC}[K@host.example/x`],
+  ]) {
+    const whole = `error: cannot reach ${printed}\n`;
+    const leaked = [];
+    for (let at = 1; at <= whole.length; at++) {
+      const tracker = createFailureBlockTracker();
+      for (const part of ["FAILURES:\n", whole.slice(0, at), whole.slice(at)]) tracker.feed(Buffer.from(part));
+      const out = tracker.result() ?? "";
+      if (!out.includes("cannot reach") || out.includes("PLUM77")) leaked.push(at);
+    }
+    check(`gate splitter, ${label}: hidden at every cut`, leaked.length === 0, leaked);
+  }
+
+  // a character of three or four bytes, cut behind its second or third at the seam
+  for (const [character, at] of [["\u20ac", 2], ["\u{1f600}", 3]]) {
+    const bytes = Buffer.from(character);
+    const split = await gate([Buffer.concat([Buffer.from("head "), bytes.subarray(0, at)]), Buffer.concat([bytes.subarray(at), Buffer.from(" tail")]), `\n${"z".repeat(4084)}\n`], 0);
+    check(`gate ring: a character of ${bytes.length} bytes stays whole at the seam`, split.outputTail.startsWith(`${character} tail`), split.outputTail.slice(0, 20));
+  }
+  // many chunks that end inside a character: the ring must still count what it holds. A value of 3000 characters
+  // then masks to three, so what is shown says how much the ring kept
+  const euro = Buffer.from("\u20ac");
+  const piece = Buffer.concat([euro.subarray(2), Buffer.from(`${"x".repeat(32)}\n`), euro.subarray(0, 2)]);
+  const grown = await gate([...Array(150).fill(piece), Buffer.concat([euro.subarray(2), Buffer.from(`\n_auth=${"s".repeat(3000)}\n`)])], 0, 30);
+  check("gate ring: stays at its cap when chunks end inside a character", grown.outputTail.endsWith("_auth=***") && grown.outputTail.length <= 1099, grown.outputTail.length);
+
+  // the ring: keep it just over 4096 bytes, so that exactly the first chunk goes, half a U+009B with it
+  const halves = [Buffer.concat([Buffer.from("_auth="), Buffer.from([0xc2])]), Buffer.concat([Buffer.from([0x9b]), Buffer.from('36m "PLUM77" end')])];
+  const seam = await gate([...halves, `\n${"z".repeat(4074)}\n`], 0);
+  check("gate ring: the pieces arrived apart", seam.chunks >= 3, seam.chunks);
+  check("gate ring: a character split at the seam hides no code", seam.outputTail.includes('"***" end') && !seam.outputTail.includes("PLUM77"), seam.outputTail.slice(0, 40));
+  const lost = await gate([`${"q".repeat(5000)} _auth=`, `${green} "PLUM77" end`, `\n${"z".repeat(4040)}\n`], 0);
+  check("gate ring: a lost start before a code", lost.outputTail.includes("*** end") && !lost.outputTail.includes("PLUM77"), lost.outputTail.slice(0, 40));
+}
+
+// --- 4h: the returns and codes above stay linear. A quadratic pass over 1 MiB takes minutes. ---
+for (const [label, head, unit] of [
+  ["//u and a return", "", "//u\r"], ["//u, a return and a colon", "", "//u\r:"], ["blanks and returns", "//u", " \r"], ["codes and blanks after =", "_auth=", `${ESC}[m `],
+  ["= inside codes", "", `=${ESC}[=`], ["code after code", "", `;token=${ESC}(B`], ["returns and remote:", "//u:p", "\rremote: "],
+]) {
+  const text = head + unit.repeat(Math.floor((1 << 20) / unit.length));
+  const started = performance.now();
+  mask.maskCredentials(text);
+  mask.scrubLines(text);
+  for (const make of [createFailureBlockTracker, createFirstFailureWindowTracker, createFailingTestTracker]) {
+    const tracker = make();
+    tracker.feed(Buffer.from(`FAILURES:\n${text.slice(0, 1 << 18)}`));
+    tracker.result();
+  }
+  const ms = performance.now() - started;
+  check(`linear on 1 MiB of ${label}`, ms < 10_000, Math.round(ms));
+}
+
+// --- 5: 1 MiB in linear time, the gate runner's path included ---
 for (const key of ["_auth=", "?token=", ";token=", "#id_token="]) {
   for (const unit of [`${ESC}[32m`, `${ESC}[32m `, `"${ESC}[0m`]) {
     const text = key + unit.repeat(Math.floor((1 << 20) / unit.length));

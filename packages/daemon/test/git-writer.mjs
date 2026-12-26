@@ -250,6 +250,32 @@ const w = new GitWriter(repo);
   const remoteLogFresh = execFileSync("git", ["--git-dir", bare, "log", "feature/fresh", "--pretty=%s"], { stdio: ["ignore", "pipe", "pipe"] }).toString();
   check("fresh-branch commit reached the remote", remoteLogFresh.includes("fresh commit"));
 
+  // 7b. a REAL rejected push whose hook prints a password read from a CRLF file (card b992a91a): the return ends
+  //     the address, so the password stood in the returned error and in the stored outcome. Invented secret.
+  for (const [at, side] of ["pre-receive", "pre-push"].entries()) {
+    const dir = path.join(root, `rejected-${at}`);
+    const work = path.join(dir, "work");
+    const remote = path.join(dir, "remote.git");
+    fs.mkdirSync(work, { recursive: true });
+    const run = (cwd, ...args) => execFileSync("git", args, { cwd, stdio: ["ignore", "pipe", "pipe"] });
+    run(dir, "init", "--bare", remote);
+    run(work, "init");
+    for (const [key, value] of [["user.email", "loom-test@example.com"], ["user.name", "loom-test"], ["commit.gpgsign", "false"]]) run(work, "config", key, value);
+    fs.writeFileSync(path.join(work, "a.txt"), "a\n");
+    run(work, "add", "-A"); run(work, "commit", "-m", "a");
+    run(work, "remote", "add", "origin", remote);
+    const [owner, hooks] = side === "pre-receive" ? [remote, path.join(remote, "hooks")] : [work, path.join(work, ".git", "hooks")];
+    fs.mkdirSync(hooks, { recursive: true });
+    run(owner, "config", "core.hooksPath", hooks.replaceAll("\\", "/"));
+    fs.writeFileSync(path.join(dir, "pw.txt"), "PLUM77\r\n");
+    fs.writeFileSync(path.join(hooks, side), `#!/bin/sh\nIFS= read -r pw < '${path.join(dir, "pw.txt").replaceAll("\\", "/")}'\necho "error: cannot reach https://bot:$pw@host.example/x" >&2\nexit 1\n`, { mode: 0o755 });
+    const rejected = await new GitWriter(work).push();
+    check(`${side}: the hook rejected the push and its line is the error`, rejected.ok === false && /cannot reach https:\/\//.test(rejected.error ?? ""));
+    check(`${side}: the returned error hides the password`, !(rejected.error ?? "PLUM77").includes("PLUM77") && rejected.error.endsWith("https://***"));
+    const stored = fs.readFileSync(path.join(work, ".git", "loom-push-outcome.json"), "utf8");
+    check(`${side}: the stored outcome hides it too`, stored.includes("cannot reach") && !stored.includes("PLUM77"));
+  }
+
   // 8. pendingPushSummary() — the companion `git-push` lever's own bounded confirm-preview (card
   //    a3c3ade8). Never throws; ahead/latestSubject degrade to null on a read failure rather than
   //    blocking the caller.

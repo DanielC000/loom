@@ -3,7 +3,7 @@ import { performance } from "node:perf_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { GATE_SPILL_MAX_BYTES } from "./gate-spill.js";
-import { growCutStart, maskCut, maskCutStripped } from "../security/mask-credentials.js";
+import { LINE_BREAK, growCutStart, maskCut, maskCutStripped } from "../security/mask-credentials.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { deleteEnvKeys } from "../env-key-match.js";
 import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "../pty/permission-rules.js";
@@ -240,7 +240,21 @@ const PASS_LINE_RE = /^\s*PASS\b/i;
  *  remainder it holds between `feed()` calls. See {@link createFailingTestTracker} for why this must be bounded. */
 const FAILING_TEST_CARRY_CAP_BYTES = 8192;
 
-/** Splits a step's stream into lines on `\r\n`, `\r` and `\n`, holding at most
+/** How many bytes at the end of `chunk` are the unfinished start of a UTF-8 character. */
+function unfinishedUtf8(chunk: Buffer): number {
+  for (let back = 1; back <= Math.min(3, chunk.length); back++) {
+    const byte = chunk[chunk.length - back]!;
+    if (byte >= 0x80 && byte < 0xc0) continue;
+    const length = byte >= 0xf0 ? 4 : byte >= 0xe0 ? 3 : byte >= 0xc0 ? 2 : 1;
+    return back < length ? back : 0;
+  }
+  return 0;
+}
+
+/** A line of {@link createLineSplitter} without the return it may still end in. */
+const withoutReturn = (line: string): string => line.replace(/\r$/, "");
+
+/** Splits a step's stream into lines on {@link LINE_BREAK}, holding at most
  *  {@link FAILING_TEST_CARRY_CAP_BYTES} of an unterminated one. `cutStart` is what that cap took off the front of
  *  a line, for {@link maskCut}: `""` for a whole line. `peek` shows the unterminated line without ending it.
  *
@@ -255,7 +269,7 @@ function createLineSplitter(): {
   let cutStart: string | null = "";
   return {
     feed(chunk, onLine) {
-      const lines = (carry + decoder.decode(chunk, { stream: true })).split(/\r\n|\r|\n/);
+      const lines = (carry + decoder.decode(chunk, { stream: true })).split(LINE_BREAK);
       carry = lines.pop() ?? "";
       for (const line of lines) { onLine(line, cutStart); cutStart = ""; }
       if (carry.length > FAILING_TEST_CARRY_CAP_BYTES) {
@@ -331,7 +345,7 @@ export function createFailingTestTracker(cwd?: string): {
     // HARNESS_NOT_EXECUTED_RE, FAIL_NOT_OK_TIER_RE) and can shift an unanchored one's match text. Stored
     // values (lastByPattern/lastHarnessWrapper/etc.) are the STRIPPED text — see stripAnsi's own doc for
     // why (the raw bytes live on in outputTail/outputFile untouched).
-    const clean = stripAnsi(line);
+    const clean = withoutReturn(stripAnsi(line));
     // Card 2f0b2e57: a recorded PASS is never a failure, whatever its label says — see PASS_LINE_RE's own
     // doc. Checked before any tier so no tier, anchored or not, can ever win against a PASS line.
     if (PASS_LINE_RE.test(clean)) return;
@@ -449,7 +463,7 @@ const FAILURE_BLOCK_CAP_BYTES = 16_384;
  * bounded to {@link FAILURE_BLOCK_CAP_BYTES} — the OPPOSITE eviction direction from `runGateStep`'s own
  * trailing {@link OUTPUT_TAIL_BYTES} ring, which is exactly why that ring alone can lose this content (see
  * the marker's own doc). Mirrors {@link createFailingTestTracker}'s streaming/carry-cap shape (same
- * TextDecoder + `\r\n|\r|\n` line-boundary splitting, same {@link FAILING_TEST_CARRY_CAP_BYTES} bound on
+ * TextDecoder + {@link LINE_BREAK} line splitting, same {@link FAILING_TEST_CARRY_CAP_BYTES} bound on
  * the not-yet-terminated remainder) rather than inventing a second convention. `result()` returns
  * `undefined` when the marker was never seen — an honest miss (the gate command isn't `test-daemon.mjs`,
  * or the run never reached its own end-of-suite echo), never a guess.
@@ -462,7 +476,7 @@ export function createFailureBlockTracker(): { feed(chunk: Buffer): void; result
   const appendLine = (line: string, cutStart: string | null): void => {
     if (capped) return;
     // @decision e06fa256 — mask each line BEFORE the cap slices it: a URL cut before its `@` is not recognised.
-    buf += (buf ? "\n" : "") + maskCut(cutStart, line);
+    buf += (buf ? "\n" : "") + withoutReturn(maskCut(cutStart, line));
     if (buf.length >= FAILURE_BLOCK_CAP_BYTES) { buf = buf.slice(0, FAILURE_BLOCK_CAP_BYTES); capped = true; }
   };
   return {
@@ -479,7 +493,7 @@ export function createFailureBlockTracker(): { feed(chunk: Buffer): void; result
     result(): string | undefined {
       const { line, cutStart } = splitter.peek();
       if (!triggered && !FAILURE_BLOCK_START_RE.test(line)) return undefined;
-      const shown = capped ? buf : ((buf ? `${buf}\n` : "") + maskCut(cutStart, line)).slice(0, FAILURE_BLOCK_CAP_BYTES);
+      const shown = capped ? buf : ((buf ? `${buf}\n` : "") + withoutReturn(maskCut(cutStart, line))).slice(0, FAILURE_BLOCK_CAP_BYTES);
       return shown.length ? shown : undefined;
     },
   };
@@ -505,8 +519,8 @@ export function createFirstFailureWindowTracker(): { feed(chunk: Buffer): void; 
   const scan = (raw: string, cutStart: string | null, into: typeof window = window): void => {
     if (into.capped) return;
     // SELECT on the line as printed, STORE it masked (before the window's cap slices it).
-    const line = stripAnsi(raw);
-    const shown = maskCutStripped(cutStart, raw, stripAnsi);
+    const line = withoutReturn(stripAnsi(raw));
+    const shown = withoutReturn(maskCutStripped(cutStart, raw, stripAnsi));
     if (!into.triggered) {
       if (PASS_LINE_RE.test(line) || !(CARGO_TEST_NAME_RE.test(line) || CARGO_TEST_FAILED_RE.test(line) || CARGO_PANIC_RE.test(line))) {
         into.before.push(shown);
@@ -735,8 +749,11 @@ export const runGateStep: GateStepRunner = (command, cwd, timeoutMs, envOverride
     hooks?.onOutput?.();
     while (bytes > OUTPUT_TAIL_BYTES && chunks.length > 1) {
       const evicted = chunks.shift()!;
-      bytes -= evicted.length;
-      cutStart = growCutStart(cutStart, evicted.toString("utf-8"));
+      // A character the chunks split goes with the ring: decoded apart, a U+009B hid the colour code it starts.
+      const whole = evicted.length - unfinishedUtf8(evicted);
+      if (whole < evicted.length) chunks[0] = Buffer.concat([evicted.subarray(whole), chunks[0]!]);
+      bytes -= whole;
+      cutStart = growCutStart(cutStart, evicted.toString("utf-8", 0, whole));
     }
     failingTestTracker.feed(b);
     failureBlockTracker.feed(b);
