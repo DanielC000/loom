@@ -2273,6 +2273,8 @@ export type OrchestrationEventKind =
   // "human"|"daemon"|"session", sessionId?, role? }, role, agentId, projectId, liveLeadsBefore? (platform
   // role only: how many OTHER live Leads existed) }. Audit-only; no consumer reads it back.
   | "session_spawned"
+  // Card 5b0ffa29: a card's worker folder is about to be cut fresh; filed before the cut, `{branch, repoKey}`.
+  | "card_worktree_cut"
   // Card b8aabf5b — a session's skills subset was DROPPED at the resolveAgentSpawn chokepoint (or
   // the carry-forward sibling in resume()/forkSession()/recyclePlatformLead) because the RESOLVED session
   // role is LOCKED and the subset came from a profile whose OWN role differs — an explicit-role
@@ -2720,7 +2722,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   deploy: true, worker_gate: true, host_gate: true, host_job_run: true, assistant_relay_message: true, paste_length_loss: true,
   paste_tripwire_give_up: true, prompt_mismatch_unresolved: true, fleet_resume_failed: true, resume_deferred_unreadable: true, deferred_input_superseded: true,
   manager_crash_resume_failed: true, parked_manager_workers_unresumed: true, crash_recovery_nul_filled: true, fleet_resume_entry_failed: true, setup_resume_superseded: true,
-  repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, mainline_readopted: true,engine_session_rotated: true, engine_session_id_refused: true, engine_session_id_collision: true,
+  repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, mainline_readopted: true,engine_session_rotated: true, engine_session_id_refused: true, engine_session_id_collision: true, card_worktree_cut: true,
   discovery_block_injection: true,
   codex_submit_unconfirmed: true, codex_boot_stuck: true, claude_boot_dialog_stuck: true, claude_boot_dialog_resolved: true, modal_hold_released: true, skill_permission_frontmatter_warning: true, codex_unsupported_capability: true, harness_default_skipped: true, harness_role_forced_claude: true, codex_provider_dropped: true, session_spawned: true, locked_role_skills_dropped: true, codex_isolation_gap_disclosed: true,
   codex_auto_commit: true, trigger_checklist_fired: true, trigger_checklist_answered: true, trigger_checklist_skipped: true, ssh_command_run: true, code_graph_memory_recycled: true, code_graph_memory_recycle_suspended: true,

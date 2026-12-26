@@ -36,7 +36,7 @@ import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_S
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
 import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, ReviewWorktreeRefusedError, reviewCardKeeps, isFinalReviewRefusal, type NulFilledScan } from "../git/worktrees.js";
 import { INTERRUPTED_FOR_WORKER, NOTED_REFUSAL, notedRefusal } from "../git/recut-marker.js";
-import { standingNoteIn, createWorktree, getWorktreeHeadSha, canonicalOpenOperation,sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findProvenLandedSquash, lookUpLandedSquash, findIntroducingSquashCommit,findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, lookBeforeRetry, headReached, sweepWorktreeTrash, type RetryLook, taskKey,resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type LandedSquashLookup, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
+import { standingNoteIn, createWorktree, getWorktreeHeadSha, canonicalOpenOperation,sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findProvenLandedSquash, lookUpLandedSquash, findIntroducingSquashCommit,findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, lookBeforeRetry, commitsSinceLandedTip, headReached, sweepWorktreeTrash, type RetryLook, taskKey,resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type LandedSquashLookup, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
 import type { RecutCopies } from "../git/recut-copy.js";
 import { formatPaths } from "../git/forward-preflight.js";
@@ -150,6 +150,18 @@ import { resolveLiveLeadHome, resolveHomeLeadAgent, isSanctionedPlatformLeadAgen
 
 /** Where a spawn came from — recorded on the durable `session_spawned` event. */
 export type SessionSpawnOrigin = "ui" | "rest" | "first-run" | "internal" | "boot-resume" | "resume" | "recycle" | "agent-tool";
+/**
+ * Which origins start a NEW run on a card, rather than continue one or carry no card. `rest` is also what a person's
+ * REST resume of a worker files.
+ * @decision 5b0ffa29 — never count a resume, boot resume or recycle: it would open a landed card's folder again.
+ */
+const STARTS_NEW_CARD_RUN: Record<SessionSpawnOrigin, boolean> = {
+  "agent-tool": true, // worker_spawn, the cap queue, a replayed spawn, worker_revive
+  ui: false, rest: false, "first-run": false, internal: false, "boot-resume": false, resume: false, recycle: false,
+};
+/** An origin the table does not know counts as no new run, so the refusal stands. */
+const startsNewCardRun = (origin: unknown): boolean =>
+  typeof origin === "string" && Object.prototype.hasOwnProperty.call(STARTS_NEW_CARD_RUN, origin) && STARTS_NEW_CARD_RUN[origin as SessionSpawnOrigin];
 /** Who asked for it: the human (REST/UI), the daemon itself (boot/first-run), or another session. */
 export type SessionSpawnCaller = { kind: "human" } | { kind: "daemon" } | { kind: "session"; sessionId: string; role?: string | null };
 import { resolveLiveSetupHome, agentNameScope } from "../setup/seed.js";
@@ -3481,6 +3493,7 @@ export class SessionService {
     at: number;
   }>();
   private readonly heldProbeGitFactory?: BoundedGitDeps["gitFactory"];
+  private readonly heldTipGitFactory?: BoundedGitDeps["gitFactory"];
   /** TEST SEAM (card b801bad0, fix round 3): git factory threaded into `runBatchedMerge`'s own `deps.gitFactory`
    *  — i.e. it replaces `runBatchedMerge`'s WHOLE git surface (assembly's cherry-pick/reset/commit calls too,
    *  `git/batch-merge.ts`'s own `deps.gitFactory` reads), never just the fast-forward in isolation. Named for
@@ -4391,6 +4404,8 @@ export class SessionService {
       spawnOpRetainMs?: number;
       /** TEST SEAM (card 42daa283): git factory for the hold's release check (`isBranchHeld`'s landed-trailer read) only. */
       heldProbeGitFactory?: BoundedGitDeps["gitFactory"];
+      /** TEST SEAM (card 5b0ffa29): git factory for `isBranchHeld`'s read of the branch tip only. */
+      heldTipGitFactory?: BoundedGitDeps["gitFactory"];
       /** TEST SEAM (card b801bad0, fix round 3): git factory for `runBatchedMerge`'s WHOLE git surface
        *  (assembly AND the fast-forward), not the fast-forward alone — see the field's own doc. */
       batchFfGitFactory?: BatchGitDeps["gitFactory"];
@@ -4473,6 +4488,7 @@ export class SessionService {
     this.staleGenerationDiscoveryGitFactory = opts?.staleGenerationDiscoveryGitFactory;
     this.staleGenerationChainGitFactory = opts?.staleGenerationChainGitFactory;
     this.heldProbeGitFactory = opts?.heldProbeGitFactory;
+    this.heldTipGitFactory = opts?.heldTipGitFactory;
     this.wedgeSweepIntervalMs = opts?.wedgeSweepIntervalMs ?? SessionService.DEFAULT_WEDGE_SWEEP_INTERVAL_MS;
     this.worktreeGcSweepIntervalMs = opts?.worktreeGcSweepIntervalMs ?? SessionService.DEFAULT_WORKTREE_GC_SWEEP_INTERVAL_MS;
     this.sessionFilesGcDeps = opts?.sessionFilesGcDeps ?? {};
@@ -14063,6 +14079,14 @@ export class SessionService {
       const runBuild = !noCommit || (reviewForkFrom
         ? await reviewDiffNeedsBuild(reviewForkFrom.repo.path, reviewForkFrom.branch, "HEAD", { timeoutMs: this.gitOpMs, resolvedTip: reviewForkFrom.headSha })
         : false);
+      // Ahead of everything below that writes. A tasked review keeps its own refusal, and a folder listed with its
+      // landing is 5e7ad920's to refuse, so one call never gets two texts.
+      if (taskId && !reviewForkFrom) {
+        const cardFolder = resolveWorktreePath(project.id, taskId, targetRepo.key);
+        if (!this.listedLanding(cardFolder)) {
+          await this.refuseLandedFolder("cannot start this card", { projectId: project.id, taskId, branch: `loom/${taskKey(taskId)}`, repoKey: targetRepo.key, repoPath: targetRepo.path, worktreePath: cardFolder });
+        }
+      }
       // @decision a5d9c458 — clear any stale wedged-worktree tracking for this exact path BEFORE createWorktree can claim it.
       await this.keepWedgedWorktreeWithOpenOperation(targetRepo.path, resolveWorktreePath(project.id, taskId ?? claimKey, targetRepo.key));
       const wedge = this.reclaimWedgedWorktreePathForSpawn(project.id, taskId ?? claimKey, targetRepo.key);
@@ -14073,6 +14097,15 @@ export class SessionService {
       }
       // @decision 2a6a292a round 4 — bracket the fresh-cut window so project_checkout_branch's own
       // courtesy pre-check can see a spawn-in-flight; see cuttingWorktreeRepoPaths' own doc.
+      // @decision 5b0ffa29 — on record BEFORE a card's folder is cut fresh: whatever stops this spawn later, that folder
+      // is a new run's, not the landed one's. Never swallow a failed write: no record, no cut.
+      const cutFolder = taskId ? resolveWorktreePath(project.id, taskId, targetRepo.key) : undefined;
+      if (cutFolder && (!fs.existsSync(cutFolder) || !worktreeHasGitLink(cutFolder))) {
+        this.db.appendEvent({
+          id: randomUUID(), ts: new Date().toISOString(), managerSessionId, taskId, kind: "card_worktree_cut",
+          detail: { branch: `loom/${taskKey(taskId!)}`, repoKey: targetRepo.key === "primary" ? null : targetRepo.key },
+        });
+      }
       this.markCuttingWorktree(targetRepo.path);
       let cutResult: Awaited<ReturnType<typeof createWorktree>>;
       try {
@@ -14199,7 +14232,7 @@ export class SessionService {
         repoKey: targetRepo.key === "primary" ? null : targetRepo.key, // stamped once — see Session.repoKey's doc
       };
       this.db.insertSession(worker);
-      this.recordSessionSpawned(worker, "agent-tool", { kind: "session", sessionId: managerSessionId, role: "manager" });
+      this.recordSessionSpawned(worker, "agent-tool", { kind: "session", sessionId: managerSessionId, role: "manager" }, { repoKey: worker.repoKey ?? null });
       // A revive's harness is pinned, never default-derived — a "default skipped" record would be misleading.
       this.recordHarnessDefaultSkipped(worker, managerSessionId, internal?.revive ? undefined : workerSpawn.harnessDefaultSkipped);
       // Card 2ef54430: same revive exemption — a revive's harness is pinned, not re-derived, so no fresh drop.
@@ -14501,7 +14534,6 @@ export class SessionService {
       originalTaskId: src.taskId,
       originalTaskTitle: original?.title ?? "(title unavailable)",
       commitSha,
-      oldWorktreePath: src.worktreePath ?? null,
       followUpTaskId: followUp.id,
       followUpTitle: followUp.title,
       followUpBody: followUp.body ?? "",
@@ -15955,6 +15987,13 @@ export class SessionService {
     // @decision 75336269 — typed refusal BEFORE resume() would throw the same check untyped (the plan/branch awaits below stay unreached).
     const reuseRefusal = this.worktreeReuseRefusalFor(project, worker.repoKey, worker.worktreePath);
     if (reuseRefusal) return refuse(reuseRefusal.kind, reuseRefusal.message);
+    // The merge_done check above misses a landing whose event was never written. A held branch's fix path is this worker.
+    if (this.listedLanding(worker.worktreePath)) {
+      const hold = worker.branch ? await this.holdState(worker.branch, resolveRepoByKey(project, worker.repoKey).path, worker.repoKey ?? "primary", project.id) : "none";
+      const stuck = worker.taskId ? "file a follow-up card and start that one (worker_spawn on it)" : "start a new worker with worker_spawn";
+      if (hold === "unknown") return refuse("not-now", `could not tell whether ${worker.branch} is still held by a merge that kept it, so nothing was changed. Try again. If it keeps saying this, ${stuck}.`);
+      if (hold !== "held") return refuse("merged", "that worker's task already landed: Loom keeps its folder, listed with that landing, so it is not resumed into it. File a follow-up card and start that one (worker_spawn on it).");
+    }
     // Opt-in current-plan block, read ASYNC here — hoisted above the branch-exists await so every structured
     // refusal check below (merge-in-flight, gate, task claim) stays adjacent to the synchronous cap check + resume().
     // null when unset (the nudge text is then byte-identical).
@@ -22227,6 +22266,17 @@ export class SessionService {
     const recycleNoted = old.worktreePath && old.branch && await standingNoteIn(old.worktreePath, old.branch, { timeoutMs: this.gitOpMs })
       ? { forWorker: INTERRUPTED_FOR_WORKER, safeOnly: true }
       : undefined;
+    // The last await before the block below, and ahead of everything that touches the predecessor.
+    // Asked of a folder listed with its landing too: 5e7ad920's refusal is on the spawn path only. A project that
+    // cannot be read fails this recycle below, before the predecessor is touched.
+    if (old.worktreePath && recycleCurrentPlanProject) {
+      let repoPath = old.worktreePath; // a repoKey no longer registered: canonicalGit refuses a linked worktree, so the look says it could not look
+      try { repoPath = resolveRepoByKey(recycleCurrentPlanProject, old.repoKey).path; } catch (e) { if (!(e instanceof UnknownRepoKeyError)) throw e; }
+      await this.refuseLandedFolder("worker_recycle refused", {
+        projectId: old.projectId, taskId: old.taskId ?? null, sessionId: old.id, branch: old.taskId ? `loom/${taskKey(old.taskId)}` : old.branch ?? null,
+        repoKey: old.repoKey ?? "primary", repoPath, worktreePath: old.worktreePath,
+      });
+    }
     // IDEMPOTENCY / anti-double-recycle: a worker may be recycled at MOST once. A SECOND worker_recycle
     // on the same predecessor (e.g. a stale cached id, a duplicate/retried tool call) would retire the
     // already-exited predecessor again and spawn a SECOND successor for the SAME lineage — worse, the
@@ -29385,7 +29435,7 @@ export class SessionService {
    * is accepted because every destructive site stays independently content-guarded (Pass A's branchContentLandedInCommit, the `--merged`-only ref
    * sweep, finishAlreadyMerged only after an empty squash) and a batch landing is itself gated.
    */
-  private async isBranchHeld(branch: string, repoPath: string, repoKey: string | null, projectId?: string): Promise<{ retain: OrchestrationEvent; gitUnverified: boolean; recorded: { tip: string | null; unverifiable: boolean } } | undefined> {
+  private async isBranchHeld(branch: string, repoPath: string, repoKey: string | null, projectId?: string): Promise<{ retain: OrchestrationEvent; gitUnverified: boolean; tipUnread: boolean; recorded: { tip: string | null; unverifiable: boolean } } | undefined> {
     // Card a5be590f (rules + Do-nots: the repo-scope section of docs/decisions/42daa283-*.md) — the hold is scoped to (branch, repo): the branch name is `loom/<sha256(taskId)>` with no repo axis, so a task retargeted to a second repo re-spawns onto the SAME
     // name there. Every retain and merge_done event carries the `repoKey` it was filed for (null = the primary repo), and ONLY events in THIS caller's repo scope count — for the retain (no
     // false hold inherited from another repo) and for the release (another repo's merge_done cannot release this one). A LEGACY row with no `repoKey` key at all matches any scope (by branch only).
@@ -29403,14 +29453,18 @@ export class SessionService {
     // boolean), so no caller re-reads the same trailer a second time within one evaluation — round 6's
     // own boolean left resolveOwedRange with its own second read that could disagree under a fault.
     const recorded = await this.heldRecordedTip(retain, repoPath, projectId);
-    const currentTip = await resolveBranchTip(repoPath, branch, { timeoutMs: this.gitOpMs });
+    const tipRead = await resolveBranchTipChecked(repoPath, branch, { timeoutMs: this.gitOpMs, gitFactory: this.heldTipGitFactory });
+    const currentTip = tipRead.ok ? tipRead.sha : null;
+    // Reported apart for a caller that must not act on a hold whose tip was not read. "missing" counts: a git that dies
+    // without output is a success here and lists no ref, and a locked ref can read as missing too.
+    const tipUnread = !tipRead.ok;
     // A MISSING branch does NOT release (42daa283: a ref probe reads a transiently locked ref as missing, and a hand-deleted branch is harmless to keep reporting): only a
     // current tip that is READABLE and equals the recorded one releases.
     if (recorded.tip && currentTip && currentTip === recorded.tip) return undefined;
-    if (!landedSha) return { retain, gitUnverified: false, recorded };
+    if (!landedSha) return { retain, gitUnverified: false, tipUnread, recorded };
     const later = await findLaterBranchSquash(repoPath, branch, landedSha, { timeoutMs: this.gitOpMs, gitFactory: this.heldProbeGitFactory });
     if (later === "found") return undefined;
-    return { retain, gitUnverified: later === "error", recorded };
+    return { retain, gitUnverified: later === "error", tipUnread, recorded };
   }
   /**
    * The tip a retaining merge landed the branch at: a solo `landedTip`, a batch `assembledTip`, else the landed squash's `Loom-Landed-Tip` trailer; `tip:null` when none is recorded.
@@ -35673,6 +35727,137 @@ export class SessionService {
     try {
       this.enqueueDurableMessage(owner.parentSessionId, `[loom:worktree-kept] ${text}`, { sender: "system", taskId: owner.taskId ?? null, kind: "warning" });
     } catch { /* best-effort: the log line above stands */ }
+  }
+
+  /** When the card's newest run in this repository landed, the time of that landing. */
+  private cardLandedRun(taskId: string, repoKey: string): { ts: string } | undefined {
+    for (const e of this.db.listCardRunEvents(taskId)) {
+      const d = e.detail;
+      // A row without the key counts for every repository.
+      if (d && Object.prototype.hasOwnProperty.call(d, "repoKey") && (typeof d.repoKey === "string" ? d.repoKey : "primary") !== repoKey) continue;
+      // A `reconciled` one is written from the board alone, or for an older generation: not a landing of this run.
+      if (e.kind === "merge_done") { if (d?.reconciled !== true) return this.ranUnrecordedSince(taskId, repoKey, e) ? undefined : { ts: e.ts }; }
+      // The folder was cut after that landing; `session_spawned` and the rows cover runs from before this record.
+      else if (e.kind === "card_worktree_cut") return undefined;
+      else if (d?.role === "worker" && startsNewCardRun(d.origin)) return undefined;
+    }
+    return undefined;
+  }
+
+  /**
+   * A run started after `landing` whose start was never recorded: it predates the event, or the write failed. Its
+   * row is all there is. A resume (a manager's, a boot's, a person's `rest` one) files an event for a run that was
+   * already there, so only a recycle's row is kept out. The worker that filed `landing` is the run that landed,
+   * whatever its row's time says (a clock that stepped back).
+   * @decision 5b0ffa29 — the one read of session rows: a deleted row leaves the refusal standing.
+   */
+  private ranUnrecordedSince(taskId: string, repoKey: string, landing: OrchestrationEvent): boolean {
+    return this.db.listWorktreeSessionsForTask(taskId).some((s) => s.role === "worker" && !s.recycledFrom
+      && s.id !== landing.workerSessionId && s.createdAt > landing.ts && (s.repoKey ?? "primary") === repoKey
+      && this.db.listEventsForWorker(s.id).every((e) => e.kind !== "session_spawned" || e.detail?.origin !== "recycle"));
+  }
+
+  /** When a worker WITHOUT a card landed: its own landing, or one of a session it was recycled from. */
+  private lineageLandedRun(sessionId: string): { ts: string } | undefined {
+    const seen = new Set<string>();
+    // Events outlive their session, so the walk asks about an id before it needs that row.
+    for (let id: string | null | undefined = sessionId; id && !seen.has(id); id = this.db.getSession(id)?.recycledFrom) {
+      seen.add(id);
+      const done = this.db.listEventsForWorker(id).find((e) => e.kind === "merge_done" && e.detail?.reconciled !== true);
+      if (done) return { ts: done.ts };
+    }
+    return undefined;
+  }
+
+  /**
+   * {@link isBranchHeld}'s answer for the doors into a landed folder, where a hold git could not confirm must not
+   * read as one: that hold keeps a branch from being deleted, and here "held" would let a worker in.
+   * @decision 5b0ffa29 — only a CONFIRMED hold lets a worker back into a landed folder.
+   */
+  private async holdState(branch: string, repoPath: string, repoKey: string, projectId: string): Promise<"held" | "none" | "unknown"> {
+    try {
+      const h = await this.isBranchHeld(branch, repoPath, repoKey, projectId);
+      if (!h) return "none";
+      return h.gitUnverified || h.tipUnread || h.recorded.unverifiable ? "unknown" : "held";
+    } catch {
+      return "unknown";
+    }
+  }
+
+  /**
+   * This folder's landing as its wedge entry records it: a finalize that failed before its event left no other.
+   * @decision 5b0ffa29 — every door but spawn (which has this entry's own refusal) reads it as a landing.
+   */
+  private listedLanding(worktreePath: string): { ts: string } | undefined {
+    const entry = this.db.getWedgedWorktree(worktreePath);
+    return entry?.landed ? { ts: entry.firstWedgedAt } : undefined;
+  }
+
+  /**
+   * THE one refusal of a landed run's kept folder, for worker_spawn (the cap queue and revive with it) and
+   * worker_recycle. Nothing is written before it. `taskId` null: a worker without a card, asked by its lineage.
+   *
+   * @decision 5b0ffa29 — never let a new worker into the folder of a run that landed: what was written there since
+   * would be committed and landed. A held branch is not refused, and no way on deletes or moves what is there.
+   */
+  private async refuseLandedFolder(
+    door: string,
+    a: { projectId: string; taskId: string | null; sessionId?: string; branch: string | null; repoKey: string; repoPath: string; worktreePath: string },
+  ): Promise<void> {
+    const folder = lookAtWorktree(a.worktreePath);
+    if (folder === "gone") return;
+    const run = a.taskId ? this.cardLandedRun(a.taskId, a.repoKey) : a.sessionId ? this.lineageLandedRun(a.sessionId) : undefined;
+    const landed = run ?? this.listedLanding(a.worktreePath);
+    if (!landed) return;
+    const hold = a.branch ? await this.holdState(a.branch, a.repoPath, a.repoKey, a.projectId) : "none";
+    if (hold === "held") return;
+    if (hold === "unknown") {
+      const stuck = a.taskId ? "file a follow-up card and start that one (worker_spawn on it)" : "start a new worker with worker_spawn";
+      throw new Error(`${door}: could not tell whether ${a.branch} is still held by a merge that kept it, so nothing was changed. Try again. If it keeps saying this, ${stuck}.`);
+    }
+    const found = await this.describeLandedFolder(a, a.branch, folder, Date.parse(landed.ts));
+    const [what, wayOn] = a.taskId
+      ? ["this card already landed", "File a follow-up card and start that one (worker_spawn on it): it gets a folder and branch of its own."]
+      : ["this worker's work already landed", "Start a new worker with worker_spawn: it gets a folder and branch of its own."];
+    throw new Error(`${door}: ${what}, and ${a.worktreePath} still holds that run's folder. ${found} What is there may be a person's or the landed worker's; Loom leaves it as it is. ${wayOn}`);
+  }
+
+  /** What is in a landed card's folder, in words safe to put into a prompt. A look that fails says so. */
+  private async describeLandedFolder(
+    a: { projectId: string; repoKey: string; repoPath: string; worktreePath: string },
+    branch: string | null, folder: "there" | "unknown", landedAtMs: number,
+  ): Promise<string> {
+    if (folder === "unknown") return "Loom could not look into it.";
+    const parts: string[] = [];
+    const look = await lookBeforeRetry(a.repoPath, a.worktreePath, landedAtMs, { timeoutMs: this.gitOpMs });
+    if (!look.keep) {
+      parts.push(look.olderUntold
+        ? "Git cannot be asked there: no file changed since the landing was found, and older unsaved work cannot be told."
+        : "No file that is new or changed since the landing was found in it.");
+    } else if (look.unverified) {
+      parts.push(`Loom could not look into it (${lookFailure(look)}).`);
+    } else {
+      if (look.total > 0) parts.push(`In it: ${foundNames(look)}.`);
+      if (look.truncated) parts.push("Loom did not finish looking, so there may be more.");
+      if (look.headOff) parts.push("Its HEAD is off the branch, and no branch or tag holds the commit it stands on.");
+    }
+    const nested = (await findNestedGitRepos(a.worktreePath)).repos.map((r) => foreignName(path.relative(a.worktreePath, r).replace(/\\/g, "/")));
+    if (nested.length) parts.push(`Repositories of their own in it: ${nested.slice(0, 10).join(", ")}${nested.length > 10 ? ` and ${nested.length - 10} more` : ""}.`);
+    try {
+      const operation = await this.openOperationIn(a.repoPath, a.worktreePath);
+      if (operation) parts.push(`It has ${inProgressOpName(operation)}.`);
+    } catch {
+      parts.push("Loom could not look for an open git operation.");
+    }
+    if (branch) try {
+      const ledger = this.db.getWorkerTipLedgerFacts(a.projectId, a.repoKey);
+      const since = await commitsSinceLandedTip(a.repoPath, branch, (sha) => ledger.lookupByWorkerTip(branch, sha) !== null, { timeoutMs: this.gitOpMs });
+      if (since === null) parts.push("Loom has no landed tip to compare with, so it cannot tell which commits came after the landing.");
+      else if (since) parts.push(`${since} commit${since === 1 ? "" : "s"} on ${branch} since the landing.`);
+    } catch {
+      parts.push("Loom could not look at its commits.");
+    }
+    return parts.join(" ");
   }
 
   /** Run before {@link reclaimWedgedWorktreePathForSpawn}: with its wedge entry dropped, that reclaim leaves the

@@ -2258,6 +2258,8 @@ const DURABLE_AUDIT_EVENT_KINDS: ReadonlySet<OrchestrationEventKind> = new Set<O
   "codex_submit_unconfirmed", "codex_boot_stuck", "claude_boot_dialog_stuck", "claude_boot_dialog_resolved", "modal_hold_released", "permission_denied", "codex_unsupported_capability", "harness_default_skipped", "harness_role_forced_claude", "codex_isolation_gap_disclosed", "companion_zero_reply_detected",
   // Spawn provenance: who started a session. Read after the session/agent is gone ("who started that second Lead?").
   "session_spawned",
+  // Card 5b0ffa29: the record that a card's folder was cut after its landing; losing it refuses healthy work.
+  "card_worktree_cut",
   // Card ba22005b: a real host-process kill decision (a daemon-managed, fleet-shared background server child), same bucket as codex_auto_commit above.
   "code_graph_memory_recycled",
   // Card ba22005b CR follow-up: the paired "backstop tripped, stopped recycling" record — see that kind's own doc in shared/src/types.ts.
@@ -10698,6 +10700,14 @@ export class Db {
   listEventsForTaskKind(taskId: string, kind: OrchestrationEventKind): OrchestrationEvent[] {
     return (this.db.prepare("SELECT * FROM orchestration_events WHERE task_id = ? AND kind = ? ORDER BY ts, rowid")
       .all(taskId, kind) as Row[]).map(toOrchestrationEvent);
+  }
+  /**
+   * A card's landings, folder cuts and session starts, NEWEST first by the never-reused `seq` (`ts` collides at ms
+   * resolution). All are durable: they survive the deletion of their session or agent, which session rows do not.
+   */
+  listCardRunEvents(taskId: string): OrchestrationEvent[] {
+    return (this.db.prepare("SELECT * FROM orchestration_events WHERE kind IN ('merge_done','card_worktree_cut','session_spawned') AND task_id = ? ORDER BY seq DESC")
+      .all(taskId) as Row[]).map(toOrchestrationEvent);
   }
   /**
    * Card 42daa283 — every event of one kind whose `detail.branch` is `branch`, chronological. The branch-keyed lookup behind the

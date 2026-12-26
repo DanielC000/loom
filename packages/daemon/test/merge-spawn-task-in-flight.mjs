@@ -521,6 +521,9 @@ try {
     // Card 69b631b8: recycleWorker now refuses a worker whose worktree dir is gone (it reuses the dir in place), and the SUCCESSFUL merge above
     // legitimately removed it. Re-cut the worktree at the same deterministic path so this step still proves what it was written for: the in-flight
     // claim was RELEASED (the settled recycle is no longer refused as "merge in flight"), not leaked.
+    // A spawn puts a fresh cut on record first (card 5b0ffa29): without it this folder reads as the landed run's kept
+    // one, which no recycle enters.
+    db.appendEvent({ id: `${P}-cut`, ts: new Date().toISOString(), managerSessionId: `${P}-mgr1`, taskId, kind: "card_worktree_cut", detail: { branch, repoKey: null } });
     await createWorktree(repo, P, taskId);
     const workerB = await svc.recycleWorker(`${P}-mgr1`, workerAId, "handoff: the merge has settled now, continuing for real");
     check("(8) recycleWorker SUCCEEDS once the merge has genuinely settled (claim released, not leaked)", !!workerB && workerB.id !== workerAId);

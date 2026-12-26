@@ -3549,6 +3549,22 @@ export type RetryLook =
   | { keep: true; files: string[]; total: number; truncated: boolean; headOff: boolean; unverified: boolean; why: string; olderUntold?: true; anyFile?: true };
 
 /**
+ * How many commits `branch` carries after the newest of its own commits that `isLandedTip` knows, not counting
+ * merges and what HEAD reaches. `null` when none of its newest 200 commits is one. Throws when git cannot be read.
+ */
+export async function commitsSinceLandedTip(
+  repoPath: string, branch: string, isLandedTip: (sha: string) => boolean, deps: BoundedGitDeps = {},
+): Promise<number | null> {
+  const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
+  const git = deps.gitFactory?.(repoPath, timeoutMs) ?? canonicalGit(repoPath, timeoutMs);
+  const read = async (...args: string[]) => (await withTimeout(git.raw(args), timeoutMs, "git rev-list (since the landing)")).trim();
+  const own = await read("rev-list", "--topo-order", "--max-count=200", "--end-of-options", `refs/heads/${branch}`, "^HEAD");
+  const landed = own.split("\n").filter(Boolean).find(isLandedTip);
+  if (!landed) return null;
+  return Number(await read("rev-list", "--count", "--no-merges", "--end-of-options", `${landed}..refs/heads/${branch}`, "^HEAD"));
+}
+
+/**
  * Whether a branch or a tag reaches the commit `worktreePath`'s HEAD stands on. Remote-tracking refs do not count
  * (a fetch that prunes drops them). False when it cannot be read.
  * @decision 5e7ad920 — a detached HEAD that nothing else holds keeps the folder: its commits go with it.

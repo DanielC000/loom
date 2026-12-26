@@ -136,8 +136,8 @@ try {
   check("(1) role worker; profile model NOT passed (--fork-session inherits the transcript's model)", o?.role === "worker" && o?.model === undefined);
   check("(1) no sessionName on a fork (untested `-n` + --fork-session combination)", o?.sessionName === undefined);
   const kick = o?.startupPrompt ?? "";
-  check("(1) kickoff says REVIVED, names the landed commit sha, the original card, and the stale-paths warning",
-    /REVIVED/.test(kick) && kick.includes("abc1234def") && kick.includes(T_ORIG) && /STALE/.test(kick) && kick.includes(OLD_CWD));
+  check("(1) kickoff says REVIVED, names the landed commit sha, the original card, and the stale-paths warning, and not the old path",
+    /REVIVED/.test(kick) && kick.includes("abc1234def") && kick.includes(T_ORIG) && /STALE/.test(kick) && !kick.includes(OLD_CWD));
   check("(1) kickoff carries the follow-up card's title, body, id and the manager note", kick.includes("fix(x): repair the landed commit") && kick.includes("FIX_BODY_SENTINEL") && kick.includes(T_FIX) && kick.includes("NOTE_SENTINEL"));
   check("(1) kickoff names the NEW worktree as the edit dir and drops the agent's base brief (the fork already carries it)", kick.includes(revived.worktreePath) && !kick.includes("DEV_BASE_BRIEF_SENTINEL"));
   const row = db.getSession(revived.id);

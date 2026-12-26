@@ -83,7 +83,7 @@ Pick by what you want to keep. **`worker_park`** holds a worker through a PLANNE
 ## A defect in an already-merged worker's commit
 
 **A defect found in an already-merged worker's commit → `worker_revive`, not a fresh guess.** After
-a merge the worker's worktree and branch are gone but its conversation survives. File a NEW
+a merge its old worktree takes no new work but its conversation survives. File a NEW
 follow-up card for the fix (its title becomes the squash subject; never reopen the merged card),
 then call `worker_revive({workerSessionId, taskId, note})`: it forks that worker's context onto a
 fresh worktree cut from current main, bound to the follow-up card. It counts against your worker

@@ -1084,8 +1084,14 @@ const TEST_TIMEOUT_OVERRIDES = {
   "worktree-recut-unheld": 340_000, // many re-cuts, forwards and submodule worktrees; solo 151s once, one host
   "worktree-recut-copy": 180_000, // real re-cuts, each with a copy; solo 65-70s (n=2), one loaded win32 host
   "worktree-leftover-doors": 150_000, // card 5e7ad920: real-git landings; solo 67-68s (n=2), one loaded win32 host
+  "landed-folder-allowed": 260_000, // card 5b0ffa29: real-git landings; solo 114-122s (n=2), one loaded win32 host
+  "landed-folder-cut": 300_000, // card 5b0ffa29: real-git landings; solo 135-140s (n=2), one loaded win32 host
+  "landed-folder-doors": 360_000, // card 5b0ffa29: real-git landings; solo 97-180s (n=3), one loaded win32 host
+  "landed-folder-history": 480_000, // card 5b0ffa29: real-git landings; solo 103-232s (n=3), one loaded win32 host
+  "landed-folder-text": 240_000, // card 5b0ffa29: real-git landings; solo 84-118s (n=2), one loaded win32 host
+  "landed-folder-refused": 330_000, // card 5b0ffa29: real-git landings; solo 144s (n=2), one loaded win32 host
   "worktree-leftover-giveup": 400_000, // card 5e7ad920: real-git landings; solo 148s (n=1), one loaded win32 host
-  "worktree-leftover-listed": 330_000, // card 5e7ad920: real-git landings; solo 147s (n=1), one loaded win32 host
+  "worktree-leftover-listed": 660_000, // card 5e7ad920: real-git landings; 147s, 291s, 303s, 316s, 317s (alone, card 5b0ffa29), one loaded win32 host
   "worktree-leftover-look": 400_000, // card 5e7ad920: real-git landings; 172s with one sibling beside it (n=1), one loaded win32 host
   "worktree-leftover-tries": 400_000, // card 5e7ad920: real-git landings; 151s with one sibling beside it (n=1), one loaded win32 host
   "worktree-recut-copy-guards": 600_000, // some 55 real worktrees; solo up to 271s, one loaded win32 host

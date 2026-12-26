@@ -37,8 +37,6 @@ export interface ReviveKickoffInput {
   originalTaskId: string;
   originalTaskTitle: string;
   commitSha: string | null;
-  /** The old worktree path — named ONLY so the reviver can tell the worker its remembered paths are stale. */
-  oldWorktreePath: string | null;
   followUpTaskId: string;
   followUpTitle: string;
   followUpBody: string;
@@ -62,13 +60,12 @@ export function composeReviveKickoff(raw: ReviveKickoffInput): string {
     note: raw.note === undefined ? undefined : neutraliseLoomFrames(raw.note),
   };
   const sha = i.commitSha ? `commit \`${i.commitSha}\`` : "its landed commit (the ship-state sha was not recorded — find it with `git log --grep` on the card title)";
-  const oldPath = i.oldWorktreePath ? ` (\`${i.oldWorktreePath}\`)` : "";
   const note = i.note?.trim();
   return [
     "## You have been REVIVED to follow up on your own landed work",
     "",
     `You are the same worker that finished card \`${i.originalTaskId}\` — "${i.originalTaskTitle}". That card already MERGED as ${sha}. ` +
-      `Your old worktree${oldPath} and its branch no longer exist, and the conversation above is your memory of that earlier task.`,
+      "Your old worktree and its branch are not yours any more, and the folder may still be there: read and write nothing in it. The conversation above is your memory of that earlier task.",
     "",
     `- **Every file path in your memory of that task is STALE.** Re-read a file in your CURRENT worktree before you edit or reason from it — main may also have moved since you finished.`,
     `- You are now bound to a NEW card, \`${i.followUpTaskId}\` — "${i.followUpTitle}" — on branch \`${i.branch}\`, cut from the CURRENT mainline. Commit only to this branch and report against this card.`,
