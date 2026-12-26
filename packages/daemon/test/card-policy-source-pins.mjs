@@ -183,7 +183,7 @@ const throwsLoudly = (fn) => { try { fn(); return false; } catch (e) { return /a
   check("(P4) `batchable` excludes them (never assembled)", r4.batchable);
   check("(P4) the dedupe key is derived from `chosen` AFTER the policy map is built", r4.keyAfter);
   check("(P4) runFallback skips a policy-blocked candidate (never solo-confirmed from there)", r4.skip);
-  check("(c4) CONTROL (positive): dropping policyBlocked from the `chosen` filter flips the chosen predicate to false", p4(svc.replace("|| policyBlocked.has(c.workerSessionId) || liveChosen.includes(c)", () => "|| liveChosen.includes(c)")).chosen === false);
+  check("(c4) CONTROL (positive): dropping policyBlocked from the `chosen` filter flips the chosen predicate to false", p4(svc.replace("|| policyBlocked.has(c.workerSessionId) ||", () => "||")).chosen === false);
   check("(c4) CONTROL (positive): dropping the runFallback skip flips the skip predicate to false", p4(svc.replace("if (policyText) {", () => "if (false) {")).skip === false);
   check("(c4) CONTROL (loud): a service.ts without the `chosen` anchor makes the P4 machinery THROW", throwsLoudly(() => p4(svc.replace("const chosen = candidates.filter(", "const chosenX = candidates.filter("))));
 }

@@ -5304,6 +5304,10 @@ export class Db {
         return solo ?? batch;
       },
       lookupLandedForBranch: (branch: string) => this.getLandedCommitByWorkerBranch(projectId, repoKey, branch),
+      landingsForBranch: (branch: string) => [
+        "SELECT worker_landed_tip AS tip, tip AS landedSha FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND worker_branch = ? AND worker_landed_tip IS NOT NULL",
+        "SELECT worker_landed_tip AS tip, landed_sha AS landedSha FROM batch_landed_worker_tips WHERE project_id = ? AND repo_key = ? AND worker_branch = ?",
+      ].flatMap((sql) => this.db.prepare(sql).all(projectId, repoKey, branch) as { tip: string; landedSha: string }[]),
     };
   }
   /** @decision 2a6a292a round 20 (card aa7677fa) — a PURE DB walk, never a git call: a forged commit was

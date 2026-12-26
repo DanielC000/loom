@@ -41,6 +41,7 @@ import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../g
 import type { RecutCopies } from "../git/recut-copy.js";
 import { formatPaths } from "../git/forward-preflight.js";
 import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type BatchCandidate, type BatchGateResult, type BatchGitDeps } from "../git/batch-merge.js";
+import { checkLandingKept, landingGoneText, type LandingKept } from "../git/landing-kept.js";
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
 import type { SimpleGit } from "simple-git";
@@ -860,7 +861,8 @@ export type MergeBatchResult = {
    *  settled, or attached to an in-flight op); `false` = it was NOT started (`reason` then says why — e.g. the
    *  worker is no longer this manager's lineage, or the confirm threw before admission). Absent only on the
    *  pre-batch early returns, where no fallback is attempted. */
-  fallback: { workerSessionId: string; reason: string; started?: boolean }[];
+  /** `heldByLandedCheck` (card 9b8e00bd): not started because main no longer holds what the branch landed, or that could not be checked. */
+  fallback: { workerSessionId: string; reason: string; started?: boolean; heldByLandedCheck?: boolean }[];
   reason?: string;
   /** @decision 13571c71 — the batch was cancelled while queued: no gate ran, no verdict, NOTHING was started (no per-candidate fallback,
    *  unlike a red). `fallback` then lists each candidate as `started:false`. Absent on every other outcome. */
@@ -3527,6 +3529,15 @@ export class SessionService {
    *  serves BOTH the EARLY short-circuit near the top of `confirmWorkerMerge` AND the `if (preLanded)`
    *  finalize shortcut further down — a test arming this factory sees all three call sites. */
   private readonly preLandedLookupGitFactory?: BoundedGitDeps["gitFactory"];
+  private readonly landingKeptGitFactory?: BoundedGitDeps["gitFactory"];
+
+  /** Both merge doors ask through this: does main still hold what `branch` landed before? */
+  private landingKept(repoPath: string, branch: string, base: string, projectId: string, repoKey: string, opts?: { onlyNewer?: boolean }): Promise<LandingKept> {
+    return checkLandingKept(repoPath, branch, base, {
+      timeoutMs: this.gitOpMs, gitFactory: this.landingKeptGitFactory,
+      goneBranchLedger: this.db.getGoneBranchLedgerFacts(projectId, repoKey), workerTipLedger: this.db.getWorkerTipLedgerFacts(projectId, repoKey),
+    }, opts);
+  }
   /** @decision 1e7d6956 — TEST SEAM, same style as {@link preLandedLookupGitFactory}: threaded ONLY into
    *  `attributeStaleGenerationOwnLanding`'s own `findAllLandedTrailerCommits` call — see this card's own
    *  decision record. `undefined` ⇒ real `canonicalGit`, byte-identical to before this seam existed. */
@@ -4398,6 +4409,8 @@ export class SessionService {
        *  own preLanded-computing `findLandedSquashCommit` calls AND `finishSoloAlreadyLanded`'s own
        *  internal re-lookup (the early short-circuit + the finalize shortcut) — see the field's own doc. */
       preLandedLookupGitFactory?: BoundedGitDeps["gitFactory"];
+      /** TEST SEAM (card 9b8e00bd): git factory for the "does main still hold what this branch landed" check alone. */
+      landingKeptGitFactory?: BoundedGitDeps["gitFactory"];
       /** TEST SEAM (card 1e7d6956): git factory for `attributeStaleGenerationOwnLanding`'s own
        *  `findAllLandedTrailerCommits` discovery call only — see the field's own doc. */
       staleGenerationDiscoveryGitFactory?: BoundedGitDeps["gitFactory"];
@@ -4456,6 +4469,7 @@ export class SessionService {
     this.unionMergeGitFactory = opts?.unionMergeGitFactory;
     this.alreadyLandedGitFactory = opts?.alreadyLandedGitFactory;
     this.preLandedLookupGitFactory = opts?.preLandedLookupGitFactory;
+    this.landingKeptGitFactory = opts?.landingKeptGitFactory;
     this.staleGenerationDiscoveryGitFactory = opts?.staleGenerationDiscoveryGitFactory;
     this.staleGenerationChainGitFactory = opts?.staleGenerationChainGitFactory;
     this.heldProbeGitFactory = opts?.heldProbeGitFactory;
@@ -26274,6 +26288,20 @@ export class SessionService {
       return { merged: false, reason: "could not tell whether this branch is already landed; nothing was landed", detailText, notified: !suppressed, opId: thisOpId, landingUnread: true, ...extra };
     };
 
+    // @decision 9b8e00bd — before the union-merge writes to the branch: later commits must not put back what main no longer
+    // holds. A branch with nothing newer is left alone (card d8961a90), and a held one lands only its late range.
+    if (!owedBase) {
+      const kept = await this.landingKept(repoPath, branch, expectedMainlineRef ?? "HEAD", project.id, worker.repoKey ?? "primary", { onlyNewer: true });
+      if (kept.state === "unread") return refuseLandingUnread(kept.why);
+      if (kept.state === "gone") {
+        const why = landingGoneText(kept, !!gate);
+        const detailText = `${why} Nothing was landed; canonical repo and worktree untouched.`;
+        const { suppressed, sha } = await rejectNotify("landed_content_diverged", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
+        evt("merge_rejected", { reason: "landed_content_diverged", sha, ...(suppressed ? { suppressed: true } : {}) });
+        return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, landedContentDiverged: true };
+      }
+    }
+
     // REVIEWED-TIP REFUSAL (card bbccf470): the branch must still be the tip the manager reviewed (plus Loom's own union-merge advances — see `reviewedTipVerdict`).
     // Checked at TWO points, both via the one resolver: here (BEFORE everything that touches the branch or a gate lane — in particular before the union-merge below) and
     // again right before the squash, against the PINNED landing tip, so a commit made while this op waited in the gate queue cannot land either. Skipped for a branch that
@@ -29905,6 +29933,17 @@ export class SessionService {
       const pr = await this.mergePolicyRefusal(cand.workerSessionId, pinned ? { pinnedTip: pinned } : undefined);
       if (pr) policyBlocked.set(cand.workerSessionId, pr.text);
     }
+    // @decision 9b8e00bd — asked at the door, never inside assembly: a candidate held here reaches no solo confirm on any path.
+    const landingHeld = new Map<string, string>();
+    for (const cand of resolved) {
+      if (retainedOutstanding.has(cand.workerSessionId) || reviewMoved.has(cand.workerSessionId) || policyBlocked.has(cand.workerSessionId)) continue;
+      const kept = await this.landingKept(finalRepoPath, cand.branch, "HEAD", finalProjectId, cand.repoKey ?? "primary");
+      if (kept.state === "kept") continue;
+      const text = kept.state === "gone" ? landingGoneText(kept, !!resolveRepoByKey(project, cand.repoKey).gateCommand)
+        : `Loom could not check whether ${kept.mainline} still holds what this branch landed before (${kept.why}); not landed. A later call asks again.`;
+      console.warn(`[merge-batch] ${cand.branch} held back: ${text}`);
+      landingHeld.set(cand.workerSessionId, text);
+    }
 
     // STRANDED-WORK BACKSTOP (mirrors confirmWorkerMerge's own pre-gate check): a worker whose real commits
     // sit on some OTHER self-created branch would squash NOTHING into the batch — pull it out to the
@@ -29927,7 +29966,7 @@ export class SessionService {
     const advisoryBatchGit = (this.batchFfGitFactory ?? canonicalGit)(finalRepoPath, this.gitOpMs ?? 15_000);
     try { advisoryBatchTip = (await advisoryBatchGit.raw(["rev-parse", "HEAD"])).trim(); } catch { /* advisory only */ }
     for (const r of resolved) {
-      if (retainedOutstanding.has(r.workerSessionId) || reviewMoved.has(r.workerSessionId) || policyBlocked.has(r.workerSessionId)) { candidates.push(r); continue; } // held / review-moved / policy-blocked: no stranded check, no fallback
+      if (retainedOutstanding.has(r.workerSessionId) || reviewMoved.has(r.workerSessionId) || policyBlocked.has(r.workerSessionId) || landingHeld.has(r.workerSessionId)) { candidates.push(r); continue; } // held / review-moved / policy-blocked / landed work gone: no stranded check, no fallback
       const worker = this.db.getSession(r.workerSessionId)!;
       const worktreePath = worker.worktreePath ?? worker.cwd;
       const spawnConflict = this.spawnMintConflict(r.taskId, worktreePath, r.workerSessionId);
@@ -29953,14 +29992,14 @@ export class SessionService {
       candidates.push(r);
     }
 
-    const batchable = candidates.filter((c) => !retainedOutstanding.has(c.workerSessionId) && !reviewMoved.has(c.workerSessionId) && !policyBlocked.has(c.workerSessionId));
+    const batchable = candidates.filter((c) => !retainedOutstanding.has(c.workerSessionId) && !reviewMoved.has(c.workerSessionId) && !policyBlocked.has(c.workerSessionId) && !landingHeld.has(c.workerSessionId));
     // Held candidates are excluded from `batchable`, so they count toward neither K nor the `liveChosen.length < 2` check below (a
     // [held, X] pair must not cut a batch worktree for one real candidate) — but they STAY in `chosen`, so the dedupe key over the
     // original set, and with it the cached retained verdict a degraded caller's same-ids re-call recovers, is unchanged. They are
     // never assembled: `liveChosen` (chosen minus held) is what every batch member list below is built from.
     const K = computeBatchSize(batchable.length, Math.max(1, orchestration.maxConcurrentWorkers));
     const liveChosen = batchable.slice(0, K);
-    const chosen = candidates.filter((c) => retainedOutstanding.has(c.workerSessionId) || reviewMoved.has(c.workerSessionId) || policyBlocked.has(c.workerSessionId) || liveChosen.includes(c));
+    const chosen = candidates.filter((c) => retainedOutstanding.has(c.workerSessionId) || reviewMoved.has(c.workerSessionId) || policyBlocked.has(c.workerSessionId) || landingHeld.has(c.workerSessionId) || liveChosen.includes(c));
     const overflow = batchable.slice(K);
     // Card 19256231: `batchOpId`, when given, is threaded onto every fallback confirm this call spawns
     // (via confirmWorkerMergeTracked's own `opts.fallbackOfBatchOpId`) so each one's gate_queue row is
@@ -29975,11 +30014,11 @@ export class SessionService {
     //  (~25 min), so the owner may have recycled meanwhile; resolve each candidate's CURRENT owner (strictly:
     //  the original manager or a `recycled_from` descendant of it) instead of passing the captured id to the
     //  ownership-checked confirm, and report a candidate that could not be started as `started:false`.
-    const runFallback = async (list: { workerSessionId: string; reason: string; decision?: MergeGateDecision }[], batchOpId?: string, reservations?: Map<string, { release: (n?: number) => void }>, noStart: boolean | string = false): Promise<{ workerSessionId: string; reason: string; started?: boolean }[]> => {
+    const runFallback = async (list: { workerSessionId: string; reason: string; decision?: MergeGateDecision }[], batchOpId?: string, reservations?: Map<string, { release: (n?: number) => void }>, noStart: boolean | string = false): Promise<MergeBatchResult["fallback"]> => {
       // @decision 13571c71 — `noStart` reports every candidate through this same path with its OWN reason + this suffix, and starts nothing.
       // Card b801bad0 — `noStart` also accepts a STRING, an outcome-specific tail (branchDiverted's/unverified's own manager guidance) in place of the generic "batch cancelled" wording every no-start outcome used to carry regardless of which one applied.
       const tail = noStart ? ` (${typeof noStart === "string" ? noStart : "batch cancelled — not started"})` : "";
-      const out: { workerSessionId: string; reason: string; started?: boolean }[] = [];
+      const out: MergeBatchResult["fallback"] = [];
       const heldReason = (h: { branch: string; assembledTip: string | null; liveTip: string | null; phase: BranchAdvancedDuringGate["phase"]; gitUnverified: boolean; tipUnverifiable: boolean; solo?: boolean }) =>
         // @decision f2b4d684 (round 7, item 3) — a transient cause (either source) must never get the
         // generic "never gated" text below, and must always carry the manual-remedy fallback.
@@ -30006,6 +30045,8 @@ export class SessionService {
         // Card 9623e943: a policy-blocked candidate is skipped EXACTLY like a review-moved one — never solo-confirmed from ANY caller path.
         const policyText = policyBlocked.get(f.workerSessionId);
         if (policyText) { out.push({ workerSessionId: f.workerSessionId, reason: policyText + tail, started: false }); unit?.release(); continue; }
+        const goneText = landingHeld.get(f.workerSessionId);
+        if (goneText) { out.push({ workerSessionId: f.workerSessionId, reason: goneText + tail, started: false, heldByLandedCheck: true }); unit?.release(); continue; }
         if (noStart) { out.push({ workerSessionId: f.workerSessionId, reason: f.reason + tail, started: false }); unit?.release(); continue; }
         const owner = this.resolveLineageOwnerForWorker(managerSessionId, f.workerSessionId);
         if (!owner) {
@@ -30050,6 +30091,9 @@ export class SessionService {
       }
       for (const [id, text] of policyBlocked) {
         if (!out.some((o) => o.workerSessionId === id)) out.push({ workerSessionId: id, reason: text + tail, started: false });
+      }
+      for (const [id, text] of landingHeld) {
+        if (!out.some((o) => o.workerSessionId === id)) out.push({ workerSessionId: id, reason: text + tail, started: false, heldByLandedCheck: true });
       }
       return out;
     };
@@ -30151,7 +30195,7 @@ export class SessionService {
     const finishRefusedStillAtCachedTip = new Set<string>();
     for (const f of cachedFinishRefused) {
       const cand = chosen.find((c) => c.workerSessionId === f.workerSessionId);
-      if (!cand || reviewMoved.has(cand.workerSessionId) || policyBlocked.has(cand.workerSessionId)) continue;
+      if (!cand || reviewMoved.has(cand.workerSessionId) || policyBlocked.has(cand.workerSessionId) || landingHeld.has(cand.workerSessionId)) continue;
       if (!f.assembledTip) continue; // unresolvable at mint time — fail toward a fresh run
       try {
         const liveTip = await resolveBranchTip(finalRepoPath, cand.branch, { timeoutMs: this.gitOpMs });
@@ -30171,7 +30215,9 @@ export class SessionService {
         }
         // The suffix here is always `|mergeGate:on` — an OFF batch returned to the per-branch fallback above and
         // never attaches; it is folded anyway so the solo and batch keys share one shape.
-        if (allResolved) verdictIdentity = heads.slice().sort().join(",") + mergeGateIdentitySuffix(batchDecision.identityValue);
+        // What main holds can change while no branch moves, so who is held back is part of the identity.
+        const held = landingHeld.size ? `|held:${[...landingHeld.keys()].sort().join(",")}` : "";
+        if (allResolved) verdictIdentity = heads.slice().sort().join(",") + mergeGateIdentitySuffix(batchDecision.identityValue) + held;
       } catch { /* fail-safe: undefined identity never dedupe-hits, see doc above */ }
     }
     //
@@ -31296,10 +31342,12 @@ export class SessionService {
         // clipped) so a K-candidate batch can't flood the nudge. Empty string when there is nothing to list.
         // @decision 2c16447b — never claim routing that didn't happen: count only `started` fallbacks as routed.
         const fallbackSummary = (v: MergeBatchResult) => {
-          const notStarted = v.fallback.filter((f) => f.started === false).length;
-          const started = v.fallback.length - notStarted;
+          const held = v.fallback.filter((f) => f.heldByLandedCheck).length;
+          const notStarted = v.fallback.filter((f) => f.started === false && !f.heldByLandedCheck).length;
+          const started = v.fallback.length - notStarted - held;
           return `${started} candidate(s) routed to an individual worker_merge_confirm instead (each already notified separately)` +
-            (notStarted > 0 ? `; ${notStarted} candidate(s) NOT started — re-run worker_merge_confirm on them by hand (see per-candidate reasons)` : "") + ".";
+            (notStarted > 0 ? `; ${notStarted} candidate(s) NOT started — re-run worker_merge_confirm on them by hand (see per-candidate reasons)` : "") +
+            (held > 0 ? `; ${held} candidate(s) held back over work they landed before (see per-candidate reasons)` : "") + ".";
         };
         const fallbackList = (v: MergeBatchResult) => {
           const MAX_LISTED = 4, MAX_REASON = 220;

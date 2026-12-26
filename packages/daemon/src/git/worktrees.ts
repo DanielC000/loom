@@ -397,6 +397,8 @@ export interface WorkerTipLedgerFacts {
    *  read-only consumer with no live branch ref (see `getTaskMergedInfo`'s own doc for why that's safe
    *  and needed). Most-recent row wins on >1; caller must still verify reachability from the checked ref. */
   lookupLandedForBranch: (branch: string) => string | null;
+  /** Every landing recorded for this worker branch, solo and batch: its tip then, and the commit on main. */
+  landingsForBranch: (branch: string) => Array<{ tip: string; landedSha: string }>;
 }
 
 // @decision 0f965ab7 — catch simple-git's synchronous construct throw once, centrally, via this stub

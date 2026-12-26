@@ -1005,6 +1005,11 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  // card 9b8e00bd: many real landings, one after another; solo, one loaded host, max of the runs: 242s, 518s, 472s, 237s
+  "merge-landed-work-gone-batch": 560_000,
+  "merge-landed-work-gone-records": 1_140_000,
+  "merge-landed-work-gone-healthy": 960_000,
+  "merge-landed-work-gone-solo": 540_000,
   // card cb762c4b: many real-git landings, four at a time; solo 133s once, one host
   "canonical-landing-steering": 330_000,
   // same card; solo once, one host: 62s, 60s, 77s (held files and repeated landings)
