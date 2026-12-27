@@ -398,6 +398,58 @@ function reportsThisWrite(reported: string, written: string): boolean {
 }
 
 /**
+ * @decision 5184b47f — does this prompt hook report the write that carried the owner's words? As `reportsThisWrite`,
+ * also with both sides folded and trailing white space cut. Never a substring or a prefix.
+ */
+function reportConfirmsWrite(reported: string, written: string): boolean {
+  if (reportsThisWrite(reported, written)) return true;
+  const fold = (s: string) => normalizeForMismatchNotice(s).trimEnd();
+  return reportsThisWrite(fold(reported), fold(written));
+}
+
+/** Card 5184b47f: how many written owner messages wait for their report, per session. */
+const OWNER_WRITES_KEPT = 8;
+
+/** @decision 5184b47f — the owner's words by message number: the writes waiting for their report, the newest confirmed. */
+export type OwnerReplyLedger = {
+  ownerWrites?: { seq: number; words: string; written: string; reported?: boolean }[];
+  confirmedOwner?: { seq: number; words: string };
+  ownerAttributionSeq: number;
+};
+
+function noteOwnerWrite(live: OwnerReplyLedger, seq: number | null | undefined, words: string, written: string): void {
+  if (typeof seq !== "number") return; // unknown number: never confirmable
+  const writes = (live.ownerWrites ??= []);
+  writes.push({ seq, words, written });
+  if (writes.length > OWNER_WRITES_KEPT) writes.shift();
+}
+
+/** An older number never replaces a newer one (a reordered queue delivers them out of order). */
+function noteOwnerConfirmed(live: OwnerReplyLedger, seq: number | null | undefined, words: string): void {
+  if (typeof seq !== "number") return;
+  if (live.confirmedOwner === undefined || seq >= live.confirmedOwner.seq) live.confirmedOwner = { seq, words };
+}
+
+/**
+ * True when the report is the FIRST one of the newest message's write. A second report of a write is a recall, and
+ * for an older message a late report can't be told from a recall: neither is exempt.
+ */
+function confirmOwnerWrites(live: OwnerReplyLedger, reported: unknown): boolean {
+  if (typeof reported !== "string" || isEngineTaskNotificationReport(reported)) return false;
+  let first = false;
+  for (const w of live.ownerWrites ?? []) {
+    if (!reportConfirmsWrite(reported, w.written)) continue;
+    if (!w.reported && w.seq === live.ownerAttributionSeq) first = true;
+    w.reported = true;
+    noteOwnerConfirmed(live, w.seq, w.words);
+  }
+  return first;
+}
+
+/** What `question_resolve` may record. `words` is null whenever the newest owner message is not confirmed. */
+export type OwnerReply = { words: string | null; unconfirmed: boolean; discard: "race" | "unverified" | null };
+
+/**
  * @decision 543f1fb9 — while a draft has stopped an Enter of this turn, a prompt hook counts as ours only when it
  * carries our text. A short text is found in other lines by chance, so containment alone needs a long one.
  */
@@ -4294,6 +4346,9 @@ interface Live {
   // (never a proactive/system turn), and a match here never substitutes for the committing turn's own
   // owner-auth + confirm round-trip. See 2b26035c's record, "Decision B" section.
   recentOwnerTurns: string[];
+  // @decision 5184b47f — what `question_resolve` reads; only `noteOwnerWrite`/`noteOwnerConfirmed` write them.
+  ownerWrites?: OwnerReplyLedger["ownerWrites"];
+  confirmedOwner?: OwnerReplyLedger["confirmedOwner"];
   // Card c2c750a9: a BOUNDED, oldest-first ring of the last `COMPOSER_ACCUM_WINDOW` submitted turns'
   // (`gen`, text) — pushed once per `submit()` call, at the same point `gen` itself is minted, so it
   // always ends with the CURRENT submission by the time `[prompt-echo]` reads it later. Feeds
@@ -4303,7 +4358,7 @@ interface Live {
   // full TEXT (not just a length+hash signature like `ambiguousDispatches`) is intentional here: the
   // detector's CONFIRMATION stage must hash the actual concatenation in gen order, which a signature alone
   // cannot reconstruct — bounded to a handful of entries, this is cheap.
-  recentWrittenTurns: { gen: number; text: string }[];
+  recentWrittenTurns: { gen: number; text: string; ownerless?: boolean }[];
   // Card d005f55b DoD-2 — the REPORTED-side counterpart to `recentWrittenTurns` above: a BOUNDED,
   // oldest-first ring of the last `COMPOSER_ACCUM_WINDOW` generations' own REPORTED length+hash. Pushed
   // once per `UserPromptSubmit` hook that carries a usable `prompt` field — the SAME point `[prompt-echo]`
@@ -4629,6 +4684,9 @@ export interface CodexLive {
   activeTurnOwnerText: string | null;
   lastPromptOwnerText: string | null;
   recentOwnerTurns: string[];
+  // Card 5184b47f: the same numbers and ledger as `Live` (`OwnerReplyLedger`).
+  ownerAttributionSeq: number;
+  confirmedOwner?: OwnerReplyLedger["confirmedOwner"];
   activeTurnSenderId: string | null;
   lastPromptSenderId: string | null;
   /** Codex-only: whether THIS pty instance has already answered the first-use-per-directory trust
@@ -5006,6 +5064,8 @@ export interface PtyHostEvents {
   onGiveUpConfirmed?(sessionId: string, logicalId: string, latencyMs: number): void;
   /** Card 543f1fb9: a kickoff or limit replay has waited {@link HELD_TURN_NOTICE_MS} behind unsent terminal text. */
   onHeldTurnStalled?(sessionId: string): void;
+  /** @decision 5184b47f — a NEW owner message (composer or terminal Enter) was accepted, in the same synchronous step. */
+  onOwnerMessageAccepted?(sessionId: string): void;
   /** @decision a8f8a8f2 — onKickoffGiveUpExhausted: PtyHost has no DB/manager access; implementer decides
    *  park+notify.
    *  @decision 00bd3b4a — msgId/rootMsgId let a LATE confirming hook find a "parked" record to retract.
@@ -8957,6 +9017,7 @@ export class PtyHost {
       activeTurnProactive: false, lastPromptProactive: false,
       activeTurnOwnerText: null, lastPromptOwnerText: null,
       recentOwnerTurns: [],
+      ownerAttributionSeq: 0,
       activeTurnSenderId: null, lastPromptSenderId: null,
       trustDialogAnswered: false, trustDialogPending: false,
       lastBusyMarkerAt: 0, enterWrittenAt: 0, enterPending: false, submitConfirmAttempts: 0, busyStaleGen: 0, submitCancelGen: 0, busyStaleTimer: null, kickoffDelivered: false,
@@ -9609,15 +9670,19 @@ export class PtyHost {
     route: TurnRoute | undefined, kind: QueuedMessageKind, questionId: string | undefined, ownerText: string | undefined,
     proactive: boolean, senderId: string | null | undefined, reportEventId: string | undefined,
     logicalId: string | undefined, mintedAtGen: number | undefined, mintedAtWallClock: number | undefined, bornAt?: number,
-    commandStart = false,
+    commandStart = false, ownerTextSeqOverride?: number | null,
   ): EnqueueResult {
     if (!live.alive) return { delivered: false, reason: "session-dead", queued: false, deliveryState: "dropped" };
     const normalizedSenderId = senderId ?? null;
+    const ownerTextSeq = ownerText === undefined ? undefined
+      : ownerTextSeqOverride !== undefined ? ownerTextSeqOverride : ++live.ownerAttributionSeq;
+    if (ownerText !== undefined && ownerTextSeqOverride === undefined) this.ownerMessageAccepted(sessionId);
     if (live.bootReady && !live.busy && !live.stopping && !live.drainHeld) {
       live.activeTurnRoute = route ?? null; live.lastPromptRoute = route ?? null;
       live.activeTurnProactive = proactive; live.lastPromptProactive = proactive;
       live.activeTurnOwnerText = ownerText ?? null; live.lastPromptOwnerText = ownerText ?? null;
       if (ownerText !== undefined) {
+        noteOwnerConfirmed(live, ownerTextSeq, ownerText); // @decision 5184b47f — codex has no hook: at the write
         pushRecentOwnerTurn(live.recentOwnerTurns, ownerText);
       }
       live.activeTurnSenderId = normalizedSenderId; live.lastPromptSenderId = normalizedSenderId;
@@ -9636,6 +9701,7 @@ export class PtyHost {
       ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}),
       ...(bornAt !== undefined ? { bornAt } : {}),
       ...(commandStart ? { commandStart: true } : {}),
+      ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}),
     };
     live.pending.push(entry);
     return { delivered: false, queued: true, deliveryState: "queued" };
@@ -9659,6 +9725,7 @@ export class PtyHost {
     live.activeTurnProactive = entry.proactive ?? false; live.lastPromptProactive = entry.proactive ?? false;
     live.activeTurnOwnerText = entry.ownerText ?? null; live.lastPromptOwnerText = entry.ownerText ?? null;
     if (entry.ownerText !== undefined) {
+      noteOwnerConfirmed(live, entry.ownerTextSeq, entry.ownerText);
       pushRecentOwnerTurn(live.recentOwnerTurns, entry.ownerText);
     }
     live.activeTurnSenderId = entry.senderId ?? null; live.lastPromptSenderId = entry.senderId ?? null;
@@ -11334,6 +11401,9 @@ export class PtyHost {
         live.busyReleaseOwedGen = null; // card 543f1fb9: this hook's turn owns `busy` now
         if (submitWasOutstanding) this.confirmBundledFyi(live); // @decision b9a7b5eb — FYIs ride this confirmed turn: stamp them delivered now
         this.resolveFlushMarker(sessionId, live); // card ac7884e3 — see that method's own doc
+        // @decision 5184b47f — by text alone, whatever the generation or `submitWasOutstanding` say: a late report
+        // of an earlier write confirms truthfully.
+        const confirmedOwnerWrite = confirmOwnerWrites(live, hook.prompt);
         // @decision 4a0af485 — captured BEFORE the purge call below (which can itself delete an entry): with
         // no pre-existing ambiguity this hook can only be about the CURRENT generation, making the CONFIRMED
         // log below safe; otherwise the purge call's return value settles which generation it belongs to.
@@ -11414,6 +11484,7 @@ export class PtyHost {
               // here is unreachable; if it ever were reached it passes through as null = unknown rank (fails closed,
               // never clears a marker), never a fresh mint.
               this.attributeOwnerText(live, live.pendingRawOwnerSubmit, live.pendingRawOwnerSubmitSeq);
+              noteOwnerConfirmed(live, live.pendingRawOwnerSubmitSeq, live.pendingRawOwnerSubmit);
             } else {
               // Lengths only — never content (log-message-content-gate).
               // eslint-disable-next-line no-console
@@ -11424,7 +11495,7 @@ export class PtyHost {
           } else if (fresh && submitWasOutstanding) {
             // @decision d326c3c2 — a genuine owner line raced in and was discarded here by design
             // (fca6af6d); record ONLY that it happened (timestamp/gen), never the text, so
-            // question_resolve's fallback can refuse instead of quoting a stale earlier owner turn.
+            // question_resolve can say why it records nothing (5184b47f).
             this.markOwnerRawSubmitDropped(live, "race");
           } else {
             // @decision 1262d003 — a STALE (>RAW_OWNER_SUBMIT_TTL_MS) owner raw submit is dropped unattributed;
@@ -11435,11 +11506,11 @@ export class PtyHost {
           live.pendingRawOwnerSubmitAt = null;
           live.pendingRawOwnerSubmitSeq = null;
         } else if (
-          !submitWasOutstanding && typeof hook.prompt === "string" && hook.prompt.trim() !== "" &&
-          !isEngineTaskNotificationReport(hook.prompt)
+          !submitWasOutstanding && !confirmedOwnerWrite && typeof hook.prompt === "string" && hook.prompt.trim() !== "" &&
+          !isEngineTaskNotificationReport(hook.prompt) && !this.isLateReportInOwnersTurn(live, hook.prompt)
         ) {
           // @decision 1262d003 — a prompt with no submit() outstanding and no reconstruction pending is an
-          // owner terminal turn Loom never captured (history recall); mark it, never quote an older turn.
+          // owner terminal turn Loom never captured (history recall); mark it, so no older turn is recorded.
           this.markOwnerRawSubmitDropped(live, "unverified");
         }
         // @decision 7114838d — frame-splice detector: LOG-ONLY (fixes nothing, unblocks 3ce3fa39), compares
@@ -12823,7 +12894,7 @@ export class PtyHost {
     const liveCodexEntry = this.liveCodex.get(sessionId);
     if (liveCodexEntry) {
       const { text: sanitizedCodexText } = sanitizeLoneSurrogates(text, kind);
-      return this.enqueueStdinCodex(sessionId, liveCodexEntry, sanitizedCodexText, source, onDeliver, route, kind, questionId, ownerText, proactive, senderId, reportEventId, logicalId, mintedAtGen, mintedAtWallClock, bornAt, commandStart);
+      return this.enqueueStdinCodex(sessionId, liveCodexEntry, sanitizedCodexText, source, onDeliver, route, kind, questionId, ownerText, proactive, senderId, reportEventId, logicalId, mintedAtGen, mintedAtWallClock, bornAt, commandStart, ownerTextSeqOverride);
     }
     const live = this.live.get(sessionId);
     // `queued: false` makes the negative explicit: nothing is recorded, nothing will ever deliver this —
@@ -12849,6 +12920,8 @@ export class PtyHost {
     const ownerTextSeq: number | null | undefined = ownerText === undefined
       ? undefined
       : ownerTextSeqOverride !== undefined ? ownerTextSeqOverride : this.nextOwnerAttributionSeq(live);
+    // Only a fresh message (no carried number) is one a successor may have missed.
+    if (ownerText !== undefined && ownerTextSeqOverride === undefined) this.ownerMessageAccepted(sessionId);
     // @decision 21a281b6 — captureMintGen must stay a strict, EXPLICIT opt-in, never a
     // `mintedAtWallClock`-presence fallback:
     //
@@ -13462,7 +13535,46 @@ export class PtyHost {
   }
 
   /**
-   * @decision d326c3c2 — consulted ONLY by question_resolve's fallback; never widens
+   * @decision 5184b47f — the words are handed out only when the NEWEST owner message is the confirmed one. Read
+   * this in the same synchronous step as the write: no await may come between them.
+   */
+  getOwnerReplyForResolve(sessionId: string): OwnerReply {
+    const live = this.findAnyLive(sessionId);
+    const newest = live?.ownerAttributionSeq ?? 0;
+    if (newest === 0) return { words: null, unconfirmed: false, discard: null };
+    const confirmed = live?.confirmedOwner;
+    const words = confirmed?.seq === newest ? confirmed.words : null;
+    // The marker explains a refusal only while it IS the newest number; after that, the newer message does.
+    const marked = words === null && this.live.get(sessionId)?.raceDiscardedOwnerSubmitSeq === newest;
+    return { words, unconfirmed: words === null, discard: marked ? this.getOwnerSubmitDiscardReason(sessionId) : null };
+  }
+
+  /**
+   * @decision 5184b47f — a late report of a text Loom wrote WITHOUT owner words is no terminal turn. Spared only
+   * inside the owner's confirmed turn: there it takes no number.
+   */
+  private isLateReportInOwnersTurn(live: Live, reported: string): boolean {
+    if (live.activeTurnOwnerText === null || live.confirmedOwner?.seq !== live.ownerAttributionSeq) return false;
+    const writes = live.recentWrittenTurns.filter((t) => reportConfirmsWrite(reported, t.text));
+    return writes.length > 0 && writes.every((t) => t.ownerless === true);
+  }
+
+  /**
+   * @decision 5184b47f — this session may have missed an owner message: it takes a number without words, so
+   * nothing this session already holds is recorded.
+   */
+  noteUnheardOwnerMessage(sessionId: string): void {
+    const live = this.findAnyLive(sessionId);
+    if (live) ++live.ownerAttributionSeq;
+  }
+
+  private ownerMessageAccepted(sessionId: string): void {
+    try { this.events.onOwnerMessageAccepted?.(sessionId); }
+    catch (e) { console.warn(`[owner-text] ${sessionId} could not tell the successor: ${(e as Error)?.message ?? e}`); }
+  }
+
+  /**
+   * @decision d326c3c2 — consulted ONLY for question_resolve's refusal wording; never widens
    * getActiveTurnOwnerText's own contract or Primitive A's semantics. Claude-only (`this.live`, not
    * `findAnyLive`) — codex has no raw-terminal owner-attribution mechanism to race in the first place.
    */
@@ -13661,6 +13773,7 @@ export class PtyHost {
         const seq = m.ownerTextSeq;
         if (typeof seq === "number" && claude.highestOwnerTextSeq !== undefined && seq < claude.highestOwnerTextSeq) continue;
         claude.activeTurnOwnerText = m.ownerText;
+        noteOwnerConfirmed(claude, m.ownerTextSeq, m.ownerText); // the pull hands the text to the agent
         pushRecentOwnerTurn(claude.recentOwnerTurns, m.ownerText);
         if (typeof seq === "number") {
           if (claude.highestOwnerTextSeq === undefined || seq > claude.highestOwnerTextSeq) claude.highestOwnerTextSeq = seq;
@@ -13670,6 +13783,7 @@ export class PtyHost {
         }
       } else {
         live.activeTurnOwnerText = m.ownerText;
+        noteOwnerConfirmed(live, m.ownerTextSeq, m.ownerText);
         pushRecentOwnerTurn(live.recentOwnerTurns, m.ownerText);
       }
     }
@@ -13898,7 +14012,15 @@ export class PtyHost {
     const m = live.pending.find((m) => m.id === id);
     if (!m) return { edited: false }; // already drained / unknown id — safe no-op
     if (!this.isHumanEditable(m)) return { edited: false, refused: true }; // not the human's own text — read-only
+    if (text === m.text) return { edited: true }; // nothing new was said
     m.text = text; // identity (id) and FIFO position preserved; only the body changes
+    // @decision 5184b47f — an edit takes a number, or a late report of the write before it records the replaced words.
+    // Only the newest message keeps a KNOWN one: a typo mended in an older one must never make it the owner's last word.
+    const newest = m.ownerTextSeq === live.ownerAttributionSeq;
+    ++live.ownerAttributionSeq;
+    m.ownerTextSeq = newest ? live.ownerAttributionSeq : null;
+    if (m.ownerText !== undefined) m.ownerText = text;
+    this.ownerMessageAccepted(sessionId);
     return { edited: true };
   }
 
@@ -15064,9 +15186,9 @@ export class PtyHost {
    * ("no owner text this turn") case is handled by each CALLER, not this helper, matching submit()'s prior
    * inline shape exactly (byte-identical behavior for the composer/companion path this factors out of).
    */
-  /** @decision 2400d0bc — the ONLY minter of `Live.ownerAttributionSeq`; every rank comparison this card
-   *  introduces (`lastPromptOwnerTextSeq`/`QueuedMessage.ownerTextSeq`/`raceDiscardedOwnerSubmitSeq`) comes
-   *  from this one counter, so they're always comparable regardless of wall-clock resolution. */
+  /** @decision 2400d0bc — every rank comparison (`lastPromptOwnerTextSeq`/`QueuedMessage.ownerTextSeq`/
+   *  `raceDiscardedOwnerSubmitSeq`) comes from the one `Live.ownerAttributionSeq` counter, never wall-clock, so
+   *  they're always comparable. `editQueued`, `noteUnheardOwnerMessage` and the codex paths count it up too. */
   private nextOwnerAttributionSeq(live: Live): number {
     return ++live.ownerAttributionSeq;
   }
@@ -15233,6 +15355,7 @@ export class PtyHost {
         for (const m of origin) {
           if (m.ownerText !== undefined) {
             this.attributeOwnerText(live, m.ownerText, m.ownerTextSeq);
+            noteOwnerWrite(live, live.lastPromptOwnerTextSeq, m.ownerText, text);
             attributedAny = true;
           }
         }
@@ -15251,6 +15374,7 @@ export class PtyHost {
       }
     } else if (ownerText !== undefined) {
       this.attributeOwnerText(live, ownerText, ownerTextSeq);
+      noteOwnerWrite(live, live.lastPromptOwnerTextSeq, ownerText, text);
     } else {
       live.activeTurnOwnerText = null;
       live.lastPromptOwnerText = null;
@@ -15296,7 +15420,10 @@ export class PtyHost {
     // always holds exactly one entry per generation, oldest-first, ending with this one. Must happen here
     // (not later) so a late/async writeChunked failure still leaves the entry in place — the accumulation
     // this detects is about what the COMPOSER received, not whether the write later succeeded.
-    live.recentWrittenTurns.push({ gen, text });
+    // @decision 5184b47f — `ownerless` only when every member is positively Loom's; unknown origin may be the owner's.
+    const ownerless = !!origin?.length && origin.every((m) => m.ownerText === undefined && m.source !== "human"
+      && (m.kind === "warning" || (!!m.senderId && m.senderId !== HUMAN_COMPOSER_SENDER_ID)));
+    live.recentWrittenTurns.push({ gen, text, ownerless });
     if (live.recentWrittenTurns.length > COMPOSER_ACCUM_WINDOW) live.recentWrittenTurns.shift();
     // Card b68d1f5b Code Review: SAME chokepoint, SAME gen, but a SEPARATE, longer-horizon, integer-only
     // history for detectPastePlaceholderLengthLoss's gen discriminator — see Live.recentWrittenLineCounts'
@@ -17974,6 +18101,7 @@ export class PtyHost {
         live.pendingRawOwnerSubmitAt = Date.now();
         // @decision 1262d003 — the rank is minted when the raw submit is AUTHORED, never at drop time.
         live.pendingRawOwnerSubmitSeq = this.nextOwnerAttributionSeq(live);
+        this.ownerMessageAccepted(sessionId);
       }
       // @decision 2521bf51 — `writeStdin` arms the hold on `draft.submitted !== null` ALONE, never
       // `wasDirty && composerLen===0`: a lone chunk (e.g. "abc\r") can dirty AND free the composer

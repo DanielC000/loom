@@ -6,23 +6,18 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // reasoning to chat scrollback and lands a moot 'cancelled' row instead of an 'answered' one).
 //
 // THE LOAD-BEARING ANTI-FABRICATION INVARIANT under test: `note` is ALWAYS the server-captured
-// `ownerText` of an owner-authored turn — the CURRENT one (PtyHost.getActiveTurnOwnerText), or (card
-// fix(mcp): let question_resolve accept mid-turn-tool composer answers, origin finding ca341979) the
-// single most-recent one (PtyHost.getRecentOwnerTurns[0]) when the current turn isn't owner-formed — the
+// text of the owner's newest message, once confirmed (PtyHost.getOwnerReplyForResolve, card 5184b47f) — the
 // agent supplies only `questionId` (+ `chosenOption` where the question offers one). There is no
 // free-text note param the agent can populate.
 //
 // HERMETIC + CLAUDE-FREE.
-//   PART 1 — a lightweight fake `pty` (getActiveTurnOwnerText + an independently-settable
-//     getRecentOwnerTurns ring) drives the MCP tool handlers directly (OrchestrationMcpRouter /
-//     PlatformMcpRouter), covering:
+//   PART 1 — a lightweight fake `pty` (getOwnerReplyForResolve) drives the MCP tool handlers directly
+//     (OrchestrationMcpRouter / PlatformMcpRouter), covering:
 //   (A) resolve-with-owner-text on a free-text (no-options) decision — lands 'answered' with the
 //       verbatim ownerText as note, chosenOption null; identical terminal shape to a REST answer
 //       (db.answerQuestion — same write, same fields) so question_pull/history behave the same.
 //   (B) refuse when NEITHER the current turn NOR any recent turn is owner-formed.
-//   (B2) CROSS-TURN fallback — current turn not owner-formed, but a recent one was: resolves via
-//       getRecentOwnerTurns[0] (the LATEST recent turn, not an older one).
-//   (B3) the current turn's ownerText is preferred over the recent-turns fallback when both exist.
+//   (B2) refuse when the newest owner message is not confirmed.
 //   (C) refuse type:"credential" outright.
 //   (D) chosenOption validated against a decision's offered `options` (wrong option rejected; a
 //       question with NO options rejects a supplied chosenOption too — omit it, the note carries it).
@@ -42,7 +37,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //     with that exact composer text as the note.
 //   (Part 2b) the REAL cross-turn case: a genuine Stop hook ends the owner-formed turn (clearing
 //     getActiveTurnOwnerText), then a LATER question_resolve call still resolves via the real
-//     getRecentOwnerTurns ring, which Stop never clears — the actual gap the card fixes.
+//     confirmed message, which Stop never clears.
 //
 // Run: 1) build (turbo builds shared first), 2) node test/question-resolve.mjs
 import fs from "node:fs";
@@ -105,21 +100,19 @@ try {
   // ============ PART 1 — fake pty, MCP tool handlers ============
   const fakePty = {
     ownerText: new Map(),
-    // Separate, independently-settable recent-turns ring (card fix(mcp): let question_resolve accept
-    // mid-turn-tool composer answers) — defaults to mirroring `ownerText` (byte-identical to the old
-    // fake) unless a test explicitly overrides it via `recentTurns.set(sid, [...])`, so a case can
-    // simulate "current turn is NOT owner-formed, but a recent one was" independently of the current-turn
-    // map.
-    recentTurns: new Map(),
-    // Card d326c3c2: an independently-settable race-discard marker (timestamp/gen only, mirrored here as
-    // a bare boolean set) — defaults to false for every existing test, so this is purely additive.
+    // `ownerText` = the newest message, confirmed (card 5184b47f: which text that is, the real host decides;
+    // test/pty-owner-confirm-resolve.mjs drives it). `unconfirmed`/`raceDiscarded` are the two other states.
+    unconfirmed: new Set(),
     raceDiscarded: new Set(),
-    getActiveTurnOwnerText(sid) { return this.ownerText.has(sid) ? this.ownerText.get(sid) : null; },
-    getRecentOwnerTurns(sid) {
-      if (this.recentTurns.has(sid)) return this.recentTurns.get(sid);
-      const t = this.ownerText.get(sid); return t ? [t] : [];
+    // The getters the tool must NOT read: they keep holding an older reply, so a fallback to them would be stored.
+    recentTurns: new Map(),
+    getActiveTurnOwnerText(sid) { return this.ownerText.get(sid) ?? null; },
+    getRecentOwnerTurns(sid) { return this.recentTurns.get(sid) ?? []; },
+    getOwnerReplyForResolve(sid) {
+      if (this.raceDiscarded.has(sid)) return { words: null, unconfirmed: true, discard: "race" };
+      if (this.unconfirmed.has(sid)) return { words: null, unconfirmed: true, discard: null };
+      return { words: this.ownerText.get(sid) ?? null, unconfirmed: false, discard: null };
     },
-    hasRaceDiscardedOwnerSubmit(sid) { return this.raceDiscarded.has(sid); },
     isAlive: () => true,
     enqueueStdin: () => ({ delivered: true }),
     getActiveTurnOrigin: () => null,
@@ -147,46 +140,29 @@ try {
 
   // ============ (B) refuse when there is no owner reply at all (current OR recent) ============
   insertQ("b1", { sessionId: "mgrA", projectId: "pA", title: "No owner text yet" });
-  fakePty.ownerText.delete("mgrA"); // simulate: no owner-authored turn in flight, and (default mirroring) no recent one either
+  fakePty.ownerText.delete("mgrA"); // no confirmed newest message, while the old getters still hold a stale one:
+  fakePty.recentTurns.set("mgrA", ["a STALE older reply"]); // a fallback to them would resolve and store it
   const refusedB = await call(mgrServer, "question_resolve", { questionId: "b1" });
   check("(B) refused — no owner reply yet this session", typeof refusedB.error === "string" && refusedB.error.includes("no owner reply yet this session"));
-  check("(B) the row is untouched (still pending)", db.getQuestion("b1").state === "pending");
-
-  // ============ (B2) CROSS-TURN fallback — current turn not owner-formed, but a RECENT one was ============
-  // (card fix(mcp): let question_resolve accept mid-turn-tool composer answers, origin finding ca341979,
-  // axis a) — the asker ended its own turn (e.g. after spawning workers) and only calls question_resolve
-  // on a LATER, non-owner-formed turn. getActiveTurnOwnerText is null, but getRecentOwnerTurns still
-  // carries the owner's most recent reply — question_resolve must fall back to it rather than refuse.
-  insertQ("b2", { sessionId: "mgrA", projectId: "pA", title: "Cross-turn resolve" });
-  fakePty.ownerText.delete("mgrA"); // current turn is NOT owner-formed (e.g. a worker-report-triggered turn)
-  fakePty.recentTurns.set("mgrA", ["Go with option two, thanks", "an even older owner turn"]);
-  const resolvedB2 = await call(mgrServer, "question_resolve", { questionId: "b2" });
-  check("(B2) resolves via the RECENT-turn fallback when the current turn isn't owner-formed", resolvedB2.resolved === true && resolvedB2.note === "Go with option two, thanks");
-  check("(B2) uses index [0] only (the LATEST recent turn), not an older one", resolvedB2.note !== "an even older owner turn");
-  fakePty.recentTurns.delete("mgrA"); // reset back to default mirroring for later cases
-
-  // ============ (B3) current-turn ownerText WINS over a stale recent-turns entry ============
-  insertQ("b3", { sessionId: "mgrA", projectId: "pA", title: "Current beats recent" });
-  fakePty.ownerText.set("mgrA", "the CURRENT reply");
-  fakePty.recentTurns.set("mgrA", ["a STALE older reply", "the CURRENT reply"]);
-  const resolvedB3 = await call(mgrServer, "question_resolve", { questionId: "b3" });
-  check("(B3) the CURRENT turn's ownerText is preferred over the recent-turns fallback", resolvedB3.resolved === true && resolvedB3.note === "the CURRENT reply");
-  fakePty.ownerText.delete("mgrA");
+  check("(B) the row is untouched (still pending)", db.getQuestion("b1").state === "pending" && db.getQuestion("b1").note === null);
   fakePty.recentTurns.delete("mgrA");
 
-  // ============ (B4) card d326c3c2: race-discard REFUSES rather than quoting a stale recent turn ============
-  // Reproduces the real incident this card fixes: the current turn isn't owner-formed (no ownerText), a
-  // recent turn exists (the owner's PREVIOUS reply) — the old code would silently fall back to it — but a
-  // raw-terminal reply raced an in-flight agent turn and was discarded, so the marker is set. Must REFUSE,
-  // never fall back to the stale recent turn.
+  // ============ (B2) the newest owner message is not confirmed ============
+  insertQ("b2", { sessionId: "mgrA", projectId: "pA", title: "Unconfirmed newest" });
+  fakePty.ownerText.set("mgrA", "an older reply");
+  fakePty.unconfirmed.add("mgrA");
+  const refusedB2 = await call(mgrServer, "question_resolve", { questionId: "b2" });
+  check("(B2) refused — the newest owner message is not confirmed", typeof refusedB2.error === "string" && refusedB2.error.includes("not confirmed as delivered"));
+  check("(B2) the row is untouched, no note", db.getQuestion("b2").state === "pending" && db.getQuestion("b2").note === null);
+  fakePty.unconfirmed.delete("mgrA");
+  fakePty.ownerText.delete("mgrA");
+
+  // ============ (B4) card d326c3c2: a raw reply that raced a turn and was discarded ============
   insertQ("b4", { sessionId: "mgrA", projectId: "pA", title: "Race-discarded — must refuse" });
-  fakePty.ownerText.delete("mgrA"); // current turn not owner-formed
-  fakePty.recentTurns.set("mgrA", ["yes dispatch. I not only wnat the sale Also research other websites."]); // the STALE prior owner turn
-  fakePty.raceDiscarded.add("mgrA"); // the owner's ACTUAL latest reply ("office@ works, switch it") raced and was discarded
+  fakePty.raceDiscarded.add("mgrA");
   const refusedB4 = await call(mgrServer, "question_resolve", { questionId: "b4" });
-  check("(B4) REFUSED — never silently quotes the stale prior owner turn", typeof refusedB4.error === "string" && refusedB4.error.includes("raced an in-flight agent turn"));
-  check("(B4) the row is untouched (still pending)", db.getQuestion("b4").state === "pending");
-  check("(B4) the STALE recent turn was never written anywhere", db.getQuestion("b4").note === null);
+  check("(B4) REFUSED with the raced wording", typeof refusedB4.error === "string" && refusedB4.error.includes("raced an in-flight agent turn"));
+  check("(B4) the row is untouched (still pending)", db.getQuestion("b4").state === "pending" && db.getQuestion("b4").note === null);
 
   // ============ (B5) card d326c3c2: once the marker clears (a genuine owner turn lands), resolve works normally ============
   insertQ("b5", { sessionId: "mgrA", projectId: "pA", title: "Marker cleared — resolves normally" });
@@ -195,7 +171,6 @@ try {
   const resolvedB5 = await call(mgrServer, "question_resolve", { questionId: "b5" });
   check("(B5) resolves normally once the marker is cleared", resolvedB5.resolved === true && resolvedB5.note === "office@ works, switch it");
   fakePty.ownerText.delete("mgrA");
-  fakePty.recentTurns.delete("mgrA");
 
   // ============ (C) refuse type:"credential" outright ============
   insertQ("c1", { sessionId: "mgrA", projectId: "pA", title: "A secret", type: "credential", credentialEnvVar: "X" });
@@ -276,6 +251,8 @@ try {
     check("(Part 2) POST /input delivers immediately (session was idle)", inputRes.statusCode === 200 && inputRes.json().delivered === true);
     check("(Part 2) getActiveTurnOwnerText is now populated with the LITERAL composer text (plan A)", realHost.getActiveTurnOwnerText("mgrLive") === composerText);
     check("(Part 2) getRecentOwnerTurns also carries it", realHost.getRecentOwnerTurns("mgrLive").includes(composerText));
+    // Card 5184b47f: the engine's report of the written text is what makes it recordable.
+    realHost.deliverHook("mgrLive", { hook_event_name: "UserPromptSubmit", prompt: composerText });
 
     // Build a REAL OrchestrationMcpRouter against this SAME real host and resolve the pending question —
     // proving the end-to-end wire: composer route -> PtyHost.activeTurnOwnerText -> question_resolve.

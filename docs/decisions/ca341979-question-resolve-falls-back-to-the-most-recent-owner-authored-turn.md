@@ -2,6 +2,8 @@
 
 ## Narrative
 
+Card `5184b47f` changed the source: `question_resolve` no longer reads the current turn or the ring, but the newest owner message once a prompt hook has confirmed it. The rule of this record (one latest message, never a scan or a join) stands; the two paragraphs below on the ring describe the first shape.
+
 Origin finding ca341979: `ownerText` falls back from the CURRENT turn to the single most-recent owner-authored turn (`PtyHost.getRecentOwnerTurns[0]`) when the current turn isn't owner-formed — e.g. the manager spawned workers, ended its own turn, and only gets to `question_resolve` on a LATER turn triggered by something else (a worker report drain, an idle nudge). This is the same bounded, never-cleared-at-Stop ring `companion/attestation.ts`'s `isVerbatimOwnerText` already widens onto (card `2b26035c`) — `[0]` only (not a scan of the whole window), so the note always attests the owner's LATEST word, never an older one stitched in to make a match.
 
 Both the current-turn source (`PtyHost.getActiveTurnOwnerText`) and the recent-turn source it falls back to are populated ONLY from an actual human composer submission (`pty/host.ts`'s `submit()`) — `resolveQuestionForAgent` (`mcp/questionTool.ts`) doesn't care which of the two supplied `ownerText`; either way it is server-captured, never agent-authored. This is what makes the fallback itself safe to take, not just the `[0]`-only bound on it.
@@ -10,8 +12,8 @@ Both the current-turn source (`PtyHost.getActiveTurnOwnerText`) and the recent-t
 
 ## Do not
 
-- Do not scan the whole owner-turn window for a match — always take `[0]` (the single most recent owner-authored turn), so the resolved note always attests the owner's LATEST word rather than an older one stitched in.
-- Do not concatenate multiple owner turns into one string before matching — `isVerbatimOwnerSubstringRecent` checks each recent turn independently for exactly this reason, and `question_resolve`'s `[0]`-only fallback follows the same principle.
+- Do not scan several owner messages for a match — only the single latest one, so the resolved note always attests the owner's LATEST word rather than an older one stitched in.
+- Do not concatenate multiple owner turns into one string before matching — `isVerbatimOwnerSubstringRecent` checks each recent turn independently for exactly this reason, and `question_resolve` follows the same principle.
 
 ## Source
 

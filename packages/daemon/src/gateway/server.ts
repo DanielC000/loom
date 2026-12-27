@@ -7853,7 +7853,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // Companion's decision_resolve or any other ctx.attest-gated lever to a non-Companion session — those
     // stay hard role-gated to role==="assistant" (registerCompanionCapabilities, companion/capabilities.ts)
     // regardless of whether ownerText is populated; the only new reader is question_resolve
-    // (mcp/questionTool.ts's resolveQuestionForAgent), which calls getActiveTurnOwnerText directly. And
+    // (mcp/questionTool.ts's resolveQuestionForAgent), which reads getOwnerReplyForResolve. And
     // (card 018ce1db) it can no longer reach a Companion session's own ownerText slot at all — see the
     // role-gate immediately above.
     // @decision 4458dd9e — senderId:HUMAN_COMPOSER_SENDER_ID lets consecutive composer entries queued

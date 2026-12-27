@@ -55,9 +55,13 @@ repeat their reply, or use the web Requests UI.
 `getActiveTurnOwnerText`'s own contract and Primitive A's semantics (Companion Capability &
 Permission-Lever Framework §3) are unchanged — this marker is consulted nowhere else.
 
+Since card `5184b47f` there is no fallback: a dropped raw reply takes a message number, so the newest
+number is unconfirmed and `question_resolve` refuses whatever the marker says. The marker only chooses the
+refusal's wording, and the texts no longer ask the owner to repeat.
+
 ## Do not
 
-- Do not consult `hasRaceDiscardedOwnerSubmit` anywhere except `question_resolve`'s fallback — it does
+- Do not consult `hasRaceDiscardedOwnerSubmit` anywhere except `question_resolve`'s path — it does
   not widen or change `getActiveTurnOwnerText`'s own contract, and Primitive A's semantics were
   deliberately left untouched by this card.
 - Do not store the discarded text on the marker — timestamp/gen only. Widening it to carry content would

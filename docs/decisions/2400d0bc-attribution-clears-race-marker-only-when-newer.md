@@ -53,7 +53,9 @@ through — it carries `msg.ownerTextSeq` automatically (ahead of whatever `tail
 future caller that forgets to mention it can no longer silently drop it. See its own decision record,
 `270b963c`, for the full mechanism; `upgradeCompanionCapabilities`'s two sites now call it.
 
-**Gap 2 (addressed, not a defect) — `resolveOwnerTextForQuestionResolve`'s active-turn path never
+**Gap 2 — overturned by card `5184b47f`:** `question_resolve` no longer returns an active turn's words
+whatever a later submit did; it records only the newest, confirmed message. The rank rule above stands.
+The ruling as it was: **`resolveOwnerTextForQuestionResolve`'s active-turn path never
 consults rank at all.** `question_resolve`'s derivation (`mcp/questionTool.ts`) only checks
 `hasRaceDiscardedOwnerSubmit` in its FALLBACK branch (`activeOwnerText === null`). When there IS an active
 turn, its owner text is returned unconditionally — even if a race-discard marker was set in between by a

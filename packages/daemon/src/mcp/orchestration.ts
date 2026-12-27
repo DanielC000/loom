@@ -4937,8 +4937,7 @@ export class OrchestrationMcpRouter {
     // @decision 308259e5 — never resolve a pending request this way with agent-authored text; the note is
     // always server-captured owner text. Never cancel-and-refile a conversationally-answered question_ask.
     //
-    // @decision ca341979 — never scan the whole owner-turn window for a match, and never concatenate
-    // multiple owner turns into one string; always take the single most-recent turn (`[0]`) alone.
+    // @decision ca341979 — never scan or concatenate several owner messages; only the single latest one.
     server.registerTool(
       "question_resolve",
       {
@@ -4946,13 +4945,13 @@ export class OrchestrationMcpRouter {
           "Mark a still-PENDING request YOU asked via question_ask as ANSWERED, using the OWNER'S OWN " +
           "words from their most recent reply — for when the owner answers conversationally instead of " +
           "using the web Requests UI. You do NOT supply the answer text: the `note` recorded is always " +
-          "the exact, server-captured text of the owner's current turn, or (if the current turn isn't " +
-          "owner-authored) their single most recent owner-authored turn — never something you write or " +
-          "paraphrase. This is what lets you resolve your OWN question without reopening the human-only " +
-          "answer boundary. Refused if there is no owner-authored turn at all yet this session (nothing " +
-          "to attest), if a reply typed directly in the terminal raced an in-flight agent turn and wasn't " +
-          "captured (ask the owner to repeat it once nothing else is in flight, or use the web Requests " +
-          "UI), if the request isn't yours (own agent lineage only) or isn't still 'pending', and " +
+          "the exact, server-captured text of the owner's newest message, and only once it is confirmed " +
+          "as delivered to you — never something you write or paraphrase. This is what lets you resolve " +
+          "your OWN question without reopening the human-only answer boundary. Refused if there is no " +
+          "owner message yet this session, if their newest one is not confirmed (still queued, or not " +
+          "reported back), if a reply typed directly in the terminal wasn't captured, if this session " +
+          "has been replaced by a successor, if the request isn't yours (own agent lineage only) or " +
+          "isn't still 'pending', and " +
           "for type:\"credential\" (a secret must go through the secure REST answer flow, never chat " +
           "text). `chosenOption` is REQUIRED for type:\"permission\" (must be \"authorize\" or \"deny\"), " +
           "optional-but-validated for a \"decision\" that offers `options` (must be one of them), and " +
@@ -4969,8 +4968,8 @@ export class OrchestrationMcpRouter {
         inputSchema: strictShape({ questionId: z.string(), chosenOption: z.string().optional() }),
       },
       async ({ questionId, chosenOption }) => {
-        const { ownerText, discard } = resolveOwnerTextForQuestionResolve(pty, managerSessionId);
-        const result = resolveQuestionForAgent(db, managerSessionId, questionId, chosenOption, ownerText, discard);
+        const { ownerText, discard, unconfirmed } = resolveOwnerTextForQuestionResolve(pty, managerSessionId);
+        const result = resolveQuestionForAgent(db, managerSessionId, questionId, chosenOption, ownerText, discard, unconfirmed);
         // Card 788ed7f4: resolving a pending Request is a disposition — clear any open "owner message
         // left without a disposition" episode for THIS session, by occurrence alone (no content matching).
         if (!("error" in result)) db.clearPendingOwnerMessage(managerSessionId);

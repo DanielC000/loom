@@ -817,39 +817,30 @@ export function amendQuestionForAgent(
 
 /**
  * The minimal pty surface `resolveOwnerTextForQuestionResolve` needs — structural, not `PtyHost` itself,
- * so this module stays pty-agnostic like every other function here. Every method is optional-chained by
- * the caller below, matching how both registrations already treat an absent `pty`.
+ * so this module stays pty-agnostic like every other function here. Optional-chained below, matching how
+ * both registrations already treat an absent `pty`.
  */
 export interface OwnerTextPtySource {
-  getActiveTurnOwnerText(sessionId: string): string | null;
-  getRecentOwnerTurns?(sessionId: string): string[];
-  hasRaceDiscardedOwnerSubmit?(sessionId: string): boolean;
-  getOwnerSubmitDiscardReason?(sessionId: string): "race" | "unverified" | null;
+  getOwnerReplyForResolve?(sessionId: string): { words: string | null; unconfirmed: boolean; discard: "race" | "unverified" | null };
 }
 
 /**
  * `question_resolve`'s ownerText/dropped-submit derivation, shared verbatim by BOTH registrations
- * (`mcp/orchestration.ts`, `mcp/platform.ts`) so they can never drift apart on this logic the way the
- * plain inline fallback expression once could have (card d326c3c2). The dropped-submit marker (a race
- * discard OR an unverified/superseded raw owner submit) is checked ONLY in
- * the fallback — see `resolveQuestionForAgent`'s own doc for why it's independent of whatever `ownerText`
- * resolves to.
+ * (`mcp/orchestration.ts`, `mcp/platform.ts`) so they can never drift apart on this logic (card d326c3c2).
  *
- * @decision 2400d0bc — RULED: the active-turn branch (`activeOwnerText !== null`) deliberately never
- * consults `hasRaceDiscardedOwnerSubmit`/rank, even if a marker was set since by a later, unrelated
- * submit — see that record's "Follow-up" section for why.
+ * @decision 5184b47f — never fall back to an active turn or the recent-owner ring here: both are filled at
+ * the WRITE, so an option picked before the owner's newest reply was read could be recorded beside it.
  */
 export function resolveOwnerTextForQuestionResolve(
   pty: OwnerTextPtySource | undefined,
   sessionId: string,
-): { ownerText: string | null; discard: OwnerSubmitDiscard } {
-  const activeOwnerText = pty?.getActiveTurnOwnerText(sessionId) ?? null;
-  const marked = activeOwnerText === null && (pty?.hasRaceDiscardedOwnerSubmit?.(sessionId) ?? false);
-  const ownerText = activeOwnerText ?? pty?.getRecentOwnerTurns?.(sessionId)?.[0] ?? null;
-  // @decision 1262d003 — the single source of the reason: a marker with no reason reader is the legacy "race".
-  const discard: OwnerSubmitDiscard = marked ? (pty?.getOwnerSubmitDiscardReason?.(sessionId) ?? "race") : null;
-  return { ownerText, discard };
+): { ownerText: string | null; discard: OwnerSubmitDiscard; unconfirmed: boolean } {
+  const reply = pty?.getOwnerReplyForResolve?.(sessionId);
+  return { ownerText: reply?.words ?? null, discard: reply?.discard ?? null, unconfirmed: reply?.unconfirmed ?? false };
 }
+
+/** Card 5184b47f: how every refusal of the chat path ends. No promise of delivery, no "ask the owner to repeat". */
+const STILL_OPEN = "Tell the owner in your reply that the Request is still open and that they can answer it in the Requests inbox.";
 
 /** @decision 1262d003 — why an owner terminal submit was dropped unattributed; null = nothing was dropped. */
 export type OwnerSubmitDiscard = null | "race" | "unverified";
@@ -868,25 +859,18 @@ export type OwnerSubmitDiscard = null | "race" | "unverified";
  * injection-exposed relay channel this loopback-only composer path was never exposed to.
  *
  * **THE ANTI-FABRICATION INVARIANT (load-bearing — do not weaken):** `note` is ALWAYS `ownerText` — the
- * CALLER-SUPPLIED, server-captured-verbatim text of an owner-authored turn, never something the agent
- * writes or paraphrases. Falls back from the session's CURRENT in-flight turn to its single most-recent
- * owner-authored turn when the current turn isn't owner-formed; this is what lets an agent resolve its
- * OWN question's answer without reopening the self-answer hole the human-only
- * `POST /api/questions/:id/answer` route exists to close.
- * @decision ca341979 — never scan the whole owner-turn window for a match; always take `[0]` (the single
- * most-recent owner-authored turn), and never concatenate multiple turns into one string before matching
- * — mirrors why `isVerbatimOwnerSubstringRecent` checks each turn independently.
+ * CALLER-SUPPLIED, server-captured-verbatim text of an owner message, never something the agent writes or
+ * paraphrases. This is what lets an agent resolve its OWN question's answer without reopening the
+ * self-answer hole the human-only `POST /api/questions/:id/answer` route exists to close.
+ * @decision ca341979 — one latest owner message only, whichever turn is running; never scan or join several.
+ * @decision 5184b47f — it must also be the NEWEST accepted one, confirmed. A recycled session records nothing.
  *
  * Rejects (mirroring `cancelQuestionForAgent`'s ownership scoping + the REST answer route's per-type
  * validation): an unknown session/question; a question asked by a DIFFERENT agent lineage; a
- * non-'pending' question (an answered/consumed/cancelled question is never re-answered); `null`
- * `ownerText` (no owner-authored turn at all yet this session — nothing to attest, current or recent);
- * a dropped-owner-submit marker (a fresh raw-terminal owner reply raced an already-outstanding submit()
- * and was discarded, OR was never confirmed/was superseded by a Loom submit — either way never
- * misattributed; falling back to `getRecentOwnerTurns[0]` here would
- * silently quote a STALE, earlier owner turn as if it answered the owner's latest, lost reply — refused
- * instead, checked BEFORE the `ownerText === null` case so a stale fallback value is never reached);
- * `type:"credential"` (secrets stay on the encrypted human-only REST flow, never chat text); and a
+ * non-'pending' question (an answered/consumed/cancelled question is never re-answered); a dropped raw
+ * terminal reply; a session that has a successor; a newest owner message that is not confirmed; `null`
+ * `ownerText` (no owner message yet); `type:"credential"` (secrets stay on the encrypted human-only REST
+ * flow, never chat text); and a
  * `chosenOption` that doesn't match what the question actually offers (its `options` for "decision", or
  * `PERMISSION_ANSWERS` for "permission" — REQUIRED for "permission", optional-but-validated for
  * "decision", and refused outright for a question with no offered options at all).
@@ -902,29 +886,42 @@ export function resolveQuestionForAgent(
   chosenOption: string | undefined,
   ownerText: string | null,
   discard: OwnerSubmitDiscard,
+  unconfirmed = false,
 ): { resolved: true; questionId: string; chosenOption: string | null; note: string } | { error: string } {
   if (discard === "unverified") {
     return {
       error: "a reply typed directly in the terminal could not be verified against what the engine " +
         "actually received (the terminal's keystrokes can't be replayed exactly — e.g. after editing, " +
-        "pasting or recalling text) — rather than risk recording the wrong text, nothing was attributed. " +
-        "Ask the owner to send the reply again from the chat composer, or have them answer via the web " +
-        "Requests UI instead.",
+        "pasting or recalling text) — rather than risk recording the wrong text, nothing was recorded and " +
+        `the Request is still pending. Do not call question_resolve again for this now. ${STILL_OPEN}`,
     };
   }
   if (discard === "race") {
     return {
       error: "a reply typed directly in the terminal raced an in-flight agent turn and wasn't captured " +
-        "— rather than risk recording the wrong turn's text, nothing was attributed. Ask the owner to " +
-        "repeat their reply once nothing else is in flight, or have them answer via the web Requests UI " +
-        "instead.",
+        "— rather than risk recording the wrong turn's text, nothing was recorded and the Request is still " +
+        `pending. Do not call question_resolve again for this now. ${STILL_OPEN}`,
+    };
+  }
+  if (db.hasSuccessor(askerSessionId)) {
+    return {
+      error: "nothing was recorded: this session has been replaced by its successor, which owns the Request " +
+        "now. Do not call question_resolve again. If the owner is talking to you, tell them the Request is " +
+        "still open and can be answered in the Requests inbox.",
+    };
+  }
+  if (unconfirmed) {
+    return {
+      error: "nothing was recorded and the Request is still pending: the owner's newest message is not " +
+        "confirmed as delivered to you, so recording words now could attach an older reply or one you have " +
+        `not read. Do not call question_resolve again for this now. ${STILL_OPEN} A new message from them ` +
+        "may be worth one more call.",
     };
   }
   if (ownerText === null) {
     return {
-      error: "no owner reply yet this session — question_resolve can only act on the owner's own " +
-        "composer message, current turn or a recent one; wait for the owner's reply to land, then call " +
-        "this again",
+      error: "no owner reply yet this session — question_resolve can only record the owner's own message, " +
+        `and there is none. Do not call it again until they have sent one. ${STILL_OPEN}`,
     };
   }
   const asker = db.getSession(askerSessionId);

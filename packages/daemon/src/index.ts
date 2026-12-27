@@ -706,6 +706,7 @@ async function main(): Promise<void> {
     // PtyHostEvents.onClaudeBootDialogStuck's own doc / SessionService.handleClaudeBootDialogStuck's own doc.
     onClaudeBootDialogStuck: (sessionId, info) => sessions.handleClaudeBootDialogStuck(sessionId, info),
     onHeldTurnStalled: (sessionId) => sessions.handleHeldTurnStalled(sessionId),
+    onOwnerMessageAccepted: (sessionId) => sessions.handleOwnerMessageAccepted(sessionId),
     // Card b1da256d: the RESOLVE half — fired on the first hook of every Live incarnation (see
     // PtyHostEvents.onClaudeBootDialogResolved's own doc). `sessions` decides whether there's an unpaired
     // claude_boot_dialog_stuck to pair against; see SessionService.handleClaudeBootDialogResolved's own doc.

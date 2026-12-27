@@ -37,6 +37,8 @@ const host = new TestPtyHost(events);
 const enqueueOwner = (sid, text, ownerText, tail) =>
   host.enqueueStdin(sid, text, undefined, undefined, undefined, "agent", undefined, ownerText, false, "owner-composer", tail);
 const resolved = (sid) => resolveOwnerTextForQuestionResolve(host, sid).ownerText;
+// Card 5184b47f: a written message counts for question_resolve only once a prompt hook reports it.
+const report = (sid) => host.deliverHook(sid, { hook_event_name: "UserPromptSubmit", prompt: host.live.get(sid).lastPrompt });
 
 function spawnBusy(sid) {
   host.spawn({
@@ -54,10 +56,11 @@ try {
     spawnBusy(SID);
     const a = enqueueOwner(SID, "OWNER_A_TURN", "owner message A");           // idle → submitted, attributed
     check("(1) precondition: owner turn A was submitted (not queued)", a.delivered === true);
+    report(SID);
     check("(1) precondition: A is the resolved owner text before any pull", resolved(SID) === "owner message A");
     const b = enqueueOwner(SID, "OWNER_B_REPLY", "owner message B");          // busy → queued with its ownerText
     check("(1) precondition: owner reply B queued busy-gated", b.delivered === false && host.getPending(SID).length === 1);
-    check("(1) precondition: B is NOT yet visible to question_resolve (still A)", resolved(SID) === "owner message A");
+    check("(1) precondition: B is queued and unread, so question_resolve has no words (never A)", resolved(SID) === null);
     const pulled = host.consumePending(SID);
     check("(1) the pull still returns B's text", JSON.stringify(pulled) === JSON.stringify(["OWNER_B_REPLY"]));
     check("(1) FIX: after the pull, question_resolve's owner text is B (the reply the agent just received), not A", resolved(SID) === "owner message B");
@@ -84,6 +87,7 @@ try {
     const SID = "mgr-3";
     spawnBusy(SID);
     enqueueOwner(SID, "T0", "owner turn 0");
+    report(SID);
     host.enqueueStdin(SID, "[loom:worker-report] worker W done"); // no ownerText
     const before = JSON.stringify(host.getRecentOwnerTurns(SID));
     host.consumePending(SID);
@@ -95,6 +99,7 @@ try {
     const SID = "mgr-4";
     spawnBusy(SID);
     enqueueOwner(SID, "NEWER", "newer owner turn");                                   // minted rank 1, attributed
+    report(SID);
     enqueueOwner(SID, "STALE", "stale owner turn", { ownerTextSeq: 0 });              // explicit OLDER rank, queued
     host.consumePending(SID);
     check("(4) a pulled entry with a strictly OLDER rank does NOT overwrite the newer attributed turn", resolved(SID) === "newer owner turn" && host.getActiveTurnOwnerText(SID) === "newer owner turn");
@@ -126,7 +131,9 @@ try {
   {
     const SID = "mgr-7";
     spawnBusy(SID);
+    host.live.get(SID).ownerAttributionSeq = 5; // the explicit ranks below come from this counter in production
     enqueueOwner(SID, "T5", "owner rank five", { ownerTextSeq: 5 });                  // idle → submitted, rank 5 attributed
+    report(SID);
     host.deliverHook(SID, { hook_event_name: "Stop" });
     host.enqueueStdin(SID, "[loom:worker-report] worker W done");                      // non-owner turn: nulls lastPromptOwnerTextSeq
     enqueueOwner(SID, "T4", "owner rank four", { ownerTextSeq: 4 });                  // older rank, queued busy

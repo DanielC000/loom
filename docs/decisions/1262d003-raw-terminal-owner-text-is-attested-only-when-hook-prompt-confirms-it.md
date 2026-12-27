@@ -2,6 +2,8 @@
 
 An owner answer typed into the raw terminal (`/ws/term`) never passes through `submit()`, so Loom has no string for it. `PtyHost.writeStdin` rebuilds one by replaying keystrokes through `nextRawDraftState` and parks it in `Live.pendingRawOwnerSubmit`; the UserPromptSubmit handler attributes it (`activeTurnOwnerText` + the `recentOwnerTurns` ring) and `question_resolve` stores it as the attested `note`.
 
+**Since `5184b47f`, partly out of date:** `question_resolve` no longer reads the ring or the active turn, so rule 4's return value and legacy-reader default and the "PROBE B active-turn window" residual no longer apply. It records only the newest owner message once confirmed. Rule 5's two causes and wordings remain; when each is said, and how it ends, changed. Site (c) no longer marks every such report: it spares the first report of the newest owner write, and a late report of Loom's own non-owner text inside the owner's confirmed turn. The other rules still hold.
+
 ## The real specimen (Kleinkram request 16332cc7)
 
 The attested note was "ich will nur lese" followed by an EARLIER, complete owner turn ("du hast volle entscheidungsbefugnis…"). It was not the glued real answer: the owner's actual answer was never attributed, and `question_resolve`'s ring fallback (`getRecentOwnerTurns()[0]`) quoted an older turn. Two defects, one root: text that might be wrong was attested, and a dropped answer left no trace.

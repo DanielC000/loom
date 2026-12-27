@@ -1477,8 +1477,8 @@ export class PlatformMcpRouter {
     private gitWriteTimeouts?: { gitLocalMs: number; gitPushMs: number },
     // `pty` is OPTIONAL and LAST — mirrors OrchestrationMcpRouter's own constructor (mcp/orchestration.ts):
     // appended after the existing (db, sessions, gitWriteTimeouts) shape so every existing call site stays
-    // byte-identical. Only `question_resolve` reads it (via getActiveTurnOwnerText); a caller that omits it
-    // just gets that one tool refusing with "no owner reply this turn" (ownerText degrades to null).
+    // byte-identical. Only `question_resolve` reads it (via getOwnerReplyForResolve); a caller that omits it
+    // just gets that one tool refusing with "no owner reply yet" (ownerText degrades to null).
     private pty?: PtyHost,
   ) {}
 
@@ -3939,11 +3939,8 @@ export class PlatformMcpRouter {
     // ownership check, per-type validation, and the anti-fabrication invariant (note is ALWAYS
     // server-captured owner text, never agent-authored) can never drift between the two callers.
     //
-    // ownerText source (card fix(mcp): let question_resolve accept mid-turn-tool composer answers, origin
-    // finding ca341979) — see mcp/orchestration.ts's twin registration for the full doc: falls back to
-    // PtyHost.getRecentOwnerTurns[0] (the single most-recent owner-authored turn) when the CURRENT turn
-    // isn't owner-formed, so a Lead session that ended its turn after other work still resolves its own
-    // pending ask on a later turn instead of refusing.
+    // ownerText source: `resolveOwnerTextForQuestionResolve`, the same as the manager's. A later turn can
+    // still resolve with the newest confirmed message (card ca341979).
     server.registerTool(
       "question_resolve",
       {
@@ -3951,11 +3948,11 @@ export class PlatformMcpRouter {
           "Mark a still-PENDING request YOU asked via question_ask as ANSWERED, using the OWNER'S OWN " +
           "words from their most recent reply, for when the owner answers conversationally instead of " +
           "using the web Requests UI. You do NOT supply the answer text: the `note` recorded is always " +
-          "the exact, server-captured text of the owner's current turn, or (if the current turn isn't " +
-          "owner-authored) their single most recent owner-authored turn, never something you write or " +
-          "paraphrase. Refused if there is no owner-authored turn yet this session, if a reply typed " +
-          "directly in the terminal raced an in-flight agent turn and wasn't captured (ask the owner to " +
-          "repeat it once nothing else is in flight, or use the web Requests UI), if the request isn't yours " +
+          "the exact, server-captured text of the owner's newest message, and only once it is confirmed " +
+          "as delivered to you, never something you write or paraphrase. Refused if there is no owner " +
+          "message yet this session, if their newest one is not confirmed (still queued, or not reported " +
+          "back), if a reply typed directly in the terminal wasn't captured, if this session has been " +
+          "replaced by a successor, if the request isn't yours " +
           "(own agent lineage only) or isn't still 'pending', and for type:\"credential\" (a secret must go " +
           "through the secure REST answer flow, never chat text). `chosenOption` is REQUIRED for " +
           "type:\"permission\" (\"authorize\" or \"deny\"), optional-but-validated for a \"decision\" that " +
@@ -3970,8 +3967,8 @@ export class PlatformMcpRouter {
       },
       async ({ questionId, chosenOption }) => {
         if (!callerSessionId) return ok({ error: "no caller session" });
-        const { ownerText, discard } = resolveOwnerTextForQuestionResolve(pty, callerSessionId);
-        const result = resolveQuestionForAgent(db, callerSessionId, questionId, chosenOption, ownerText, discard);
+        const { ownerText, discard, unconfirmed } = resolveOwnerTextForQuestionResolve(pty, callerSessionId);
+        const result = resolveQuestionForAgent(db, callerSessionId, questionId, chosenOption, ownerText, discard, unconfirmed);
         // Card 788ed7f4: resolving a pending Request is a disposition — clear any open "owner message
         // left without a disposition" episode for THIS session, by occurrence alone (no content matching).
         if (!("error" in result)) db.clearPendingOwnerMessage(callerSessionId);

@@ -18337,6 +18337,18 @@ export class SessionService {
   }
 
   /**
+   * @decision 5184b47f — a successor never sees a message typed to its predecessor: raise its number in the
+   * same synchronous step, looked up now (never a kept link), down the whole chain.
+   */
+  handleOwnerMessageAccepted(sessionId: string): void {
+    const seen = new Set([sessionId]);
+    for (let next = this.db.getSuccessor(sessionId); next && !seen.has(next.id); next = this.db.getSuccessor(next.id)) {
+      seen.add(next.id);
+      this.pty.noteUnheardOwnerMessage(next.id);
+    }
+  }
+
+  /**
    * @decision 543f1fb9 — tell ONE party, once per hold: the parent manager, else the owner (an event the companion
    * push reads; the web already shows its own "unsent text" item, so add no second web item). Never nudge the
    * held session itself.
@@ -19433,6 +19445,9 @@ export class SessionService {
     opts: { carriedFromLabel?: boolean } = {},
   ): { failedRefs: string[] } {
     const failedRefs: string[] = [];
+    // @decision 5184b47f — the words are not carried: the recipient takes a number without them, so nothing
+    // older it holds is recorded.
+    if (flushed.some((m) => m.ownerText !== undefined)) this.pty.noteUnheardOwnerMessage?.(successorId);
     for (const m of flushed) {
       // Durable entry — resolved below, driven entirely by `durableRecords`; see this method's own
       // @decision f1969787 doc for why its `onDeliver` closure is deliberately never invoked here.
@@ -23164,6 +23179,8 @@ export class SessionService {
       return;
     }
     const predecessorStopping = this.pty.isStopping(oldId);
+    // @decision 5184b47f — the dead successor may have had owner messages this session never saw. Keep first.
+    this.pty.noteUnheardOwnerMessage?.(oldId);
     this.unlinkAndArchiveDeadRecycleSuccessor(oldId, freshId);
     // recyclePlatformLead's atomic handoff flips this row to `exited` SYNCHRONOUSLY, before ever touching
     // the real pty (see its own doc) — now that isAlive above confirmed the real process never actually
@@ -25577,6 +25594,8 @@ export class SessionService {
     } else if (s.role === "manager" || s.role === "platform") {
       // Mirrors 08320d02's own convention for these two roles: filed under the PREDECESSOR (the identity
       // still discoverable) rather than the dead, never-live successor.
+      // @decision 5184b47f — it may have accepted an owner message before it died.
+      this.pty.noteUnheardOwnerMessage?.(s.recycledFrom);
       this.db.setOrchestration(sessionId, { recycledFrom: null });
       this.db.appendEvent({
         id: randomUUID(), ts: new Date().toISOString(),

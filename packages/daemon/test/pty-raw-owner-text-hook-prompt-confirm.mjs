@@ -88,7 +88,7 @@ try {
     check("1: ring is exactly [earlier] — the glued text never enters it", JSON.stringify(host.getRecentOwnerTurns(sid)) === JSON.stringify([EARLIER]));
     check("1: no consumer can see any substring of the deleted draft", !host.getRecentOwnerTurns(sid).some((t) => t.includes("ich will nur lese")));
     const { r } = resolveRefusal(sid);
-    check("1: the fallback WOULD quote the older turn (ring[0]) — which is exactly why the marker must refuse", r.ownerText === EARLIER);
+    check("1: the ring still holds the older turn, and the resolve hands out no words", host.getRecentOwnerTurns(sid)[0] === EARLIER && r.ownerText === null);
     refusesUnverified("1", sid);
   }
 
@@ -261,12 +261,10 @@ try {
     check("11: a later confirmed owner turn clears the marker (discard === null)", resolveRefusal(sid).r.discard === null && host.getActiveTurnOwnerText(sid) === "finally clean");
   }
 
-  // ===== 12. the fake-less default: a pty with no reason reader behaves as the legacy 'race' =====
+  // ===== 12. card 5184b47f: the old getters are not read; the race wording =====
   {
-    const r = resolveOwnerTextForQuestionResolve({ getActiveTurnOwnerText: () => null, hasRaceDiscardedOwnerSubmit: () => true }, "x");
-    check("12: a marker with no reason reader resolves to discard 'race'", r.discard === "race");
-    const none = resolveOwnerTextForQuestionResolve({ getActiveTurnOwnerText: () => null }, "x");
-    check("12: no marker -> discard null", none.discard === null);
+    const r = resolveOwnerTextForQuestionResolve({ getActiveTurnOwnerText: () => "an active turn", getRecentOwnerTurns: () => ["a ring entry"] }, "x");
+    check("12: a pty without the reply reader hands out no words and no marker", r.ownerText === null && r.discard === null);
     const out = resolveQuestionForAgent(null, "x", "q", undefined, null, "race");
     check("12: race refusal wording", /raced an in-flight agent turn/.test(out.error));
   }
@@ -297,7 +295,7 @@ try {
     check("13 B: but the older rank does not clear the marker", host.hasRaceDiscardedOwnerSubmit(sid) === true);
     // The active-turn path never consults the marker by design (2400d0bc), so resolve after the turn ends.
     stop(sid);
-    check("13 B: the fallback would quote the queued composer text (ring[0]) — why the marker must refuse", resolveRefusal(sid).r.ownerText === "queued composer");
+    check("13 B: the ring holds the queued composer text, and the resolve hands out no words", host.getRecentOwnerTurns(sid)[0] === "queued composer" && resolveRefusal(sid).r.ownerText === null);
     refusesUnverified("13 B", sid);
   }
   {

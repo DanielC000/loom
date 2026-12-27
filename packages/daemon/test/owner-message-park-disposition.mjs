@@ -290,6 +290,7 @@ try {
       enqueueStdin: () => ({ delivered: true }),
       getActiveTurnOwnerText: () => "yes, go ahead",
       getRecentOwnerTurns: () => ["yes, go ahead"],
+      getOwnerReplyForResolve: () => ({ words: "yes, go ahead", unconfirmed: false, discard: null }),
     };
     db.insertProject({ id: "pM", name: "PM", repoPath: "pM", vaultPath: "pM", config: {}, createdAt: now, archivedAt: null });
     db.insertProject({ id: "pHomeM", name: "Loom Platform", repoPath: "pHomeM", vaultPath: "pHomeM", config: {}, createdAt: now, archivedAt: null, reserved: true });

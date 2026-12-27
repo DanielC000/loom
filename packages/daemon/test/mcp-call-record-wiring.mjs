@@ -65,6 +65,8 @@ function uninstrumented(text) {
   check("(B) the shared cleanup closure calls stopMcpCallRecorder() (so daemon_restart's exit-75 flushes too)", /stopMcpCallRecorder\(\)/.test(body));
   const gs = idx.indexOf("gracefulShutdown = (reason: string)");
   check("(B) gracefulShutdown awaits the same shared closure", gs > 0 && /await flushVaultsAndStopCodescape\(\)/.test(idx.slice(gs)));
+  // Card 5184b47f: without this wiring an owner message never reaches the successor (test/pty-owner-confirm-resolve.mjs wires it by hand).
+  check("(C) index.ts wires onOwnerMessageAccepted to the service", /onOwnerMessageAccepted: \(sessionId\) => sessions\.handleOwnerMessageAccepted\(sessionId\)/.test(idx));
 }
 
 console.log(failures === 0 ? "\n✅ ALL PASS" : `\n❌ ${failures} FAILURE(S).`);
