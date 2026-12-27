@@ -33,7 +33,7 @@ A Companion's recycle, its live upgrade and the auto-upgrade on every wiring sta
 
 - A session with a shell and the daemon's key file can still call the route (card `8bac2cd7`; see also the owner's open Request on who may read the key file), and what it sets now lasts.
 - The other pinned grants of a codex row (browser, documents, capabilities, skills, connections, vault write) are not re-pinned at its first claude start either, so a revoked connection or vault write on such a row holds until the next re-pin.
-- With no choice, deleting a restricted profile still un-restricts the Companion at its next re-pin (card `f1338ba2`).
+- (Closed by `f1338ba2`: a profile that is gone no longer lifts a row's restriction at a re-pin.)
 - An older daemon neither lapses an `off` nor records its own switch: after returning to this version a stored `on` or `off` applies again. An open `ask` whose row it restricted is ended as above.
 
 Tests: `packages/daemon/test/companion-restricted-choice.mjs`.

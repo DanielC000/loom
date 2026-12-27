@@ -78,7 +78,8 @@ agent("agOpen", "profOpen");
 agent("agComp", "profComp");
 agent("agCodex", "profCodex");
 agent("agGone", "profGone");
-db.deleteProfile("profGone");
+// A profile gone while its agent still names it (an older Loom's delete): this one refuses that delete.
+db.db.prepare("DELETE FROM profiles WHERE id = ?").run("profGone");
 
 /** The real createPty, with a fake pty where node-pty would start the engine. */
 class Host extends createSeamHost(PtyHost) {
@@ -221,7 +222,7 @@ try {
   for (const [id, profileId] of [["agRevOff", "profRevOff"], ["agRevGone", "profRevGone"], ["agRevOn", "profRevOn"], ["agRevNone", "profOpen"]]) {
     db.insertAgent({ id, projectId: "p1", name: id, startupPrompt: `PROMPT_${id}`, position: position++, profileId });
   }
-  db.deleteProfile("profRevGone");
+  db.db.prepare("DELETE FROM profiles WHERE id = ?").run("profRevGone");
   let taskNo = 0;
   const task = (title) => {
     const id = randomUUID();

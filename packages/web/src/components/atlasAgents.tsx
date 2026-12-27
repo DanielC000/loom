@@ -160,7 +160,7 @@ function AgentIdentity({ entry }: { entry: RosterAgent }) {
  *  this button actually start", which is the question the whole card exists to answer. Kept short
  *  enough to survive a band column rather than written for the full-width card and truncated there. */
 function rigLine(entry: RosterAgent): string {
-  if (!entry.profileName) return "no rig · plain session";
+  if (!entry.profileName) return entry.profileMissing ? "profile deleted · plain session" : "no rig · plain session";
   return [entry.profileName, ...entry.capabilities].join(" · ");
 }
 
@@ -243,7 +243,7 @@ export function AgentRosterCard({ entry, onEdit, dispatched = false, cron = [], 
         <dd>
           {entry.profileName
             ? <span className="loom-bayfact">{entry.profileName}</span>
-            : <span className="loom-baychip is-none">no rig · plain session</span>}
+            : <span className="loom-baychip is-none">{rigLine(entry)}</span>}
         </dd>
         <dt>Engine</dt>
         <dd><span className="loom-bayfact">{engineLine(entry)}</span></dd>
@@ -570,6 +570,7 @@ export function AgentEditDialog({ projectId, agentId, onClose }: {
           <AgentForm onCreate={(b) => create.mutate(b)} pending={create.isPending} onCancel={onClose} onDirtyChange={setDirty} />
         ) : agent ? (
           <AgentEditor key={agent.id} agent={agent} profiles={profilesQ.data ?? []} isDev={isDev}
+            profileMissing={!!profilesQ.data && !!agent.profileId && !profilesQ.data.some((p) => p.id === agent.profileId)}
             liveCount={liveCount}
             onAssignProfile={(profileId) => update.mutate({ id: agent.id, patch: { profileId } })}
             onSavePrompt={(startupPrompt) => update.mutate({ id: agent.id, patch: { startupPrompt } })}

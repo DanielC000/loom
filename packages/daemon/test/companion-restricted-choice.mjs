@@ -103,6 +103,8 @@ function newCompanion({ profileOn, rowOn, name = "Juno" }) {
   return { sessionId, agentId, profileId };
 }
 
+/** A profile gone while its agent still names it (an older Loom's delete): this one refuses that delete. */
+const vanishProfile = (id) => db.db.prepare("DELETE FROM profiles WHERE id = ?").run(id);
 const row = (c) => db.getSession(c.sessionId).restrictedTools === true;
 const choice = (c) => db.getRestrictedChoice(c.sessionId).choice;
 const url = (c) => `/api/companion/restricted-tools/${c.sessionId}`;
@@ -213,7 +215,7 @@ try {
   {
     const c = newCompanion({ profileOn: true, rowOn: true, name: "Deleted" });
     await put(c, true);
-    db.deleteProfile(c.profileId);
+    vanishProfile(c.profileId);
     await svc.upgradeCompanionCapabilities(c.sessionId);
     check("deleted profile: an owner's on still holds", row(c) === true && lastSpawn(c).restrictedTools === true);
     host.stop(c.sessionId, "hard");
@@ -275,7 +277,7 @@ try {
     const onOverOff = newCompanion({ profileOn: false, rowOn: true, name: "OnOverOff" });
     const offOverOn = newCompanion({ profileOn: true, rowOn: false, name: "OffOverOn" });
     const dangling = newCompanion({ profileOn: true, rowOn: true, name: "Dangling" });
-    db.deleteProfile(dangling.profileId);
+    vanishProfile(dangling.profileId);
     const worker = newCompanion({ profileOn: true, rowOn: false, name: "NotACompanion" });
     db.db.prepare("UPDATE sessions SET role = 'worker' WHERE id = ?").run(worker.sessionId);
     // Every row made so far predates the marker, as on the first start after the update.
@@ -338,7 +340,7 @@ try {
   for (const [label, change, wanted] of [
     ["profile on", () => {}, null],
     ["profile off", (c) => db.updateProfile(c.profileId, { restrictedTools: false }), "on"],
-    ["profile deleted", (c) => db.deleteProfile(c.profileId), "on"],
+    ["profile deleted", (c) => vanishProfile(c.profileId), "on"],
     ["agent without a profile", (c) => db.updateAgent(c.agentId, { profileId: null }), "on"],
   ]) {
     const c = await newAsked(`Answered ${label}`);

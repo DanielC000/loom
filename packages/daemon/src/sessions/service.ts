@@ -7155,7 +7155,10 @@ export class SessionService {
       this.resolveAgentSpawn(agent, config, session.role ?? undefined, false, undefined, { skipGrantCarryoverCheck: true, quiet: dryRun });
     // @decision 2f59c92e — the owner's stored choice wins over the profile; read it here, at the write, never
     // from the caller's snapshot. A profile lookup that throws has already left the row as it was.
-    const restrictedTools = effectiveRestrictedTools(this.db.getRestrictedChoice(session.id).choice, profileRestricted);
+    // @decision f1338ba2 — a profile that is named and gone never lifts the row's restriction: the row's own
+    // value stands in for its flag. Never key this on a null profile id, which is the owner's rebind to nothing.
+    const fromProfile = this.db.isAgentProfileMissing(agent.id) ? session.restrictedTools === true : profileRestricted;
+    const restrictedTools = effectiveRestrictedTools(this.db.getRestrictedChoice(session.id).choice, fromProfile);
     // Card b94fcb72: the row's harness stays pinned, and codex ignores restrictedTools — re-pinning `true` onto a
     // codex row would resume UNrestricted while reading as restricted. Refuse BEFORE any write.
     if (restrictedTools === true && session.harness === "codex") throw new RepinGrantsRefusalError(CODEX_RESTRICTED_TOOLS_REASON);
@@ -25240,9 +25243,9 @@ export class SessionService {
    * PERMANENTLY delete a cross-project Profile (rig) — but ONLY if no agent OUTSIDE the caller's own
    * project references it. Profiles are shared/global (unlike agents), so a single-project manager could
    * otherwise delete a rig another project depends on; this guard is ADDITIVE on top of the human/Lead
-   * path (which has NO in-use guard at all — db.deleteProfile is a blind, safe-by-design delete, since a
+   * path (whose only in-use guard is db.deleteProfile's refusal for a restricted profile; otherwise a
    * dangling profileId just resolves to the plain backstop). A reference confined to the caller's OWN
-   * project is fine (mirrors the human path's cascade-to-null for those agents) and does not block delete.
+   * project does not block delete unless the profile is restricted.
    *
    * The external-project scan covers BOTH live (listAllProjects) AND archived (listArchivedProjects)
    * projects — archived is a soft, RESTORABLE state (not gone), so an agent in an archived foreign

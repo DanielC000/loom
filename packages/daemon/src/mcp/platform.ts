@@ -15,7 +15,7 @@ import { listHosts, createHost, updateHost, removeHost, setProjectHost } from ".
 import { defineJob, removeJob } from "../hosts/jobs.js";
 import { runDoctor } from "../hosts/doctor.js";
 import { fetchHostKeyFingerprint } from "../connections/ssh.js";
-import { MAX_EVENTS_SEARCH_PAGE, CommondirPinConflictError } from "../db.js";
+import { MAX_EVENTS_SEARCH_PAGE, CommondirPinConflictError, RestrictedProfileInUseError } from "../db.js";
 import { eventsSearchQuery, eventsCountQuery, DEFAULT_EVENTS_SEARCH_CAP, EVENT_SEARCH_VALID_KINDS_LIST } from "./eventsSearch.js";
 import type { SessionService } from "../sessions/service.js";
 import type { PtyHost } from "../pty/host.js";
@@ -2439,15 +2439,18 @@ export class PlatformMcpRouter {
       {
         description:
           "PERMANENTLY delete a cross-project Profile (rig) by id — profiles are global, not project-bound. " +
-          "Reuses the human DELETE /api/profiles/:id service path exactly (db.deleteProfile): SAFE for any " +
-          "agent still assigned it — NO in-use guard, a dangling profileId simply resolves to the plain " +
-          "backstop (resolveProfile), and a bundled profile re-seeds on next boot, so this is non-destructive " +
-          "to assigned agents (matches the REST path — it does not refuse an in-use profile) EXCEPT one case: REFUSED when an agent bound to it carries its own human-set connections/capabilities grant and the profile's role is non-null or it has restrictedTools:true, since deleting it would drop that agent to no role or remove its tool restriction (ask the human). 404 (\"profile " +
+          "Reuses the human DELETE /api/profiles/:id service path exactly (db.deleteProfile). An agent still " +
+          "assigned a deleted profile keeps a dangling profileId that resolves to the plain backstop " +
+          "(resolveProfile), and a bundled profile re-seeds on next boot under a new id. REFUSED in two cases, " +
+          "checked in this order: (1) an agent bound to it carries its own human-set connections/capabilities grant and " +
+          "the profile's role is non-null or it has restrictedTools:true, since deleting it would drop that role or " +
+          "restriction (ask the human; this error names no agent); (2) it has restrictedTools:true and any agent uses " +
+          "it (the error names them: give them another profile, or the human decides they should run unrestricted and " +
+          "the flag is turned off first). 404 (\"profile " +
           "not found\") if the id is unknown — a no-op write is avoided (the schedule_delete precedent; the " +
           "raw REST endpoint itself is a blind idempotent delete). FULL id required (no 8-char prefix, like " +
           "profile_create/profile_update). BLAST-RADIUS SIGNAL: that backstop can itself WIDEN " +
-          "reach — deleting a `restrictedTools:true` profile un-restricts every still-bound agent's NEXT " +
-          "session, same shape as flipping restrictedTools false on `profile_update`. The response then carries " +
+          "reach — deleting a non-null-role profile re-roles every still-bound agent's NEXT session. The response then carries " +
           "a `grantReach` field ({addedKeys, agentCount, agents[], roleChange?}) naming exactly who; RELAY THIS " +
           "the same way you would for `profile_update` — there is no human-facing confirm on this surface either. " +
           "Returns { deleted:true, profileId, grantReach? }.",
@@ -2467,7 +2470,12 @@ export class PlatformMcpRouter {
         if (boundAgentGrantErr) return ok({ error: boundAgentGrantErr });
         // @decision 8fd36112 — compute BEFORE delete, file only after it succeeds.
         const grantReach = computeProfileDeleteGrantReach(db, { profileId, existing });
-        db.deleteProfile(profileId);
+        try {
+          db.deleteProfile(profileId);
+        } catch (e) {
+          if (e instanceof RestrictedProfileInUseError) return ok({ error: e.message });
+          throw e;
+        }
         if (grantReach) fileProfileDeleteGrantReachEvent(db, { profileId, profileName: existing.name, source: "platform", reach: grantReach });
         return ok(grantReach ? { deleted: true, profileId, grantReach } : { deleted: true, profileId });
       },

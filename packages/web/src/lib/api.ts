@@ -1402,8 +1402,8 @@ export const api = {
   updateProfile: (id: string, patch: Partial<Omit<Profile, "id">>) =>
     put<Profile & { grantReach?: ProfileGrantReach }>(`/api/profiles/${encodeURIComponent(id)}`, patch),
   // The response may carry `grantReach` too (card be447b3f round 3/8fd36112): deleting a profile is itself
-  // a widening write path when the deleted row carried `restrictedTools:true` or a non-null `role` — the
-  // dangling-profileId backstop un-restricts/re-roles every still-bound agent, same mechanism as a save.
+  // a widening write path when the deleted row carried a non-null `role` — the dangling-profileId backstop
+  // re-roles every still-bound agent. A restricted profile that an agent uses is refused (409), not deleted.
   deleteProfile: (id: string) => del<{ ok: boolean; grantReach?: ProfileGrantReach }>(`/api/profiles/${encodeURIComponent(id)}`),
   resetProfile: (id: string) => post<ProfileSummary & { grantReach?: ProfileGrantReach }>(`/api/profiles/${encodeURIComponent(id)}/reset`),
   // --- Bundled-profile update adoption (field-level 3-way merge; only meaningful when a bundled-by-name

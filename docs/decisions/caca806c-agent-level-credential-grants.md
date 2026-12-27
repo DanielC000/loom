@@ -100,6 +100,6 @@ and added a capabilities-only fixture and a pre-dangling-`profileId` fixture to 
   carries its own connections/capabilities grant; a role flip into `manager` for a grant-free agent stays
   unguarded.
 - Do not add a second, parallel restrictedTools check beside `agentGrantWideningAxes`; extend that core.
-- Do not make the human REST profile/agent routes call either predicate (human intent, exempt).
+- Do not make the human REST profile/agent routes call either predicate (human intent, exempt). The restricted-profile-in-use refusal is a third rule with another reason and does bind the human (`f1338ba2`).
 - Do not hand-copy the delete backstop for the `profile_delete` guards; pass `PROFILE_DELETE_BACKSTOP_FIELDS`.
 - Do not strip the agent row's grants per caller on a plain spawn, or refuse it — `resolveAgentSpawn` only.

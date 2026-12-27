@@ -6773,12 +6773,16 @@ export class OrchestrationMcpRouter {
           "project depends on. The scan covers ARCHIVED foreign projects too (archived is soft/restorable, " +
           "not gone — a reference there still blocks). Reuses sessions.deleteProfileAsManager, which calls the SAME db.deleteProfile " +
           "the human DELETE /api/profiles/:id and the Platform Lead's profile_delete use — a reference confined " +
-          "to your own project does NOT block delete (matches the human path's safe-by-design cascade: a " +
-          "dangling profileId resolves to the plain backstop) EXCEPT one case: REFUSED when an agent bound to it carries its own human-set connections/capabilities grant and the profile's role is non-null or it has restrictedTools:true, since deleting it would drop that agent to no role or remove its tool restriction (ask the human). 404 (\"profile not found\") if the id is unknown. " +
+          "to your own project does NOT by itself block delete (a dangling profileId resolves to the plain " +
+          "backstop). Also REFUSED, checked in this order: (1) a profile whose " +
+          "bound agent carries its own human-set connections/capabilities grant while the profile's role is non-null " +
+          "or it has restrictedTools:true (ask the human; this error names no agent); (2) a `restrictedTools:true` " +
+          "profile that any agent uses, your own included (the error names them: give them another profile, or ask " +
+          "the human). 404 (\"profile not found\") if the id is unknown. " +
           "FULL id required (no 8-char prefix). BLAST-RADIUS SIGNAL: that backstop can itself " +
           "WIDEN reach for any agent still bound to this profile IN YOUR OWN PROJECT (the only ones delete " +
-          "can ever reach, by the in-use guard above) — deleting a `restrictedTools:true` profile un-restricts " +
-          "them, and deleting a non-null-role profile re-roles them, on their NEXT session. The response then " +
+          "can ever reach, by the in-use guard above) — deleting a non-null-role profile re-roles them on " +
+          "their NEXT session. The response then " +
           "carries a `grantReach` field ({addedKeys, agentCount, agents[], roleChange?}) naming exactly who; " +
           "RELAY THIS the same way you would any other newly-widened trust boundary — there is no human-facing " +
           "confirm on this surface. Returns { deleted:true, profileId, grantReach? }.",

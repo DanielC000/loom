@@ -211,11 +211,13 @@ export function AgentForm({ onCreate, pending, onCancel, onDirtyChange }: {
 // the old cramped rail) over the roomy startup-prompt editor. Remounted per agent (key=agent.id) so the
 // textarea + assignment reset on switch; after Save the query refetches and `dirty` clears.
 export function AgentEditor(
-  { agent, profiles, isDev, liveCount, onAssignProfile, onSavePrompt, onSaveGrants, onDelete, saving, savingGrants, grantsError, grantsErrorAgentId, deleting,
+  { agent, profiles, profileMissing, isDev, liveCount, onAssignProfile, onSavePrompt, onSaveGrants, onDelete, saving, savingGrants, grantsError, grantsErrorAgentId, deleting,
     onRename, renaming, renameError, renameErrorAgentId,
     onSaveRemoteControl, savingRemoteControl, remoteControlError, remoteControlErrorAgentId,
     onDirtyChange, closeArmed = false, onDiscardClose, onKeepEditing, onArmClose }:
   { agent: Agent; profiles: EditorProfile[]; isDev: boolean;
+    // True only once the profiles are read and none matches the agent's id.
+    profileMissing: boolean;
     liveCount: number; onAssignProfile: (profileId: string | null) => void; onSavePrompt: (startupPrompt: string) => void;
     onSaveGrants: (patch: { connections: string[]; capabilities: CapabilityGrant[] }) => void;
     // The rename (card b0495d0b), scoped to this agent the same way the grants error is.
@@ -444,6 +446,8 @@ export function AgentEditor(
           <Select value={agent.profileId ?? ""} onChange={(e) => onAssignProfile(e.target.value || null)} style={{ maxWidth: 220 }}
             data-testid={`agent-profile-${agent.id}`}>
             <option value="">— none —</option>
+            {/* Without its own option a deleted profile would read as "none", and "none" could not be picked. */}
+            {profileMissing && <option value={agent.profileId!} disabled>— deleted profile —</option>}
             {ordinaryProfiles.map((p) => (
               <option key={p.id} value={p.id}>{p.icon ? `${p.icon} ` : ""}{p.name}{p.role ? ` (${p.role})` : ""}</option>
             ))}
@@ -487,6 +491,12 @@ export function AgentEditor(
             Briefs, notes and spawns that name this agent "{agent.name}" won't follow the rename. Update them to the new name.
           </span>
         )
+      )}
+      {profileMissing && (
+        <div data-testid="agent-profile-missing" style={{ display: "flex", alignItems: "baseline", gap: 6, color: color.attnText, fontSize: fs.sm, lineHeight: 1.5 }}>
+          <span aria-hidden style={{ fontFamily: font.mono }}>△</span>
+          <span>This agent's profile was deleted, so no tool restriction or other setting comes from it. Pick a profile.</span>
+        </div>
       )}
       {boundBindsPlain && (
         <div data-testid="agent-profile-plain-bind" style={{ display: "flex", alignItems: "baseline", gap: 6, color: color.attnText, fontSize: fs.sm, lineHeight: 1.5 }}>

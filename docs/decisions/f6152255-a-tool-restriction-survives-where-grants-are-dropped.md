@@ -35,7 +35,7 @@ Resume and the Companion's recycle and upgrade respawn on their own row and inse
 ## Accepted
 
 - A fork of an old plain session of a restricted agent, written before this rule, stays as that session is.
-- A null or dangling `profileId` adds nothing, as on every other start. Deleting a restricted profile still un-restricts later starts.
+- A null or dangling `profileId` adds nothing, as on every other start. A restricted profile that an agent uses is no longer deleted; an agent that dangles anyway starts new sessions unrestricted (`f1338ba2`).
 - A revive whose source row is deleted while the revive is being prepared counts as a new start.
 
 ## Not covered

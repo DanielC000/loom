@@ -22,6 +22,8 @@ export interface RosterAgent {
   agent: Agent;
   /** The agent's PROFILE role — what actually applies server-side on a default spawn. */
   role: SessionRole | null;
+  /** The agent names a rig that was deleted. It spawns plain, but is not an agent nobody gave a rig. */
+  profileMissing: boolean;
   /** The bound rig's name, for the card's "which rig is this" line. `null` = a plain agent. */
   profileName: string | null;
   /** The rig's opt-in capabilities, already worded for display (never raw field names). */
@@ -77,6 +79,8 @@ export function rosterAgent(
   return {
     agent,
     role,
+    // Only once the profiles are read: a list still loading says nothing about a missing one.
+    profileMissing: profiles !== undefined && !!agent.profileId && profile === null,
     profileName: profile?.name ?? null,
     capabilities: rigCapabilities(profile),
     profile,

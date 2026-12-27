@@ -33,7 +33,7 @@ import { buildTimeline, diffTimelines } from "../sessions/audit.js";
 import { sweepDeadSessions } from "../sessions/liveness.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { Db, StoredQuestionAttachment } from "../db.js";
-import { inTestSeedMode, PENDING_OWNER_MSG_EXCERPT_MAX_CHARS, CommondirPinConflictError } from "../db.js";
+import { inTestSeedMode, PENDING_OWNER_MSG_EXCERPT_MAX_CHARS, CommondirPinConflictError, RestrictedProfileInUseError } from "../db.js";
 import type { PtyHost, HumanDraftDiscardRefusal } from "../pty/host.js";
 import { detectDefaultShell, HUMAN_COMPOSER_SENDER_ID } from "../pty/host.js";
 import { wakeTargetRefusal } from "../sessions/wake-target-guard.js";
@@ -3021,6 +3021,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     return {
       sessionId, restrictedTools: session.restrictedTools ?? false, ...deps.db.getRestrictedChoice(sessionId),
       profileRestrictedTools: deps.db.getAgentProfileRestriction(session.agentId), codex: session.harness === "codex",
+      profileMissing: deps.db.isAgentProfileMissing(session.agentId),
     };
   };
   app.get("/api/companion/restricted-tools/:sessionId", async (req, reply) => {
@@ -3044,7 +3045,9 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       return reply.code(409).send({ error: "That question is no longer open, so nothing was changed." });
     }
     const session = deps.db.getSession(sessionId)!;
-    const restricted = b.restrictedTools ?? deps.db.getAgentProfileRestriction(session.agentId) === true;
+    // @decision f1338ba2 — following a profile that is gone keeps what the row holds; it never lifts it.
+    const restricted = b.restrictedTools ?? (deps.db.isAgentProfileMissing(session.agentId)
+      ? session.restrictedTools === true : deps.db.getAgentProfileRestriction(session.agentId) === true);
     // Card b94fcb72: codex ignores restrictedTools (no per-native-tool disallow lever), so a codex-pinned row
     // flagged true would resume UNrestricted while reading as restricted. Refuse it; turning it OFF stays allowed.
     if (restricted && session.harness === "codex") {
@@ -5387,17 +5390,22 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   });
   // Delete is safe in the sense that nothing BREAKS for an assigned agent — a dangling profile_id
   // resolves to the plain backstop (a bundled profile re-seeds on next boot) — but that backstop can
-  // itself WIDEN reach (card be447b3f round 3): un-restricting/re-roling every bound agent if the
-  // deleted profile had restrictedTools:true or a non-null role. Idempotent — mirrors the skills DELETE
+  // itself WIDEN reach (card be447b3f round 3): re-roling every bound agent if the deleted profile had a
+  // non-null role. A restricted profile that an agent uses is refused instead (409). Idempotent — mirrors the skills DELETE
   // (no 404) — so the pre-delete row is snapshotted ONLY when it exists, never synthesized for an
   // unknown id.
-  app.delete("/api/profiles/:id", async (req) => {
+  app.delete("/api/profiles/:id", async (req, reply) => {
     const id = (req.params as { id: string }).id;
     const existing = deps.db.getProfile(id);
     // @decision 8fd36112 — compute BEFORE delete (a listAllAgents() fault must abort before the
     // destructive write), file the event only once the delete has actually succeeded.
     const reach = existing ? computeProfileDeleteGrantReach(deps.db, { profileId: id, existing }) : null;
-    deps.db.deleteProfile(id);
+    try {
+      deps.db.deleteProfile(id);
+    } catch (e) {
+      if (e instanceof RestrictedProfileInUseError) return reply.code(409).send({ error: e.message });
+      throw e;
+    }
     if (reach) fileProfileDeleteGrantReachEvent(deps.db, { profileId: id, profileName: existing!.name, source: "rest", reach });
     return reach ? { ok: true, grantReach: reach } : { ok: true };
   });

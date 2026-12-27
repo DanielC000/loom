@@ -178,7 +178,12 @@ try {
   check("platform profile_delete: END STATE unchanged — profile survives, agent still restricted + keeps its grant", !!db.getProfile(g.profileId) && holdsGrantRestricted(g.agentId, g.conn));
   const gFree = fixture({ grant: false });
   const delFree = await platCall("profile_delete", { profileId: gFree.profileId });
-  check("platform profile_delete control: a GRANT-FREE bound agent -> delete still succeeds", delFree.deleted === true && !db.getProfile(gFree.profileId));
+  // Card f1338ba2: grant-free does not free a restricted profile an agent uses (a second, separate rule).
+  check("platform profile_delete: a GRANT-FREE bound agent -> a restricted profile in use is still REFUSED",
+    typeof delFree.error === "string" && /Restricted tools/.test(delFree.error) && !!db.getProfile(gFree.profileId));
+  db.updateProfile(gFree.profileId, { restrictedTools: false });
+  const delFreeOff = await platCall("profile_delete", { profileId: gFree.profileId });
+  check("platform profile_delete control: a GRANT-FREE bound agent, flag off -> delete succeeds", delFreeOff.deleted === true && !db.getProfile(gFree.profileId));
   const gOpen = (() => { const n = ++seq; db.insertProfile({ id: `prof${n}`, name: `Open${n}`, role: null, description: "", allowDelta: [], skills: null, model: null, icon: null, restrictedTools: false }); db.insertAgent({ id: `agent${n}`, projectId: "pOrd", name: `A${n}`, startupPrompt: "x", position: n, profileId: `prof${n}`, connections: [`conn${n}`] }); return { profileId: `prof${n}` }; })();
   const delOpen = await platCall("profile_delete", { profileId: gOpen.profileId });
   check("platform profile_delete control: an UNRESTRICTED role-null profile with a grant-carrying agent still deletes (nothing widens)", delOpen.deleted === true);
@@ -196,7 +201,12 @@ try {
   const hFree = fixture({ grant: false });
   let mgrFreeErr = null;
   try { svc.deleteProfileAsManager("M", hFree.profileId); } catch (e) { mgrFreeErr = e.message; }
-  check("manager profile_delete control: a GRANT-FREE bound agent -> delete still succeeds", mgrFreeErr === null && !db.getProfile(hFree.profileId));
+  check("manager profile_delete: a GRANT-FREE bound agent -> a restricted profile in use is still REFUSED",
+    /Restricted tools/.test(mgrFreeErr ?? "") && !!db.getProfile(hFree.profileId));
+  db.updateProfile(hFree.profileId, { restrictedTools: false });
+  let mgrFreeOffErr = null;
+  try { svc.deleteProfileAsManager("M", hFree.profileId); } catch (e) { mgrFreeOffErr = e.message; }
+  check("manager profile_delete control: a GRANT-FREE bound agent, flag off -> delete succeeds", mgrFreeOffErr === null && !db.getProfile(hFree.profileId));
   const i = fixture();
   let mgrAsgErr = null;
   try { svc.assignAgentProfile("M", i.agentId, "profOpen"); } catch (e) { mgrAsgErr = e.message; }
@@ -225,7 +235,11 @@ try {
   });
   const rd = fixture();
   const delRes = await app.inject({ method: "DELETE", url: `/api/profiles/${rd.profileId}` });
-  check("human REST DELETE /api/profiles/:id on a grant-carrying restricted fixture SUCCEEDS (exempt)", delRes.statusCode === 200 && !db.getProfile(rd.profileId));
+  // Card f1338ba2: the human stays exempt from the two GRANT predicates, not from the restricted-profile-in-use rule.
+  check("human REST DELETE of a restricted profile in use is REFUSED (409)", delRes.statusCode === 409 && !!db.getProfile(rd.profileId));
+  db.updateProfile(rd.profileId, { restrictedTools: false });
+  const delOff = await app.inject({ method: "DELETE", url: `/api/profiles/${rd.profileId}` });
+  check("human REST DELETE after the flag is off SUCCEEDS on a grant-carrying fixture (exempt)", delOff.statusCode === 200 && !db.getProfile(rd.profileId));
   check("human REST delete: the agent keeps its grant (human relaxed it knowingly)", db.getAgent(rd.agentId)?.connections?.includes(rd.conn));
   const rb = fixture();
   const rbRes = await app.inject({ method: "POST", url: `/api/agents/${rb.agentId}`, payload: { profileId: null } });

@@ -616,7 +616,7 @@ test.describe("Atlas Companion node — the three modes and the twelve Manage se
 
     // States only the daemon's upgrade or an older version can leave in the database, so the route is
     // answered here: the open question with its two buttons, and what the page says with no choice.
-    type State = { restrictedTools: boolean; choice: string | null; profileRestrictedTools: boolean | null; codex: boolean };
+    type State = { restrictedTools: boolean; choice: string | null; profileRestrictedTools: boolean | null; profileMissing?: boolean; codex: boolean };
     const asked: State = { restrictedTools: false, choice: "ask", profileRestrictedTools: true, codex: false };
     let held: State = asked;
     const sent: unknown[] = [];
@@ -690,6 +690,15 @@ test.describe("Atlas Companion node — the three modes and the twelve Manage se
     await openTrust({ ...asked, choice: null, restrictedTools: true, profileRestrictedTools: null });
     await expect(state).toContainText("on · no profile");
     await expect(note).toContainText("goes at the next daemon start, or when it is recycled");
+    // A DELETED profile (card f1338ba2) is not "no profile": the row keeps its restriction.
+    await openTrust({ ...asked, choice: null, restrictedTools: true, profileRestrictedTools: null, profileMissing: true });
+    await expect(state).toContainText("on · profile deleted");
+    await expect(note).toContainText("was deleted. It stays restricted until you switch it off here.");
+    await openTrust({ ...asked, choice: null, codex: true, restrictedTools: true, profileRestrictedTools: null, profileMissing: true });
+    await expect(note).toContainText("comes up on claude, still restricted, unless you switch it off here before.");
+    await expect(note).not.toContainText("once it runs there");
+    await openTrust({ ...asked, choice: "off", profileRestrictedTools: null, profileMissing: true });
+    await expect(note).toContainText("Following it keeps tools as they are now.");
     await page.unroute("**/api/companion/restricted-tools/**");
     await openTrust(asked);
 

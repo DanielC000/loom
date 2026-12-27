@@ -492,9 +492,8 @@ const parseMcp = (res) => JSON.parse(res.content[0].text);
 
 // ===================== (N) mcp/platform.ts's profile_delete: deletion itself is a widening write path =====================
 // Card be447b3f, round 2 (Code Review of 8298bcdb, Major): the original cut covered profile_update on
-// every surface but missed that profile_delete has no in-use guard — a dangling profileId falls back to
-// resolveProfile's plain backstop (role:null, restrictedTools:false), which un-restricts and re-roles
-// every still-bound agent exactly like an update would.
+// every surface but missed profile_delete: a dangling profileId falls back to resolveProfile's plain
+// backstop (role:null), which re-roles every still-bound agent exactly like an update would.
 {
   const e = mkDb("widen-platform-delete");
   const prof = mkProfile(e, "prof-platform-delete", { role: "worker", restrictedTools: true });
@@ -502,12 +501,15 @@ const parseMcp = (res) => JSON.parse(res.content[0].text);
   const client = await mcpClient(new PlatformMcpRouter(e.db, {}), "any-caller");
   const call = (name, args) => client.callTool({ name, arguments: args }).then(parseMcp);
 
+  // Card f1338ba2: a restricted profile in use is not deleted; the flag goes off first, so delete reaches only `role`.
+  const kept = await call("profile_delete", { profileId: prof });
+  check("(N) profile_delete of a restricted profile in use is refused, nothing filed", /Restricted tools/.test(kept.error ?? "") && !!e.db.getProfile(prof) && reachEvents(e).length === 0);
+  e.db.updateProfile(prof, { restrictedTools: false });
   const res = await call("profile_delete", { profileId: prof });
   check("(N) profile_delete: deleted with no error", !res.error && res.deleted === true);
   check("(N) ...the profile is really gone", !e.db.getProfile(prof));
-  check("(N) ...the response carries grantReach (the backstop un-restricts the bound agent)", !!res.grantReach);
-  check("(N) ...naming both widened keys, role before restrictedTools",
-    res.grantReach?.addedKeys?.join() === "role,restrictedTools");
+  check("(N) ...the response carries grantReach (the backstop re-roles the bound agent)", !!res.grantReach);
+  check("(N) ...naming the widened key", res.grantReach?.addedKeys?.join() === "role");
   check("(N) ...roleChange names the real from/to — to null, the backstop",
     res.grantReach?.roleChange?.from === "worker" && res.grantReach?.roleChange?.to === null);
   check("(N) ...naming the bound agent", res.grantReach?.agentCount === 1);
@@ -577,9 +579,8 @@ const parseMcp = (res) => JSON.parse(res.content[0].text);
 
 // ===================== (P) sessions/service.ts's deleteProfileAsManager: a SECOND delete path =====================
 // Code Review of d027ce92 (round 3, blocking Major): the manager surface's profile_delete had NO reach
-// computation at all — an agent manager could delete a restrictedTools:true rig (e.g. the bundled
-// Companion profile, profiles/seed.ts) and silently un-restrict every bound agent. Routed through the
-// SAME shared compute/file helpers (N) above exercises for the platform tool.
+// computation at all — an agent manager could delete a role-bearing rig and silently re-role every bound
+// agent. Routed through the SAME shared compute/file helpers (N) above exercises for the platform tool.
 {
   const { SessionService } = await import("../dist/sessions/service.js");
   const { OrchestrationControl } = await import("../dist/orchestration/control.js");
@@ -595,12 +596,15 @@ const parseMcp = (res) => JSON.parse(res.content[0].text);
   const pty = { enqueueStdin: () => ({ delivered: false }) };
   const svc = new SessionService(e.db, pty, new OrchestrationControl());
 
+  let keptErr = null;
+  try { svc.deleteProfileAsManager("mgr-sess", prof); } catch (err) { keptErr = err; }
+  check("(P) deleteProfileAsManager of a restricted profile in use throws, nothing filed", /Restricted tools/.test(keptErr?.message ?? "") && !!e.db.getProfile(prof) && reachEvents(e).length === 0);
+  e.db.updateProfile(prof, { restrictedTools: false });
   const res = svc.deleteProfileAsManager("mgr-sess", prof);
   check("(P) deleteProfileAsManager: deleted with no error", res.deleted === true);
   check("(P) ...the profile is really gone", !e.db.getProfile(prof));
-  check("(P) ...the response carries grantReach (the backstop un-restricts the bound agent)", !!res.grantReach);
-  check("(P) ...naming both widened keys, role before restrictedTools",
-    res.grantReach?.addedKeys?.join() === "role,restrictedTools");
+  check("(P) ...the response carries grantReach (the backstop re-roles the bound agent)", !!res.grantReach);
+  check("(P) ...naming the widened key", res.grantReach?.addedKeys?.join() === "role");
   check("(P) ...roleChange names the real from/to — to null, the backstop",
     res.grantReach?.roleChange?.from === "assistant" && res.grantReach?.roleChange?.to === null);
   check("(P) ...naming the bound agent", res.grantReach?.agentCount === 1);
@@ -640,13 +644,16 @@ const parseMcp = (res) => JSON.parse(res.content[0].text);
   const prof = mkProfile(e, "prof-rest-delete", { role: "worker", restrictedTools: true });
   mkAgent(e, "agent-rest-delete", "proj-rd", "RestDelete", prof);
 
+  const kept = await app.inject({ method: "DELETE", url: `/api/profiles/${prof}` });
+  check("(Q) DELETE of a restricted profile in use -> 409, nothing filed", kept.statusCode === 409 && !!e.db.getProfile(prof) && reachEvents(e).length === 0);
+  e.db.updateProfile(prof, { restrictedTools: false });
   const res = await app.inject({ method: "DELETE", url: `/api/profiles/${prof}` });
   check("(Q) DELETE -> 200", res.statusCode === 200);
   const body = JSON.parse(res.payload);
   check("(Q) ok:true", body.ok === true);
   check("(Q) the profile is really gone", !e.db.getProfile(prof));
   check("(Q) ...the response carries grantReach", !!body.grantReach);
-  check("(Q) ...naming both widened keys, role before restrictedTools", body.grantReach?.addedKeys?.join() === "role,restrictedTools");
+  check("(Q) ...naming the widened key", body.grantReach?.addedKeys?.join() === "role");
   check("(Q) ...naming the bound agent", body.grantReach?.agentCount === 1);
 
   const evs = reachEvents(e);
@@ -678,7 +685,7 @@ const parseMcp = (res) => JSON.parse(res.content[0].text);
 {
   const e = mkDb("delete-fault-injection");
   const app = await mkApp(e);
-  const prof = mkProfile(e, "prof-fault", { role: "worker", restrictedTools: true });
+  const prof = mkProfile(e, "prof-fault", { role: "worker" });
   mkAgent(e, "agent-fault", "proj-fault", "Fault", prof);
 
   const originalListAllAgents = e.db.listAllAgents.bind(e.db);

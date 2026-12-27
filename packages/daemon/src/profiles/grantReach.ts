@@ -135,8 +135,8 @@ function fileProfileGrantReachEvent(
  * project's `CLAUDE.md` warns can drift silently — this round's Minor found no test would have caught
  * `PROFILE_DELETE_BACKSTOP_FIELDS` going stale against a future backstop change). Deleting a profile is
  * itself a widening write path for `role`/`restrictedTools` (never for a grant key — every grant backstops
- * to empty/off, which `profileWideningsOf` only ever reports as a NARROWING) — e.g. deleting a
- * `restrictedTools:true` profile un-restricts every still-bound agent's next session.
+ * to empty/off, which `profileWideningsOf` only ever reports as a NARROWING). `Db.deleteProfile` refuses a
+ * restricted profile that an agent uses (card `f1338ba2`), so a completed delete reaches agents by `role`.
  *
  * Only two shape differences exist between `ResolvedProfile` and `ProfileWideningFields`, both translated
  * here once: `allow` → `allowDelta`, and a backstop `harness:null` → `undefined` (`Profile.harness` is

@@ -52,7 +52,7 @@ export default function Profiles() {
   useEffect(() => { if (profileParam) setSelected(profileParam); }, [profileParam]);
   const [newName, setNewName] = useState("");
   const [reloadNonce, setReloadNonce] = useState(0); // bumped on revert/adopt to remount the editor onto fresh fields
-  // Card 8fd36112: a delete that widens reach (the dangling-profileId backstop un-restricts/re-roles every
+  // Card 8fd36112: a delete that widens reach (the dangling-profileId backstop re-roles every
   // still-bound agent) has no editor to confirm it IN — the row is gone by the time the response lands. So
   // this shows AFTER, not before; it lives here (not inside ProfileEditor) because the editor unmounts the
   // instant the delete succeeds (`selected` goes null), and the notice needs to outlive that unmount.
@@ -213,7 +213,7 @@ function ProfilesGuide({ count }: { count: number | null }) {
   );
 }
 
-// Card 8fd36112: a profile delete that widened reach (the dangling-profileId backstop un-restricting /
+// Card 8fd36112: a profile delete that widened reach (the dangling-profileId backstop
 // re-roling every still-bound agent) has no pre-delete confirm — the row is already gone by the time the
 // response lands. This is the AFTER-the-fact equivalent of GrantReachConfirm: same restrained, amber
 // hairline language, past tense, and a dismiss instead of the two forward-looking choices.

@@ -2119,6 +2119,27 @@ export class CommondirPinConflictError extends Error {
   constructor(message: string) { super(message); this.name = "CommondirPinConflictError"; }
 }
 
+/** How many of the agents that use a restricted profile a refused delete names; the rest are counted. */
+const PROFILE_USERS_NAMED = 5;
+
+/**
+ * A restricted profile is not deleted while an agent uses it. The message is what the owner reads in the page's
+ * alert, so both ways out it names must exist there (the flag's checkbox is in the editor that has Delete).
+ */
+export class RestrictedProfileInUseError extends Error {
+  constructor(profileName: string, users: Array<{ agent: string; project: string | null; archivedAt: string | null }>) {
+    const named = users.slice(0, PROFILE_USERS_NAMED)
+      .map((u) => `${u.agent} (${u.project ?? "unknown project"}${u.archivedAt ? ", archived" : ""})`).join(", ");
+    const rest = users.length > PROFILE_USERS_NAMED ? ` and ${users.length - PROFILE_USERS_NAMED} more` : "";
+    const archived = users.some((u) => u.archivedAt)
+      ? " An agent of an archived project can be changed after you restore the project in Settings." : "";
+    super(`Cannot delete "${profileName}": it has "Restricted tools" on and ${users.length === 1 ? "this agent uses" : "these agents use"} it: ${named}${rest}. ` +
+      `Give ${users.length === 1 ? "that agent" : "those agents"} another profile, or, if ${users.length === 1 ? "it" : "they"} should run without the restriction, ` +
+      `turn "Restricted tools" off on this profile, save, and delete it then.${archived}`);
+    this.name = "RestrictedProfileInUseError";
+  }
+}
+
 /**
  * app_meta key for the wedged-worktree tracking set (task dea6728e — the threadpool-safe redo of
  * bd9fc808). A single JSON array of {@link WedgedWorktreeEntry}, daemon-GLOBAL, mirroring
@@ -8669,19 +8690,46 @@ export class Db {
     return (this.db.prepare("SELECT id FROM profiles WHERE role = 'operator'").all() as Row[]).map((r) => r.id as string);
   }
   /**
-   * Delete a profile. SAFE for assigned agents: an agent whose profile_id now dangles resolves to the
-   * plain backstop via resolveProfile (getProfile → undefined). A bundled profile re-seeds on next
-   * boot (seed-if-absent), so deleting one is non-destructive.
+   * Delete a profile. An agent whose profile_id now dangles resolves to the plain backstop via resolveProfile
+   * (getProfile → undefined). A bundled profile re-seeds on next boot (seed-if-absent), under a new id.
+   * Throws {@link RestrictedProfileInUseError}, writing nothing, for a restricted profile an agent uses.
    *
-   * @decision be447b3f — the dangling backstop itself WIDENS reach (role/restrictedTools); "SAFE" above
-   * is non-destructive to the agent row, not trust-neutral. Callers file that via
-   * `profiles/grantReach.ts`'s compute/file helpers — this method itself has no widening logic.
+   * @decision be447b3f — the dangling backstop itself WIDENS reach (role); non-destructive to the agent row is
+   * not trust-neutral. Callers file that via `profiles/grantReach.ts`'s compute/file helpers.
+   * @decision f1338ba2 — never delete around this check, and never put an await between it and the delete:
+   * a restriction must not go with its profile.
    */
   deleteProfile(id: string): void {
+    this.runInTransaction(() => {
+      this.refuseDeletingUsedRestrictedProfile(id);
+      this.db.prepare("DELETE FROM profiles WHERE id = ?").run(id);
+    });
     // A deleted profile grants nothing: with the row gone `allowed` is empty, so the narrowing below clears every
     // mail allowlist still pinned under it (agents keep their dangling profile_id, which is the join it uses).
-    this.db.prepare("DELETE FROM profiles WHERE id = ?").run(id);
     this.narrowSessionMailAccessForProfile(id);
+  }
+
+  /**
+   * Reads only the flag's column, so a profile broken elsewhere is still judged; a read that throws aborts the
+   * delete. Agents of archived projects count, because a project can be restored.
+   */
+  private refuseDeletingUsedRestrictedProfile(id: string): void {
+    const profile = this.db.prepare("SELECT name, restricted_tools AS v FROM profiles WHERE id = ?").get(id) as
+      { name: string; v: number } | undefined;
+    if (!profile || profile.v === 0) return;
+    const users = this.db.prepare(
+      `SELECT a.name AS agent, p.name AS project, p.archived_at AS archivedAt
+         FROM agents a LEFT JOIN projects p ON p.id = a.project_id
+        WHERE a.profile_id = ? ORDER BY p.name, a.name`,
+    ).all(id) as Array<{ agent: string; project: string | null; archivedAt: string | null }>;
+    if (users.length > 0) throw new RestrictedProfileInUseError(profile.name, users);
+  }
+
+  /** The agent names a profile that is not there (deleted). False for an agent with no profile at all. */
+  isAgentProfileMissing(agentId: string): boolean {
+    return this.db.prepare(
+      "SELECT 1 FROM agents a LEFT JOIN profiles p ON p.id = a.profile_id WHERE a.id = ? AND a.profile_id IS NOT NULL AND p.id IS NULL",
+    ).get(agentId) !== undefined;
   }
   /**
    * Read a profile's bundled-customization `base` snapshot (raw JSON text of the shipped def at last

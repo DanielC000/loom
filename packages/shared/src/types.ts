@@ -196,8 +196,10 @@ export interface CompanionRestrictedTools {
   choice: RestrictedChoice | null;
   /** When the owner chose; null for no choice and for one carried over by the upgrade. */
   choiceAt: string | null;
-  /** The current profile's flag; null when the agent has no profile. */
+  /** The current profile's flag; null when the agent has no profile, or its profile is gone. */
   profileRestrictedTools: boolean | null;
+  /** The agent names a profile that was deleted. A re-pin then keeps what the row holds. */
+  profileMissing: boolean;
   /** The row is pinned to codex, which cannot be restricted. Its next start is on claude, without a re-pin,
    *  and restricted when the row or the effective value says so. */
   codex: boolean;

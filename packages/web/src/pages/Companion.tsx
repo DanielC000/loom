@@ -1621,9 +1621,11 @@ function RestrictToolsSection({ sessionId }: { sessionId: string }) {
   const on = save.isPending && typeof save.variables?.restrictedTools === "boolean" ? save.variables.restrictedTools : (q.data?.restrictedTools ?? false);
   const choice = q.data?.choice ?? null;
   const profile = q.data?.profileRestrictedTools ?? null;
+  // A deleted profile reads as null too, but unlike "no profile" it never lifts what the row holds.
+  const missing = q.data?.profileMissing ?? false;
   const chosenOn = q.data?.choiceAt ? new Date(q.data.choiceAt).toLocaleDateString() : null;
   const followed = profile === q.data?.restrictedTools ? "as the profile says"
-    : profile === null ? "no profile" : "not yet as the profile says";
+    : profile === null ? (missing ? "profile deleted" : "no profile") : "not yet as the profile says";
   const source = save.isPending ? "saving…"
     : choice === "ask" ? "needs your answer"
     : choice === null ? followed
@@ -1636,15 +1638,20 @@ function RestrictToolsSection({ sessionId }: { sessionId: string }) {
     // The start that brings a codex row up on claude restricts when the row OR the profile does, and does not
     // re-pin, so it is decided before anything about a missing profile: an "off" takes over only after it.
     if (codex && choice === null && profile !== rowOn && (rowOn || profile === true)) {
-      const head = profile === null ? "This companion has no profile."
+      const head = missing ? "This companion's profile was deleted."
+        : profile === null ? "This companion has no profile."
         : `The profile says ${profile ? "on" : "off"}. For now it stays ${rowOn ? "on" : "off"}.`;
-      const then = profile === null ? "still restricted; the restriction goes at the daemon start after that."
+      const then = missing ? "still restricted, unless you switch it off here before."
+        : profile === null ? "still restricted; the restriction goes at the daemon start after that."
         : profile ? "restricted. You can switch it off once it runs there; that applies from the start after."
         : "restricted. The profile takes over at the latest from the daemon start after that, or once it is recycled.";
       profileNote = `${head} ${onCodex} At its next start it comes up on claude, ${then}`;
+    } else if (missing) {
+      profileNote = choice !== null ? "This companion's profile was deleted. Following it keeps tools as they are now."
+        : rowOn ? "This companion's profile was deleted. It stays restricted until you switch it off here."
+        : "This companion's profile was deleted, so nothing restricts it.";
     } else if (profile === null) {
       profileNote = choice !== null ? "This companion has no profile. Following it leaves tools unrestricted."
-        // Card f1338ba2 changes this: a restriction is lost with its profile.
         : rowOn ? "This companion has no profile. The restriction goes at the next daemon start, or when it is recycled."
         : "This companion has no profile, so nothing restricts it.";
     } else if (profile !== rowOn) {
@@ -1695,7 +1702,7 @@ function RestrictToolsSection({ sessionId }: { sessionId: string }) {
         </div>
       )}
       {profileNote && <p data-testid="companion-profile-note" style={{ ...hint, margin: 0 }}>{profileNote}</p>}
-      {choice === "off" && <p style={{ ...hint, margin: 0 }}>Switching restriction on in the profile replaces an off set here.</p>}
+      {choice === "off" && !missing && <p style={{ ...hint, margin: 0 }}>Switching restriction on in the profile replaces an off set here.</p>}
       {(choice === "on" || choice === "off") && (
         <div>
           <Button variant="ghost" disabled={save.isPending} onClick={() => save.mutate({ restrictedTools: null })} data-testid="companion-follow-profile">

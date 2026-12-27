@@ -387,8 +387,8 @@ try {
   const pd = await call("profile_delete", { profileId: "profUnused" });
   check("profile_delete: an unused profile deletes cleanly", pd.deleted === true && pd.profileId === "profUnused" && !db.getProfile("profUnused"));
   check("profile_delete: 404 on an unknown id", (await call("profile_delete", { profileId: "ghost" })).error === "profile not found");
-  // Mirrors the human DELETE /api/profiles/:id EXACTLY: NO in-use guard — an agent still assigned the
-  // profile (agentWork → profQA, assigned above) does NOT block deletion; the profileId just dangles
+  // Mirrors the human DELETE /api/profiles/:id: being in use does not by itself block deletion (only a
+  // restricted profile is refused; profQA is not one). agentWork's profileId (assigned above) just dangles
   // and resolves to the plain backstop (resolveProfile), per db.deleteProfile's doc comment.
   const pdInUse = await call("profile_delete", { profileId: "profQA" });
   check("profile_delete: an IN-USE profile still deletes (matches the human path's cascade-to-null, no refuse)",

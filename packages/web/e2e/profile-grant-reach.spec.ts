@@ -38,7 +38,7 @@ async function apiJson<T>(url: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
-interface SeededProfile { id: string; name: string; description: string; browserTesting?: boolean; vaultWrite?: boolean; role?: string | null }
+interface SeededProfile { id: string; name: string; description: string; browserTesting?: boolean; vaultWrite?: boolean; restrictedTools?: boolean; role?: string | null }
 interface SeededAgent { id: string; projectId: string; name: string; profileId: string | null }
 interface ReachEvent {
   kind: string;
@@ -479,12 +479,25 @@ test.describe("profile grant blast radius", () => {
     // BEFORE: no notice is on screen — nothing has been deleted yet.
     await expect(page.getByTestId("delete-grant-reach-notice")).toHaveCount(0);
 
-    // ACT: Delete -> Confirm.
+    // ACT: Delete -> Confirm. Card f1338ba2: a restricted profile an agent uses is refused, in an alert.
+    const alerts: string[] = [];
+    page.on("dialog", (d) => { alerts.push(d.message()); void d.accept(); });
+    await page.getByRole("button", { name: "Delete", exact: true }).click();
+    await page.getByRole("button", { name: "Confirm", exact: true }).click();
+    await expect.poll(() => alerts.join("\n")).toContain(`${agent.name} (${project.name})`);
+    expect((await getProfile(loomDaemon.baseURL, profile.id)).id).toBe(profile.id);
+
+    // The way out the message names exists right here: untick, save, delete.
+    await page.locator("label", { hasText: "Restricted tools" }).locator('input[type="checkbox"]').uncheck();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByTestId("grant-reach-save").click();
+    await expect.poll(() => getProfile(loomDaemon.baseURL, profile.id).then((p) => p.restrictedTools)).toBe(false);
+    await page.getByRole("button", { name: "Cancel", exact: true }).click(); // the refused delete's own confirm
     await page.getByRole("button", { name: "Delete", exact: true }).click();
     await page.getByRole("button", { name: "Confirm", exact: true }).click();
 
-    // AFTER: the profile is really gone (REST read-back), and the notice names the real widening — both
-    // keys (the backstop un-restricts AND re-roles), the real agent, and the real count.
+    // AFTER: the profile is really gone (REST read-back), and the notice names the real widening — the
+    // role (the backstop re-roles), the real agent, and the real count.
     await expect.poll(() => getProfile(loomDaemon.baseURL, profile.id).then((p) => p).catch((e) => String(e)))
       .toMatch(/404|not found/i);
     const notice = page.getByTestId("delete-grant-reach-notice");
@@ -498,6 +511,29 @@ test.describe("profile grant blast radius", () => {
     // ACT: Dismiss.
     await page.getByRole("button", { name: "Dismiss", exact: true }).click();
     await expect(notice).toHaveCount(0);
+  });
+
+  test("an agent whose profile was deleted says so, on its card and in its editor (card f1338ba2)", async ({ page, loomDaemon }) => {
+    const { profile, project, agent } = await seedBoundRig(loomDaemon.baseURL, "gone", (n) => loomDaemon.createProject(n));
+    await page.addInitScript((id) => { localStorage.setItem("loom.projectId", id); }, project.id);
+    await page.goto(`${loomDaemon.baseURL}/agents`);
+    const card = page.getByTestId(`atlas-agent-card-${agent.id}`);
+    // BEFORE: the rig is named, and nothing calls it deleted.
+    await expect(card).toContainText(profile.name);
+    await expect(card).not.toContainText("profile deleted");
+
+    // No body, so no JSON content type (apiJson's): the daemon refuses an empty body declared as JSON.
+    expect((await fetch(`${loomDaemon.baseURL}/api/profiles/${profile.id}`, { method: "DELETE" })).ok).toBe(true);
+    await page.reload();
+    await expect(card).toContainText("profile deleted");
+
+    await page.getByTestId(`atlas-agent-edit-${agent.id}`).click();
+    await expect(page.getByTestId("agent-profile-missing")).toContainText("This agent's profile was deleted");
+    const select = page.getByTestId(`agent-profile-${agent.id}`);
+    await expect(select).toHaveValue(profile.id);
+    // "none" is a real choice again, and clears the note.
+    await select.selectOption("");
+    await expect(page.getByTestId("agent-profile-missing")).toHaveCount(0);
   });
 
   test("NEGATIVE CONTROL: deleting a profile that widens nothing shows no notice", async ({ page, loomDaemon }) => {
