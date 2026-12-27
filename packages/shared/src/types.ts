@@ -198,7 +198,8 @@ export interface CompanionRestrictedTools {
   choiceAt: string | null;
   /** The current profile's flag; null when the agent has no profile. */
   profileRestrictedTools: boolean | null;
-  /** The row is pinned to codex, which cannot be restricted. Its next start is on claude, without a re-pin. */
+  /** The row is pinned to codex, which cannot be restricted. Its next start is on claude, without a re-pin,
+   *  and restricted when the row or the effective value says so. */
   codex: boolean;
 }
 

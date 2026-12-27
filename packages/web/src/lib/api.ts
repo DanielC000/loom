@@ -1617,8 +1617,9 @@ export const api = {
   // a restart (stop+resume) to take effect; the caller drives that explicitly (see RestrictToolsSection).
   companionRestrictedTools: (sessionId: string, signal?: AbortSignal) =>
     getErr<CompanionRestrictedTools>(`/api/companion/restricted-tools/${encodeURIComponent(sessionId)}`, signal),
-  updateCompanionRestrictedTools: (sessionId: string, restrictedTools: boolean | null) =>
-    putErr<CompanionRestrictedTools>(`/api/companion/restricted-tools/${encodeURIComponent(sessionId)}`, { restrictedTools }),
+  // `answersQuestion`: one of the open question's two buttons; the daemon refuses it once the question has ended.
+  updateCompanionRestrictedTools: (sessionId: string, restrictedTools: boolean | null, answersQuestion?: boolean) =>
+    putErr<CompanionRestrictedTools>(`/api/companion/restricted-tools/${encodeURIComponent(sessionId)}`, { restrictedTools, ...(answersQuestion ? { answersQuestion } : {}) }),
 
   // --- Companion CAPABILITY GRANTS (Companion Capability & Permission-Lever Framework — the fleet-monitoring
   // "levers": session-status, decisions-relay, board-reach, vault-read, attention-push, media-out,

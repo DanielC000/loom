@@ -34,7 +34,17 @@ export function restrictionAnsweredNotice(name: string, followsProfile: boolean)
   const how = followsProfile ? "It follows its profile, which says restricted." : `It is kept as your own "on".`;
   return {
     title: `"${name}": it stays restricted`,
-    body: `You were asked whether "${name}" runs with restricted tools. Since then they were switched on for it while an earlier version of Loom ran, so it stays restricted and the question is closed. ${how} To change this, switch "Restricted tools" off ${WHERE}.`,
+    // Never "you were asked": the question may never have had a notice.
+    body: `It was still open whether "${name}" runs with restricted tools. Since then they were switched on for it while an earlier version of Loom ran, so it stays restricted and the question is closed. ${how} To change this, switch "Restricted tools" off ${WHERE}.`,
+  };
+}
+
+/** A codex Companion moved to claude and restricted by that start, which may have been a start by hand. */
+export function restrictionForcedNotice(name: string, chosenOn: boolean): { title: string; body: string } {
+  const why = chosenOn ? "as you chose" : "because its profile says restricted";
+  return {
+    title: `"${name}": it now runs with restricted tools`,
+    body: `"${name}" ran on codex, which can't remove single tools. It has now been started on claude, with "Restricted tools" switched on for it ${why}. To change this, switch "Restricted tools" off ${WHERE}; that applies from its next start.`,
   };
 }
 
@@ -55,14 +65,18 @@ export function restrictionLapsedNotice(name: string, live: boolean, codex: bool
   const what = l.was === "off"
     ? `The "off" you set for "${name}"${l.setAt ? ` on ${utcMinute(l.setAt)}` : ""} was cleared`
     : `The open question about "${name}" was dropped`;
-  // A codex Companion's next start is on claude, with the row as it is and no engine id yet, so no re-pin.
+  // The lapse writes no codex row; its next start reads the profile then, so a flag gone off again frees it.
   const when = codex
-    ? "It runs on codex, which can't remove single tools, so nothing changes for now. At its next start it comes up on claude, still unrestricted. It follows the profile at the latest from the daemon start after that, or once it is recycled."
+    ? "It runs on codex, which can't remove single tools, so nothing changes for now. At its next start it comes up on claude, restricted, as long as the profile still says so."
     : live
       ? "The running session keeps its current tools; the restriction applies from its next start."
       : "The restriction applies from its next start.";
+  // The page shows a codex row's box as off already, so it can't send "off" until the row runs on claude.
+  const how = codex
+    ? `Once it runs on claude you can switch "Restricted tools" off ${WHERE}; that applies from the start after.`
+    : `To keep it unrestricted, switch "Restricted tools" off ${WHERE}.`;
   return {
     title: codex ? `"${name}": its profile now says restricted tools` : `"${name}": its profile switched restricted tools on`,
-    body: `${what} on ${utcMinute(l.lapsedAt)}: the profile "${l.profileName}" now switches "Restricted tools" on for it (changed by ${l.by ?? "an unknown writer"}). It follows the profile now. ${when} To keep it unrestricted, switch "Restricted tools" off ${WHERE}.`,
+    body: `${what} on ${utcMinute(l.lapsedAt)}: the profile "${l.profileName}" now switches "Restricted tools" on for it (changed by ${l.by ?? "an unknown writer"}). It follows the profile now. ${when} ${how}`,
   };
 }

@@ -7056,6 +7056,12 @@ export class SessionService {
     // trust-checked against the agent's CURRENT profile role (never re-resolving the VALUE — 547d5fc4).
     const { skills: forcedSkills, dropped: forcedSkillsDropped } =
       sessionSkillsForRole(role, resolvedSpawn?.profileRole ?? null, session.skills);
+    // @decision 2f59c92e — a Companion is restricted at THIS start when its row OR the effective value says
+    // so: no re-pin follows it, and the effective value alone could free a restricted row.
+    const rowRestricted = session.restrictedTools ?? false;
+    const restrictedTools = role === "assistant"
+      ? rowRestricted || effectiveRestrictedTools(this.db.getRestrictedChoice(session.id).choice, resolvedSpawn?.restrictedTools === true)
+      : rowRestricted;
     this.db.setProcessState(session.id, "live");
     try {
       this.pty.spawn({
@@ -7075,7 +7081,7 @@ export class SessionService {
         browserTesting: session.browserTesting ?? false,
         documentConversion: session.documentConversion ?? false,
         capabilities: session.capabilities ?? [],
-        restrictedTools: session.restrictedTools ?? false,
+        restrictedTools,
         skills: forcedSkills,
         model: resolvedSpawn?.model,
         sessionName: composeRoleSessionName(role, project.name),
@@ -7088,7 +7094,14 @@ export class SessionService {
     // @decision aa82caed — flip the harness ONLY now, after pty.spawn returned without throwing, never
     // before it: a throw above leaves this row's harness still "codex", so the next resume() re-enters
     // this redirect from scratch instead of a harness/engine-id mismatch sweepDeadSessions marks dead.
-    this.db.setSessionHarness(session.id, undefined);
+    // The harness flips and a raised restriction is written in one transaction: a failure leaves the row as it
+    // was, so the process just started is stopped and the next resume begins again.
+    try {
+      this.db.completeForcedClaudeStart(session.id, restrictedTools && !rowRestricted);
+    } catch (e) {
+      this.reconcileFailedSpawn(session.id, e);
+      throw e;
+    }
     this.recordHarnessRoleForced(session, session.id, forcedDetail, "resume");
     this.recordCodexProviderDropped(session, session.id, resolvedSpawn?.codexProviderDropped, "resume");
     // @decision 509176c8 (round 3) — same PERSIST-the-drop-onto-the-ROW rule as the ordinary resume()
@@ -7100,7 +7113,7 @@ export class SessionService {
     } : undefined, "resume");
     // @decision 49107314 — fire-and-forget; see that record and waitForHaltedSuccessorReadyThenResolve's doc.
     this.armHaltedSuccessorReadyObserverIfRevived(session.id);
-    return { ...session, harness: undefined, processState: "live", busy: false };
+    return { ...session, harness: undefined, restrictedTools, processState: "live", busy: false };
   }
 
   /**

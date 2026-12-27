@@ -53,8 +53,10 @@ const events = {
   onEngineSessionId(id, eng) { db.setEngineSessionId(id, eng); },
   onBusy(id, busy) { db.setBusy(id, busy); },
   onContextStats() {}, onRateLimited() {},
-  onExit(id) { db.setProcessState(id, "exited"); db.setBusy(id, false); },
+  onExit(id) { db.setProcessState(id, "exited"); db.setBusy(id, false); exitSeen.get(id)?.(true); },
 };
+/** Waiters for one session's process exit. */
+const exitSeen = new Map();
 const stub = {};
 let host, svc, app;
 /** A daemon's objects over the current `db`. */
@@ -187,6 +189,8 @@ try {
     check("lapse: the notice says the owner's off was cleared, when, and how to set it again", /The "off" you set for "Lapse" on \d{4}-\d\d-\d\d \d\d:\d\d UTC was cleared on \d{4}-/.test(body) && body.includes("Restrict tools"));
     await put(c, false);
     db.updateProfile(c.profileId, { restrictedTools: true });
+    check("lapse on claude: the notice keeps saying how to keep it unrestricted now",
+      body.includes("To keep it unrestricted, switch \"Restricted tools\" off") && !body.includes("Once it runs on claude"));
     check("lapse: writing on over on clears nothing", choice(c) === "off" && row(c) === false && notices(c).length === 1);
   }
   {
@@ -420,17 +424,18 @@ try {
     const n = notices(c)[0];
     check("lapse on codex: the choice goes, the row keeps its value", choice(c) === null && !row(c));
     check("lapse on codex: the title does not claim it is restricted", n?.title.includes("its profile now says restricted tools") && !n.title.includes("again"));
-    check("lapse on codex: the notice promises the profile no earlier than the second daemon start",
-      !!n?.body.includes("comes up on claude, still unrestricted") && n.body.includes("at the latest from the daemon start after that"));
+    check("lapse on codex: the notice says its next start is restricted, while the profile says so",
+      !!n?.body.includes("comes up on claude, restricted, as long as the profile still says so"));
+    check("lapse on codex: it names switching off only once it runs on claude, applying from the start after",
+      !!n?.body.includes("Once it runs on claude you can switch \"Restricted tools\" off") && n.body.includes("applies from the start after") && !n.body.includes("To keep it unrestricted"));
     check("GET says the row runs on codex", JSON.parse((await app.inject({ method: "GET", url: url(c) })).payload).codex === true);
 
-    // TODAY'S behaviour, which card c7555fe7 changes (restricted already at the first start): turn these rows over there.
     svc.resume(c.sessionId); // the boot revive
-    check("codex, first start: the revive comes up on claude with the row's value, unrestricted",
-      db.getSession(c.sessionId).harness !== "codex" && !row(c) && lastSpawn(c)?.restrictedTools === false);
+    check("codex, first start: the revive comes up on claude restricted, row and spawn",
+      db.getSession(c.sessionId).harness !== "codex" && row(c) && lastSpawn(c)?.restrictedTools === true);
     const spawns = host.capture.length;
     await daemonStart(c);
-    check("codex, first start: no engine id yet, so no re-pin and no new spawn", !row(c) && host.capture.length === spawns);
+    check("codex, first start: no engine id yet, so no re-pin and no new spawn", row(c) && host.capture.length === spawns);
     // The claude engine reports its id; the next daemon start revives and re-pins it.
     const engineId = `eng-claude-${c.sessionId}`;
     db.setEngineSessionId(c.sessionId, engineId);
@@ -438,7 +443,7 @@ try {
     host.stop(c.sessionId, "hard");
     await reopen();
     svc.resume(c.sessionId);
-    check("codex, second start: the revive still spawns unrestricted", lastSpawn(c)?.restrictedTools === false);
+    check("codex, second start: the revive spawns restricted", lastSpawn(c)?.restrictedTools === true);
     await daemonStart(c);
     check("codex, second start: the re-pin and spawn are restricted", row(c) && lastSpawn(c)?.restrictedTools === true);
     host.stop(c.sessionId, "hard");
@@ -506,6 +511,201 @@ try {
     olderDaemonRestricts(c);
     await reopen();
     check("ask beside on without a config: ends restricted, no notice", choice(c) === null && row(c) && notices(c).length === 0);
+  }
+
+  // ===== 17: a codex row's move to claude is restricted at that start (no re-pin follows it) =====
+  /** An enabled Companion whose row is pinned to codex, with a codex engine id, and `stored` as its choice. */
+  function newCodex({ profileOn, rowOn, stored = null, name }) {
+    const c = newCompanion({ profileOn, rowOn, name });
+    db.setSessionHarness(c.sessionId, "codex");
+    db.setEngineSessionId(c.sessionId, `codex-${c.sessionId}`);
+    db.db.prepare("UPDATE sessions SET restricted_choice = ? WHERE id = ?").run(stored, c.sessionId);
+    return c;
+  }
+  const onCodex = (c) => db.getSession(c.sessionId).harness === "codex";
+  const forced = (c) => notices(c).filter((q) => q.id === `companion-restriction-forced:${c.sessionId}`);
+  const stopped = async (c) => {
+    host.stop(c.sessionId, "hard");
+    for (let i = 0; i < 50 && host.isAlive(c.sessionId); i++) await new Promise((r) => setTimeout(r, 20));
+  };
+  const resumeThrows = (c) => { try { svc.resume(c.sessionId); return false; } catch { return true; } };
+
+  for (const [label, shape, wanted, why] of [
+    ["never asked, profile on", { profileOn: true, rowOn: false }, true, "because its profile says restricted"],
+    ["stored on, row off", { profileOn: false, rowOn: false, stored: "on" }, true, "as you chose"],
+    ["row on, profile off, no choice", { profileOn: false, rowOn: true }, true, null],
+    ["stored off, profile on", { profileOn: true, rowOn: false, stored: "off" }, false, null],
+    ["open question, profile on", { profileOn: true, rowOn: false, stored: "ask" }, false, null],
+  ]) {
+    const c = newCodex({ ...shape, name: `Forced ${label}` });
+    const result = svc.resume(c.sessionId);
+    check(`codex to claude, ${label}: row, spawn and result are ${wanted ? "restricted" : "unrestricted"}`,
+      !onCodex(c) && row(c) === wanted && lastSpawn(c)?.restrictedTools === wanted && result.restrictedTools === wanted);
+    check(`codex to claude, ${label}: the stored choice is untouched`, choice(c) === (shape.stored ?? null));
+    check(`codex to claude, ${label}: ${why ? "one notice saying why" : "no notice"}`,
+      why ? forced(c).length === 1 && forced(c)[0].body.includes(why) && forced(c)[0].body.includes("Restrict") && !forced(c)[0].body.includes("daemon")
+        : forced(c).length === 0);
+    await stopped(c);
+  }
+  {
+    const c = newCodex({ profileOn: true, rowOn: false, name: "ForcedUnreadable" });
+    const real = db.getProfile.bind(db);
+    db.getProfile = (id) => { if (id === c.profileId) throw new Error("unreadable profile"); return real(id); };
+    const spawns = host.capture.length;
+    const threw = resumeThrows(c);
+    db.getProfile = real;
+    check("codex to claude, unreadable profile: no start, row untouched, no notice",
+      threw && host.capture.length === spawns && onCodex(c) && !row(c) && forced(c).length === 0);
+  }
+  {
+    const c = newCodex({ profileOn: true, rowOn: false, name: "ForcedSpawnFails" });
+    const real = host.createPty.bind(host);
+    host.createPty = () => { throw new Error("simulated spawn failure"); };
+    const threw = resumeThrows(c);
+    host.createPty = real;
+    check("codex to claude, spawn fails: row untouched, no notice", threw && onCodex(c) && !row(c) && forced(c).length === 0);
+    svc.resume(c.sessionId);
+    check("codex to claude, spawn fails: the retry is restricted, one notice", !onCodex(c) && row(c) && forced(c).length === 1);
+    await stopped(c);
+  }
+  {
+    const c = newCodex({ profileOn: true, rowOn: false, name: "ForcedNoticeFails" });
+    db.db.exec("CREATE TEMP TRIGGER refuse_notice BEFORE INSERT ON questions BEGIN SELECT RAISE(ABORT, 'refused'); END");
+    let limit;
+    const exit = new Promise((r) => { exitSeen.set(c.sessionId, r); limit = setTimeout(() => r(false), 3000); });
+    const threw = resumeThrows(c);
+    db.db.exec("DROP TRIGGER refuse_notice");
+    const ended = await exit;
+    clearTimeout(limit);
+    check("codex to claude, notice fails: throws and the process it started ends", threw && ended === true);
+    check("codex to claude, notice fails: the row is still codex and unrestricted", onCodex(c) && !row(c) && forced(c).length === 0);
+    svc.resume(c.sessionId);
+    check("codex to claude, notice fails: the next resume is restricted", !onCodex(c) && row(c) && lastSpawn(c)?.restrictedTools === true);
+    await stopped(c);
+  }
+  {
+    // Not a Companion's role: the move keeps the row's value, as before.
+    const c = newCodex({ profileOn: true, rowOn: false, name: "ForcedManager" });
+    db.db.prepare("UPDATE sessions SET role = 'manager' WHERE id = ?").run(c.sessionId);
+    svc.resume(c.sessionId);
+    check("codex to claude, a manager row: the row's value, no notice",
+      !onCodex(c) && !row(c) && lastSpawn(c)?.restrictedTools === false && forced(c).length === 0);
+    await stopped(c);
+  }
+
+  {
+    // A session never set up as a Companion: restricted all the same, with nobody to tell.
+    const c = newCodex({ profileOn: true, rowOn: false, name: "ForcedNoConfig" });
+    db.deleteCompanionConfig(c.sessionId);
+    const threw = resumeThrows(c);
+    check("codex to claude, no companion config: restricted, no notice, no error",
+      !threw && !onCodex(c) && row(c) && lastSpawn(c)?.restrictedTools === true && notices(c).length === 0);
+    await stopped(c);
+  }
+  for (const [label, shape, wanted] of [
+    ["row on, no choice", { profileOn: false, rowOn: true }, true],
+    ["row off, no choice", { profileOn: true, rowOn: false }, false],
+    ["stored on, row off", { profileOn: false, rowOn: false, stored: "on" }, true],
+  ]) {
+    const c = newCodex({ ...shape, name: `ForcedNoAgent ${label}` });
+    const real = db.getAgent.bind(db);
+    db.getAgent = (id) => (id === c.agentId ? undefined : real(id));
+    svc.resume(c.sessionId);
+    db.getAgent = real;
+    check(`codex to claude, agent row missing, ${label}: ${wanted ? "restricted" : "unrestricted"}`,
+      !onCodex(c) && row(c) === wanted && lastSpawn(c)?.restrictedTools === wanted);
+    await stopped(c);
+  }
+
+  // ===== 18: the question's own notice closes with the question =====
+  const askNotice = (c) => db.getQuestion(`companion-restriction-ask:${c.sessionId}`);
+  const askOpen = (c) => !!askNotice(c) && !askNotice(c).dismissedAt;
+  const askClosed = (c) => !!askNotice(c)?.dismissedAt;
+  for (const answer of [true, false, null]) {
+    const c = await newAsked(`Answer ${answer}`);
+    check(`answer ${answer}: the question's notice is open before it`, askOpen(c));
+    await put(c, answer);
+    check(`answer ${answer}: and closed by it`, askClosed(c));
+  }
+  {
+    const c = await newAsked("AnswerFails");
+    db.db.exec("CREATE TEMP TRIGGER refuse_dismiss BEFORE UPDATE OF dismissed_at ON questions BEGIN SELECT RAISE(ABORT, 'refused'); END");
+    const res = await put(c, true);
+    db.db.exec("DROP TRIGGER refuse_dismiss");
+    check("a failing close: the answer is not stored either", res.statusCode === 500 && choice(c) === "ask" && !row(c) && askOpen(c));
+  }
+  {
+    const c = await newAsked("LapseCloses");
+    db.updateProfile(c.profileId, { restrictedTools: false });
+    db.updateProfile(c.profileId, { restrictedTools: true });
+    check("lapse of an open question closes its notice", choice(c) === null && askClosed(c));
+    const lapse = () => notices(c).find((q) => q.body.includes("The open question about"));
+    await reopen();
+    check("the next open leaves the lapse notice open", !!lapse() && !lapse().dismissedAt);
+  }
+  {
+    const c = await newAsked("RepairCloses");
+    olderDaemonRestricts(c);
+    await reopen();
+    check("the repair closes the question's notice", askClosed(c));
+  }
+  {
+    // What a version that did not close them leaves behind.
+    const c = await newAsked("LeftBehind");
+    db.db.prepare("UPDATE sessions SET restricted_choice = 'off' WHERE id = ?").run(c.sessionId);
+    await reopen();
+    check("a question notice left behind is closed at the open", askClosed(c));
+  }
+
+  // ===== 19: a question still open gets its notice at every open =====
+  /** Asked, and configured by a version that files no notice. */
+  async function newSilentlyAsked(name) {
+    const c = await newAsked(name);
+    db.db.prepare("DELETE FROM questions WHERE id = ?").run(`companion-restriction-ask:${c.sessionId}`);
+    return c;
+  }
+  {
+    const c = await newSilentlyAsked("NeverTold");
+    await reopen();
+    check("an open question without a notice gets one at the open", askOpen(c) && notices(c).length === 1);
+    await reopen();
+    check("and only one", notices(c).length === 1);
+  }
+  {
+    const c = await newSilentlyAsked("NeverToldRestricted");
+    olderDaemonRestricts(c);
+    await reopen();
+    const all = notices(c);
+    check("never asked and found restricted: one closing notice that does not say the owner was asked",
+      choice(c) === null && all.length === 1 && all[0].body.includes("It was still open") && !all[0].body.includes("You were asked"));
+  }
+
+  {
+    const c = await newAsked("Dismissed");
+    db.dismissNotices([`companion-restriction-ask:${c.sessionId}`], "2026-01-01T00:00:00.000Z");
+    await reopen();
+    check("a notice the owner dismissed stays dismissed and is not filed again",
+      choice(c) === "ask" && notices(c).length === 1 && askNotice(c).dismissedAt === "2026-01-01T00:00:00.000Z");
+  }
+
+  // ===== 20: an answer from a stale page =====
+  const answer = (c, value) => app.inject({ method: "PUT", url: url(c), payload: { restrictedTools: value, answersQuestion: true } });
+  {
+    const c = await newAsked("StaleAnswer");
+    db.updateProfile(c.profileId, { restrictedTools: false });
+    db.updateProfile(c.profileId, { restrictedTools: true });
+    for (const value of [false, true]) {
+      const res = await answer(c, value);
+      check(`stale answer ${value}: 409 naming the closed question, nothing written`,
+        res.statusCode === 409 && res.payload.includes("no longer open") && choice(c) === null && row(c));
+    }
+    // A page of an older version does not say it answers, and writes as before.
+    check("a save that does not say it answers is not checked", (await put(c, false)).statusCode === 200 && choice(c) === "off" && !row(c));
+  }
+  {
+    const c = await newAsked("LiveAnswer");
+    const res = await answer(c, false);
+    check("an answer to an open question is accepted", res.statusCode === 200 && choice(c) === "off" && askClosed(c));
   }
 } finally {
   try { await app.close(); } catch { /* ignore */ }

@@ -235,6 +235,8 @@ await acheck("companionRestrictedTools: GETs /api/companion/restricted-tools/:se
 await acheck("updateCompanionRestrictedTools: PUTs { restrictedTools } scoped to the one sessionId, surfaces a 400 reason", async () => {
   let captured = null;
   globalThis.fetch = async (url, opts) => { captured = { url, opts }; return { ok: true, status: 200, json: async () => ({ sessionId: "s", restrictedTools: false }) }; };
+  await api.updateCompanionRestrictedTools("s", true, true);
+  assert.deepEqual(JSON.parse(captured.opts.body), { restrictedTools: true, answersQuestion: true });
   const r = await api.updateCompanionRestrictedTools("s", false);
   assert.equal(captured.url, "/api/companion/restricted-tools/s");
   assert.equal(captured.opts.method, "PUT");

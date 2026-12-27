@@ -620,10 +620,18 @@ test.describe("Atlas Companion node — the three modes and the twelve Manage se
     const asked: State = { restrictedTools: false, choice: "ask", profileRestrictedTools: true, codex: false };
     let held: State = asked;
     const sent: unknown[] = [];
+    const answering: unknown[] = [];
     await page.route("**/api/companion/restricted-tools/**", async (route) => {
       if (route.request().method() === "PUT") {
-        const value = (route.request().postDataJSON() as { restrictedTools: boolean | null }).restrictedTools;
+        const body = route.request().postDataJSON() as { restrictedTools: boolean | null; answersQuestion?: boolean };
+        const value = body.restrictedTools;
         sent.push(value);
+        answering.push(body.answersQuestion === true);
+        // A stale page: the daemon's question has ended meanwhile (`held` no longer asks).
+        if (body.answersQuestion && held.choice !== "ask") {
+          await route.fulfill({ status: 409, json: { error: "That question is no longer open, so nothing was changed." } });
+          return;
+        }
         held = value === null
           ? { ...held, restrictedTools: held.profileRestrictedTools === true, choice: null }
           : { ...held, restrictedTools: value, choice: value ? "on" : "off" };
@@ -646,6 +654,16 @@ test.describe("Atlas Companion node — the three modes and the twelve Manage se
     await trust.getByRole("button", { name: "Restrict tools", exact: true }).click();
     await expect(restartOffer).toBeVisible();
     expect(sent).toEqual([false, true]);
+    expect(answering).toEqual([true, true]);
+    // The question ends while the page still shows it: the button changes nothing, and the page says so.
+    await openTrust(asked);
+    await expect(state).toContainText("needs your answer");
+    held = { ...asked, choice: null, restrictedTools: true };
+    await trust.getByRole("button", { name: "Keep unrestricted" }).click();
+    await expect(trust.getByText("That question is no longer open, so nothing was changed.")).toBeVisible();
+    await expect(state).toContainText("on · as the profile says");
+    await expect(trust.getByRole("button", { name: "Keep unrestricted" })).toHaveCount(0);
+    await expect(restartOffer).toHaveCount(0);
     // A save that leaves the value as it was still offers the restart: the process may hold something else.
     await openTrust({ ...asked, choice: "on", restrictedTools: true });
     await expect(restartOffer).toHaveCount(0);
@@ -657,9 +675,18 @@ test.describe("Atlas Companion node — the three modes and the twelve Manage se
     await expect(note).toContainText("For now it stays off.");
     await expect(note).toContainText("recycled");
     await openTrust({ ...asked, choice: null, codex: true });
-    await expect(note).toContainText("comes up on claude, still unrestricted");
-    await expect(note).toContainText("at the latest from the daemon start after that");
+    await expect(note).toContainText("comes up on claude, restricted.");
+    await expect(note).toContainText("You can switch it off once it runs there; that applies from the start after.");
     await expect(note).not.toContainText("takes over");
+    await openTrust({ ...asked, choice: null, codex: true, restrictedTools: true, profileRestrictedTools: false });
+    await expect(note).toContainText("comes up on claude, restricted.");
+    await expect(note).toContainText("The profile takes over at the latest from the daemon start after that");
+    await expect(note).not.toContainText("switch it off");
+    await openTrust({ ...asked, choice: null, codex: true, restrictedTools: true, profileRestrictedTools: null });
+    await expect(note).toContainText("comes up on claude, still restricted; the restriction goes at the daemon start after that.");
+    await expect(note).not.toContainText("next daemon start");
+    await openTrust({ ...asked, choice: "on", codex: true, profileRestrictedTools: false });
+    await expect(note).toContainText("Its next start restricts it.");
     await openTrust({ ...asked, choice: null, restrictedTools: true, profileRestrictedTools: null });
     await expect(state).toContainText("on · no profile");
     await expect(note).toContainText("goes at the next daemon start, or when it is recycled");

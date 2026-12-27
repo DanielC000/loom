@@ -3030,10 +3030,15 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     const sessionId = (req.params as { sessionId: string }).sessionId;
     const r = resolveCompanionAgent(sessionId);
     if (!r.ok) return reply.code(r.code).send({ error: r.error });
-    const b = (req.body ?? {}) as { restrictedTools?: unknown };
+    const b = (req.body ?? {}) as { restrictedTools?: unknown; answersQuestion?: unknown };
     // null = drop the owner's choice and follow the profile.
     if (typeof b.restrictedTools !== "boolean" && b.restrictedTools !== null) {
       return reply.code(400).send({ error: "restrictedTools must be a boolean or null" });
+    }
+    // An answer from a page that still shows a question which has ended must not change anything. Nothing is
+    // awaited between this read and the write. A caller that does not send the field is not checked.
+    if (b.answersQuestion === true && deps.db.getRestrictedChoice(sessionId).choice !== "ask") {
+      return reply.code(409).send({ error: "That question is no longer open, so nothing was changed." });
     }
     const session = deps.db.getSession(sessionId)!;
     const restricted = b.restrictedTools ?? deps.db.getAgentProfileRestriction(session.agentId) === true;

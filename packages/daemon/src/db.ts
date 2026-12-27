@@ -152,7 +152,7 @@ import { findControlCharViolation, stripEscapeAndControlChars, type ControlByteC
 // duplicate route type, unlike Wake/CompanionBinding's shared/types.ts twins).
 import { isLikelyGroupTelegramChatId, isNonNumericTelegramChatId, InvalidTelegramChatIdError, type CompanionReminder } from "./companion/types.js";
 import { resolveIdPrefix, type IdPrefixResult } from "./id-prefix.js";
-import { RESTRICTED_CHOICE_SEEDED_KEY, restrictionAnsweredNotice, restrictionAskNotice, restrictionLapsedNotice } from "./companion/restriction-choice.js";
+import { RESTRICTED_CHOICE_SEEDED_KEY, restrictionAnsweredNotice, restrictionAskNotice, restrictionForcedNotice, restrictionLapsedNotice } from "./companion/restriction-choice.js";
 import type { RestrictedChoice } from "@loom/shared";
 
 /**
@@ -3672,6 +3672,8 @@ export class Db {
    * On every open: a row whose stored choice is 'on' is restricted again (an older daemon ignores the
    * choice and may have re-pinned the row). An 'ask' beside a restricted row ends there, still restricted:
    * this version never writes that pair, so an older daemon did, and holding 'ask' off would lift it.
+   * Also on every open: a question notice whose question has ended is dismissed, and a question still
+   * open gets its notice if it never had one.
    *
    * @decision 2f59c92e — never read an unanswered or unknown row as permission to change what it runs with.
    */
@@ -3681,6 +3683,15 @@ export class Db {
         "UPDATE sessions SET restricted_tools = 1 WHERE restricted_choice = 'on' AND restricted_tools = 0 AND COALESCE(harness, 'claude') <> 'codex'",
       ).run();
       this.endRestrictedAsks();
+      // A question notice left open past its question: the repair just above, or a version that did not close it.
+      const stale = this.db.prepare(
+        `SELECT q.id AS id FROM sessions s JOIN questions q ON q.id = 'companion-restriction-ask:' || s.id
+          WHERE s.restricted_choice IS NOT 'ask' AND q.state = 'notice' AND q.dismissed_at IS NULL`,
+      ).all() as Array<{ id: string }>;
+      this.dismissNotices(stale.map((r) => r.id), new Date().toISOString());
+      // A question still open whose notice was never filed (configured meanwhile by another version).
+      const open = this.db.prepare("SELECT id FROM sessions WHERE restricted_choice = 'ask'").all() as Array<{ id: string }>;
+      for (const { id } of open) this.fileAskNotice(id);
       if (!this.claimMeta(RESTRICTED_CHOICE_SEEDED_KEY, "1")) return;
       const rows = this.db.prepare(
         `SELECT s.id AS id, s.restricted_tools AS row_on, p.restricted_tools AS profile_on, s.harness AS harness
@@ -3690,7 +3701,8 @@ export class Db {
       for (const r of rows) {
         const rowOn = r.row_on === 1;
         const profileOn = r.profile_on === 1;
-        // A codex row cannot be restricted, so there is nothing to ask: its re-pin is refused as before.
+        // A codex row cannot be restricted, so there is nothing to ask: its re-pin is refused as before, and
+        // its move to claude restricts it (`completeForcedClaudeStart`).
         if (rowOn === profileOn || (profileOn && r.harness === "codex")) continue;
         this.db.prepare("UPDATE sessions SET restricted_choice = ? WHERE id = ?").run(rowOn ? "on" : "ask", r.id);
         if (!rowOn) this.fileAskNotice(r.id);
@@ -3714,6 +3726,26 @@ export class Db {
   private fileAskNotice(sessionId: string): void {
     this.fileRestrictionNotice(sessionId, `companion-restriction-ask:${sessionId}`, (name, _live, _codex, agentId) =>
       restrictionAskNotice(name, this.getAgentProfileRestriction(agentId) === true));
+  }
+
+  /** A question that has ended takes its notice out of the inbox. Call inside the ending write's transaction. */
+  private closeAskNotice(sessionId: string): void {
+    this.dismissNotices([`companion-restriction-ask:${sessionId}`], new Date().toISOString());
+  }
+
+  /**
+   * `resume()`'s forced move of a codex row to claude: the harness flips, and a restriction this start
+   * raised is written and told to the owner, all or nothing. No re-pin follows that start, so it is the
+   * only place the row can get it.
+   */
+  completeForcedClaudeStart(sessionId: string, raisedRestriction: boolean): void {
+    this.runInTransaction(() => {
+      this.setSessionHarness(sessionId, undefined);
+      if (!raisedRestriction) return;
+      this.setRestrictedTools(sessionId, true);
+      this.fileRestrictionNotice(sessionId, `companion-restriction-forced:${sessionId}`, (name) =>
+        restrictionForcedNotice(name, this.getRestrictedChoice(sessionId).choice === "on"));
+    });
   }
 
   /** One inbox `notice` about a Companion's restriction. A session that was never set up as a Companion gets none. */
@@ -3755,8 +3787,12 @@ export class Db {
    */
   setCompanionRestriction(sessionId: string, choice: "on" | "off" | null, restrictedTools: boolean): void {
     const now = new Date().toISOString();
-    this.db.prepare("UPDATE sessions SET restricted_choice = ?, restricted_choice_at = ?, restricted_tools = ?, last_activity = ? WHERE id = ?")
-      .run(choice, choice === null ? null : now, restrictedTools ? 1 : 0, now, sessionId);
+    // Every write here answers an open question, so its notice closes with it.
+    this.runInTransaction(() => {
+      this.db.prepare("UPDATE sessions SET restricted_choice = ?, restricted_choice_at = ?, restricted_tools = ?, last_activity = ? WHERE id = ?")
+        .run(choice, choice === null ? null : now, restrictedTools ? 1 : 0, now, sessionId);
+      this.closeAskNotice(sessionId);
+    });
     this.notifySessionChanged(sessionId);
   }
 
@@ -3788,6 +3824,7 @@ export class Db {
              restricted_tools = CASE WHEN COALESCE(harness, 'claude') = 'codex' THEN restricted_tools ELSE 1 END
            WHERE id = ?`,
         ).run(id);
+        this.closeAskNotice(id);
         this.fileRestrictionNotice(id, `companion-restriction-lapse:${id}:${randomUUID()}`, (name, live, codex) =>
           restrictionLapsedNotice(name, live, codex, { was, setAt, lapsedAt: new Date().toISOString(), profileName, by }));
         changed.push(id);
@@ -9383,8 +9420,8 @@ export class Db {
   }
   /**
    * @decision aa82caed — the ONE deliberate exception to harness being WRITE-ONCE-AT-INSERT. Call ONLY
-   * from `resumeForcedRoleAsFreshClaude`, ONLY after its `pty.spawn` returns without throwing — calling
-   * it earlier, or from any other path, reopens the dead-manager strand this card closed.
+   * from `completeForcedClaudeStart`, which `resumeForcedRoleAsFreshClaude` calls ONLY after its `pty.spawn`
+   * returns without throwing — calling it earlier, or from any other path, reopens the dead-manager strand.
    */
   setSessionHarness(id: string, harness: "claude" | "codex" | undefined): void {
     this.db.prepare("UPDATE sessions SET harness = ?, engine_session_id = NULL WHERE id = ?").run(harness ?? null, id);
@@ -9474,8 +9511,8 @@ export class Db {
     this.db.prepare("UPDATE sessions SET last_companion_memory_digest = ? WHERE id = ?").run(digest, id);
   }
   /**
-   * Write the row's `restrictedTools` alone, recording no choice: seeding only. The owner's switch goes
-   * through {@link setCompanionRestriction}, or the next re-pin undoes it.
+   * Write the row's `restrictedTools` alone, recording no choice: for `completeForcedClaudeStart` and test
+   * seeding. The owner's switch goes through {@link setCompanionRestriction}, or the next re-pin undoes it.
    */
   setRestrictedTools(id: string, restrictedTools: boolean): void {
     this.db.prepare("UPDATE sessions SET restricted_tools = ?, last_activity = ? WHERE id = ?")
