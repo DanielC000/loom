@@ -31,6 +31,8 @@ import type { OwnerAttestation, AuthoredContentGrantScope } from "./attestation.
 import { CompanionTrustWindow } from "./trust-window.js";
 import type { GitWriter } from "../git/writer.js";
 import { resolveOperationalHomeToplevelRefusal } from "../git/writer.js";
+import { shownLine } from "../git/shown-text.js";
+import { maskName } from "../security/mask-credentials.js";
 import { resolveVaultGitTarget, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
 
 import { permissionGrant } from "../mcp/questionTool.js";
@@ -2814,6 +2816,10 @@ async function resolveGitPushTarget(project: Pick<Project, "vaultPath" | "repoPa
 }
 
 const GIT_PUSH_SUBJECT_MAX = 120;
+/** How much of a subject is masked before {@link truncateSubject} cuts it. */
+const SUBJECT_MASK_CAP = 4096;
+/** Characters git allows in a branch name that a reader does not see, or takes for a plain blank. */
+const UNSEEN_IN_NAME = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cc}\p{Zs}\p{Zl}\p{Zp}\u2800]/u;
 /** Bound a commit subject line before it's echoed into a delivered confirm prompt — a defensive cap
  *  (mirrors `vault_lookup`'s own excerpt-bounding discipline), not a security guard by itself. */
 function truncateSubject(s: string): string {
@@ -3049,9 +3055,11 @@ const GIT_PUSH: CompanionCapability = {
           // Tier X never arms the trust window (onStepUpCommitted is a no-op for any tier but "A") — a
           // confirmed push must never lower friction for the next outward act.
           onStepUpCommitted(ctx.trustWindow, "X", friction, frictionScope);
+          // Named as the question named it: this answer can reach the same outside chat.
+          const branch = maskName(pushed.branch);
           return pushed.warning
-            ? ok({ status: "pushed", branch: pushed.branch, warning: pushed.warning })
-            : ok({ status: "pushed", branch: pushed.branch });
+            ? ok({ status: "pushed", branch, warning: pushed.warning })
+            : ok({ status: "pushed", branch });
         }
         if (confirmOutcome.reason === "token-mismatch") {
           return ok({ status: "confirm-mismatch", error: "that doesn't contain the exact confirm token — ask the owner to reply again with it verbatim" });
@@ -3062,12 +3070,18 @@ const GIT_PUSH: CompanionCapability = {
         // preview of what's about to publish (never a full log dump — see truncateSubject's own doc).
         const summary = await ctx.git(resolved.repoPath).pendingPushSummary();
         const aheadText = summary?.ahead != null ? `${summary.ahead} commit(s) ahead` : "an unknown number of commits ahead";
-        const subjectText = summary?.latestSubject ? ` — latest: "${truncateSubject(summary.latestSubject)}"` : "";
+        // Only what is SHOWN is masked: the push and the pending entry know nothing of these two texts.
+        // @decision 9a7fe016 — mask the subject before it is cut.
+        const subjectText = summary?.latestSubject ? ` — latest: "${truncateSubject(shownLine(summary.latestSubject, SUBJECT_MASK_CAP))}"` : "";
+        const branchText = summary ? maskName(summary.branch) : "?";
+        const unclear = !summary ? "" : branchText !== summary.branch ? "a secret-looking part of the branch name is hidden"
+          : UNSEEN_IN_NAME.test(summary.branch) ? "the branch name holds characters you cannot see" : "";
+        const hiddenText = unclear ? ` (${unclear}, so another branch can read the same)` : "";
         const proposal = ctx.attest.proposeConfirmation({
           sessionId: ctx.sessionId,
           route,
           capability: GIT_PUSH_SLUG,
-          summary: `Push project "${p.name}"'s ${target} repo (branch ${summary?.branch ?? "?"}) to its remote? ${aheadText}${subjectText}.`,
+          summary: `Push project "${p.name}"'s ${target} repo (branch ${branchText}${hiddenText}) to its remote? ${aheadText}${subjectText}.`,
         });
         const delivered = await ctx.outbound.deliverToOwner(ctx.sessionId, proposal.promptText);
         const deliverError = deliverToOwnerError(delivered);

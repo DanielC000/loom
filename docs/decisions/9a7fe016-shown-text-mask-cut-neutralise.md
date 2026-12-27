@@ -47,6 +47,42 @@ A worker can write the shared `.git` (hooks, config) and commit any tree path, s
 
 Measured on the invisible-character change (by its reviewer): 964,981 generated texts, 180,802 different ones holding the secret, none shown more often by the new masker than by the old one.
 
+## Where no prompt reads it (card `0b2e8ad2`)
+
+The same words also reach the daemon log, events, the owner's outside chat and HTTP answers.
+
+Do not:
+
+- Do not neutralise or re-break an HTTP answer. It goes to a page and to people: `gateway/shown-errors.ts` masks only, so an answer without a credential is byte-identical. No HTTP error text was found that Loom writes into a session's prompt (`assets/hook-relay.mjs` posts and reads no answer); one that did would need the helpers above.
+- Do not register a route or plugin in front of `maskErrorAnswers`: it keeps the handler and hooks that stood when it was added.
+- Do not add a later `setErrorHandler` that answers by itself. Fastify chains them: one that passes the error on with `reply.send(error)` still reaches this one. One that sends a body of its own does not: a plain object with a status of 400 or more is still masked in the five fields, a string body or other fields are not.
+- Do not send a thrown non-Error from inside the error handler as it is: that is an ordinary answer, status 200. Do what Fastify's handler does.
+- Do not trust the stored push outcome, whatever its version says: a worker can write the file and choose what stands at its name. It is read with `readBoundedRegularFileSync` (1 MiB): never a stat and then a read, which a pipe or a device holds for good. Every refusal but "absent" (or `.git` being a file) is reported, in Loom's own words. The time must be `toISOString`'s shape, and the text is masked on every read. A record without `v` keeps state and time and its text is withheld.
+- Do not open the record's name for writing: a planted link is written through and a pipe blocks. It is written beside the name, under a name with a random part (nobody plants it ahead, two daemons do not share it), and renamed over it. When that fails, an ordinary earlier record is removed and one line is logged; where another program holds the file (Windows) or `.git` cannot be written, it cannot be removed, the old outcome stands with its true old time, and the line says so. A crash between the write and the rename leaves a small `.tmp` file in `.git` that nothing clears.
+- Do not log an unread record as a rejected push: no push is known to have failed.
+- Do not answer the Companion with the raw branch after the yes: that answer can reach the same outside chat as the question.
+- Do not rename the record's `ok`, `at` or `error`: an older Loom would read the failure as none.
+- Do not let the mask of the push confirm reach what is pushed: only the two shown texts are masked.
+
+What is masked, and by which function:
+
+| text | function |
+|---|---|
+| `error`, `message`, `reason`, `detail`, `warning` of an answer with status 400 or more, and a thrown error | `maskedTail` |
+| the stored push outcome, on read | `shownLine`, 600 |
+| the reason of a quarantine raised in `git/writer.ts` and by the vault committer | `shownTail`, where it is composed |
+| `inertText` (`git/toplevel.ts`) | `maskedHead`, rewrite, `maskCredentials`, cut |
+| the push confirm's subject and branch, and the branch in the answer to the yes | `shownLine` then the cut; `maskName` |
+| the key in a repo-config refusal's stored `cause` | `maskedHead` (two keys that differ only in a secret are one cause; an open episode with such a key is reported once more) |
+
+Cost on 64 KiB, processor time on a busy PC, five runs of `maskedTail`: text without a `_`, `=` or `@` under 1 ms; zero-width characters 47 ms; a key inside a repeated title 77 ms (one run 157); `_auth` split by codes 47 ms.
+
+A branch name is shown as written, so one with characters a reader cannot see is said to hold them; letters that only look alike are not judged. The owner's yes to a push is tied to the project and target, not to a branch or a commit: a card of its own. A masked copy of a thrown error keeps the original `stack`; it is not serialised, and the server has no logger (`GATEWAY_LOG_SERIALIZERS`).
+
+The rows for a pipe and for a link to a file skip on Windows: not proved on Linux or macOS.
+
+Not covered: an answer with status 200 and `{ ok: false, error }` (the git writes there use `gitError`), string bodies (the OAuth pages), websocket frames, latches and push records written before this. Over 64 KiB an answer keeps its end only, with the count in front.
+
 ## Choices
 
 - The mask sits where the cut is, not at the notice: at the notice the text is already cut.
@@ -155,7 +191,7 @@ Commit subjects and errors that are still shown as they are, also for card `d592
 | `shippedMatch.subject` (`mcp/orchestration.ts`) | a warning to the manager |
 | a raw `e.message` in `quoteUntrustedText` (`sessions/service.ts`) | a refusal |
 
-For card `0b2e8ad2`: quarantine reasons as composed, the stored push outcome, HTTP and MCP catch-alls. The vault committer is card `2f95c2eb`. Escape forms the masker does not strip: card `0b103b2f`.
+The MCP answers (inline `{error}` and thrown errors, which agents read) have a card of their own. The vault committer's console lines are card `2f95c2eb`: its discovery-failure line prints git's raw message beside the masked refusal. Escape forms the masker does not strip: card `0b103b2f`.
 
 No mutant covers `git/writer.ts`'s work-tree branch or the five `matchLine` sites: no text was found that could turn a row red there.
 

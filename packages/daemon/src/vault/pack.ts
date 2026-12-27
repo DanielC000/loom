@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { inertText, locateDotGit, quoteInertPath } from "../git/toplevel.js";
+import { maskedTail } from "../git/shown-text.js";
 import { isOwnerScope, parseConfigListing, REPO_CONFIG_LIST_ARGS, type ConfigEntry } from "./repo-config.js";
 
 const PACK_INTERVAL_MS = 24 * 60 * 60_000;
@@ -100,7 +101,8 @@ export async function packVault(root: string, run: (args: string[]) => Promise<s
     if (why === null) await run(PACK_ARGS);
   } catch (e) {
     // git's last line says what went wrong; its first is often only "Auto packing …".
-    const said = String((e as Error)?.message ?? e).split(/\r?\n/).filter((l) => l.trim() !== "").pop() ?? "";
+    // Masked before the line is taken (decision 9a7fe016).
+    const said = maskedTail(String((e as Error)?.message ?? e)).split(/\r?\n/).filter((l) => l.trim() !== "").pop() ?? "";
     why = `the cleanup could not be run or checked (${inertText(said)})`;
   }
   if (why === null || logged.has(`${root}\0${why}`)) return;

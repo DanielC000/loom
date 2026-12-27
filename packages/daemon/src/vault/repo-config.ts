@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { hookNameOff } from "../git/no-programs.js";
 import { inertText, quoteInertPath } from "../git/toplevel.js";
+import { maskedHead } from "../git/shown-text.js";
 import { canonicalizeForContainment } from "../projects/vault-path.js";
 
 /** The listing this module reads. */
@@ -172,7 +173,8 @@ export function repoConfigRefusalText(root: string, refused: ConfigEntry[]): { m
   const where = (e: ConfigEntry): string => (e.origin.startsWith("file:") ? quoteInertPath(path.resolve(root, e.origin.slice(5))) : inertText(e.origin));
   const list = (some: ConfigEntry[]): string =>
     `${some.slice(0, SHOWN_KEYS).map((e) => `${inertText(e.key)} (in ${where(e)})`).join(", ")}${some.length > SHOWN_KEYS ? ` and ${some.length - SHOWN_KEYS} more` : ""}`;
-  const cause = `repo-config ${refused.map((e) => `${e.key}@${e.origin}`).sort().join(" ")}`;
+  // Masked like the message: both go into one stored event. Two keys that differ only in a secret are one cause.
+  const cause = `repo-config ${refused.map((e) => `${maskedHead(e.key)}@${e.origin}`).sort().join(" ")}`;
   // Only a hook name that cannot be switched off is refused out of the owner's own config.
   const repo = refused.filter((e) => !OWNER_SCOPES.has(e.scope));
   if (repo.length === 0) {

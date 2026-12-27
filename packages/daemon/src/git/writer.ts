@@ -28,7 +28,7 @@ import {
 import { scrubLastWritten, scrubLines } from "../security/mask-credentials.js";
 import { VANISHING_CHARS } from "../security/invisible.js";
 import { neutraliseOneLineText } from "../sessions/neutralise-frames.js";
-import { isWithheld, maskableEnds } from "./shown-text.js";
+import { HOOK_OUTPUT_TAIL, isWithheld, maskableEnds, shownTail } from "./shown-text.js";
 import { enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 
 // The WRITE side of the project git view — sibling to reader.ts (which stays read-only introspection).
@@ -634,7 +634,7 @@ export class GitWriter {
             await killableCanonicalRaw(this.repoPath, ["checkout", "--no-guess", target, "--"], this.localMs, "git checkout", this.killableGitFactory(), localNonInteractiveEnv(), onTreeDeathSettled);
           } catch (e) {
             if (treeDeathUnconfirmed(e)) {
-              raisedToken = enterMergeQuarantine(this.repoPath, target, unconfirmedKillReason(`git checkout could not be confirmed dead after a kill: ${(e as Error).message}`));
+              raisedToken = enterMergeQuarantine(this.repoPath, target, unconfirmedKillReason(`git checkout could not be confirmed dead after a kill: ${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)}`));
             }
             throw e;
           }
@@ -708,7 +708,7 @@ export class GitWriter {
             await killableCanonicalRaw(this.repoPath, args, this.localMs, "git checkout -b", this.killableGitFactory(), localNonInteractiveEnv(), onTreeDeathSettled);
           } catch (e) {
             if (treeDeathUnconfirmed(e)) {
-              raisedToken = enterMergeQuarantine(this.repoPath, target, unconfirmedKillReason(`git checkout -b could not be confirmed dead after a kill: ${(e as Error).message}`));
+              raisedToken = enterMergeQuarantine(this.repoPath, target, unconfirmedKillReason(`git checkout -b could not be confirmed dead after a kill: ${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)}`));
             }
             throw e;
           }
@@ -797,7 +797,7 @@ export class GitWriter {
           };
           const quarantineOnUnconfirmedKill = (e: unknown, label: string): void => {
             if (treeDeathUnconfirmed(e)) {
-              raisedToken = enterMergeQuarantine(this.repoPath, "(GitWriter commit)", unconfirmedKillReason(`${label} could not be confirmed dead after a kill: ${(e as Error).message}`));
+              raisedToken = enterMergeQuarantine(this.repoPath, "(GitWriter commit)", unconfirmedKillReason(`${label} could not be confirmed dead after a kill: ${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)}`));
             }
           };
           // Card af9e70b9 — snapshot the index as a tree BEFORE `add -A`, so a failure after it can put the

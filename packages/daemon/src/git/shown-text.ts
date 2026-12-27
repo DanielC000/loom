@@ -72,6 +72,33 @@ export function maskableEnds(raw: string, joins?: RegExp): string {
   return start === end ? end : `${start}\n${end}`;
 }
 
+// For what is NOT put into a prompt (an HTTP answer, a line for a log or an event): masked, nothing neutralised,
+// and no byte of a text without a credential changed.
+
+/** The start of `raw`: all of it, or the whole lines of its window. */
+export function maskedHead(raw: string): string {
+  if (raw.length <= WINDOW) return maskCredentials(raw);
+  const cut = raw.slice(0, WINDOW);
+  const kept = cut.slice(0, cut.lastIndexOf("\n") + 1);
+  return kept.trim() ? maskCredentials(kept) : withheld(raw);
+}
+
+/** The end of `raw`, for a caller whose reason stands there; what was left out is said in front. */
+export function maskedTail(raw: string): string {
+  if (raw.length <= WINDOW) return maskCredentials(raw);
+  const kept = tailWindow(raw);
+  return `${raw.endsWith(kept) ? `(${raw.length - kept.length} characters left out) ` : ""}${maskCredentials(kept)}`;
+}
+
+/** `raw`'s first line, taken out of the masked text and judged as cut: what stood behind it may make it a password. */
+export function maskedLine(raw: string): string {
+  const masked = maskedHead(raw);
+  const end = masked.indexOf("\n");
+  if (end < 0 && raw.length <= WINDOW) return masked;
+  const line = end < 0 ? masked : masked.slice(0, end).replace(/\r$/, "");
+  return maskCredentials(`${line}\r`).slice(0, -1);
+}
+
 /** The start of `raw`, its lines kept, `…` behind it when there was more. */
 export function shownHead(raw: string, cap: number, rewrite?: Rewrite): string {
   const masked = rewritten(maskedStart(raw), rewrite).replace(/\r\n?/g, "\n");

@@ -5,6 +5,7 @@ import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest }
 import websocket from "@fastify/websocket";
 import fastifyStatic from "@fastify/static";
 import { decideStaticDotfile, tryRealDistRoot } from "./static-dotfile-guard.js";
+import { maskErrorAnswers } from "./shown-errors.js";
 import type { WebSocket } from "ws";
 import type { TerminalInput, TerminalControl, ShellTerminal, Project, Agent, Task, ProjectConfigOverride, ProjectConfigHistoryEntry, Schedule, ApiKey, ApiKeyCaps, ApiKeyStatus, GatewayTokenStatus, UsageHistory, SessionUsageHistory, ScheduleHistoryPage, CompanionRoute, UsageSample, AgentRun, RunStatus, Session, SessionRole, ProcessState, Wake, PollJob, EventTrigger, EventTriggerEventKind, WebhookSourceType, OrchestrationEventKind, QuestionType, QuestionAttachmentKind, PermissionScope, PermissionAnswer, ProvisionTarget, FulfillmentTarget, ServerFleetMessage, ClientFleetMessage, RepoRegistryEntry, ProjectRemoteControlView } from "@loom/shared";
 import { readUserRemoteControlSetting } from "../pty/claude-config.js";
@@ -573,6 +574,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // `logger: false`: see GATEWAY_LOG_SERIALIZERS's doc above for the redaction seam to plug in FIRST if
   // this is ever flipped to a real logger.
   const app: FastifyInstance = Fastify({ logger: false });
+  // In front of every route and plugin: credentials out of each error answer.
+  maskErrorAnswers(app);
   if (deps.remoteEndpoint) {
     const ref = deps.remoteEndpoint;
     // preClose (not onClose): runs BEFORE Fastify starts closing its own server, so the remote listener is

@@ -447,6 +447,68 @@ try {
     db.close();
   }
 
+  // ============ the push confirm only SHOWS masked names; the real ones are pushed (card 0b2e8ad2) ============
+  {
+    const db = tmpDb();
+    const vault = initRepo(path.join(fixturesRoot, "masked-vault"));
+    const remote = addRemote(vault);
+    const branch = "wip;token=PLUM77branch";
+    git(vault, "checkout", "-b", branch);
+    fs.writeFileSync(path.join(vault, "s.md"), "# s\n");
+    git(vault, "add", ".");
+    git(vault, "commit", "-m", "deploy https://bot:PLUMSECRET@example.invalid/x now");
+    const proj = "proj-masked";
+    seedProject(db, proj, "Masked", vault);
+    const companionSess = "companion-masked";
+    seedSession(db, companionSess, proj, "assistant");
+    db.upsertCompanionCapabilityGrant({ sessionId: companionSess, capability: "git-push", projectId: proj, mode: "act", config: { targets: ["vault"] } });
+    const pty = makeFakePty("the owner said: push it");
+    const companion = makeFakeCompanion();
+    const orch = new OrchestrationMcpRouter(db, {}, companion, pty);
+    const client = await connect(orch.buildServer(companionSess, "assistant"));
+
+    await call(client, "git_push", { project: proj, target: "vault" });
+    const text = companion.delivered.at(-1).text;
+    check("(C1) the confirm text shows the subject without its secret", !text.includes("PLUMSECRET") && text.includes('latest: "deploy https://***@example.invalid/x now'));
+    check("(C3) the confirm text shows the branch without its secret", !text.includes("PLUM77") && text.includes("branch wip;token="));
+    check("(C3) ...and says that part of the name is hidden", text.includes("part of the branch name is hidden"));
+    pty.setOwnerText(`CONFIRM ${extractToken(text)}`);
+    const pushed = await call(client, "git_push", { project: proj, target: "vault" });
+    check("(C3) the yes pushes the branch under its real name", pushed.status === "pushed"
+      && git(vault, "ls-remote", "--heads", remote).includes(`refs/heads/${branch}`));
+    check("(C3) ...and the answer names it as the question did", pushed.branch === "wip;token=***");
+
+    // the subject's cut falls inside the password, in front of its `@`
+    fs.writeFileSync(path.join(vault, "t.md"), "# t\n");
+    git(vault, "add", ".");
+    git(vault, "commit", "-m", `${"a".repeat(100)} https://bot:PLUMSECRET@example.invalid/x`);
+    pty.setOwnerText("the owner said: push it again");
+    const asked = companion.delivered.length;
+    await call(client, "git_push", { project: proj, target: "vault" });
+    const second = companion.delivered.at(-1).text;
+    check("(C2) a second question is asked, with the new subject", companion.delivered.length === asked + 1 && second.includes("a".repeat(100)));
+    check("(C2) a password across the subject's cut is not shown in part", !second.includes("PLUM"));
+
+    // A character nobody sees makes two names look the same, with nothing masked.
+    pty.setOwnerText(`CONFIRM ${extractToken(second)}`);
+    await call(client, "git_push", { project: proj, target: "vault" });
+    git(vault, "checkout", "-b", "feat\u200bx");
+    pty.setOwnerText("the owner said: push that one");
+    await call(client, "git_push", { project: proj, target: "vault" });
+    const third = companion.delivered.at(-1).text;
+    check("(C4) a branch name with an unseen character is said to hold one", third.includes("the branch name holds characters you cannot see"));
+    // The braille blank is a symbol to Unicode and a blank to a reader.
+    pty.setOwnerText(`CONFIRM ${extractToken(third)}`);
+    await call(client, "git_push", { project: proj, target: "vault" });
+    git(vault, "checkout", "-b", "gap\u2800y");
+    pty.setOwnerText("the owner said: push the other one");
+    await call(client, "git_push", { project: proj, target: "vault" });
+    check("(C4) ...so is one with a braille blank", companion.delivered.at(-1).text.includes("the branch name holds characters you cannot see"));
+
+    await client.close();
+    db.close();
+  }
+
   // ============ token-mismatch is RETRYABLE (leaves the pending proposal standing) ============
   {
     const db = tmpDb();

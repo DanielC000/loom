@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import chokidar, { type FSWatcher } from "chokidar";
 import type { SimpleGit, SimpleGitOptions } from "simple-git";
 import type { Db } from "../db.js";
@@ -20,6 +20,8 @@ import {
 } from "./nested-repos.js";
 import { packVault } from "./pack.js";
 import { findDotGitRoot, locateDotGit, dotGitSteps, deniedOnlyByBareSteps, judge, judgeNow, ASK_NOW_TIMEOUT_MS, quoteInertPath, inertText, redirectRemedy, samePathOnDisk, compareOnDisk, atOrUnderOnDisk, DiskView, plainCommonDir, commonDirOf, otherCommonDir, type CommonDirAnswer, lostWorktreeHead,untrustedToplevelText,type GitAsk, type Judging, type Sameness } from "../git/toplevel.js";
+import { HOOK_OUTPUT_TAIL, maskedLine, shownLine, shownTail } from "../git/shown-text.js";
+import { readBoundedRegularFileSync, writeNewFileExclusiveSync, type RegularFileRefusal } from "../fs-bounded-read.js";
 import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitToplevelSync, readGitPointerFileSync } from "../git/repo-lock.js";
 
 /**
@@ -1088,7 +1090,8 @@ export interface VaultGitRefusal {
 }
 
 function uncheckedVaultGit(dir: string, why: unknown): VaultGitRefusal {
-  const text = inertText(String((why as Error)?.message ?? why).split(/\r?\n/, 1)[0]!);
+  // @decision 9a7fe016 — the whole text is masked before its first line is taken.
+  const text = inertText(maskedLine(String((why as Error)?.message ?? why)));
   // Without the call label: the same failure seen by a tick and by a write is one cause.
   const cause = `unchecked ${text.replace(/ ?\(vault [^)]*\)/g, "")}`;
   return { kind: "unchecked", cause, message: `the repository of ${quoteInertPath(dir)} could not be checked (${text})` };
@@ -1643,7 +1646,7 @@ export async function commitVault(
   };
   const quarantineOnUnconfirmedKill = (e: unknown, label: string): void => {
     if (treeDeathUnconfirmed(e)) {
-      raisedToken = enterMergeQuarantine(confirmedRoot, "(vault commit)", unconfirmedKillReason(`vault ${label} could not be confirmed dead after a kill: ${(e as Error)?.message ?? e}`));
+      raisedToken = enterMergeQuarantine(confirmedRoot, "(vault commit)", unconfirmedKillReason(`vault ${label} could not be confirmed dead after a kill: ${shownTail(String((e as Error)?.message ?? e), HOOK_OUTPUT_TAIL)}`));
     }
   };
   const runCommitSequence = async (): Promise<CommitVaultResult> => {
@@ -2767,6 +2770,13 @@ function releaseRoot(versioner: VaultVersioner): void {
 }
 
 const PUSH_OUTCOME_FILENAME = "loom-push-outcome.json";
+/** Written into every record. The text of a record without it was not composed by a Loom that masks it. */
+const PUSH_OUTCOME_VERSION = 1;
+const PUSH_OUTCOME_MAX_BYTES = 1024 * 1024;
+const PUSH_ERROR_CAP = 600;
+/** What `toISOString` writes. */
+const PUSH_OUTCOME_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/;
+const UNKNOWN_TIME = "unknown time";
 
 /** Outcome-record path for a repo root — inside `.git/`, same storage convention as the pause lease
  *  above (chokidar-ignored, never git-tracked). Generic over ANY repo `GitWriter` writes to, not just a
@@ -2786,26 +2796,70 @@ function pushOutcomePath(repoPath: string): string {
  * ever reads it back, and only for repo roots it already watches. Survives a daemon restart (a plain file
  * under `.git/`). Always overwrites with the LATEST outcome only (no history) so a subsequent successful
  * push cleanly clears a prior failure. Best-effort: never throws into the pusher's own flow.
+ *
+ * @decision 9a7fe016 — never open the record's own name for writing: a planted link is written through and a
+ * planted pipe blocks the daemon. A new file is written beside it and renamed over the name.
  */
 export function recordGitPushOutcome(repoPath: string, outcome: { ok: true } | { ok: false; error: string }): void {
+  const p = pushOutcomePath(repoPath);
+  // Random, so that nobody can plant it ahead and two daemons do not share it. A crash between the write and the
+  // rename leaves this small file in `.git`, and nothing clears it.
+  const beside = `${p}.${randomBytes(8).toString("hex")}.tmp`;
   try {
     const rec = outcome.ok
-      ? { ok: true, at: new Date().toISOString() }
-      : { ok: false, at: new Date().toISOString(), error: outcome.error };
-    const p = pushOutcomePath(repoPath);
+      ? { v: PUSH_OUTCOME_VERSION, ok: true, at: new Date().toISOString() }
+      : { v: PUSH_OUTCOME_VERSION, ok: false, at: new Date().toISOString(), error: outcome.error };
     fs.mkdirSync(path.dirname(p), { recursive: true });
-    fs.writeFileSync(p, JSON.stringify(rec));
-  } catch { /* best-effort — never throws into the pusher's own flow */ }
+    writeNewFileExclusiveSync(beside, JSON.stringify(rec));
+    fs.renameSync(beside, p);
+  } catch (e) {
+    // An earlier push's record must not stand as if it were this one's. Only an ordinary file goes: anything else
+    // stays for the reader to report.
+    let stays = "";
+    for (const file of [p, beside]) {
+      let ordinary = false;
+      try { ordinary = fs.lstatSync(file).isFile(); } catch { /* absent */ }
+      try { if (ordinary) fs.unlinkSync(file); } catch {
+        // Held by another program (Windows), or a `.git` that cannot be written.
+        if (file === p) stays = "; the earlier record could not be removed, so its outcome may still be shown";
+      }
+    }
+    console.warn(`[vault-push] could not record the push outcome for ${repoPath}: ${maskedLine(String((e as Error)?.message ?? e))}${stays}`);
+  }
 }
+
+/** A recorded failure, or (`unread`) a record that could not be read, so the last push's outcome is not known. */
+interface PushFailure { at: string; error: string; unread?: true }
+
+/** What is said of a record that is there and was not read. Never a byte of the file. */
+const PUSH_OUTCOME_REFUSED: Record<Exclude<RegularFileRefusal, "absent">, string> = {
+  oversize: "record too large, not read",
+  link: "record is a link, not read",
+  "not-regular": "record is not a regular file, not read",
+  swapped: "record changed while it was opened, not read",
+  hardlink: "record has a second name, not read",
+  unreadable: "record could not be read",
+};
 
 /** The most recently recorded push outcome for `repoPath`, iff it was a FAILURE. `null` when the last
  *  recorded outcome was a success, or nothing was ever recorded (fresh install, or every push against this
  *  repo happened outside `GitWriter` — e.g. a manual `git push` at the shell). */
-function getGitPushFailure(repoPath: string): { at: string; error: string } | null {
+function getGitPushFailure(repoPath: string): PushFailure | null {
   try {
-    const rec = JSON.parse(fs.readFileSync(pushOutcomePath(repoPath), "utf8"));
+    // @decision 9a7fe016 — never stat and then read it: anyone who writes the repo chooses what stands there, and a
+    // pipe or a device would hold the daemon's thread for good.
+    const read = readBoundedRegularFileSync(pushOutcomePath(repoPath), PUSH_OUTCOME_MAX_BYTES);
+    if (!read.ok) {
+      // ENOTDIR: `.git` is a file, so no record can be there.
+      return read.reason === "absent" || read.error?.code === "ENOTDIR" ? null : { at: UNKNOWN_TIME, error: PUSH_OUTCOME_REFUSED[read.reason], unread: true };
+    }
+    const rec = JSON.parse(read.text);
     if (rec && rec.ok === false && typeof rec.error === "string" && typeof rec.at === "string") {
-      return { at: rec.at, error: rec.error };
+      // @decision 9a7fe016 — the file is not to be trusted, whatever its version says: every field shown is checked.
+      const at = PUSH_OUTCOME_TIME.test(rec.at) ? rec.at : UNKNOWN_TIME;
+      const error = rec.v === PUSH_OUTCOME_VERSION ? shownLine(rec.error, PUSH_ERROR_CAP)
+        : `text withheld: recorded by ${rec.v === undefined ? "an older Loom" : "another Loom version"}`;
+      return { at, error };
     }
     return null;
   } catch { return null; }
@@ -2822,7 +2876,7 @@ export interface VaultPushStatus {
   /** The most recent recorded push FAILURE for this repo (via `GitWriter.push()` → `recordGitPushOutcome`),
    *  present iff the last recorded outcome was a rejection rather than a success. Lets a reader tell
    *  "N ahead, never tried" apart from "N ahead because the remote is actively rejecting". */
-  lastFailure?: { at: string; error: string };
+  lastFailure?: PushFailure;
 }
 
 /**
@@ -2870,7 +2924,13 @@ export async function logVaultPushStatus(commitPaths: string[]): Promise<VaultPu
   const statuses = await Promise.all(commitPaths.map((p) => checkVaultPushStatus(p)));
   const unpushed = statuses.filter((s): s is VaultPushStatus => s !== null && (s.ahead > 0 || !!s.lastFailure));
   for (const s of unpushed) {
-    if (s.lastFailure) {
+    if (s.lastFailure?.unread) {
+      // No push is known to have been rejected, so nothing is said of the remote.
+      console.log(
+        `[vault-push] ${s.commitPath} the last push's outcome is not known (${s.lastFailure.error}) — ` +
+        `${s.ahead} commit(s) unpushed against ${s.upstream}.`,
+      );
+    } else if (s.lastFailure) {
       console.log(
         `[vault-push] ${s.commitPath} push REJECTED at ${s.lastFailure.at} (${s.lastFailure.error}) — ` +
         `${s.ahead} commit(s) still unpushed against ${s.upstream}. Fix the remote issue and push manually.`,

@@ -17,6 +17,8 @@ import { readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { localReadGitEnv, stripRepoLocationEnv, resolveGitBinaryForSpawn } from "./bounded.js";
 import { loadBinLib } from "../home-lock.js";
 import { LOOM_HOME } from "../paths.js";
+import { maskCredentials } from "../security/mask-credentials.js";
+import { maskedHead } from "./shown-text.js";
 
 const fold = (p: string): string => (process.platform === "win32" ? p.toLowerCase() : p);
 
@@ -724,10 +726,13 @@ export function quoteInertPath(p: string): string {
   return `"${cut.replace(/[\p{C}\p{Zl}\p{Zp}"[\]]/gu, "?")}"`;
 }
 
-/** git's (or the OS's) own words for a message: bounded, on one line, unable to forge a frame. */
+/** git's (or the OS's) own words for a message: without credentials, bounded, on one line, unable to forge a frame.
+ *
+ * @decision 9a7fe016 — mask, rewrite, mask, cut: never cut in front of the masking, and mask again behind the
+ * replacement, which can make a key out of what was none. */
 export function inertText(text: string): string {
-  const cut = text.length > 300 ? `${text.slice(0, 300)}…` : text;
-  return cut.replace(/[\p{C}\p{Zl}\p{Zp}[\]]/gu, "?");
+  const masked = maskCredentials(maskedHead(text).replace(/[\p{C}\p{Zl}\p{Zp}[\]]/gu, "?"));
+  return masked.length > 300 ? `${masked.slice(0, 300)}…` : masked;
 }
 
 /** Can `p` go inside double quotes in bash, PowerShell and cmd with nothing expanded? */
