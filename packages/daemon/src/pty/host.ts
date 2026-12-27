@@ -54,6 +54,7 @@ import type { EnsurePythonPackageOpts, EnsurePythonResult, ProvisionOutcome } fr
 import { resolveCapabilityServer, RESERVED_CAPABILITY_SLUGS, type CapabilityDefRow } from "../capabilities/registry.js";
 import { inTestMode, inTestSeedMode } from "../db.js";
 import { stripEscapeAndControlChars } from "../security/control-chars.js";
+import { guardCommandPrefix, opensShellMode } from "../security/command-prefix.js";
 import { quoteLines } from "../security/mask-credentials.js";
 import { resolveGitDirsSync } from "../git/repo-lock.js";
 
@@ -3420,7 +3421,7 @@ export type QueuedMessageKind = "warning" | "agent";
  * different value between `drainPending`'s real write and `requeueGiveUpOrigin`'s later reconstruction,
  * silently breaking the late-confirmation content-match/purge mechanism.
  */
-export type QueuedMessage = { id: string; text: string; source: QueueSource; onDeliver?: (reason?: string) => void; route?: TurnRoute; kind: QueuedMessageKind; questionId?: string; reportEventId?: string; ownerText?: string; ownerTextSeq?: number | null; proactive?: boolean; senderId?: string | null; giveUpRequeues?: number; giveUpGen?: number; giveUpHeldUntil?: number; onGiveUpExhausted?: () => void; logicalId: string; mintedAtGen?: number; mintedAtWallClock?: number; bornAt?: number; leapfrogCount?: number; resolveTailAtDelivery?: () => string | undefined; resolvedTailReady?: boolean; resolvedTail?: string; bypassOwnershipGateOnce?: boolean };
+export type QueuedMessage = { id: string; text: string; source: QueueSource; onDeliver?: (reason?: string) => void; route?: TurnRoute; kind: QueuedMessageKind; questionId?: string; reportEventId?: string; ownerText?: string; ownerTextSeq?: number | null; proactive?: boolean; senderId?: string | null; giveUpRequeues?: number; giveUpGen?: number; giveUpHeldUntil?: number; onGiveUpExhausted?: () => void; logicalId: string; mintedAtGen?: number; mintedAtWallClock?: number; bornAt?: number; leapfrogCount?: number; resolveTailAtDelivery?: () => string | undefined; resolvedTailReady?: boolean; resolvedTail?: string; bypassOwnershipGateOnce?: boolean; commandStart?: boolean };
 /**
  * Distinguishes `enqueueStdin`'s `delivered:false` outcomes, which otherwise read identically at a
  * glance: `"session-dead"` = no live pty at all — the text was DROPPED, nothing will ever deliver it.
@@ -3565,6 +3566,8 @@ export type EnqueueStdinTail = {
    * @decision b9a7b5eb — never push an FYI to `live.pending`, or it can start a turn on its own.
    */
   fyi?: boolean;
+  /** @decision 4050bdf1 — a leading `!` here is meant as a shell command. Only the web composer route may set it. */
+  commandStart?: boolean;
 };
 /**
  * @decision b9a7b5eb — caps for `Live.heldFyi` (code constants, deliberately no config key): a session
@@ -9377,7 +9380,7 @@ export class PtyHost {
    * in node-pty's own source, no per-harness branching) — chunk it identically via writeChunkedCodex, reusing
    * writeChunked's own constants rather than inventing an untested codex-specific threshold.
    */
-  private submitCodex(sessionId: string, live: CodexLive, text: string, entries: FirstPromptEntry[] = []): void {
+  private submitCodex(sessionId: string, live: CodexLive, text: string, entries: FirstPromptEntry[] = [], commandStart = false): void {
     live.turnEntries = entries;
     if (entries.length > 0) this.firstPromptEvent(sessionId, { type: "written", logicalIds: entries.map((m) => m.logicalId) });
     // @decision 49b382d9 — strip ONCE, here — codex's own single convergence point, mirroring submit()'s
@@ -9405,7 +9408,9 @@ export class PtyHost {
     // Compare submitCancelGen, NEVER busyStaleGen (see the 7c2a6dc0 record): a busy-marker re-arm also bumps
     // busyStaleGen, and a title-spinner chunk in this gap must not cancel the Enter.
     const cancelGen = live.submitCancelGen;
-    this.writeChunkedCodex(sessionId, live, codexAsciiFold(text), () => {
+    // @decision 4050bdf1 — guard AFTER the fold: it elides invisible leads and folds `！`, both yielding `!`.
+    const folded = codexAsciiFold(text);
+    this.writeChunkedCodex(sessionId, live, commandStart ? folded : guardCommandPrefix(folded), () => {
       setTimeout(() => {
         if (!live.alive || live.killed) return; // the pty died, or was killed, before the delayed Enter — nothing to write or arm
         // Superseded by a stop/redirect during the gap — see this method's own doc. Deliberately does NOT
@@ -9466,6 +9471,7 @@ export class PtyHost {
     route: TurnRoute | undefined, kind: QueuedMessageKind, questionId: string | undefined, ownerText: string | undefined,
     proactive: boolean, senderId: string | null | undefined, reportEventId: string | undefined,
     logicalId: string | undefined, mintedAtGen: number | undefined, mintedAtWallClock: number | undefined, bornAt?: number,
+    commandStart = false,
   ): EnqueueResult {
     if (!live.alive) return { delivered: false, reason: "session-dead", queued: false, deliveryState: "dropped" };
     const normalizedSenderId = senderId ?? null;
@@ -9477,7 +9483,7 @@ export class PtyHost {
         pushRecentOwnerTurn(live.recentOwnerTurns, ownerText);
       }
       live.activeTurnSenderId = normalizedSenderId; live.lastPromptSenderId = normalizedSenderId;
-      this.submitCodex(sessionId, live, text, [{ logicalId: logicalId ?? randomUUID(), kind, senderId: normalizedSenderId, ownerText, bornAt }]);
+      this.submitCodex(sessionId, live, text, [{ logicalId: logicalId ?? randomUUID(), kind, senderId: normalizedSenderId, ownerText, bornAt }], commandStart);
       // Card f18a2201 (item 3): guarded like every other onDeliver call site in this file (drainCodexPending
       // below, consumePending, drainPending) — an onDeliver fault must never undo a hand-off that already
       // happened (the text was already written to the pty by submitCodex above).
@@ -9491,6 +9497,7 @@ export class PtyHost {
       ...(mintedAtGen !== undefined ? { mintedAtGen } : {}),
       ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}),
       ...(bornAt !== undefined ? { bornAt } : {}),
+      ...(commandStart ? { commandStart: true } : {}),
     };
     live.pending.push(entry);
     return { delivered: false, queued: true, deliveryState: "queued" };
@@ -9517,7 +9524,7 @@ export class PtyHost {
       pushRecentOwnerTurn(live.recentOwnerTurns, entry.ownerText);
     }
     live.activeTurnSenderId = entry.senderId ?? null; live.lastPromptSenderId = entry.senderId ?? null;
-    this.submitCodex(sessionId, live, entry.text, [entry]);
+    this.submitCodex(sessionId, live, entry.text, [entry], entry.commandStart === true);
     if (entry.onDeliver) { try { entry.onDeliver(); } catch { /* never break the drain */ } }
   }
 
@@ -12652,6 +12659,8 @@ export class PtyHost {
     const headInsert = isTailObject ? tailOrGiveUpHeldUntil.headInsert === true : false;
     // `fyi` has NO positional legacy form (options-object only, card b9a7b5eb).
     const fyi = isTailObject ? tailOrGiveUpHeldUntil.fyi === true : false;
+    // `commandStart` has NO positional legacy form (options-object only, card 4050bdf1).
+    const commandStart = isTailObject ? tailOrGiveUpHeldUntil.commandStart === true : false;
     // Multi-harness epic (df1f94b0) Phase 1, card 353f6dc4 — LEAD RULING #3(c)/#5: dispatch to codex's OWN,
     // simpler push+drain path BEFORE any of the claude-specific machinery below runs (`this.live.get`
     // would return undefined for a codex sessionId anyway — WITHOUT this branch that would silently
@@ -12664,7 +12673,7 @@ export class PtyHost {
     const liveCodexEntry = this.liveCodex.get(sessionId);
     if (liveCodexEntry) {
       const { text: sanitizedCodexText } = sanitizeLoneSurrogates(text, kind);
-      return this.enqueueStdinCodex(sessionId, liveCodexEntry, sanitizedCodexText, source, onDeliver, route, kind, questionId, ownerText, proactive, senderId, reportEventId, logicalId, mintedAtGen, mintedAtWallClock, bornAt);
+      return this.enqueueStdinCodex(sessionId, liveCodexEntry, sanitizedCodexText, source, onDeliver, route, kind, questionId, ownerText, proactive, senderId, reportEventId, logicalId, mintedAtGen, mintedAtWallClock, bornAt, commandStart);
     }
     const live = this.live.get(sessionId);
     // `queued: false` makes the negative explicit: nothing is recorded, nothing will ever deliver this —
@@ -12789,7 +12798,7 @@ export class PtyHost {
         // same function the drain path uses, so there is exactly one place this logic lives. In practice
         // this is a no-op for the immediate path (nothing has run yet to make it stale), but it stays
         // correct rather than assumed.
-        const entry: QueuedMessage = { id, text, source, onDeliver, route, kind, questionId, reportEventId, ownerText, proactive, senderId, logicalId: logicalId ?? id, ...(mintedAtGen !== undefined ? { mintedAtGen } : {}), ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}), ...(onGiveUpExhausted ? { onGiveUpExhausted } : {}), ...(resolveTailAtDelivery ? { resolveTailAtDelivery } : {}), ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}), ...(bypassOwnershipGateOnce ? { bypassOwnershipGateOnce: true } : {}), ...(bornAt !== undefined ? { bornAt } : {}) };
+        const entry: QueuedMessage = { id, text, source, onDeliver, route, kind, questionId, reportEventId, ownerText, proactive, senderId, logicalId: logicalId ?? id, ...(mintedAtGen !== undefined ? { mintedAtGen } : {}), ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}), ...(onGiveUpExhausted ? { onGiveUpExhausted } : {}), ...(resolveTailAtDelivery ? { resolveTailAtDelivery } : {}), ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}), ...(bypassOwnershipGateOnce ? { bypassOwnershipGateOnce: true } : {}), ...(bornAt !== undefined ? { bornAt } : {}), ...(commandStart ? { commandStart: true } : {}) };
         // @decision b9a7b5eb — held FYI notices ride at the FRONT of this real turn (its own text stays last).
         const realText = joinSubmittedText([entry], live.submitGeneration);
         const taken = this.takeHeldFyiFor(live, realText, [entry]);
@@ -12825,7 +12834,7 @@ export class PtyHost {
     const id = randomUUID();
     // `mintedAtGen` rides along PRISTINE (card 4af5aefa) — annotated fresh at actual drain time
     // (`joinSubmittedText`, called from `drainPending`), never baked in here.
-    const entry: QueuedMessage = { id, text, source, onDeliver, route, kind, questionId, reportEventId, ownerText, proactive, senderId, logicalId: logicalId ?? id, ...(giveUpHeldUntil !== undefined ? { giveUpHeldUntil } : {}), ...(onGiveUpExhausted ? { onGiveUpExhausted } : {}), ...(mintedAtGen !== undefined ? { mintedAtGen } : {}), ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}), ...(resolveTailAtDelivery ? { resolveTailAtDelivery } : {}), ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}), ...(bypassOwnershipGateOnce ? { bypassOwnershipGateOnce: true } : {}), ...(bornAt !== undefined ? { bornAt } : {}) };
+    const entry: QueuedMessage = { id, text, source, onDeliver, route, kind, questionId, reportEventId, ownerText, proactive, senderId, logicalId: logicalId ?? id, ...(giveUpHeldUntil !== undefined ? { giveUpHeldUntil } : {}), ...(onGiveUpExhausted ? { onGiveUpExhausted } : {}), ...(mintedAtGen !== undefined ? { mintedAtGen } : {}), ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}), ...(resolveTailAtDelivery ? { resolveTailAtDelivery } : {}), ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}), ...(bypassOwnershipGateOnce ? { bypassOwnershipGateOnce: true } : {}), ...(bornAt !== undefined ? { bornAt } : {}), ...(commandStart ? { commandStart: true } : {}) };
     {
       // @decision eac3464d — a SAME-SENDER agent-kind arrival reorders to land right after that
       // sender's own last (eligible) queued entry, never the FIFO tail, so same-sender coalescing has
@@ -14869,6 +14878,14 @@ export class PtyHost {
         console.warn(`[pty] ${sessionId} stripped control byte(s) from a submitted turn (reason=${reason}, kind=${origin?.[0]?.kind ?? "unknown"}) before it reached the pty (security — prevents escaping bracketed paste): esc=${escCount} c0=${c0Count} c1=${c1Count}`);
       }
       text = escStrippedText;
+    }
+    // @decision 4050bdf1 — before anything below records `text` as written. The exemption needs EVERY member
+    // marked (a foreign member must never ride into the owner's command) and the head's own `!` in front.
+    {
+      const headText = origin?.[0] ? stripEscapeAndControlChars(origin[0].text).text : "";
+      const ownCommand = !!origin?.length && origin.every((m) => m.commandStart === true)
+        && opensShellMode(headText) && text.startsWith(headText);
+      if (!ownCommand) text = guardCommandPrefix(text);
     }
     // Card 441499ee: remember the ORIGINAL queued message(s) this turn's text came from — see
     // `Live.giveUpOrigin`'s doc. Neither of the two direct submit() callers that don't originate from

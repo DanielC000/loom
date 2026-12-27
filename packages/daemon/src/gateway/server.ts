@@ -7839,7 +7839,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // @decision 4458dd9e — senderId:HUMAN_COMPOSER_SENDER_ID lets consecutive composer entries queued
     // while the recipient is busy coalesce into one turn; safe w.r.t. the Companion Trust Window since
     // this route already refused role:"assistant" above before ever reaching enqueueStdin.
-    const enq = deps.pty.enqueueStdin(id, text, "human", undefined, undefined, "agent", undefined, text, undefined, HUMAN_COMPOSER_SENDER_ID);
+    // @decision 4050bdf1 — commandStart keeps `!cmd` working from the composer, pending the owner's answer.
+    const enq = deps.pty.enqueueStdin(id, text, "human", undefined, undefined, "agent", undefined, text, undefined, HUMAN_COMPOSER_SENDER_ID, { commandStart: true });
     // @decision 710a34fa — PtyHost.enqueueStdin refuses a host shell id; a clear 409, not a silent 200.
     // Card 20ff76de: a session held on an unrecognized on-screen modal refuses composer entries (readable reason).
     if (enq.reason === "modal-held") return reply.code(409).send({ error: enq.message ?? "session is held on an unrecognized on-screen prompt" });
