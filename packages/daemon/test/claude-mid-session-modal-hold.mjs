@@ -399,6 +399,7 @@ try {
   check("(H) human terminal input does NOT clear it (raw bytes are not evidence)", cand(HU) != null);
   const relH = host.releaseModalHoldByHuman(HU, { force: true });
   check("(H) the explicit human release clears a candidate-only episode", relH.released && !relH.held && relH.candidate && cand(HU) == null);
+  host.writeStdin(HU, "\x7f"); // the `x` above is an unsent draft, which holds any turn (card 543f1fb9): delete it
   host.submit(HU, "after human release");
   check("(H) ...and no hold follows (ordinary ladder)", await waitUntil(() => enters(fu2) > 1, 3000) && midEvents(HU).length === 0);
   const HC = "sess-cand-composer";

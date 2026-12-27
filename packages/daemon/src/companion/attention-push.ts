@@ -330,6 +330,9 @@ export function classify(kind: string, detail: Record<string, unknown> | undefin
     // resolve this, a human must. See docs/decisions/e2a3c613-*.md for the full reasoning.
     case "claude_boot_dialog_stuck":
       return detail?.parentNudged === false ? "escalation" : null;
+    // Card 543f1fb9: a first or repeated message held behind unsent terminal text, with no manager to tell.
+    case "held_turn_stalled":
+      return detail?.parentNudged === false ? "escalation" : null;
     // Card 015fdb23: "assistant" is the one locked role that runs in an ordinary, worker-writable user
     // project (see the background report behind this card) — its warning gets the owner-visible push;
     // every other in-scope role's is "notice" (durable, visible on the event log, not pushed by default).
@@ -638,6 +641,11 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       line = detail.phase === "mid-session"
         ? `${projectName}: ${roleLabel} is held on an unrecognized on-screen prompt (${sigName}) — its writes are paused until the owner does this: ${MODAL_RESOLVE_STEPS} — ${who}`
         : `${projectName}: ${roleLabel} never reached SessionStart — possible blocking CLI dialog (${sigName}) — ${who}`;
+      break;
+    }
+    case "held_turn_stalled": {
+      const roleLabel = typeof detail.role === "string" ? detail.role : "session";
+      line = `${projectName}: ${roleLabel}'s first/repeated message is held by unsent terminal text — Ctrl-U (then Backspace if still held) or Discard draft — ${who}`;
       break;
     }
     case "skill_permission_frontmatter_warning": {

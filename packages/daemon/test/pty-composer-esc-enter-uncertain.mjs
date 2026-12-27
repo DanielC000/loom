@@ -96,6 +96,11 @@ function freshSession(id) {
 }
 const REPORT = "WORKER_REPORT_BODY";
 const held = (id, fake) => host.isComposerDirty(id) && !fake.writes.join("").includes(REPORT) && host.getPending(id).length === 1;
+/** A turn the engine is already running: typing before its hook would find it unsent, and Loom takes it back (card 543f1fb9). */
+function runningTurn(id) {
+  host.enqueueStdin(id, "TURN_ONE");
+  host.deliverHook(id, { hook_event_name: "UserPromptSubmit", prompt: "TURN_ONE" });
+}
 
 try {
   // A, B, D: a lone Esc keeps the hold; a double Esc releases it.
@@ -126,7 +131,7 @@ try {
   {
     const SID = "sess-busy-esc";
     const fake = freshSession(SID);
-    host.enqueueStdin(SID, "TURN_ONE");
+    runningTurn(SID);
     host.writeStdin(SID, "my unfinished draft");
     host.enqueueStdin(SID, REPORT);
     host.writeStdin(SID, ESC);
@@ -182,7 +187,7 @@ try {
   {
     const SID = "sess-s1";
     const fake = freshSession(SID);
-    host.enqueueStdin(SID, "TURN_ONE");
+    runningTurn(SID);
     host.writeStdin(SID, PASTE);
     host.writeStdin(SID, "\r");
     host.writeStdin(SID, "follow-up thought");
@@ -258,7 +263,7 @@ try {
     // R2: the Tab-held remainder left by a release is KEY-born, so the NEXT queued prompt's UserPromptSubmit must not free it.
     const SID = "sess-r2";
     const fake = freshSession(SID);
-    host.enqueueStdin(SID, "TURN_ONE");
+    runningTurn(SID);
     host.writeStdin(SID, "q1\r");
     host.writeStdin(SID, PASTE);
     host.writeStdin(SID, "\r");
@@ -299,7 +304,7 @@ try {
     // P6: a busy double Esc over a draft, with another prompt's UserPromptSubmit landing afterwards.
     const SID = "sess-p6";
     const fake = freshSession(SID);
-    host.enqueueStdin(SID, "TURN_ONE");
+    runningTurn(SID);
     host.writeStdin(SID, "my unfinished draft");
     host.writeStdin(SID, ESC);
     host.writeStdin(SID, ESC);
@@ -384,7 +389,7 @@ try {
   {
     const SID = "sess-g3";
     const fake = freshSession(SID);
-    host.enqueueStdin(SID, "TURN_ONE");
+    runningTurn(SID);
     host.writeStdin(SID, "my unfinished draft");
     host.writeStdin(SID, ESC);
     host.deliverHook(SID, { hook_event_name: "Stop" });

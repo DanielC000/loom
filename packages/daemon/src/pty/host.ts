@@ -397,6 +397,20 @@ function reportsThisWrite(reported: string, written: string): boolean {
     || isPureWrapFramingOfEntry(reported, written) || isRecognizedEscapedPastedContentTagReport(reported, written);
 }
 
+/**
+ * @decision 543f1fb9 — while a draft has stopped an Enter of this turn, a prompt hook counts as ours only when it
+ * carries our text. A short text is found in other lines by chance, so containment alone needs a long one.
+ */
+function provesOurTurn(reported: unknown, written: string | null): boolean {
+  if (typeof reported !== "string" || written === null) return false;
+  if (reportsThisWrite(reported, written)) return true;
+  if (isEngineTaskNotificationReport(reported)) return false; // it can quote our text
+  const ours = normalizeForMismatchNotice(written).trim();
+  if (ours.length < UNRECOGNIZED_UNACCOUNTED_MAX_CHARS) return false; // the mismatch detector's own "small" bound
+  const theirs = normalizeForMismatchNotice(reported);
+  return theirs.includes(ours) || theirs.includes(normalizeForMismatchNotice(escapeNestedPastedContentTag(written)).trim());
+}
+
 /** @decision d005f55b — names a recognized write, confirms nothing (§2); never pass the current gen's own
  *  just-pushed entry inside `window` — it would trivially self-match — and never treat a hit (or a
  *  miss) as confirmation.
@@ -1078,6 +1092,8 @@ export function withinKickoffConfirmWindow(
  * never silently retunes the other. Env-overridable so a hermetic test can shrink it.
  */
 export const HUMAN_SUBMIT_CONFIRM_HOLD_MS = Number(process.env.LOOM_HUMAN_SUBMIT_CONFIRM_HOLD_MS) || 20_000;
+/** Card 543f1fb9: same limit as the web's "unsent text" item, `HUMAN_DRAFT_ATTENTION_MS` (web/src/lib/fleet.ts). */
+export const HELD_TURN_NOTICE_MS = 5 * 60_000;
 
 /** @decision f9b1ea00 — sized past the measured p95 engine-confirmation lag (342s), deliberately not the
  *  median (a false "confirmed loss" alarm is worse than landing late); env override MUST be bounded on
@@ -1379,6 +1395,33 @@ const RESUME_GATE_POLL_MS = Number(process.env.LOOM_RESUME_GATE_POLL_MS) || 150;
 const RESUME_GATE_MAX_POLLS = Number(process.env.LOOM_RESUME_GATE_MAX_POLLS) || 20;
 
 /**
+ * @decision 543f1fb9 — what a terminal answers or reports BY ITSELF over the stdin channel is not typing. All
+ * three draft trackers skip these through this one function; never give a tracker its own copy.
+ * In order: OSC/DCS/APC/PM strings (only with their terminator in the same chunk), the X10 and SGR mouse
+ * reports, focus, device attributes, cursor position, device status, mode report, keyboard flags, window size.
+ */
+const TERMINAL_REPLY_RE =
+  // eslint-disable-next-line no-control-regex
+  /\x1b(?:[\]P_^][^\x07\x1b]*(?:\x07|\x1b\\)|\[(?:<\d+;\d+;\d+[Mm]|M[^\x00-\x1f]{3}|[IO]|[?>=][\d;]*c|\??\d+(?:;\d+)*R|\??\d+n|\??[\d;]*\$y|\?\d*u|\d+;\d+;\d+t))/y;
+
+/** Length of a terminal reply starting at `at`, or 0. */
+export function terminalReplyLength(data: string, at: number): number {
+  TERMINAL_REPLY_RE.lastIndex = at;
+  return TERMINAL_REPLY_RE.exec(data)?.[0].length ?? 0;
+}
+
+/** True when the chunk holds terminal replies and nothing else. */
+export function isOnlyTerminalReplies(data: string): boolean {
+  let i = 0;
+  while (i < data.length) {
+    const n = terminalReplyLength(data, i);
+    if (n === 0) return false;
+    i += n;
+  }
+  return data.length > 0;
+}
+
+/**
  * Recompute the human's RAW-terminal composer draft length from ONE input chunk, given the prior
  * length. PURE + exported for the hermetic test. "Composer-dirty" is simply `len > 0`; while dirty,
  * a programmatic turn is HELD (never delivered onto the half-typed text) — see deferForHumanDraft.
@@ -1413,9 +1456,14 @@ export function nextComposerLen(prevLen: number, data: string, imageKey?: string
   if (data === ESC_KEY) return opts?.doubleEsc ? 0 : prevLen;
   let len = prevLen;
   let inPaste = false;                            // inside a \x1b[200~ … \x1b[201~ bracketed-paste span
+  let shell = opts?.shellDraft === true;          // the draft began with `!`
   for (let i = 0; i < data.length; i++) {
     const c = data.charCodeAt(i);
     if (!inPaste && imageKey && data.startsWith(imageKey, i)) { len++; i += imageKey.length - 1; continue; }
+    if (!inPaste && c === 0x1b) {
+      const reply = terminalReplyLength(data, i);
+      if (reply) { i += reply - 1; continue; }
+    }
     if (c === 0x1b) {
       // Escape/CSI/SS3 sequence (arrow keys, Home/End, bracketed-paste \x1b[200~ markers, …). The paste
       // markers toggle inPaste; any other sequence is skipped to its final byte so its param bytes
@@ -1447,11 +1495,14 @@ export function nextComposerLen(prevLen: number, data: string, imageKey?: string
           opts.uncertainSnapshot = len;
           continue;
         }
+        // @decision 543f1fb9 — Ctrl-U on a `!` draft keeps one unit: the composer may stay in shell mode.
+        if (c === 0x15 && shell && len > 0) { len = 1; continue; }
         return 0;
       }
       if (c === 0x0d || c === 0x0a) len++;
       continue;
     }
+    if (c >= 0x20 && len === 0) shell = data[i] === "!";
     if (c >= 0x20) len++;                          // printable → one more draft char
     // other C0 controls (Tab, etc.) — ignore for length
   }
@@ -1466,6 +1517,8 @@ export interface ComposerKeyOpts {
   uncertainEnter?: boolean;
   /** OUTPUT of `nextComposerLen` (it mutates this opts object): the draft length at the uncertain Enter. */
   uncertainSnapshot?: number;
+  /** The draft before this chunk began with `!` (card 543f1fb9). */
+  shellDraft?: boolean;
 }
 
 /** Card cbb644e7: true when the draft's current word holds a live `@` trigger, or the whole draft is a leading-`/`
@@ -1540,6 +1593,10 @@ export function nextRawDraftState(
     // @decision d9af5472 — a chip is one unit of `images`, NEVER appended to `text` (so what a text draft
     // reports as `submitted` is unchanged); an Enter freeing a chip-only draft reports `imageSubmit`.
     if (!inPaste && imageKey && data.startsWith(imageKey, i)) { images++; i += imageKey.length - 1; continue; }
+    if (!inPaste && c === 0x1b) {
+      const reply = terminalReplyLength(data, i);
+      if (reply) { i += reply - 1; continue; }
+    }
     if (c === 0x1b) {
       if (data.startsWith(BRACKET_PASTE_START, i)) { inPaste = true; i += BRACKET_PASTE_START.length - 1; continue; }
       if (data.startsWith(BRACKET_PASTE_END, i)) { inPaste = false; i += BRACKET_PASTE_END.length - 1; continue; }
@@ -1559,6 +1616,8 @@ export function nextRawDraftState(
     }
     if (c === 0x0d || c === 0x0a || c === 0x03 || c === 0x15) {
       if (!inPaste) {
+        // @decision 543f1fb9 — the `!` survives Ctrl-U here too, matching nextComposerLen.
+        if (c === 0x15 && text.startsWith("!")) { text = "!"; images = 0; continue; }
         const isEnter = c === 0x0d || c === 0x0a;
         const submitted = isEnter && text.length > 0 ? text : null;
         return { text: "", submitted, images: 0, imageSubmit: isEnter && text.length === 0 && images > 0 };
@@ -1615,6 +1674,8 @@ export function nextRawDraftInexact(prev: boolean, data: string, imageKey?: stri
       if (data.startsWith(BRACKET_PASTE_START, i)) { inPaste = true; inexact = true; i += BRACKET_PASTE_START.length - 1; continue; }
       if (data.startsWith(BRACKET_PASTE_END, i)) { inPaste = false; i += BRACKET_PASTE_END.length - 1; continue; }
       if (inPaste) continue;
+      const reply = terminalReplyLength(data, i);
+      if (reply) { i += reply - 1; continue; }
       const neutral = DRAFT_NEUTRAL_SEQUENCES.find((s) => data.startsWith(s, i));
       if (neutral) { i += neutral.length - 1; continue; }
       return true;
@@ -3421,7 +3482,7 @@ export type QueuedMessageKind = "warning" | "agent";
  * different value between `drainPending`'s real write and `requeueGiveUpOrigin`'s later reconstruction,
  * silently breaking the late-confirmation content-match/purge mechanism.
  */
-export type QueuedMessage = { id: string; text: string; source: QueueSource; onDeliver?: (reason?: string) => void; route?: TurnRoute; kind: QueuedMessageKind; questionId?: string; reportEventId?: string; ownerText?: string; ownerTextSeq?: number | null; proactive?: boolean; senderId?: string | null; giveUpRequeues?: number; giveUpGen?: number; giveUpHeldUntil?: number; onGiveUpExhausted?: () => void; logicalId: string; mintedAtGen?: number; mintedAtWallClock?: number; bornAt?: number; leapfrogCount?: number; resolveTailAtDelivery?: () => string | undefined; resolvedTailReady?: boolean; resolvedTail?: string; bypassOwnershipGateOnce?: boolean; commandStart?: boolean };
+export type QueuedMessage = { id: string; text: string; source: QueueSource; onDeliver?: (reason?: string) => void; route?: TurnRoute; kind: QueuedMessageKind; questionId?: string; reportEventId?: string; ownerText?: string; ownerTextSeq?: number | null; proactive?: boolean; senderId?: string | null; giveUpRequeues?: number; giveUpGen?: number; giveUpHeldUntil?: number; onGiveUpExhausted?: () => void; logicalId: string; mintedAtGen?: number; mintedAtWallClock?: number; bornAt?: number; leapfrogCount?: number; resolveTailAtDelivery?: () => string | undefined; resolvedTailReady?: boolean; resolvedTail?: string; bypassOwnershipGateOnce?: boolean; replayHold?: boolean; commandStart?: boolean };
 /**
  * Distinguishes `enqueueStdin`'s `delivered:false` outcomes, which otherwise read identically at a
  * glance: `"session-dead"` = no live pty at all — the text was DROPPED, nothing will ever deliver it.
@@ -3877,6 +3938,22 @@ interface Live {
   // null when unknown. A marked lineage may trust Enter-only ONLY when this exactly matches its own
   // origin — a mismatch means Enter would submit a DIFFERENT lineage's text under the wrong identity.
   composerOwnerLineage: Set<string> | null;
+  /** Card 543f1fb9: the generation whose Enter was last withheld for a draft, and the last withheld one requeued. */
+  enterWithheldGen?: number;
+  withheldRequeuedGen?: number;
+  /** Card 543f1fb9: the generation whose first Enter is still unwritten; the one given back; the one whose body is
+   *  still being written; the one written as a usage-limit replay. */
+  firstEnterPendingGen?: number | null;
+  givenBackGen?: number;
+  bodyStreamingGen?: number | null;
+  /** Card 543f1fb9: a given-back generation whose `busy` is released when its body burst ends. */
+  busyReleaseOwedGen?: number | null;
+  replayWriteGen?: number;
+  /** Card 543f1fb9: the logicalId of the turn `lastPrompt` holds, and of this session's kickoff. */
+  lastPromptRootId?: string | null;
+  kickoffRootId?: string;
+  /** Card 543f1fb9: the `humanDraftBlockedSince` of the hold somebody has already been told about. */
+  heldTurnToldSince?: number;
   pending: QueuedMessage[]; // FIFO of messages held while busy / while the human types — drained on Stop + reconcile. Each carries a stable id so the UI can delete/edit/reorder a specific entry safely (an id op is a no-op once that entry has drained).
   heldFyi?: HeldFyi[]; // @decision b9a7b5eb — held no-action notices; NOT in `pending`, bundled into the next real turn
   /** @decision b9a7b5eb — FYIs bundled into the in-flight turn (submit generation `gen`), awaiting its CONFIRM; fired on confirm, re-held on give-up. */
@@ -4927,6 +5004,8 @@ export interface PtyHostEvents {
    *  one batchId is never guessed via an age/FIFO tie-break; it resolves later once the competing batch
    *  settles on its own. */
   onGiveUpConfirmed?(sessionId: string, logicalId: string, latencyMs: number): void;
+  /** Card 543f1fb9: a kickoff or limit replay has waited {@link HELD_TURN_NOTICE_MS} behind unsent terminal text. */
+  onHeldTurnStalled?(sessionId: string): void;
   /** @decision a8f8a8f2 — onKickoffGiveUpExhausted: PtyHost has no DB/manager access; implementer decides
    *  park+notify.
    *  @decision 00bd3b4a — msgId/rootMsgId let a LATE confirming hook find a "parked" record to retract.
@@ -11247,8 +11326,12 @@ export class PtyHost {
         // @decision fca6af6d — capture submitWasOutstanding BEFORE enterConfirmed flips true (REVERSE-order
         // race fix, follow-up to b4b9b707): discriminates a genuine raw-terminal turn from a line that raced
         // in during a submit()'s own outstanding-Enter window (discard, don't attribute — see b4b9b707).
+        this.takeBackIfNotProven(sessionId, live, hook.prompt); // card 543f1fb9: before anything reads this hook
         const submitWasOutstanding = !live.enterConfirmed;
+        // Card 543f1fb9: the one content fact that ends "our first Enter is unwritten" — this hook carries our text.
+        if (provesOurTurn(hook.prompt, live.lastPrompt)) live.firstEnterPendingGen = null;
         live.enterConfirmed = true; // proof the outstanding submit()'s Enter registered — cancels sendEnterAndVerify's retry loop (card 9549e322)
+        live.busyReleaseOwedGen = null; // card 543f1fb9: this hook's turn owns `busy` now
         if (submitWasOutstanding) this.confirmBundledFyi(live); // @decision b9a7b5eb — FYIs ride this confirmed turn: stamp them delivered now
         this.resolveFlushMarker(sessionId, live); // card ac7884e3 — see that method's own doc
         // @decision 4a0af485 — captured BEFORE the purge call below (which can itself delete an entry): with
@@ -12356,6 +12439,8 @@ export class PtyHost {
         // @decision sha:4154e1a1 — a Stop/StopFailure is itself proof the outstanding submit()'s Enter
         // registered (even if UserPromptSubmit's own hook was lost); neutralize any pending verify-retry
         // before the M2 window below.
+        // Card 543f1fb9: a Stop carries no prompt, so it proves nothing about a withheld turn. Busy goes as this Stop takes it.
+        this.takeBackIfNotProven(sessionId, live, undefined);
         live.enterConfirmed = true;
         this.confirmBundledFyi(live); // @decision b9a7b5eb — Stop is itself proof the bundled turn registered
         this.resolveFlushMarker(sessionId, live); // card ac7884e3 — see that method's own doc; synchronous, safe before the M2 window below
@@ -13899,10 +13984,105 @@ export class PtyHost {
     return live.composerLen > 0;
   }
 
+  /** @decision 543f1fb9 — may Loom write a turn, or its Enter, now? Both conditions: the drain gates apply the same pair. */
+  private draftBlocksWrite(live: Live): boolean {
+    return this.deferForHumanDraft(live) || this.isHumanSubmitHeld(live);
+  }
+
+  /**
+   * @decision 543f1fb9 — keep a turn `submit()` may not write. It goes to the FRONT (behind an already held
+   * replay, which is older) and `drainPending` delivers it once the draft is gone. Writes nothing.
+   */
+  private holdTurnForDraft(live: Live, entries: QueuedMessage[]): void {
+    let at = 0;
+    if (entries[0]?.replayHold) while (live.pending[at]?.replayHold) at++;
+    live.pending.splice(at, 0, ...entries);
+    this.noteHumanDraftBlock(live);
+  }
+
+  /**
+   * @decision 543f1fb9 — a draft appeared while the current turn's first Enter is unwritten: give the text back NOW.
+   * From here no Enter of ours is outstanding, so no later hook may credit it. Never wait for the Enter's moment:
+   * a hook before it would confirm a turn that was never sent.
+   */
+  private giveBackUnentered(sessionId: string, live: Live): void {
+    const gen = live.firstEnterPendingGen;
+    live.firstEnterPendingGen = null;
+    if (!live.alive || gen == null || gen !== live.submitGeneration) return;
+    // eslint-disable-next-line no-console
+    console.log(`[submit] ${sessionId} a draft appeared before the first Enter — giving the turn back (gen=${gen})`);
+    // @decision 543f1fb9 — whoever already decided `busy` keeps the say: a hook that landed means a turn is running,
+    // or has ended, and neither is ours to change.
+    const hookDecidedBusy = live.enterConfirmed;
+    live.enterWithheldGen = gen;
+    live.givenBackGen = gen;
+    this.takeBackWithheld(sessionId, live, gen);
+    if (hookDecidedBusy) return;
+    // While the body is still being written `busy` stays up, so nothing starts between its chunks.
+    if (live.bodyStreamingGen !== gen) this.setBusy(sessionId, false, "enter-withheld-for-draft");
+    else live.busyReleaseOwedGen = gen;
+  }
+
+  /** Put a withheld turn back in the queue, with no Enter of ours outstanding from here. Never touches `busy`. */
+  private takeBackWithheld(sessionId: string, live: Live, gen: number): void {
+    live.enterConfirmed = true;
+    live.notificationTookSubmit = false;
+    // A replayed turn keeps that name on its copy: it is said once if it stalls, and never replayed a second time.
+    if (live.replayWriteGen === gen && live.giveUpOrigin) live.giveUpOrigin = live.giveUpOrigin.map((m) => ({ ...m, replayHold: true }));
+    this.requeueGiveUpOrigin(sessionId, gen);
+    if (this.deferForHumanDraft(live)) this.noteHumanDraftBlock(live); // a hook takes a turn back with an empty box too
+  }
+
+  /**
+   * @decision 543f1fb9 — call BEFORE a hook confirms or credits anything. An unconfirmed turn with a withheld
+   * Enter that this hook does not carry may still sit unsent beside the draft: take it back first.
+   */
+  private takeBackIfNotProven(sessionId: string, live: Live, reportedPrompt: unknown): void {
+    const gen = live.submitGeneration;
+    if (live.enterConfirmed || live.enterWithheldGen !== gen || provesOurTurn(reportedPrompt, live.lastPrompt)) return;
+    // eslint-disable-next-line no-console
+    console.log(`[submit] ${sessionId} a hook that does not carry a withheld turn — taking the turn back (gen=${gen})`);
+    this.takeBackWithheld(sessionId, live, gen);
+  }
+
+  /** The one entry a rate-limit replay is held as: the killed turn's text verbatim, never joined again. */
+  private replayHoldEntry(
+    live: Live, text: string, origin: QueuedMessage[] | undefined, route: TurnRoute | undefined, ownerText: string | undefined,
+    ownerTextSeq: number | null | undefined, proactive: boolean, senderId: string | null | undefined,
+  ): QueuedMessage {
+    const hooked = origin?.filter((m) => m.onGiveUpExhausted) ?? [];
+    // The identity of the turn `lastPrompt` came from: `resumeAfterRateLimit` asks by it, never by text.
+    const logicalId = origin?.[0]?.logicalId ?? live.lastPromptRootId ?? randomUUID();
+    live.lastPromptRootId = logicalId;
+    return {
+      id: randomUUID(), logicalId, text, source: "system", kind: live.lastPromptKind,
+      route, ownerText, ownerTextSeq: ownerTextSeq ?? null, proactive, senderId,
+      replayHold: true,
+      // The cap killed a SUBMITTED turn, so the composer holds none of it: write the body, never an Enter alone.
+      bypassOwnershipGateOnce: true,
+      // Every member of a joined turn keeps its give-up hook, as on a direct replay.
+      ...(hooked.length > 0 ? { onGiveUpExhausted: () => { for (const m of hooked) m.onGiveUpExhausted!(); } } : {}),
+    };
+  }
+
   /** Card 8eb004fb: stamp the first moment a drain was blocked by the human-draft gate with something queued.
    *  Idempotent; `humanDraftBlockedSince` is read by `getDrainBlockDetail`. Never stamped on a bare draft. */
   private noteHumanDraftBlock(live: Live): void {
     if (live.pending.length > 0 && live.humanDraftBlockedSince == null) live.humanDraftBlockedSince = Date.now();
+  }
+
+  /**
+   * @decision 543f1fb9 — a kickoff or a limit replay may wait behind one key a prompt swallowed: say so ONCE per
+   * hold (keyed by its `since` stamp). Says it only; never changes delivery. A held worker_message is not told.
+   */
+  private noteStalledHeldTurn(sessionId: string, live: Live): void {
+    const since = live.humanDraftBlockedSince;
+    if (since == null || live.heldTurnToldSince === since || Date.now() - since < HELD_TURN_NOTICE_MS) return;
+    if (!this.deferForHumanDraft(live)) return;
+    if (!live.pending.some((m) => m.replayHold || m.logicalId === live.kickoffRootId)) return;
+    live.heldTurnToldSince = since;
+    try { this.events.onHeldTurnStalled?.(sessionId); }
+    catch (e) { console.warn(`[submit] ${sessionId} held-turn notice failed: ${(e as Error)?.message ?? e}`); }
   }
 
   /** Injectable seam (card d9af5472): the image-paste key counted as a draft unit. Tests override it to
@@ -14681,10 +14861,12 @@ export class PtyHost {
       // uses (nothing in this loop advances it), so a candidate's projected length here is byte-identical
       // to what it will actually contribute once drained.
       let bytes = projectedWrittenLength(head, live.submitGeneration);
-      if (head.giveUpGen === undefined && senderKey !== null) {
+      // @decision 543f1fb9 — a `replayHold` entry goes out alone: never joined as head or member, in either branch.
+      if (head.giveUpGen === undefined && senderKey !== null && !head.replayHold) {
         while (
           startIdx + n < live.pending.length
           && n < AGENT_COALESCE_MAX_COUNT
+          && !live.pending[startIdx + n]!.replayHold
           && !this.isGiveUpHeld(live.pending[startIdx + n]!)
           && live.pending[startIdx + n]!.kind === "agent"
           && live.pending[startIdx + n]!.giveUpGen === undefined
@@ -14722,7 +14904,9 @@ export class PtyHost {
       const proactiveKey = head.proactive ?? false;
       let n = 1;
       while (
-        startIdx + n < live.pending.length
+        !head.replayHold
+        && startIdx + n < live.pending.length
+        && !live.pending[startIdx + n]!.replayHold
         && !this.isGiveUpHeld(live.pending[startIdx + n]!)
         && routeKeyOf(live.pending[startIdx + n]!.route) === key
         && (this.coalesceAgentMessages || live.pending[startIdx + n]!.kind === head.kind)
@@ -14782,7 +14966,7 @@ export class PtyHost {
     // actually counts.
     // @decision b9a7b5eb — held FYI notices ride at the FRONT of this real turn (its own text stays last).
     const drainRealText = joinSubmittedText(drained, live.submitGeneration);
-    const takenFyi = this.takeHeldFyiFor(live, drainRealText, drained);
+    const takenFyi = drained[0]!.replayHold ? [] : this.takeHeldFyiFor(live, drainRealText, drained); // a held replay goes out alone
     this.submit(sessionId, bundleFyiIntoTurn(takenFyi.map((h) => h.entry), drainRealText), drained[0]!.route, drained[0]!.ownerText, drained[0]!.proactive, drained[0]!.senderId, "drain", drained); // one submit, one busy re-arm, FIFO order preserved, ONE route/proactive/senderId — the head's, mirroring the route; but `origin` (== `drained`) carries EVERY member, so submit()'s own ownerText-attribution loop (card 438973ce) attributes ALL of them, not just the head; `drained` doubles as the give-up origin (card 441499ee) — same objects, so identity is preserved for free
     // ADDITIVE delivery hook (card 2ca18433): every drained entry was just handed to the recipient as
     // part of this turn — fire each callback (durable-message resolution) AFTER submit, outside the
@@ -14803,6 +14987,7 @@ export class PtyHost {
       if (!live.alive || live.kind !== "claude") continue; // shells/canned entries have no busy/queue to heal or drain
       this.healIfStuck(live, sessionId);
       this.drainPending(sessionId);
+      this.noteStalledHeldTurn(sessionId, live);
       this.expireHeldFyi(live); // @decision b9a7b5eb — bound a held FYI on a session that never takes a real turn
       // Card f18a2201 (item 2): re-persist on mismatch — a prior persistBusy failure (set this flag true
       // in its catch) may have left the DB busy column stale. Re-asserts the CURRENT live.busy (idempotent,
@@ -14928,9 +15113,22 @@ export class PtyHost {
     }
   }
 
-  private submit(sessionId: string, text: string, route?: TurnRoute, ownerText?: string, proactive = false, senderId?: string | null, reason: string = "queue", origin?: QueuedMessage[], ownerTextSeq?: number | null): void {
+  private submit(sessionId: string, text: string, route?: TurnRoute, ownerText?: string, proactive = false, senderId?: string | null, reason: string = "queue", origin?: QueuedMessage[], ownerTextSeq?: number | null): boolean {
     const live = this.live.get(sessionId);
-    if (!live?.alive || live.kind === "shell") return; // @decision 710a34fa — never a programmatic turn into a host shell
+    if (!live?.alive || live.kind === "shell") return false; // @decision 710a34fa — never a programmatic turn into a host shell
+
+    // @decision 543f1fb9 — never write onto a person's draft. Keep this ABOVE every state change below: a held
+    // turn must leave no generation, `lastPrompt`, origin or "written" event behind. False = held, not written.
+    if (this.draftBlocksWrite(live)) {
+      this.holdTurnForDraft(live, reason === "rate-limit-replay" || !origin
+        ? [this.replayHoldEntry(live, text, origin, route, ownerText, ownerTextSeq, proactive, senderId)]
+        : origin);
+      // eslint-disable-next-line no-console
+      console.log(`[submit] ${sessionId} held for the terminal draft, nothing written (reason=${reason})`);
+      // spawn()'s optimistic busy with no submit yet would keep the drain shut until healIfStuck.
+      if (reason === "kickoff-guarantee" && live.submitGeneration === 0) this.setBusy(sessionId, false, "kickoff-held-for-draft");
+      return false;
+    }
 
     // @decision 49b382d9 — strip ONCE, here, at the single point EVERY write path converges on (immediate,
     // drainPending, kickoff, rate-limit replay, give-up requeue) — never per-caller, never at enqueueStdin
@@ -14992,6 +15190,7 @@ export class PtyHost {
     // eslint-disable-next-line no-console
     console.log(`[submit-write] ${sessionId} reason=${reason} busyBefore=${live.busy} len=${text.length} head=${redactedExcerpt(text.slice(0, 60))}`);
     live.lastPrompt = text; // remember the in-flight turn so a usage-cap kill is recoverable (§19c-b)
+    if (origin !== undefined) live.lastPromptRootId = origin[0]?.logicalId ?? null;
     // Card 0f9268cc: a structured submit() starting supersedes any earlier raw-terminal baseline — the
     // composer-dirty gate (deferForHumanDraft) already stops this from racing a DIRTY raw draft, but a
     // raw submit from an EARLIER, already-Stopped turn could otherwise still be sitting here unconsumed
@@ -15084,6 +15283,8 @@ export class PtyHost {
     // it's stale and bails instead of acting on this turn's `enterConfirmed`/`busy` state (CR-caught
     // overlap, card 9549e322 review — see the field doc on `Live.submitGeneration`).
     const gen = ++live.submitGeneration;
+    live.firstEnterPendingGen = gen;
+    if (reason === "rate-limit-replay") live.replayWriteGen = gen;
     live.modalBodyRefusedGen = null; // a new generation starts clean (see ptyWrite's bodyRefused refusal)
     // @decision 2ff893f3 — the ONLY site that sets this; never touched by a retry or by
     // flushComposer's re-entry into fireEnterAndVerify — see the field's own doc.
@@ -15122,11 +15323,20 @@ export class PtyHost {
       // (see Live.killed's own doc), which this async callback can land inside just as easily.
       if (this.live.get(sessionId) !== live) return; // respawned — never act on a stale generation's chain
       if (!live.alive || live.killed) return;
+      // Given back while the clearing burst ran (card 543f1fb9): nothing of the body is written yet, so write none.
+      if (live.givenBackGen === gen) {
+        live.composerDirtyLenClearedByGen = null; // the burst may have stopped short
+        this.releaseGivenBackBody(sessionId, live, gen);
+        return;
+      }
       this.ptyWrite(sessionId, live, BRACKET_PASTE_START, "bracket-start");
       this.writeChunked(sessionId, text, () => {
         if (this.live.get(sessionId) !== live) return; // respawned — never act on a stale generation's chain
         if (!live.alive || live.killed) return;
         this.ptyWrite(sessionId, live, BRACKET_PASTE_END, "bracket-end");
+        // The paste was finished so the bracket is closed; no Enter follows a given-back turn.
+        if (live.givenBackGen === gen) { this.releaseGivenBackBody(sessionId, live, gen); return; }
+        if (live.bodyStreamingGen === gen) live.bodyStreamingGen = null; // an old burst never clears a newer one's
         const delay = SUBMIT_ENTER_DELAY_MS + pasteSettleExtraMs(text.length); // scale the first attempt's gap with paste size
         setTimeout(() => this.sendEnterAndVerify(sessionId, 1, gen, live), delay);
       });
@@ -15227,7 +15437,8 @@ export class PtyHost {
       // eslint-disable-next-line no-console
       console.log(`[submit] ${sessionId} composer possibly dirty from an earlier unconfirmed give-up (${dirty} chars) — clearing defensively before this write`);
       this.ptyWrite(sessionId, live, BRACKET_PASTE_START + BRACKET_PASTE_END, "reassert-paste");
-      this.writeChunked(sessionId, BACKSPACE.repeat(dirty), writeNewTurn);
+      live.bodyStreamingGen = gen;
+      this.writeChunked(sessionId, BACKSPACE.repeat(dirty), writeNewTurn, false, () => live.givenBackGen === gen); // never eat the draft
     } else {
       // Card b9b8f8db: same reasoning as the branch above — a plain (non-dirty-prefixed) paste also writes
       // a fresh body this generation. Card ef78c885: this branch is ALSO reached with `composerDirtyLen >
@@ -15254,9 +15465,18 @@ export class PtyHost {
         // parks loudly instead of wrongly Enter-only-ing into fused content.
         live.composerOwnerLineage = null;
       }
+      live.bodyStreamingGen = gen;
       writeNewTurn();
     }
     this.setBusy(sessionId, true, reason); // M1: optimistic, SYNCHRONOUS — see the M1 INVARIANT note above. Keep last; keep sync.
+    return true;
+  }
+
+  /** The body burst of a given-back turn has ended: now the session reads idle again (card 543f1fb9). */
+  private releaseGivenBackBody(sessionId: string, live: Live, gen: number): void {
+    if (live.bodyStreamingGen === gen) live.bodyStreamingGen = null;
+    // A prompt hook during the burst takes the release over: the turn it started owns `busy`.
+    if (live.busyReleaseOwedGen === gen && live.submitGeneration === gen) this.setBusy(sessionId, false, "enter-withheld-for-draft");
   }
 
   /**
@@ -15445,8 +15665,20 @@ export class PtyHost {
   private fireEnterAndVerify(sessionId: string, attempt: number, gen: number, boundLive: Live): void {
     if (this.live.get(sessionId) !== boundLive) return; // respawned — never act on a stale generation's chain
     const live = boundLive;
+    // @decision 543f1fb9 — a second fence before the Enter's moment: `writeStdin` normally gave the turn back already.
+    if (live.firstEnterPendingGen === gen && live.submitGeneration === gen && this.deferForHumanDraft(live)) { this.giveBackUnentered(sessionId, live); return; }
     if (!live.alive || live.enterConfirmed || live.submitGeneration !== gen || live.modalParkedChainGen === gen) return; // re-check: state may have changed during the settle wait
-    this.ptyWrite(sessionId, live, ENTER, "enter");
+    // @decision 543f1fb9 — no Enter onto a person's draft. Only the write is skipped: the timer and the give-up
+    // ladder run on. From here a hook must carry our text to count (`takeBackIfNotProven`).
+    const withholdEnter = this.draftBlocksWrite(live);
+    if (withholdEnter) {
+      live.enterWithheldGen = gen;
+      // eslint-disable-next-line no-console
+      console.log(`[submit] ${sessionId} Enter withheld for the terminal draft (gen=${gen} attempt=${attempt})`);
+    } else {
+      live.firstEnterPendingGen = null;
+      this.ptyWrite(sessionId, live, ENTER, "enter");
+    }
     // Anchor for the give-up branch's liveness check below — captured for THIS attempt's own Enter write,
     // never an earlier one (each attempt gets its own closure). See the give-up branch's comment for why.
     const enterWrittenAt = Date.now();
@@ -15474,7 +15706,7 @@ export class PtyHost {
     // attempt-1 writes can precede the one real hook that eventually confirms a re-minted message).
     // `gen` is already in scope here (this function's own parameter) — log-only, no behavior change.
     // eslint-disable-next-line no-console
-    console.log(`[submit] ${sessionId} Enter attempt ${attempt}/${SUBMIT_MAX_ATTEMPTS} written gen=${gen} — awaiting confirmation`);
+    console.log(`[submit] ${sessionId} Enter attempt ${attempt}/${SUBMIT_MAX_ATTEMPTS} ${withholdEnter ? "withheld" : "written"} gen=${gen} — awaiting confirmation`);
     setTimeout(() => {
       if (this.live.get(sessionId) !== boundLive) return; // respawned — never act on a stale generation's chain
       const l = live;
@@ -15489,7 +15721,8 @@ export class PtyHost {
         this.setBusy(sessionId, false, "modal-body-refused-chain-stop");
         const hadOrigin = (l.giveUpOrigin?.length ?? 0) > 0; // a direct submit() (no drained origin) has nothing for the requeue to restore
         this.requeueGiveUpOrigin(sessionId, gen, true);
-        if (!hadOrigin && l.lastPrompt != null) {
+        // @decision 543f1fb9 — a withheld origin-less turn is already held by the requeue above: never queue it twice.
+        if (!hadOrigin && l.lastPrompt != null && l.enterWithheldGen !== gen) {
           this.enqueueStdin(sessionId, l.lastPrompt, "system", undefined, l.lastPromptRoute ?? undefined, l.lastPromptKind, undefined, l.lastPromptOwnerText ?? undefined, l.lastPromptProactive, l.lastPromptSenderId, { ownerTextSeq: l.lastPromptOwnerTextSeq });
         }
         return;
@@ -15541,6 +15774,7 @@ export class PtyHost {
         // no-output branch this window was already shipped and measured against.
         this.awaitGiveUpConfirmSettle(sessionId, gen, 0, (confirmed) => {
           if (confirmed) {
+            if (live.withheldRequeuedGen === gen) return; // taken back and requeued: no hook confirmed this turn
             // eslint-disable-next-line no-console
             console.log(`[submit] ${sessionId} GIVE-UP SUPPRESSED after ${attempt} Enter attempts — a confirming hook arrived${outputSeen ? "" : " during the post-give-up settle wait"} (turn actually started${outputSeen ? "" : "; the output discriminator missed it, but the hook proves it"}); leaving busy/composer untouched`);
             return;
@@ -15573,7 +15807,7 @@ export class PtyHost {
           }
           // eslint-disable-next-line no-console
           console.error(`[submit] ${sessionId} GIVE-UP RECOVERY after ${attempt} Enter attempts — no confirming hook observed${outputSeen ? " despite output after the final Enter write (the output discriminator's suppression was never confirmed by an actual hook)" : " since the final Enter write"}; transcript corroboration also declined (${transcriptCheck.reason}); turn never confirmed started; recovering busy so the session doesn't wedge`);
-          this.maybeFireGiveUpRecoveryAlarm(sessionId, l2); // card c00231e2 — see that method's own doc
+          if (l2.enterWithheldGen !== gen) this.maybeFireGiveUpRecoveryAlarm(sessionId, l2); // card c00231e2; a withheld Enter is no wedged engine
           // @decision 3ce3fa39 — do NOT clear the composer HERE: no confirming hook arrived, so a
           // backspace burst is least safely interpreted at this point (2 specimens resurfaced,
           // doubled, on a later submit) — mark it additively; the next submit() clears it instead.
@@ -15741,6 +15975,9 @@ export class PtyHost {
     }
     // Card 20ff76de: a held pane refuses a Loom flush (its paste-reassert + Enter would answer the modal).
     if (this.modalBlockedEngaging(sessionId, live)) return Promise.resolve({ ok: false, reason: MODAL_HOLD_REFUSAL_MANAGER }); // only worker_flush (a manager) calls this
+    // @decision 543f1fb9 — an Enter here would submit a person's draft: refuse before writing anything, and before
+    // "stranded", which reads false once a turn has been given back to the queue.
+    if (this.draftBlocksWrite(live)) return Promise.resolve({ ok: false, reason: "human-draft" });
     const stranded = !live.enterConfirmed && (live.busy || live.composerDirtyLen > 0);
     if (!stranded) return Promise.resolve({ ok: false, reason: "composer-empty" });
     // Card 29b3c396 (CR follow-up): captured BEFORE this call writes anything, so `recovered` below can
@@ -15870,9 +16107,26 @@ export class PtyHost {
   private requeueGiveUpOrigin(sessionId: string, gen: number, wroteNothing = false): void {
     const live = this.live.get(sessionId);
     if (!live?.alive) return;
-    const origin = live.giveUpOrigin;
+    // @decision 543f1fb9 — a withheld turn comes back once per generation: the ladder and a later hook both ask.
+    if (live.enterWithheldGen === gen) {
+      if (live.withheldRequeuedGen === gen) return;
+      live.withheldRequeuedGen = gen;
+    }
+    let origin = live.giveUpOrigin;
     live.giveUpOrigin = null;
+    if (live.firstEnterPendingGen === gen) live.firstEnterPendingGen = null;
     this.reholdBundledFyi(live, gen); // @decision b9a7b5eb — FYIs bundled into the unconfirmed turn go back on heldFyi
+    // @decision 543f1fb9 — a turn whose Enter a draft stopped must come back: it costs no requeue budget, leaves no
+    // composer-owner mark (the person decides what the composer holds now), and it takes no place in the positional
+    // confirm queue, even when an earlier Enter was written: only a content match can remove it.
+    const withheld = live.enterWithheldGen === gen;
+    // A withheld turn with no origin (a replay) takes the same road as any other, so it comes back framed, held and
+    // removable by a late hook that reports it.
+    let originText: string | null = null;
+    if ((!origin || origin.length === 0) && withheld && live.lastPrompt != null) {
+      origin = [this.replayHoldEntry(live, live.lastPrompt, undefined, live.lastPromptRoute ?? undefined, live.lastPromptOwnerText ?? undefined, live.lastPromptOwnerTextSeq, live.lastPromptProactive, live.lastPromptSenderId)];
+      originText = live.lastPrompt;
+    }
     if (!origin || origin.length === 0) return;
     const exhausted: { id: string; cb: () => void }[] = [];
     // Code Review Major finding (card 4a0af485, Major 4): seed the signature from the text ACTUALLY
@@ -15894,14 +16148,14 @@ export class PtyHost {
     // real double-delivery bug (a stripped-byte-bearing give-up never purged its own requeued duplicate).
     // Read `live.giveUpOriginWrittenText` — captured verbatim by `submit()` itself, already post-strip —
     // instead. See `Live.giveUpOriginWrittenText`'s own doc / this card's record: never re-derive this.
-    if (live.giveUpOriginWrittenText == null) {
+    if (originText === null && live.giveUpOriginWrittenText == null) {
       // Should be structurally unreachable (submit() sets both fields together, and `origin` being
       // non-empty here means the pairing submit() call had a real `origin`) — fail LOUD rather than
       // silently falling back to the unstripped (and thus potentially double-delivering) reconstruction.
       // eslint-disable-next-line no-console
       console.error(`[submit] ${sessionId} INVARIANT VIOLATED: giveUpOrigin present but giveUpOriginWrittenText is null — falling back to the unstripped reconstruction (may not content-match a stripped engine echo)`);
     }
-    const submittedText = live.giveUpOriginWrittenText ?? joinSubmittedText(origin, gen - 1);
+    const submittedText = originText ?? live.giveUpOriginWrittenText ?? joinSubmittedText(origin, gen - 1);
     const submittedSig = textSignature(submittedText);
     // @decision aeb62a82 — precomputed HERE, from the real text, never re-derived at the comparison site.
     const escapedSig = textSignature(escapeNestedPastedContentTag(submittedText));
@@ -15952,12 +16206,12 @@ export class PtyHost {
       // most-recently-used end, so eviction below drops the genuinely LEAST-recently-touched id
       // (mirrors a9e4240f's identical fix for `ambiguousDispatches`).
       live.giveUpLineages.delete(m.logicalId);
-      live.giveUpLineages.add(m.logicalId);
+      if (!withheld) live.giveUpLineages.add(m.logicalId);
       if (live.giveUpLineages.size > AMBIGUOUS_DISPATCH_CAP) {
         const oldest = live.giveUpLineages.values().next().value;
         if (oldest !== undefined) live.giveUpLineages.delete(oldest);
       }
-      const requeues = (m.giveUpRequeues ?? 0) + 1;
+      const requeues = (m.giveUpRequeues ?? 0) + (withheld ? 0 : 1);
       if (requeues > GIVE_UP_REQUEUE_LIMIT) {
         // Card d4f60cc1: this line is now durably captured (daemon stdout is teed to a rotated file), so
         // it can no longer carry message CONTENT the way a console-only line safely could. Card 374c21b2:
@@ -15983,7 +16237,8 @@ export class PtyHost {
       live.pending.unshift(...kept);
       // @decision 844ca34e (round 3) — a no-write generation never enrolls in the positional queue; see
       // `wroteNothing`'s own doc on this method's signature.
-      if (!wroteNothing) live.giveUpConfirmQueue.push(gen);
+      if (!wroteNothing && !withheld) live.giveUpConfirmQueue.push(gen);
+      if (withheld) live.composerOwnerLineage = null;
       // Card fd4704bc (CR catch): log the REAL computed hold (base + size-scaled extra), not the bare
       // GIVE_UP_HOLD_MS constant — this line is the evidence a future strand diagnosis actually reads,
       // and a large paste's real hold can be many times longer than the base constant alone suggests.
@@ -16711,6 +16966,8 @@ export class PtyHost {
     live.rateLimitKilledTurn = false;
     // @decision 198fcd14 — never replay a kickoff that is still pending (`Live.kickoffPending`): its own delivery owns it, and a replay too is a double.
     const kickoffOwnsDelivery = live.kickoffPending != null;
+    // @decision 543f1fb9 — this same replay already waits behind a draft (a second cap came first): never twice.
+    const replayAlreadyHeld = live.pending.some((m) => m.logicalId === live.lastPromptRootId);
     // eslint-disable-next-line no-console
     if (kickoffOwnsDelivery) console.log(`[rate-limit-resume] ${sessionId} kickoff not yet delivered — no replay`);
     // @decision 4508e750 — with a restart-carried stash, set aside what queued DURING the park: the replay/note below
@@ -16724,8 +16981,8 @@ export class PtyHost {
     // replay its lastPromptOwnerText so Primitive A's attestation survives the kill-and-resume too, and its
     // lastPromptProactive so a rate-limited heartbeat/reminder/alert turn's replayed chat_reply is still
     // tagged as proactive.
-    if (kickoffOwnsDelivery) {
-      // A kickoff queued while held drains now (a no-op while not ready or with nothing queued); an unqueued one is delivered by its own guarantee.
+    if (kickoffOwnsDelivery || replayAlreadyHeld) {
+      // A kickoff or draft-held replay queued while held drains now (a no-op while not ready or with nothing queued); an unqueued kickoff is delivered by its own guarantee.
       this.drainPending(sessionId);
     } else if (live.lastPrompt != null && !live.busy && !turnKilledByCap) {
       // @decision 4ffe9724 — the park promised an auto-wake: a non-empty queue is the wake (drain); an empty one gets ONE fixed warning-kind note.
@@ -17372,6 +17629,7 @@ export class PtyHost {
         // the direct submit() path further down share the identical give-up msgId/logicalId/hook wiring
         // instead of (as before this card) only the direct path carrying it.
         const { kickoffMsgId, kickoffLogicalId, onGiveUpExhausted } = l.kickoffPending ?? this.buildKickoffGiveUpOptions(sessionId, kickoff, l.firstPromptId);
+        l.kickoffRootId = kickoffLogicalId;
         if (submitOutstanding || l.stopping || l.drainHeld || l.rateLimited || dialogStuck || l.startupCycleInFlight) {
           // eslint-disable-next-line no-console
           console.log(`[pty] ${sessionId} ready with no turn started, but unsafe to write directly (submitOutstanding=${submitOutstanding} stopping=${l.stopping} drainHeld=${l.drainHeld} rateLimited=${l.rateLimited} dialogStuck=${dialogStuck} startupCycleInFlight=${l.startupCycleInFlight}) — queuing the kickoff for atomic delivery instead of racing an in-flight write`);
@@ -17411,12 +17669,13 @@ export class PtyHost {
         // `buildKickoffGiveUpOptions`, see that method's own anchor) are the EXACT SAME ids the
         // QueuedMessage itself carries — this is what lets the implementer record a durable "parked"
         // event keyed to the same `rootMsgId` a later content-matched `onGiveUpConfirmed` will report.
-        this.submit(sessionId, kickoff, undefined, undefined, undefined, undefined, "kickoff-guarantee",
+        const written = this.submit(sessionId, kickoff, undefined, undefined, undefined, undefined, "kickoff-guarantee",
           [{
             id: kickoffMsgId, text: kickoff, source: "system", kind: "agent", logicalId: kickoffLogicalId,
             onGiveUpExhausted,
           }]);
-        l.kickoffPending = null; // written: from here an ordinary replay/drain path owns it
+        if (written) l.kickoffPending = null; // written: from here an ordinary replay/drain path owns it
+        else if (l.kickoffPending) l.kickoffPending.queued = true; // held for a draft: drainPending sends it first
         // Deferred one tick past this function's OWN call site (see this function's own doc) — defense in
         // depth, not load-bearing. Card 0050a17e.
       };
@@ -17619,7 +17878,8 @@ export class PtyHost {
     // it: arrows, focus reports and mouse bytes are not evidence the modal was resolved. The human releases
     // explicitly (`releaseModalHoldByHuman`) or a UserPromptSubmit does.
     this.writeChunked(sessionId, data, undefined, true);
-    if (live) {
+    // @decision 543f1fb9 — a reply or report the terminal sent by itself changes nothing tracked below.
+    if (live && !isOnlyTerminalReplies(data)) {
       // Track the human's UNCOMMITTED raw-terminal draft (composer-dirty) so a programmatic turn never
       // lands on half-typed text. We NEVER touch the human's bytes — we only HOLD delivery while dirty.
       const wasDirty = live.composerLen > 0;
@@ -17648,9 +17908,10 @@ export class PtyHost {
       live.lastHumanEscBusy = isEsc && !doubleEsc && live.busy;
       live.escClosedMenu = isEsc ? live.escClosedMenu || eatenByMenu : false;
       const uncertainEnter = prevLen > 0 && (live.rawDraftInexact || !!live.draftDiscard);
-      const keyOpts: ComposerKeyOpts = { doubleEsc, uncertainEnter };
+      const shellDraft = live.rawDraftText.startsWith("!");
+      const keyOpts: ComposerKeyOpts = { doubleEsc, uncertainEnter, shellDraft };
       let nextLen = nextComposerLen(prevLen, data, imageKey, keyOpts);
-      const heldByEnter = uncertainEnter && nextLen > 0 && nextComposerLen(prevLen, data, imageKey, { doubleEsc }) === 0;
+      const heldByEnter = uncertainEnter && nextLen > 0 && nextComposerLen(prevLen, data, imageKey, { doubleEsc, shellDraft }) === 0;
       const triggerNav = isSuggestionNavKey(data) && draftHasLiveTrigger(live.rawDraftText);
       if (live.composerUncertainAt !== null) {
         if (doubleEsc || /[\x03\x15]/.test(data)) {
@@ -17721,6 +17982,8 @@ export class PtyHost {
       // lastRawSubmit above) — it must arm the same hold, or the queue drains onto the engine mid-transition.
       // Card cbb644e7: an Enter held as uncertain (heldByEnter) arms no submit-hold — `composerLen` already holds
       // delivery until the confirming UserPromptSubmit, and a timed hold would outlive a human Ctrl-U release.
+      // @decision 543f1fb9 — a draft, not a bare Enter: give a turn with an unwritten first Enter back at once.
+      if (live.firstEnterPendingGen != null && this.deferForHumanDraft(live)) this.giveBackUnentered(sessionId, live);
       if ((draft.submitted !== null || draft.imageSubmit) && !heldByEnter) {
         live.humanSubmitHeldUntil = Date.now() + HUMAN_SUBMIT_CONFIRM_HOLD_MS;
         // Card 3ff89cbc: snapshot whether an unrelated turn is ALREADY in flight right now — see

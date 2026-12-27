@@ -18324,6 +18324,25 @@ export class SessionService {
   }
 
   /**
+   * @decision 543f1fb9 — tell ONE party, once per hold: the parent manager, else the owner (an event the companion
+   * push reads; the web already shows its own "unsent text" item, so add no second web item). Never nudge the
+   * held session itself.
+   */
+  handleHeldTurnStalled(sessionId: string): void {
+    const s = this.db.getSession(sessionId);
+    if (!s) return;
+    const parentNudged = !!s.parentSessionId && !this.pty.isLiveAndPreBoot(s.parentSessionId);
+    this.db.appendEvent({
+      id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.parentSessionId ?? sessionId,
+      workerSessionId: sessionId, taskId: s.taskId ?? null, kind: "held_turn_stalled",
+      detail: { role: s.role ?? null, parentNudged },
+    });
+    if (parentNudged) {
+      this.enqueueSystemNudge(s.parentSessionId!, `[loom:held-turn] your ${s.role ?? "worker"} session ${sessionId}${s.taskId ? ` (task ${s.taskId})` : ""}: its first message, or a repeated one, has waited 5 minutes behind unsent text in its terminal (it may be one key pressed at a prompt). A person clears it with Ctrl-U in that terminal, then Backspace if it is still held, or with "Discard draft" on the session page. You cannot clear it with a message.`, { kind: "warning", taskId: s.taskId ?? null });
+    }
+  }
+
+  /**
    * Card e2a3c613 — a parentless MANAGER's own issue has no parentSessionId to nudge, so this mirrors
    * `platformEscalate`'s own pattern instead of an ordinary parent-nudge: best-effort live-nudge a live
    * Platform Lead (suppressed if the Lead is itself live-and-pre-boot on the same episode family — the

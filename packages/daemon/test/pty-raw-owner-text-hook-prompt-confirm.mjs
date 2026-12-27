@@ -38,6 +38,9 @@ const stop = (sid) => host.deliverHook(sid, { hook_event_name: "Stop" });
 const submitHook = (sid, prompt) => host.deliverHook(sid, prompt === undefined
   ? { hook_event_name: "UserPromptSubmit" }
   : { hook_event_name: "UserPromptSubmit", prompt });
+// A Loom turn is never written while a raw Enter still waits for its hook (card 543f1fb9: submit() holds it). These
+// rows are about the write that comes AFTER that hold's deadline, so end the hold first.
+const submitAfterHold = (sid, ...args) => { host.live.get(sid).humanSubmitHeldUntil = null; host.submit(sid, ...args); };
 const SIDS = [];
 function newSession(name) {
   const sid = `sess-${name}`;
@@ -219,12 +222,12 @@ try {
     const sid = newSession("U");
     host.writeStdin(sid, `${EARLIER}\r`); submitHook(sid, EARLIER); stop(sid);
     host.writeStdin(sid, "owner raw answer\r");
-    host.submit(sid, "agent/Loom text"); // no ownerText: the owner's raw reply is lost
+    submitAfterHold(sid, "agent/Loom text"); // no ownerText: the owner's raw reply is lost
     check("10: agent text superseding the pending sets the marker", host.hasRaceDiscardedOwnerSubmit(sid) === true && host.live.get(sid).pendingRawOwnerSubmit === null);
     refusesUnverified("10", sid);
     const sid2 = newSession("U2");
     host.writeStdin(sid2, "owner raw answer\r");
-    host.submit(sid2, "composer text", undefined, "composer text"); // an attributed OWNER composer turn
+    submitAfterHold(sid2, "composer text", undefined, "composer text"); // an attributed OWNER composer turn
     check("10: an attributed owner composer turn superseding it needs NO marker and captures the words", host.hasRaceDiscardedOwnerSubmit(sid2) === false && host.getActiveTurnOwnerText(sid2) === "composer text");
   }
 
@@ -276,7 +279,7 @@ try {
     const sid = newSession("PA");
     host.writeStdin(sid, `${EARLIER}\r`); submitHook(sid, EARLIER); stop(sid);
     host.writeStdin(sid, "NEW raw answer\r");
-    host.submit(sid, "a\n\nb", undefined, undefined, false, null, "drain", [
+    submitAfterHold(sid, "a\n\nb", undefined, undefined, false, null, "drain", [
       mk("m1", "a", { ownerText: "queued composer", senderId: "human" }),
       mk("m2", "b", { senderId: "worker-1" }),
     ]);
@@ -289,7 +292,7 @@ try {
     const sid = newSession("PB");
     host.writeStdin(sid, `${EARLIER}\r`); submitHook(sid, EARLIER); stop(sid);
     host.writeStdin(sid, "NEW raw answer\r");
-    host.submit(sid, "queued composer", undefined, undefined, false, "human", "drain", [mk("m1", "queued composer", { ownerText: "queued composer", ownerTextSeq: 0, senderId: "human" })]);
+    submitAfterHold(sid, "queued composer", undefined, undefined, false, "human", "drain", [mk("m1", "queued composer", { ownerText: "queued composer", ownerTextSeq: 0, senderId: "human" })]);
     check("13 B: the older-ranked queued text IS attributed (ring[0])", host.getRecentOwnerTurns(sid)[0] === "queued composer");
     check("13 B: but the older rank does not clear the marker", host.hasRaceDiscardedOwnerSubmit(sid) === true);
     // The active-turn path never consults the marker by design (2400d0bc), so resolve after the turn ends.
@@ -385,7 +388,7 @@ try {
     host.writeStdin(sid, `${EARLIER}\r`); submitHook(sid, EARLIER); stop(sid);
     host.writeStdin(sid, "y\r"); // answers a TUI prompt: no UserPromptSubmit follows
     check("13 y: precondition — the y stays pending (no hook consumed it)", host.live.get(sid).pendingRawOwnerSubmit === "y");
-    host.submit(sid, "agent text");
+    submitAfterHold(sid, "agent text");
     check("13 y: a later Loom submit() marks it unverified", host.getOwnerSubmitDiscardReason(sid) === "unverified");
     refusesUnverified("13 y", sid);
     stop(sid);

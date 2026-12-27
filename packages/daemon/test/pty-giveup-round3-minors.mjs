@@ -9,10 +9,9 @@
 //   end, not just insertion order) and REMOVES an id at the moment its own composer ownership is
 //   decisively confirmed (no longer a permanent, lifetime-of-Live mark).
 //
-//   MINOR 5 — the plain/fused `else` branch in `submit()` (card ef78c885's own composerLen>0 shape) marks
-//   `composerOwnerLineage` UNKNOWN (null) when the write FUSES with still-stranded content
-//   (`composerDirtyLen>0` at write time), never attributing the fused composer to the fresh write's own
-//   lineage.
+//   MINOR 5 — a write that would FUSE with still-stranded content never takes its own lineage as the
+//   composer's owner. Card 543f1fb9: with a draft in the terminal nothing is written at all, so this asserts
+//   the hold; the fused `else` branch in `submit()` stays as a second fence that no caller reaches.
 //
 // RUN (daemon must be built first — reads ../dist/pty/host.js): from packages/daemon,
 //   pnpm build && node test/pty-giveup-round3-minors.mjs
@@ -172,19 +171,17 @@ try {
     check("(MINOR5) setup: A's give-up left composerDirtyLen stranded", host.getComposerDirtyLen(SID) === TEXT_A.length);
 
     host.writeStdin(SID, HUMAN_DRAFT);
-    check("(MINOR5) setup: composerLen>0 (human mid-draft) — this is what routes B's write to the plain "
-      + "`else` branch instead of the clear-prefix branch (both dirty branches gate on composerLen===0)",
-      live.composerLen === HUMAN_DRAFT.length);
+    check("(MINOR5) setup: composerLen>0 (human mid-draft)", live.composerLen === HUMAN_DRAFT.length);
 
-    // THE CONTROLLED WRITE: a direct submit() call with a real, non-empty `origin` — origin.length>0 so
-    // `origin ? new Set(...) : null` would (pre-fix) resolve to B's OWN lineage, not null.
+    // Since card 543f1fb9 submit() writes nothing onto a draft, so no fused write can happen: B is held.
     const bOrigin = [{ logicalId: "minor5-b-logical", id: "minor5-b-logical", text: TEXT_B }];
-    host["submit"](SID, TEXT_B, undefined, undefined, undefined, undefined, "test-direct-minor5", bOrigin);
+    const gen = live.submitGeneration;
+    const written = host["submit"](SID, TEXT_B, undefined, undefined, undefined, undefined, "test-direct-minor5", bOrigin);
 
-    check("(MINOR5) THE FIX, THE ASSERTION THAT GOES RED WITHOUT IT: B's write FUSES with A's still-"
-      + "stranded content (composerDirtyLen was >0 at write time) — composerOwnerLineage reads UNKNOWN "
-      + "(null), never attributed to B's own lineage despite a real, non-empty origin",
-      live.composerOwnerLineage === null);
+    check("(MINOR5) B is held, not written: no new generation", written === false && live.submitGeneration === gen
+      && live.pending.some((m) => m.logicalId === "minor5-b-logical"));
+    check("(MINOR5) the composer's owner is never B's lineage, and A's stranded count is untouched",
+      !live.composerOwnerLineage?.has("minor5-b-logical") && host.getComposerDirtyLen(SID) === TEXT_A.length);
 
     try { host.stop(SID, "hard"); } catch { /* ignore */ }
   }
@@ -194,8 +191,7 @@ try {
 
 console.log(failures === 0
   ? "\n✅ ALL PASS — card 844ca34e round 3 MINORs 4/5: giveUpLineages is a true LRU and releases a "
-    + "lineage once its own composer ownership is decisively confirmed; and a write that fuses with "
-    + "still-stranded content"
-    + "marks the composer's owner UNKNOWN rather than attributing it to the fresh write's own lineage."
+    + "lineage once its own composer ownership is decisively confirmed; and no write is fused with "
+    + "still-stranded content onto a person's draft: it is held."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

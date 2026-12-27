@@ -4505,6 +4505,9 @@ export class OrchestrationMcpRouter {
           "Enter keystroke, so the composer's byte count is unchanged. " +
           "NO-OP ON A CLEAN COMPOSER: a genuinely empty composer returns `{ok:false, " +
           "reason:\"composer-empty\"}`, never a stray bare Enter that could start an empty turn. " +
+          "A PERSON'S DRAFT IS NEVER SUBMITTED: while someone has unsent text in that terminal (or has just pressed " +
+          "Enter there) it returns `{ok:false, reason:\"human-draft\"}` and writes nothing; Loom sends what it holds " +
+          "once the draft is gone. " +
           "NOT APPLICABLE TO A CODEX-HARNESS WORKER (no bracketed paste, no stranded-composer state): a " +
           "LIVE codex worker reports `{ok:false, reason:\"not-applicable-codex\"}`, distinct from the " +
           "`\"session-dead\"` a genuinely gone worker gets; check `worker_list`/`worker_status` for a " +
