@@ -1581,11 +1581,9 @@ function ReminderRow({ reminder, onDelete, deleting }: { reminder: CompanionRemi
 }
 
 // ── Restrict tools: the blast-radius toggle, INLINE (was a link-out to Profiles) ──────────────────────
-// A chat-reachable companion driven by untrusted input is high blast-radius. This toggles `restrictedTools`
-// on the SESSION ROW of the SPECIFIC companion being viewed (resolved by sessionId, not "the first
-// assistant-role profile" — a stale Profile-wide edit did nothing for an already-running companion, since
-// restrictedTools is a spawn-time property re-read from the row on every resume, never from the Profile).
-// HUMAN-only, matching the other Manage writers. restrictedTools feeds `--disallowedTools` at SPAWN time,
+// A chat-reachable companion driven by untrusted input is high blast-radius. This sets the owner's choice
+// for the SPECIFIC companion being viewed (by sessionId, not "the first assistant-role profile"), or drops
+// it so the companion follows its profile again. HUMAN-only, matching the other Manage writers. restrictedTools feeds `--disallowedTools` at SPAWN time,
 // so a toggle here has NO live effect until the companion is restarted — the restart affordance below is
 // CONFIRM-GATED and never fires on its own (it would interrupt the owner's live companion).
 function RestrictToolsSection({ sessionId }: { sessionId: string }) {
@@ -1596,10 +1594,13 @@ function RestrictToolsSection({ sessionId }: { sessionId: string }) {
 
   const save = useMutation({
     meta: { inlineError: true },
-    mutationFn: (restrictedTools: boolean) => api.updateCompanionRestrictedTools(sessionId, restrictedTools),
+    mutationFn: (restrictedTools: boolean | null) => api.updateCompanionRestrictedTools(sessionId, restrictedTools),
     onSuccess: (r) => {
+      // Every save offers the restart: the page does not know what the running process was started with.
+      // "Keep unrestricted" is the one answer that is known to leave it as it runs.
+      const keptAsItRuns = q.data?.choice === "ask" && r.choice === "off";
       qc.setQueryData(["companionRestrictedTools", sessionId], r);
-      setNeedsRestart(true);
+      if (!keptAsItRuns) setNeedsRestart(true);
     },
   });
 
@@ -1614,7 +1615,34 @@ function RestrictToolsSection({ sessionId }: { sessionId: string }) {
   });
 
   // Optimistic display: reflect the in-flight value immediately, else the persisted row value.
-  const on = save.isPending ? !!save.variables : (q.data?.restrictedTools ?? false);
+  const on = save.isPending && typeof save.variables === "boolean" ? save.variables : (q.data?.restrictedTools ?? false);
+  const choice = q.data?.choice ?? null;
+  const profile = q.data?.profileRestrictedTools ?? null;
+  const chosenOn = q.data?.choiceAt ? new Date(q.data.choiceAt).toLocaleDateString() : null;
+  const followed = profile === q.data?.restrictedTools ? "as the profile says"
+    : profile === null ? "no profile" : "not yet as the profile says";
+  const source = save.isPending ? "saving…"
+    : choice === "ask" ? "needs your answer"
+    : choice === null ? followed
+    : chosenOn ? `set here on ${chosenOn}` : "kept from before the update";
+  // With no choice the row can lag behind the profile: say what holds now and when that changes.
+  let profileNote: string | null = null;
+  if (q.data && choice !== "ask") {
+    if (profile === null) {
+      profileNote = choice !== null ? "This companion has no profile. Following it leaves tools unrestricted."
+        // Card f1338ba2 changes this: a restriction is lost with its profile.
+        : q.data.restrictedTools ? "This companion has no profile. The restriction goes at the next daemon start, or when it is recycled."
+        : "This companion has no profile, so nothing restricts it.";
+    } else if (profile !== q.data.restrictedTools) {
+      profileNote = `The profile says ${profile ? "on" : "off"}.`;
+      if (choice === null) {
+        profileNote += ` For now it stays ${q.data.restrictedTools ? "on" : "off"}. ` + (q.data.codex
+          // The start that brings it up on claude does not re-pin: never promise the profile at that one.
+          ? `It runs on codex, which can't remove single tools. At its next start it comes up on claude, still ${q.data.restrictedTools ? "restricted" : "unrestricted"}. It follows the profile at the latest from the daemon start after that, or once it is recycled.`
+          : "The profile takes over when the daemon restarts or the companion is recycled.");
+      }
+    }
+  }
 
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -1629,7 +1657,7 @@ function RestrictToolsSection({ sessionId }: { sessionId: string }) {
             onChange={(e) => save.mutate(e.target.checked)} style={{ marginTop: 3 }} data-testid="companion-restricted-tools" />
           <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <span style={{ ...fieldLabel, color: color.text }}>
-              Restricted tools <span style={{ fontWeight: 400, letterSpacing: 0, color: on ? color.liveFg : color.text3 }}>· {on ? "on" : "off"}</span>
+              Restricted tools <span data-testid="companion-restricted-state" style={{ fontWeight: 400, letterSpacing: 0, color: on ? color.liveFg : color.text3 }}>· {on ? "on" : "off"} · {source}</span>
             </span>
             <span style={{ ...hint, margin: 0 }}>
               Remove the dangerous native tools — shells and code (Bash / PowerShell / Monitor / REPL), host
@@ -1640,6 +1668,26 @@ function RestrictToolsSection({ sessionId }: { sessionId: string }) {
             </span>
           </span>
         </label>
+      )}
+      {q.data && choice === "ask" && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <span style={{ ...hint, margin: 0, color: color.text }}>
+            This companion runs with unrestricted tools{profile === true ? ", but its profile says restricted" : ""}. Which do you want?
+          </span>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <Button disabled={save.isPending} onClick={() => save.mutate(false)}>Keep unrestricted</Button>
+            <Button disabled={save.isPending} onClick={() => save.mutate(true)}>Restrict tools</Button>
+          </div>
+        </div>
+      )}
+      {profileNote && <p data-testid="companion-profile-note" style={{ ...hint, margin: 0 }}>{profileNote}</p>}
+      {choice === "off" && <p style={{ ...hint, margin: 0 }}>Switching restriction on in the profile replaces an off set here.</p>}
+      {(choice === "on" || choice === "off") && (
+        <div>
+          <Button variant="ghost" disabled={save.isPending} onClick={() => save.mutate(null)} data-testid="companion-follow-profile">
+            Use the profile's setting
+          </Button>
+        </div>
       )}
       {save.error && <span style={errStyle}>{errorText(save.error)}</span>}
       <p style={{ ...hint, margin: 0 }}>

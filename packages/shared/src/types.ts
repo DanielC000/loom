@@ -182,6 +182,26 @@ export interface Agent {
   remoteControl?: RemoteControlSetting;
 }
 
+/**
+ * The owner's own "Restricted tools" choice for a Companion; no choice (null) follows the profile. 'ask' is
+ * set once by the database upgrade where it could not tell, and holds OFF until the owner answers.
+ */
+export type RestrictedChoice = "on" | "off" | "ask";
+
+/** GET/PUT `/api/companion/restricted-tools/:sessionId`. */
+export interface CompanionRestrictedTools {
+  sessionId: string;
+  /** What the session row holds. A start applies it, but with no choice a re-pin first takes the profile's flag. */
+  restrictedTools: boolean;
+  choice: RestrictedChoice | null;
+  /** When the owner chose; null for no choice and for one carried over by the upgrade. */
+  choiceAt: string | null;
+  /** The current profile's flag; null when the agent has no profile. */
+  profileRestrictedTools: boolean | null;
+  /** The row is pinned to codex, which cannot be restricted. Its next start is on claude, without a re-pin. */
+  codex: boolean;
+}
+
 /** The tri-state Remote Control setting at the project and agent levels. */
 export type RemoteControlSetting = "inherit" | "on" | "off";
 /** What a session pins at spawn: an explicit value, or `null` = write nothing. */

@@ -606,6 +606,65 @@ test.describe("Atlas Companion node — the three modes and the twelve Manage se
     await expect(restricted).toBeChecked({ checked: !wasRestricted });
     await restricted.click();
     await expect(restricted, "the companion is left on the blast radius it started with").toBeChecked({ checked: wasRestricted });
+    // A click is the owner's own choice; the button drops it and the companion follows its profile again.
+    const state = trust.locator('[data-testid="companion-restricted-state"]');
+    await expect(state).toContainText("set here on");
+    await trust.locator('[data-testid="companion-follow-profile"]').click();
+    // The seeded companion has no profile, so the page must not say it follows one.
+    await expect(state).toContainText("off · no profile");
+    await expect(trust.locator('[data-testid="companion-follow-profile"]')).toHaveCount(0);
+
+    // States only the daemon's upgrade or an older version can leave in the database, so the route is
+    // answered here: the open question with its two buttons, and what the page says with no choice.
+    type State = { restrictedTools: boolean; choice: string | null; profileRestrictedTools: boolean | null; codex: boolean };
+    const asked: State = { restrictedTools: false, choice: "ask", profileRestrictedTools: true, codex: false };
+    let held: State = asked;
+    const sent: unknown[] = [];
+    await page.route("**/api/companion/restricted-tools/**", async (route) => {
+      if (route.request().method() === "PUT") {
+        const value = (route.request().postDataJSON() as { restrictedTools: boolean | null }).restrictedTools;
+        sent.push(value);
+        held = value === null
+          ? { ...held, restrictedTools: held.profileRestrictedTools === true, choice: null }
+          : { ...held, restrictedTools: value, choice: value ? "on" : "off" };
+      }
+      await route.fulfill({ json: { sessionId: companion.sessionId, choiceAt: null, ...held } });
+    });
+    const note = trust.locator('[data-testid="companion-profile-note"]');
+    const restartOffer = trust.locator('[data-testid="companion-restart-to-apply"]');
+    const openTrust = async (next: State) => {
+      held = next;
+      await page.reload();
+      await openManageGroup(page, "trust", "Trust");
+    };
+    await openTrust(asked);
+    await expect(state).toContainText("needs your answer");
+    await trust.getByRole("button", { name: "Keep unrestricted" }).click();
+    await expect(trust.getByRole("button", { name: "Keep unrestricted" })).toHaveCount(0);
+    await expect(restartOffer, "keeping what it runs with needs no restart").toHaveCount(0);
+    await openTrust(asked);
+    await trust.getByRole("button", { name: "Restrict tools", exact: true }).click();
+    await expect(restartOffer).toBeVisible();
+    expect(sent).toEqual([false, true]);
+    // A save that leaves the value as it was still offers the restart: the process may hold something else.
+    await openTrust({ ...asked, choice: "on", restrictedTools: true });
+    await expect(restartOffer).toHaveCount(0);
+    await trust.locator('[data-testid="companion-follow-profile"]').click();
+    await expect(state).toContainText("as the profile says");
+    await expect(restartOffer).toBeVisible();
+    await openTrust({ ...asked, choice: null });
+    await expect(state).toContainText("off · not yet as the profile says");
+    await expect(note).toContainText("For now it stays off.");
+    await expect(note).toContainText("recycled");
+    await openTrust({ ...asked, choice: null, codex: true });
+    await expect(note).toContainText("comes up on claude, still unrestricted");
+    await expect(note).toContainText("at the latest from the daemon start after that");
+    await expect(note).not.toContainText("takes over");
+    await openTrust({ ...asked, choice: null, restrictedTools: true, profileRestrictedTools: null });
+    await expect(state).toContainText("on · no profile");
+    await expect(note).toContainText("goes at the next daemon start, or when it is recycled");
+    await page.unroute("**/api/companion/restricted-tools/**");
+    await openTrust(asked);
 
     // setCompanionLeadMode — the most consequential control on the page. The confirm is gated on an
     // explicit acknowledgement, so the chain is: enable → disclosure → ack → the confirm becomes live.

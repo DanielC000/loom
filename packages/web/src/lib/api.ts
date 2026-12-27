@@ -1,5 +1,5 @@
 import type { Project, RepoRegistryEntry, Agent, AgentListItem, AgentId, SessionRole, Session, Task, BoardTask, SessionListItem, ArchivedSessionListItem, ArchivedSessionsPage, ScheduleHistoryPage, VaultEntry, KanbanColumn, OrchestrationEvent, OrchestrationEventKind, Wake, SkillSummary, SkillPermissionVector, Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, Schedule, ShellTerminal, ProjectConfigOverride, ProjectRemoteControlView, RemoteControlSetting, PlatformConfig, PlatformConfigOverride, PlatformConfigPatch, RemoteAccessConfig, UsageLimitsStatus, UsageHistory, SessionUsageHistory, AgentRun, RunEvent, ApiKey, ApiKeyCaps, ApiKeyStatus, PresetPrompt, PresetPromptSuggestion, AuditTimeline, AuditDiff, AuditScope, CompanionConfigMasked, CompanionReplyStatus, CompanionBinding, CompanionAllowedSender, CompanionCapabilityGrant, CompanionCoGrantWarning, CompanionConversationSummary, CompanionMessage, CapabilityGrant, ConnectionMetadata, ConnectionAuthScheme, SshCommandRule, OAuthProviderSlug, CapabilitySummary, CapabilityProvisionKind, PollJob, Question, QuestionInboxItem, PendingBinding, PermissionAnswer, PermissionScope, ProjectLink, EventTrigger, EventTriggerEventKind, ProjectMemoryEntry, ProjectMemoryEntryWithBacklinks, GatesActive, GateHistoryPage, StalePromptWarning, ProfileGrantReach, PolicyRequirementKind, SessionGrantDrift, SecretKeyStatus, WebhookEndpointMetadata, WebhookSourceType } from "@loom/shared";
-import type { UsageLimitsResponse, SessionDrainBlock } from "@loom/shared";
+import type { UsageLimitsResponse, SessionDrainBlock, CompanionRestrictedTools } from "@loom/shared";
 import type { CardPolicyVerdict, CardPolicyCardStatus } from "./cardPolicies";
 // Type-only — the durable in-app chat history row shape, owned by the chat panel's transport module. Erased
 // at build (no runtime import of that module into the api client), and no cycle (companionChat imports nothing here).
@@ -52,11 +52,6 @@ export interface CompanionReminderEntry {
   id: string; cron: string; prompt: string; label: string | null;
   enabled: boolean; createdAt: string; nextFireAt: string | null;
 }
-// The session-ROW restrictedTools flag (blast-radius control) — DISTINCT from the Profile's
-// restrictedTools default: this is what a running companion's PTY was actually spawned with, and what a
-// restart re-applies from. See db.setRestrictedTools + sessions/service.ts resolveAgentSpawn.
-export interface CompanionRestrictedTools { sessionId: string; restrictedTools: boolean; }
-
 // Per-conflict resolution for a profile adopt-update: pick the user's value or the shipped value,
 // wholesale (the field-level analog of the skills resolver's per-hunk mine/shipped choice).
 export type ProfileFieldResolution = "mine" | "shipped";
@@ -1618,12 +1613,11 @@ export const api = {
   deleteCompanionReminder: (sessionId: string, reminderId: string) =>
     delErr<{ ok: boolean; reminders: CompanionReminderEntry[] }>(`/api/companion/reminders/${encodeURIComponent(sessionId)}/${encodeURIComponent(reminderId)}`),
 
-  // Session-ROW restrictedTools (live-apply fix): GET/PUT the flag the running companion's PTY actually
-  // spawned with — distinct from the Profile default, and re-read on every resume. A write here needs a
-  // restart (stop+resume) to take effect; the caller drives that explicitly (see RestrictToolsSection).
+  // The owner's "Restricted tools" choice for one Companion (null = follow the profile). A write here needs
+  // a restart (stop+resume) to take effect; the caller drives that explicitly (see RestrictToolsSection).
   companionRestrictedTools: (sessionId: string, signal?: AbortSignal) =>
     getErr<CompanionRestrictedTools>(`/api/companion/restricted-tools/${encodeURIComponent(sessionId)}`, signal),
-  updateCompanionRestrictedTools: (sessionId: string, restrictedTools: boolean) =>
+  updateCompanionRestrictedTools: (sessionId: string, restrictedTools: boolean | null) =>
     putErr<CompanionRestrictedTools>(`/api/companion/restricted-tools/${encodeURIComponent(sessionId)}`, { restrictedTools }),
 
   // --- Companion CAPABILITY GRANTS (Companion Capability & Permission-Lever Framework — the fleet-monitoring

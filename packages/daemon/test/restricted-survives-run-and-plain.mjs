@@ -257,10 +257,10 @@ try {
   check("(7) a deleted profile: the run starts, unrestricted", untouched(gone.session.id));
 
   // (8) a lookup that throws
-  const realGetProfile = db.getProfile;
-  db.getProfile = () => { throw new Error("profile row unreadable"); };
+  const realRestriction = db.getAgentProfileRestriction;
+  db.getAgentProfileRestriction = () => { throw new Error("profile row unreadable"); };
   let insertError = null;
-  try { db.insertSession(row("lookup-throws", {})); } catch (e) { insertError = e; } finally { db.getProfile = realGetProfile; }
+  try { db.insertSession(row("lookup-throws", {})); } catch (e) { insertError = e; } finally { db.getAgentProfileRestriction = realRestriction; }
   check("(8) a profile lookup that throws fails the insert and writes no row",
     /profile row unreadable/.test(insertError?.message ?? "") && !db.getSession("lookup-throws"));
   const blind = new Host(events, { getSessionRestrictedTools: () => { throw new Error("session row unreadable"); } });

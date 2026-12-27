@@ -316,7 +316,7 @@ export function adoptProfileUpdate(
     patch[c.field] = choice === "shipped" ? ns[c.field as MergeableField] : c.mine; // wholesale field pick
   }
   if (unresolved.length) return { ok: false, reason: "unresolved", unresolved };
-  db.updateProfile(id, patch as Partial<Profile>);
+  db.updateProfile(id, patch as Partial<Profile>, "an adopted bundled update");
   db.setProfileBaseSnapshot(id, JSON.stringify(v.shipped)); // base = shipped: the update is now adopted
   return { ok: true };
 }

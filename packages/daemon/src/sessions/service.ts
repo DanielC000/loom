@@ -86,6 +86,7 @@ import { resolveUsableSshConnections } from "../connections/store.js";
 import { listCompanionMemories, readCompanionMemory } from "../skills/companion-memory-store.js";
 import { listSkills as listSkillStore, isSkillSourceRepo } from "../skills/store.js";
 import { buildFramedMemoryRecall } from "../companion/memory-recall.js";
+import { effectiveRestrictedTools } from "../companion/restriction-choice.js";
 import {
   retrieveProjectMemoryForKickoff, framedProjectMemoryRemoved, pinnedPoolIdentityInput, scopedPinnedPool, pinnedPoolVersions, diffPinnedAgainstSeen,
   type MemoryScope,
@@ -7136,8 +7137,11 @@ export class SessionService {
   } {
     // @decision 6745e4bc round 2 — resolved from THIS session's OWN row, never a caller-supplied
     // parameter: the caller can only ever re-pin the role this session already has, not a different one.
-    const { browserTesting, documentConversion, capabilities, restrictedTools, noCommit, skills, connections, vaultWrite, mailAccess, skillsDropped } =
+    const { browserTesting, documentConversion, capabilities, restrictedTools: profileRestricted, noCommit, skills, connections, vaultWrite, mailAccess, skillsDropped } =
       this.resolveAgentSpawn(agent, config, session.role ?? undefined, false, undefined, { skipGrantCarryoverCheck: true, quiet: dryRun });
+    // @decision 2f59c92e — the owner's stored choice wins over the profile; read it here, at the write, never
+    // from the caller's snapshot. A profile lookup that throws has already left the row as it was.
+    const restrictedTools = effectiveRestrictedTools(this.db.getRestrictedChoice(session.id).choice, profileRestricted);
     // Card b94fcb72: the row's harness stays pinned, and codex ignores restrictedTools — re-pinning `true` onto a
     // codex row would resume UNrestricted while reading as restricted. Refuse BEFORE any write.
     if (restrictedTools === true && session.harness === "codex") throw new RepinGrantsRefusalError(CODEX_RESTRICTED_TOOLS_REASON);
@@ -25014,7 +25018,7 @@ export class SessionService {
     // @decision acd3c688 — reset BEFORE the rebind: a throw must never leave a landed rebind with an
     // un-reset human schedule still armed (fail-open); the reverse direction only harmlessly over-resets.
     resetScheduleProvenanceOnAgentRebind(this.db, agent.id);
-    this.db.updateAgent(agent.id, { profileId });
+    this.db.updateAgent(agent.id, { profileId }, "a manager");
     this.auditManage(managerSessionId, "agent_assign_profile", { agentId: agent.id, profileId });
     const updated = this.db.getAgent(agent.id)!;
     return rebindReach ? { ...updated, rebindReach } : updated;

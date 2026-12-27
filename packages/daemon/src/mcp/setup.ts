@@ -680,7 +680,7 @@ export class SetupMcpRouter {
         }
         // Advisory only (card 5338a86a) — never blocks the update; see agents/promptLint.ts.
         const warning = agentUpdatePromptWarning(db, resolved, v.patch);
-        db.updateAgent(resolved.id, v.patch);
+        db.updateAgent(resolved.id, v.patch, "the Setup Assistant");
         const updated = agentFields(db.getAgent(resolved.id))!;
         const withWarning = warning ? { ...updated, promptWarning: warning } : updated;
         const withRebindReach = rebindReach ? { ...withWarning, rebindReach } : withWarning;
@@ -847,7 +847,7 @@ export class SetupMcpRouter {
             return ok({ error: `cannot set role to "manager": this profile is bound to agent "${stranding.agent.name}" (${stranding.agent.id}) in reserved/system project "${stranding.project.name}" (${stranding.project.id}) — a manager session can never start there (see the session-start reserved-home guard); only a human may do this.` });
           }
         }
-        db.updateProfile(profileId, v.value);
+        db.updateProfile(profileId, v.value, "the Setup Assistant");
         // Blast radius (card be447b3f, extending 3c4e0df6 to this agent-facing surface): this tool can
         // flip restrictedTools (false<-true: see the field's own decision 8c27ae8e) or change role on a
         // profile already bound to agents, and unlike the Profiles editor's Save button this surface has
@@ -904,7 +904,7 @@ export class SetupMcpRouter {
         // @decision acd3c688 — reset BEFORE the rebind (card 08b97966 item 2): a throw must never leave
         // a landed rebind with an un-reset human schedule still armed.
         resetScheduleProvenanceOnAgentRebind(db, agent.id);
-        db.updateAgent(agent.id, { profileId });
+        db.updateAgent(agent.id, { profileId }, "the Setup Assistant");
         const updated = agentFields(db.getAgent(agent.id))!;
         return ok(rebindReach ? { ...updated, rebindReach } : updated);
       },

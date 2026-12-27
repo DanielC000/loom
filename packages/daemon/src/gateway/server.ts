@@ -9,6 +9,7 @@ import type { WebSocket } from "ws";
 import type { TerminalInput, TerminalControl, ShellTerminal, Project, Agent, Task, ProjectConfigOverride, ProjectConfigHistoryEntry, Schedule, ApiKey, ApiKeyCaps, ApiKeyStatus, GatewayTokenStatus, UsageHistory, SessionUsageHistory, ScheduleHistoryPage, CompanionRoute, UsageSample, AgentRun, RunStatus, Session, SessionRole, ProcessState, Wake, PollJob, EventTrigger, EventTriggerEventKind, WebhookSourceType, OrchestrationEventKind, QuestionType, QuestionAttachmentKind, PermissionScope, PermissionAnswer, ProvisionTarget, FulfillmentTarget, ServerFleetMessage, ClientFleetMessage, RepoRegistryEntry, ProjectRemoteControlView } from "@loom/shared";
 import { readUserRemoteControlSetting } from "../pty/claude-config.js";
 import { NO_COMPOSER_TEXT, POLICY_REQUIREMENT_KINDS, resolveConfig, resolveMergeGateCadence, resolveCodescapeConfig, columnKeyForRole, byRecentlyDone, describeCron, redactSessionEnvInConfig, redactAlertWebhookInConfig, PERMISSION_ANSWERS, PERMISSION_SCOPES, EVENT_TRIGGER_EVENT_KINDS, WEBHOOK_SOURCE_TYPES, SESSION_ROLES, ALL_ORCHESTRATION_EVENT_KINDS, WS_CLOSE_POLICY_VIOLATION, gatewayTokenCloseReason, SHELL_LOOPBACK_ONLY_CLOSE_REASON } from "@loom/shared";
+import type { CompanionRestrictedTools } from "@loom/shared";
 import { FleetHub } from "./fleet-hub.js";
 import { WS_CLOSE_TRY_AGAIN_LATER, closeSlowSocket } from "./slow-socket.js";
 import { GatewayTokenSocketRegistry } from "./token-sockets.js";
@@ -3006,39 +3007,44 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     return { prefs: deps.db.listCompanionVoicePrefsForSession(sessionId) };
   });
 
-  // --- Companion RESTRICTED TOOLS (blast-radius control, live-apply fix): restrictedTools is a SPAWN-TIME
-  // property re-read from the SESSION ROW on every resume/fork/recycle (sessions/service.ts resolveAgentSpawn's
-  // comment; `restrictedTools` on the row, NOT re-resolved from the Profile) — the Manage toggle used to edit
-  // only the shared Companion Profile, which a resume-durable companion never re-reads, so the toggle did
-  // nothing for an already-running companion. This writes the ROW directly instead. HUMAN-ONLY loopback REST,
-  // INTENTIONALLY NO MCP path — same trust posture as the prompt/skills writers above: a chat-reachable,
-  // injection-exposed companion agent must never widen its own tool surface. Resolves the SPECIFIC companion
-  // by sessionId (mirrors resolveCompanionAgent above), never "the first assistant-role profile".
-  // A write here has NO live effect until the session is next restarted (stop+resume) — restrictedTools
-  // feeds `buildSpawnArgs`' `--disallowedTools` list, which is fixed at spawn time; the web UI surfaces that
-  // plainly and gates the restart behind an explicit human confirm (never silently restarts a live companion).
+  // --- Companion RESTRICTED TOOLS (blast-radius control): the owner's own choice for ONE Companion, by
+  // sessionId, written to its session row (what every resume reads) and remembered so a re-pin keeps it.
+  // HUMAN-ONLY loopback REST, INTENTIONALLY NO MCP path: a chat-reachable, injection-exposed companion must
+  // never widen its own tool surface.
+  // A write has NO live effect until the session is next started: `--disallowedTools` is fixed at spawn. The
+  // web UI says so and asks before it restarts.
+  const companionRestriction = (sessionId: string): CompanionRestrictedTools => {
+    const session = deps.db.getSession(sessionId)!;
+    return {
+      sessionId, restrictedTools: session.restrictedTools ?? false, ...deps.db.getRestrictedChoice(sessionId),
+      profileRestrictedTools: deps.db.getAgentProfileRestriction(session.agentId), codex: session.harness === "codex",
+    };
+  };
   app.get("/api/companion/restricted-tools/:sessionId", async (req, reply) => {
     const sessionId = (req.params as { sessionId: string }).sessionId;
     const r = resolveCompanionAgent(sessionId);
     if (!r.ok) return reply.code(r.code).send({ error: r.error });
-    const session = deps.db.getSession(sessionId)!;
-    return { sessionId, restrictedTools: session.restrictedTools ?? false };
+    return companionRestriction(sessionId);
   });
   app.put("/api/companion/restricted-tools/:sessionId", async (req, reply) => {
     const sessionId = (req.params as { sessionId: string }).sessionId;
     const r = resolveCompanionAgent(sessionId);
     if (!r.ok) return reply.code(r.code).send({ error: r.error });
     const b = (req.body ?? {}) as { restrictedTools?: unknown };
-    if (typeof b.restrictedTools !== "boolean") {
-      return reply.code(400).send({ error: "restrictedTools must be a boolean" });
+    // null = drop the owner's choice and follow the profile.
+    if (typeof b.restrictedTools !== "boolean" && b.restrictedTools !== null) {
+      return reply.code(400).send({ error: "restrictedTools must be a boolean or null" });
     }
+    const session = deps.db.getSession(sessionId)!;
+    const restricted = b.restrictedTools ?? deps.db.getAgentProfileRestriction(session.agentId) === true;
     // Card b94fcb72: codex ignores restrictedTools (no per-native-tool disallow lever), so a codex-pinned row
     // flagged true would resume UNrestricted while reading as restricted. Refuse it; turning it OFF stays allowed.
-    if (b.restrictedTools === true && deps.db.getSession(sessionId)?.harness === "codex") {
+    if (restricted && session.harness === "codex") {
       return reply.code(409).send({ error: CODEX_RESTRICTED_TOOLS_REASON });
     }
-    deps.db.setRestrictedTools(sessionId, b.restrictedTools);
-    return { sessionId, restrictedTools: b.restrictedTools };
+    const choice = b.restrictedTools === null ? null : b.restrictedTools ? "on" : "off";
+    deps.db.setCompanionRestriction(sessionId, choice, restricted);
+    return companionRestriction(sessionId);
   });
 
   // --- Companion "LEAD MODE" (Option B, no guardrails — owner decision `b5c606aa`, 2026-07-20): the
@@ -5351,7 +5357,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (providerBindingError) return reply.code(400).send({ error: `${providerBindingError} — until the codex model provider is fixed or cleared on this profile, no save of this profile can succeed` });
     const mailBindingErr = mailSendBindingError(v.value.mailAccess?.send, deps.db, parseMailConfigColumn);
     if (mailBindingErr) return reply.code(400).send({ error: `invalid profile: ${mailBindingErr}` });
-    deps.db.updateProfile(id, v.value);
+    deps.db.updateProfile(id, v.value, "the Profiles page or API");
     // Blast radius (card 3c4e0df6): if this save ADDED a human-only grant, record which agents — in which
     // projects — were already bound to this GLOBAL profile, and hand the same list back on the response.
     // The editor already confirmed it pre-save; this covers the REST-only caller, who cannot be prompted.
@@ -6691,7 +6697,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     }
     // Advisory only (card 5338a86a) — never blocks the update; see agents/promptLint.ts.
     const warning = agentUpdatePromptWarning(deps.db, existing, v.patch);
-    deps.db.updateAgent(id, v.patch);
+    deps.db.updateAgent(id, v.patch, "the Agents page or API");
     // Card afe1bc90 R2: a pending credential binding is satisfied when its REQUESTING agent's own grant
     // now carries the connection (the grant boundary moved from the profile to the agent).
     if (v.patch.connections) deps.db.markBindingsAppliedForAgent(id, v.patch.connections);

@@ -101,6 +101,9 @@ try {
 
   // ============ 2. upgradeCompanionCapabilities ============
   {
+    // Section 1's PUT false is the owner's stored 'off', which wins over the profile. This section is about a
+    // row with no choice.
+    db.db.prepare("UPDATE sessions SET restricted_choice = NULL, restricted_choice_at = NULL WHERE id = ?").run(codexSess);
     let err = null;
     try { await svc.upgradeCompanionCapabilities(codexSess); } catch (e) { err = e; }
     check("(2) upgrade on a codex row whose profile has restrictedTools:true throws the shared reason", err?.message === CODEX_RESTRICTED_TOOLS_REASON);
@@ -111,6 +114,12 @@ try {
     try { await svc.upgradeCompanionCapabilities(claudeSess); } catch (e) { claudeErr = e; }
     check("(2) control: upgrade on a claude row with the SAME profile still succeeds", claudeErr === null);
     check("(2) control: the claude row is re-pinned restrictedTools:true and a pty spawned", db.getSession(claudeSess).restrictedTools === true && host.spawned.length === 1);
+
+    // An owner's 'off' asks for nothing codex cannot do, so the same codex row can be upgraded.
+    db.setCompanionRestriction(codexSess, "off", false);
+    let offErr = null;
+    try { await svc.upgradeCompanionCapabilities(codexSess); } catch (e) { offErr = e; }
+    check("(2) with the owner's off the codex row upgrades and stays unrestricted", offErr === null && db.getSession(codexSess).restrictedTools === false);
   }
 
   // ============ 3. spawn-time report ============

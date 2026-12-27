@@ -152,6 +152,8 @@ import { findControlCharViolation, stripEscapeAndControlChars, type ControlByteC
 // duplicate route type, unlike Wake/CompanionBinding's shared/types.ts twins).
 import { isLikelyGroupTelegramChatId, isNonNumericTelegramChatId, InvalidTelegramChatIdError, type CompanionReminder } from "./companion/types.js";
 import { resolveIdPrefix, type IdPrefixResult } from "./id-prefix.js";
+import { RESTRICTED_CHOICE_SEEDED_KEY, restrictionAnsweredNotice, restrictionAskNotice, restrictionLapsedNotice } from "./companion/restriction-choice.js";
+import type { RestrictedChoice } from "@loom/shared";
 
 /**
  * The ONE definition of "an answered Request `question_pull` can deliver": `state = 'answered'` and NOT an
@@ -732,6 +734,11 @@ CREATE TABLE IF NOT EXISTS sessions (
   -- call (mirrors vault_write, NOT browser_testing — no respawn needed for a toggle to take effect).
   -- HUMAN-only REST write (PUT /api/companion/:sessionId/lead-mode); legacy rows backfill to 0 (off).
   companion_lead_mode INTEGER NOT NULL DEFAULT 0,
+  -- The owner's own "Restricted tools" choice for a Companion (card 2f59c92e): 'on' | 'off' | 'ask' (set by
+  -- the one-time seed only); NULL = follow the profile. Only the human route and the seed set it; a lapse or
+  -- an open question found restricted clears or ends it, and a fork copies it.
+  restricted_choice TEXT,
+  restricted_choice_at TEXT,
   -- Spawn-origin marker (card 53edd8d5): 1 iff this manager was booted BY THE CRON SCHEDULER. Read by
   -- countLiveScheduledManagers — the Scheduler's OWN manager-cap budget, separate from the standing
   -- human/Lead-spawned fleet. Legacy rows backfill to 0 (never scheduler-spawned, correct for history).
@@ -2595,6 +2602,9 @@ const SESSION_ADDED_COLUMNS: Record<string, string> = {
   archived_at: "TEXT",
   // Opt-in Companion "lead mode" (read LIVE by resolveCompanionGrant); legacy rows backfill to 0 (off).
   companion_lead_mode: "INTEGER NOT NULL DEFAULT 0",
+  // The owner's own "Restricted tools" choice. Nullable so an older daemon's INSERT still works on this DB.
+  restricted_choice: "TEXT",
+  restricted_choice_at: "TEXT",
   // Spawn-origin marker (card 53edd8d5): 1 iff booted by the cron Scheduler. Legacy rows backfill to 0.
   scheduled_spawn: "INTEGER NOT NULL DEFAULT 0",
   // Resume-half memory-recall dedup gate (card ea648f89, hardened by finding 0e08c0b7): sha256 hex of the
@@ -3651,6 +3661,139 @@ export class Db {
     this.migrateCardPolicyMatchesV2();
     this.migrateCardPolicyWaiversV2();
     this.migrateMcpCallLog();
+    // Last: it reads sessions, agents, profiles and companion_config, and files inbox notices.
+    this.seedRestrictedChoices();
+  }
+
+  /**
+   * Once per database: decide what each existing Companion row's restriction means, BEFORE any re-pin can
+   * overwrite it. ON over an unflagged profile is kept as the owner's 'on'; OFF over a flagged profile
+   * cannot be told apart from a restriction not yet applied, so it is held OFF and asked ('ask').
+   * On every open: a row whose stored choice is 'on' is restricted again (an older daemon ignores the
+   * choice and may have re-pinned the row). An 'ask' beside a restricted row ends there, still restricted:
+   * this version never writes that pair, so an older daemon did, and holding 'ask' off would lift it.
+   *
+   * @decision 2f59c92e — never read an unanswered or unknown row as permission to change what it runs with.
+   */
+  private seedRestrictedChoices(): void {
+    this.runInTransaction(() => {
+      this.db.prepare(
+        "UPDATE sessions SET restricted_tools = 1 WHERE restricted_choice = 'on' AND restricted_tools = 0 AND COALESCE(harness, 'claude') <> 'codex'",
+      ).run();
+      this.endRestrictedAsks();
+      if (!this.claimMeta(RESTRICTED_CHOICE_SEEDED_KEY, "1")) return;
+      const rows = this.db.prepare(
+        `SELECT s.id AS id, s.restricted_tools AS row_on, p.restricted_tools AS profile_on, s.harness AS harness
+           FROM sessions s LEFT JOIN agents a ON a.id = s.agent_id LEFT JOIN profiles p ON p.id = a.profile_id
+          WHERE s.role = 'assistant'`,
+      ).all() as Array<{ id: string; row_on: number; profile_on: number | null; harness: string | null }>;
+      for (const r of rows) {
+        const rowOn = r.row_on === 1;
+        const profileOn = r.profile_on === 1;
+        // A codex row cannot be restricted, so there is nothing to ask: its re-pin is refused as before.
+        if (rowOn === profileOn || (profileOn && r.harness === "codex")) continue;
+        this.db.prepare("UPDATE sessions SET restricted_choice = ? WHERE id = ?").run(rowOn ? "on" : "ask", r.id);
+        if (!rowOn) this.fileAskNotice(r.id);
+      }
+    });
+  }
+
+  /** A profile that says on leaves no choice (follow it); one that says off, or is gone, leaves 'on'. */
+  private endRestrictedAsks(): void {
+    const rows = this.db.prepare("SELECT id, agent_id AS agentId FROM sessions WHERE restricted_choice = 'ask' AND restricted_tools = 1")
+      .all() as Array<{ id: string; agentId: string }>;
+    for (const { id, agentId } of rows) {
+      const followsProfile = this.getAgentProfileRestriction(agentId) === true;
+      this.db.prepare("UPDATE sessions SET restricted_choice = ?, restricted_choice_at = NULL WHERE id = ?")
+        .run(followsProfile ? null : "on", id);
+      this.fileRestrictionNotice(id, `companion-restriction-answered:${id}`, (name) => restrictionAnsweredNotice(name, followsProfile));
+    }
+  }
+
+  /** The notice for an open question. Its id makes it once per session, whenever the session can first get it. */
+  private fileAskNotice(sessionId: string): void {
+    this.fileRestrictionNotice(sessionId, `companion-restriction-ask:${sessionId}`, (name, _live, _codex, agentId) =>
+      restrictionAskNotice(name, this.getAgentProfileRestriction(agentId) === true));
+  }
+
+  /** One inbox `notice` about a Companion's restriction. A session that was never set up as a Companion gets none. */
+  private fileRestrictionNotice(
+    sessionId: string, noticeId: string,
+    compose: (name: string, live: boolean, codex: boolean, agentId: string) => { title: string; body: string },
+  ): void {
+    const config = this.getCompanionConfig(sessionId);
+    const session = config ? this.getSession(sessionId) : undefined;
+    if (!config || !session || this.getQuestion(noticeId)) return;
+    const name = config.name?.trim() || this.getAgent(session.agentId)?.name || "Your Companion";
+    const { title, body } = compose(name, session.processState === "live" || session.processState === "starting", session.harness === "codex", session.agentId);
+    const now = new Date().toISOString();
+    this.insertQuestion({
+      id: noticeId, sessionId, filedBySessionId: sessionId, projectId: session.projectId, type: "notice",
+      title, body,
+      options: null, recommendation: null, taskId: null,
+      permissionAction: null, permissionScopeHint: null, permissionExpiresAt: null,
+      decidedScope: null, decidedExpiresAt: null,
+      credentialEnvVar: null, credentialByteLength: null, provisionTarget: null, fulfillmentTarget: null,
+      provisionConnectionId: null, provisionBindingState: "none",
+      state: "notice", chosenOption: null, note: null,
+      createdAt: now, answeredAt: now, consumedAt: null,
+      cancelledReason: null, cancelledBy: null, cancelledAt: null,
+      escalatedAt: null, acknowledgedUntil: null, readAt: null, dismissedAt: null, attachments: [],
+    });
+  }
+
+  /** The stored "Restricted tools" choice of one session; `choice` null = follow the profile. */
+  getRestrictedChoice(sessionId: string): { choice: RestrictedChoice | null; choiceAt: string | null } {
+    const r = this.db.prepare("SELECT restricted_choice AS c, restricted_choice_at AS at FROM sessions WHERE id = ?").get(sessionId) as
+      { c: RestrictedChoice | null; at: string | null } | undefined;
+    return { choice: r?.c ?? null, choiceAt: r?.at ?? null };
+  }
+
+  /**
+   * The human route's one write: the owner's choice and what the row holds from now on, in ONE statement.
+   * `choice` null = follow the profile again. No MCP tool may reach this.
+   */
+  setCompanionRestriction(sessionId: string, choice: "on" | "off" | null, restrictedTools: boolean): void {
+    const now = new Date().toISOString();
+    this.db.prepare("UPDATE sessions SET restricted_choice = ?, restricted_choice_at = ?, restricted_tools = ?, last_activity = ? WHERE id = ?")
+      .run(choice, choice === null ? null : now, restrictedTools ? 1 : 0, now, sessionId);
+    this.notifySessionChanged(sessionId);
+  }
+
+  /** The "Restricted tools" flag of the agent's current profile; null when it has no profile (none or dangling). */
+  getAgentProfileRestriction(agentId: string): boolean | null {
+    const r = this.db.prepare("SELECT p.restricted_tools AS v FROM agents a JOIN profiles p ON p.id = a.profile_id WHERE a.id = ?").get(agentId) as
+      { v: number } | undefined;
+    return r ? r.v === 1 : null;
+  }
+
+  /**
+   * The flag these agents' profile gives them went from off to on: an owner's 'off', and a question still
+   * open, no longer hold. The row is restricted at once, so any next start applies it, and the owner is told.
+   * Call inside the write's transaction; returns the changed session ids for the caller to announce after it.
+   *
+   * @decision 2f59c92e — clear only 'off' and 'ask', and only on that change. 'on' is never cleared.
+   */
+  private lapseRestrictedOff(agentIds: string[], by: string | undefined): string[] {
+    const changed: string[] = [];
+    for (const agentId of agentIds) {
+      const rows = this.db.prepare(
+        "SELECT id, restricted_choice AS was, restricted_choice_at AS setAt FROM sessions WHERE agent_id = ? AND restricted_choice IN ('off', 'ask')",
+      ).all(agentId) as Array<{ id: string; was: "off" | "ask"; setAt: string | null }>;
+      if (rows.length === 0) continue;
+      const profileName = (this.db.prepare("SELECT p.name AS name FROM agents a JOIN profiles p ON p.id = a.profile_id WHERE a.id = ?").get(agentId) as { name: string }).name;
+      for (const { id, was, setAt } of rows) {
+        this.db.prepare(
+          `UPDATE sessions SET restricted_choice = NULL, restricted_choice_at = NULL,
+             restricted_tools = CASE WHEN COALESCE(harness, 'claude') = 'codex' THEN restricted_tools ELSE 1 END
+           WHERE id = ?`,
+        ).run(id);
+        this.fileRestrictionNotice(id, `companion-restriction-lapse:${id}:${randomUUID()}`, (name, live, codex) =>
+          restrictionLapsedNotice(name, live, codex, { was, setAt, lapsedAt: new Date().toISOString(), profileName, by }));
+        changed.push(id);
+      }
+    }
+    return changed;
   }
 
   /**
@@ -6866,7 +7009,7 @@ export class Db {
     // @decision 012d0089 — read-then-INSERT wrapped in ONE transaction (atomicity + convention, matching
     // upsertCompanionBinding — NOT a race fix; better-sqlite3 is synchronous). The dead caller-input door
     // `bindingsSeeded?` is also gone — see CompanionConfigRow.bindingsSeeded's own doc, or the record.
-    return this.db.transaction((): CompanionConfigRow => {
+    return this.runInTransaction((): CompanionConfigRow => {
       const existing = this.db.prepare(
         "SELECT created_at, provisioned, name, last_chat_reply_turn_seq, zero_reply_alert_turn_seq, bindings_seeded, auto_recycle_on_exhaustion FROM companion_config WHERE session_id = ?",
       ).get(input.sessionId) as Row | undefined;
@@ -6907,8 +7050,10 @@ export class Db {
            heartbeat_interval_minutes = @heartbeatIntervalMinutes, heartbeat_prompt = @heartbeatPrompt, enabled = @enabledInt,
            provisioned = @provisionedInt, name = @name, bindings_seeded = @bindingsSeededInt, updated_at = @updatedAt`,
       ).run({ ...row, enabledInt: row.enabled ? 1 : 0, provisionedInt: row.provisioned ? 1 : 0, bindingsSeededInt: row.bindingsSeeded ? 1 : 0 });
+      // @decision 2f59c92e — a question still open for a session that had no config until now is told now.
+      if (this.getRestrictedChoice(input.sessionId).choice === "ask") this.fileAskNotice(input.sessionId);
       return row;
-    })();
+    });
   }
   /**
    * Card 1837a542: set the owner's auto-recycle opt-in for one Companion. Returns false when the session has
@@ -7345,7 +7490,7 @@ export class Db {
    * backstop). `?? null` coerces a provided-but-undefined value so an explicit clear reaches the
    * column (a truly absent key is filtered out and left as-is).
    */
-  updateAgent(id: string, patch: { name?: string; startupPrompt?: string; profileId?: string | null; endpoint?: boolean; ioSchema?: unknown | null; connections?: string[]; capabilities?: CapabilityGrant[]; remoteControl?: RemoteControlSetting }): void {
+  updateAgent(id: string, patch: { name?: string; startupPrompt?: string; profileId?: string | null; endpoint?: boolean; ioSchema?: unknown | null; connections?: string[]; capabilities?: CapabilityGrant[]; remoteControl?: RemoteControlSetting }, by?: string): void {
     const cols: Record<string, unknown> = {
       // @decision 64cba82c — HUMAN-only, same posture as endpoint/connections below. `inherit` stores NULL.
       remote_control: patch.remoteControl === undefined ? undefined : patch.remoteControl === "inherit" ? null : patch.remoteControl,
@@ -7369,10 +7514,14 @@ export class Db {
     const set = names.map((c) => `${c} = ?`).join(", ");
     // @decision e961fa6c — a profile rebind narrows the agent's pinned mail grants in the SAME transaction, so a crash
     // between the two writes can never leave a rebound agent holding the old profile's wider pin.
-    const narrowed = this.db.transaction((): string[] => {
+    const narrowed = this.runInTransaction((): string[] => {
+      // Read before the write: a rebind from no restriction to a restricted profile clears an owner's 'off'.
+      const wasRestricted = "profileId" in patch && this.getAgentProfileRestriction(id) === true;
       this.db.prepare(`UPDATE agents SET ${set} WHERE id = ?`).run(...names.map((c) => cols[c]), id);
-      return "profileId" in patch ? this.narrowSessionMailAccessForAgent(id) : [];
-    })();
+      if (!("profileId" in patch)) return [];
+      const lapsed = !wasRestricted && this.getAgentProfileRestriction(id) === true ? this.lapseRestrictedOff([id], by) : [];
+      return [...this.narrowSessionMailAccessForAgent(id), ...lapsed];
+    });
     for (const sid of narrowed) this.notifySessionChanged(sid);
     if (patch.name !== undefined) this.notifyQuestionsChanged(); // the inbox row JOINs the filing agent's name (rare, human-driven)
   }
@@ -8265,8 +8414,11 @@ export class Db {
       // layer `635e347e` did NOT cover (see that commit's own doc comment at validate.ts:223).
     } satisfies Record<keyof Profile, unknown>);
   }
-  /** Partial edit of a profile. Provided fields are written (null clears); omitted are left as-is. */
-  updateProfile(id: string, patch: Partial<Omit<Profile, "id">>): void {
+  /**
+   * Partial edit of a profile. Provided fields are written (null clears); omitted are left as-is.
+   * `by` names the editor in the notice an owner gets when this edit clears their 'off'.
+   */
+  updateProfile(id: string, patch: Partial<Omit<Profile, "id">>, by?: string): void {
     // COMPILE-TIME FIELD TOTALITY (card 4dfa3c04): each entry pairs a Profile field with its DB column
     // name + bind value, so `satisfies Record<keyof Omit<Profile,"id">, ...>` below forces every field to
     // be named here — the same guarantee validate.ts:265 already gives the write path, extended down to
@@ -8296,7 +8448,16 @@ export class Db {
     const entries = Object.values(bindings).filter((b) => b.value !== undefined);
     if (entries.length === 0) return;
     const set = entries.map((b) => `${b.column} = ?`).join(", ");
-    this.db.prepare(`UPDATE profiles SET ${set} WHERE id = ?`).run(...entries.map((b) => b.value), id);
+    const lapsed = this.runInTransaction((): string[] => {
+      // Read before the write: only a change from off to on clears an owner's 'off'.
+      const wasOff = patch.restrictedTools === true
+        && (this.db.prepare("SELECT restricted_tools AS v FROM profiles WHERE id = ?").get(id) as { v: number } | undefined)?.v === 0;
+      this.db.prepare(`UPDATE profiles SET ${set} WHERE id = ?`).run(...entries.map((b) => b.value), id);
+      if (!wasOff) return [];
+      const agents = this.db.prepare("SELECT id FROM agents WHERE profile_id = ?").all(id) as Array<{ id: string }>;
+      return this.lapseRestrictedOff(agents.map((a) => a.id), by);
+    });
+    for (const sid of lapsed) this.notifySessionChanged(sid);
     if (patch.mailAccess !== undefined) this.narrowSessionMailAccessForProfile(id);
   }
   /**
@@ -8956,7 +9117,8 @@ export class Db {
    * The `restrictedTools` a NEW row holds. A row that continues another (`sourceId`) takes that row's STORED value;
    * any other row is a new start: restricted if the caller says so OR the agent's current profile does. A new start
    * that takes over a conversation (`revivedId`) is also restricted if that row is. A missing agent, or a null or
-   * dangling profile, adds nothing. A lookup that throws fails the insert.
+   * dangling profile, adds nothing. A lookup that throws fails the insert; only the profile's flag is read, so
+   * a broken other column of the profile is not one.
    *
    * @decision f6152255 — never take a carried value from the caller, and never re-read the profile for a carried
    * row or an existing one: the owner switches a restriction off per session, and that must hold. A revive is not
@@ -8967,8 +9129,7 @@ export class Db {
     if (source) return source.restrictedTools === true;
     if (revivedId && this.getSession(revivedId)?.restrictedTools === true) return true;
     if (s.restrictedTools === true) return true;
-    const profileId = this.getAgent(s.agentId)?.profileId;
-    return !!profileId && this.getProfile(profileId)?.restrictedTools === true;
+    return this.getAgentProfileRestriction(s.agentId) === true;
   }
   /**
    * Inserts the row. A `mailAccess` pin is clamped to the agent's current profile and `restrictedTools` is set by
@@ -9007,14 +9168,18 @@ export class Db {
          id,project_id,agent_id,engine_session_id,title,cwd,process_state,resumability,busy,
          created_at,last_activity,last_error,
          role,browser_testing,document_conversion,vault_write,restricted_tools,no_commit,skills,connections,capabilities,harness,codex_provider,mail_access,parent_session_id,task_id,worktree_path,branch,review_base_sha,cut_base_sha,review_of_task_id,repo_key,gen,recycled_from,
-         ctx_input_tokens,ctx_turns,ctx_updated_at,model,rate_limited_until,rate_limit_deadline,scheduled_spawn,forced_plain,human_interactive,remote_control)
+         ctx_input_tokens,ctx_turns,ctx_updated_at,model,rate_limited_until,rate_limit_deadline,scheduled_spawn,forced_plain,human_interactive,remote_control,
+         restricted_choice,restricted_choice_at)
        VALUES (
          @id,@projectId,@agentId,@engineSessionId,@title,@cwd,@processState,@resumability,@busy,
          @createdAt,@lastActivity,@lastError,
          @role,@browserTesting,@documentConversion,@vaultWrite,@restrictedTools,@noCommit,@skills,@connections,@capabilities,@harness,@codexProvider,@mailAccess,@parentSessionId,@taskId,@worktreePath,@branch,@reviewBaseSha,@cutBaseSha,@reviewOfTaskId,@repoKey,@gen,@recycledFrom,
-         @ctxInputTokens,@ctxTurns,@ctxUpdatedAt,@model,@rateLimitedUntil,@rateLimitDeadline,@scheduledSpawn,@forcedPlain,@humanInteractive,@remoteControl)`,
+         @ctxInputTokens,@ctxTurns,@ctxUpdatedAt,@model,@rateLimitedUntil,@rateLimitDeadline,@scheduledSpawn,@forcedPlain,@humanInteractive,@remoteControl,
+         (SELECT restricted_choice FROM sessions WHERE id = @choiceSourceId),(SELECT restricted_choice_at FROM sessions WHERE id = @choiceSourceId))`,
     ).run({
       ...s,
+      // @decision 2f59c92e — a carried row keeps its source's choice with its value; a new start or a revive has none.
+      choiceSourceId: sourceId ?? null,
       // @decision 64cba82c — resolved HERE for every new session (recycle successors included). Only a fork passes
       // its source's pin (`null` included), which must win over the CURRENT settings.
       remoteControl: s.remoteControl !== undefined ? s.remoteControl : this.currentRemoteControlPin(s.agentId, s.projectId),
@@ -9309,11 +9474,8 @@ export class Db {
     this.db.prepare("UPDATE sessions SET last_companion_memory_digest = ? WHERE id = ?").run(digest, id);
   }
   /**
-   * Re-pin the session-row `restrictedTools` flag directly (the human-only Companion Manage toggle) —
-   * a DIRECT row write, NOT re-resolved from the Profile (mirrors how the row is the source of truth on
-   * every resume/fork/recycle path — see resolveAgentSpawn's comment). restrictedTools is a spawn-time
-   * property (the `--disallowedTools` list), so this write alone has NO live effect until the session is
-   * next restarted (stop+resume) — the caller (REST route) is responsible for making that plain to the human.
+   * Write the row's `restrictedTools` alone, recording no choice: seeding only. The owner's switch goes
+   * through {@link setCompanionRestriction}, or the next re-pin undoes it.
    */
   setRestrictedTools(id: string, restrictedTools: boolean): void {
     this.db.prepare("UPDATE sessions SET restricted_tools = ?, last_activity = ? WHERE id = ?")
@@ -9322,8 +9484,8 @@ export class Db {
   }
   /**
    * Re-pin the session-row `companion_lead_mode` flag directly (the human-only REST toggle, `PUT
-   * /api/companion/:sessionId/lead-mode`) — a DIRECT row write, mirroring {@link setRestrictedTools}'s
-   * shape but NOT its spawn-time posture: `companion_lead_mode` is read LIVE by `resolveCompanionGrant`
+   * /api/companion/:sessionId/lead-mode`) — a DIRECT row write like {@link setCompanionRestriction},
+   * but NOT spawn-time: `companion_lead_mode` is read LIVE by `resolveCompanionGrant`
    * on every call (like `vaultWrite`), so this write is effective on the companion's very next tool
    * call — no respawn needed.
    */

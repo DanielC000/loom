@@ -298,7 +298,7 @@ export function resetProfileToBundled(db: Db, id: string): boolean {
   // `{ ...bundled }` carries every field a BUNDLED_PROFILES entry always sets (name/role/description/
   // allowDelta/skills/model/icon); normalizedShippedFields then overlays every MERGEABLE field
   // (including ones a given entry OMITS) with its normalized shipped default — never absent.
-  db.updateProfile(id, { ...bundled, ...normalizedShippedFields(bundled) });
+  db.updateProfile(id, { ...bundled, ...normalizedShippedFields(bundled) }, "a reset to the bundled profile");
   db.setProfileBaseSnapshot(id, JSON.stringify(bundled)); // base = shipped: post-reset is pristine
   return true;
 }
