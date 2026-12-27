@@ -79,6 +79,10 @@ try {
     const projId = `pgoswf-gate-proj-${sfx}`, workerId = `pgoswf-gate-wkr-${sfx}`;
     const repo = path.join(os.tmpdir(), `loom-pgoswf-gate-${sfx}`);
     const worktreePath = path.join(os.tmpdir(), `loom-pgoswf-gate-wt-${sfx}`);
+    // run_gate asks git about the worker's folder before anything else: a real repository and a real worktree.
+    makeRepo(repo);
+    registerForCleanup(worktreePath);
+    execSync(`git worktree add -q -b loom/gate-only "${worktreePath}"`, { cwd: repo });
     db.insertProject({ id: projId, name: "PGOSWF-GATE", repoPath: repo, vaultPath: repo, config: { orchestration: { gateCommand: "pnpm gate" } }, createdAt: now, archivedAt: null });
     db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "", position: 0 });
     db.insertSession({ id: mgrId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });

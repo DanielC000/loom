@@ -92,11 +92,9 @@ function makeRepo(repo) {
 }
 
 // Seeds a manager + ONE merge-capable worker (real git worktree, for confirmWorkerMerge) + ONE
-// gate-only worker whose worktreePath is a directory that's never created. The injected fake runGate
-// is called with that path, which it ignores; runWorkerGate's OWN worktree-stamp read (card 50c1e0d0)
-// against a nonexistent dir fails fast (simpleGit's constructor throws synchronously for a missing
-// path — see computeWorktreeGateStamp's fail-safe catch), so this stays git-free in practice for these
-// cases. Separate repos, same reasoning as gate-semaphore-concurrency.mjs: isolates the git side so the
+// gate-only worker with a plain worktree and nothing on its branch: run_gate asks git about the folder
+// before anything else, so it has to be real. The injected fake runGate is called with its path, which it
+// ignores. Separate repos, same reasoning as gate-semaphore-concurrency.mjs: isolates the git side so the
 // semaphore is the only shared resource.
 async function seedWorkers(sfx, reposDir) {
   const db = new Db();
@@ -122,12 +120,14 @@ async function seedWorkers(sfx, reposDir) {
   commitAll(mergeWorktreePath, "feature.txt", GIT_ID);
   db.insertSession({ id: mergeWorkerId, projectId: mergeProjId, agentId: `${agentId}-merge`, engineSessionId: null, title: null, cwd: mergeWorktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId: mergeTaskId, worktreePath: mergeWorktreePath, branch: mergeBranch });
 
-  // Gate-only worker (no git needed, gateCommand configured).
+  // Gate-only worker (gateCommand configured).
   const gateProjId = `wg-proj-gate-${sfx}`, gateWorkerId = `wg-wkr-gate-${sfx}`;
   const gateRepo = path.join(reposDir, "gate-worker");
   db.insertProject({ id: gateProjId, name: "WG-GATE", repoPath: gateRepo, vaultPath: gateRepo, config: { orchestration: { gateCommand: "pnpm gate" } }, createdAt: now, archivedAt: null });
   db.insertAgent({ id: `${agentId}-gate`, projectId: gateProjId, name: "t", startupPrompt: "", position: 0 });
   const gateWorktreePath = path.join(reposDir, "gate-worker-wt");
+  makeRepo(gateRepo);
+  execSync(`git worktree add -q -b loom/gate-only "${gateWorktreePath}"`, { cwd: gateRepo });
   db.insertSession({ id: gateWorkerId, projectId: gateProjId, agentId: `${agentId}-gate`, engineSessionId: null, title: null, cwd: gateWorktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId: null, worktreePath: gateWorktreePath, branch: "loom/gate-only" });
 
   return { db, mgrId, mergeWorkerId, gateWorkerId, mergeWorktreePath, gateWorktreePath };
@@ -611,6 +611,8 @@ try {
     const gateProjId2 = `wg-proj-gate2-${sfx}`, gateWorkerId2 = `wg-wkr-gate2-${sfx}`;
     const gateRepo2 = path.join(reposDir, "gate-worker-2");
     const gateWorktreePath2 = path.join(reposDir, "gate-worker-2-wt");
+    makeRepo(gateRepo2);
+    execSync(`git worktree add -q -b loom/gate-only-2 "${gateWorktreePath2}"`, { cwd: gateRepo2 });
     db.insertProject({ id: gateProjId2, name: "WG-GATE-2", repoPath: gateRepo2, vaultPath: gateRepo2, config: { orchestration: { gateCommand: "pnpm gate" } }, createdAt: now, archivedAt: null });
     db.insertAgent({ id: `wg-agent-gate2-${sfx}`, projectId: gateProjId2, name: "t", startupPrompt: "", position: 0 });
     db.insertSession({ id: gateWorkerId2, projectId: gateProjId2, agentId: `wg-agent-gate2-${sfx}`, engineSessionId: null, title: null, cwd: gateWorktreePath2, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId: null, worktreePath: gateWorktreePath2, branch: "loom/gate-only-2" });

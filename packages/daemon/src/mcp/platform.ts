@@ -8,7 +8,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { z } from "zod";
 import { TASK_STRUCTURE_SHAPE, TASK_STRUCTURE_DOC, TASK_CREATE_STRUCTURE_SHAPE, TASK_CREATE_STRUCTURE_DOC } from "../tasks/relations.js";
 import type { Project, ProjectConfigOverride, PlatformConfigOverride, PlatformConfigPatch, Profile, Schedule, RepoRegistryEntry, MsBounds, RotationMarker } from "@loom/shared";
-import { BROWSER_NOTIFICATION_KINDS, MEMORY_CONFIG_MAX, MERGE_GATE_INTERVAL_MAX, ORCHESTRATION_TIMEOUT_MS_BOUNDS, PLATFORM_MS_BOUNDS, harnessFleetScopeAvailable, parseCardPolicies, parseTasklessGuardedPaths, parseTriggerChecklists, redactAlertWebhookInConfig, resolveConfig } from "@loom/shared";
+import { BROWSER_NOTIFICATION_KINDS, MEMORY_CONFIG_MAX, MERGE_GATE_INTERVAL_MAX, ORCHESTRATION_TIMEOUT_MS_BOUNDS, PLATFORM_MS_BOUNDS, harnessFleetScopeAvailable, parseCardPolicies, parseTasklessGuardedPaths, parseTriggerChecklists, redactAlertWebhookInConfig, resolveConfig, reviewWorktreeExcludeProblem } from "@loom/shared";
 import { CONVENTIONAL_TYPES } from "../tasks/title-guard.js";
 import type { Db } from "../db.js";
 import { listHosts, createHost, updateHost, removeHost, setProjectHost } from "../hosts/store.js";
@@ -309,6 +309,13 @@ const orchestrationOverride = z.object({
   ungatedLandingCheckCommand: gateCommandSchema,
   // Pairs with ungatedLandingCheckCommand; omitted from the agent path alongside it.
   ungatedLandingCheckTimeoutMs: msBounded(ORCHESTRATION_TIMEOUT_MS_BOUNDS.ungatedLandingCheckTimeoutMs),
+  // What a review worktree is cut without (card f6e67afa). Omitted from the agent path: a pattern can hide a
+  // file from the reviewer of that agent's own work. The elevated Lead may set it, like ungatedLandingCheckCommand.
+  reviewWorktreeExclude: z.array(z.string()).optional().superRefine((v, ctx) => {
+    if (v === undefined) return;
+    const bad = reviewWorktreeExcludeProblem(v);
+    if (bad) ctx.addIssue({ code: "custom", message: `reviewWorktreeExclude ${bad}` });
+  }),
   // Opt-in current-plan file read INTO agent prompts at session-start boundaries. Syntactic checks only
   // here (repo-relative, no `..`/`.git` segment, no control/invisible-format chars, `]` or ` · `); realpath/regular-file/not-ignored confinement is read-time
   // (sessions/current-plan.ts). Omitted from the agent path (see agentOrchestrationOverride) so `.strict()`
@@ -662,6 +669,7 @@ const agentOrchestrationOverride = orchestrationOverride
   .omit({
     gateCommand: true, gateCommandTimeoutMs: true, mergeGate: true, mergeGateInterval: true,
     ungatedLandingCheckCommand: true, ungatedLandingCheckTimeoutMs: true,
+    reviewWorktreeExclude: true,
     // The current-plan path is read into agent prompts — an agent-settable path could pull secrets into transcripts.
     kickoffPlanFile: true,
     // Same reasoning, plus a gate that can refuse the manager's own tools: an agent must not write its own playbook list.

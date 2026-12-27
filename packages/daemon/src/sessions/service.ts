@@ -34,7 +34,9 @@ import { agentUpdatePromptWarning } from "../agents/promptLint.js";
 import { resolveStartupPromptEdit, resolveAgentRename, slugifyAgentName } from "../agents/validate.js";
 import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
-import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, ReviewWorktreeRefusedError, reviewCardKeeps, isFinalReviewRefusal, type NulFilledScan } from "../git/worktrees.js";
+import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, ReviewWorktreeRefusedError, FullTreeNotRestoredError, reviewCardKeeps, isFinalReviewRefusal, type NulFilledScan } from "../git/worktrees.js";
+import { sparseRestoreInput, GIT_OP_TIMEOUT_MS } from "../git/worktrees.js";
+import { readCutOff, readNotOnDisk, restoreFullTree, type NotOnDisk } from "../git/review-sparse.js";
 import { INTERRUPTED_FOR_WORKER, NOTED_REFUSAL, notedRefusal } from "../git/recut-marker.js";
 import { standingNoteIn, createWorktree, getWorktreeHeadSha, canonicalOpenOperation,sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findProvenLandedSquash, lookUpLandedSquash, findIntroducingSquashCommit,findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, stagedPathsOfBranch, ASK_THE_OWNER, type CanonicalStagedDirt,type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, lookBeforeRetry, commitsSinceLandedTip, headReached, sweepWorktreeTrash, type RetryLook, taskKey,resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type LandedSquashLookup, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
@@ -1186,7 +1188,7 @@ type ConfirmMergeResult = {
   worktreeMissingAtAdmission?: boolean;
   /** @decision 75336269 — the worktree is a killed add's residue, or has no usable `.git` link, or its lock state is
    *  unreadable (the typed kind): refused before the union-merge and the gate, never cached (`"worktree-reuse-refused"`). */
-  worktreeReuseRefused?: "worktree-initializing-residue" | "worktree-lock-state-unreadable" | "worktree-link-invalid";
+  worktreeReuseRefused?: "worktree-initializing-residue" | "worktree-lock-state-unreadable" | "worktree-full-tree-not-restored" | "worktree-link-invalid";
   /** Card 92be634e: the reduced gate's `--only-file=` overflow write (`buildReducedGateCommand`) failed —
    *  nothing squashed, classified `"reduced-gate-only-file-failed"` (`NEVER_CACHED_OUTCOMES`). A real,
    *  resolved fact about THIS attempt's own prep step (a transient host condition — EACCES, ENOSPC, a
@@ -13890,7 +13892,7 @@ export class SessionService {
      *  cap-queue EXACTLY by that key instead of `clearTasklessForAgent`'s agent+review heuristic, which
      *  can't tell apart two sibling PLAIN taskless entries for the same agent. */
     internal?: { skipCapQueueRecord?: boolean; revive?: ReviveSpawnSpec; clearCapQueueOpId?: string },
-  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; recutCopies?: RecutCopies; recutMarkerNote?: string; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
+  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; folderWarning?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; recutCopies?: RecutCopies; recutMarkerNote?: string; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
     const manager = this.db.getSession(managerSessionId);
     if (!manager || manager.role !== "manager") throw new Error("not a manager session");
     // @decision 92c20eb9 — refuse BEFORE any side effect, same chokepoint `reviveWorker` reuses (it calls
@@ -14178,7 +14180,7 @@ export class SessionService {
         // and the reviewBaseSha stamped below (also from headSha) must read the identical sha, never a
         // branch name re-resolved independently at cut time.
         // @decision 37fe091c — `reviewOfBranch` refuses a kept worktree or branch, so `reviewForkFrom` set means cut from there.
-        cutResult = await createWorktree(targetRepo.path, project.id, taskId ?? claimKey, { timeoutMs: this.provisionMs, runBuild, reviewOfBranch: reviewForkFrom?.branch, reviewWedgeSetAside: wedge.setAside, reviewElsewhere }, targetRepo.key, reviewForkFrom?.headSha, {
+        cutResult = await createWorktree(targetRepo.path, project.id, taskId ?? claimKey, { timeoutMs: this.provisionMs, runBuild, reviewOfBranch: reviewForkFrom?.branch, reviewExclude: targetRepo.reviewWorktreeExclude, reviewWedgeSetAside: wedge.setAside, reviewElsewhere }, targetRepo.key, reviewForkFrom?.headSha, {
           ...this.spawnCreateWorktreeTestDeps,
           // @decision 009976a4 — the deferred add-cleanup retry never deletes a dir any session row (any state) or in-flight claim references.
           ownsWorktreePath: (p) => this.isWorktreePathOwnedForInitializingSweep(p),
@@ -14194,9 +14196,20 @@ export class SessionService {
       }
       tookReviewCut = !!reviewForkFrom && taskId !== null;
       const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, recutCopies, recutMarkerNote, setAsideWorktree, setAsideLinkNotNeutralised, staleBase, recutBlocked, unprotected, inProgress, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
+      // What the reviewer and the manager are told about this worktree, the files a sparse cut left out included.
+      const reviewOf: ReviewOfInfo | undefined = reviewForkFrom ? {
+        branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha,
+        // Nothing left out (no match, or every match put back) is no sparse folder to speak of; uncounted is.
+        ...(cutResult.reviewSparse && cutResult.reviewSparse.leftOut !== 0 ? { notOnDisk: cutResult.reviewSparse } : {}),
+        ...(cutResult.reviewSparseFailed !== undefined ? { fullTreeWarning: `the worktree was not cut without the repo's reviewWorktreeExclude files and holds the full tree: ${cutResult.reviewSparseFailed}` } : {}),
+      } : undefined;
+      // A reused folder, or one that inherited a sparse checkout, is asked what it lacks (a fresh sparse cut already says so).
+      const notOnDisk = reviewOf?.notOnDisk ? null : await readNotOnDisk({ repoPath: targetRepo.path, worktreePath, refTimeoutMs: this.gitOpMs ?? GIT_OP_TIMEOUT_MS });
       // Opt-in current-plan block (orchestration.kickoffPlanFile), read ASYNC here — before the synchronous
       // insert → live → pty.spawn window below — from the PRIMARY canonical checkout at send time. null when
       // unset (the prompt is then byte-identical). Never throws; a refusal is a one-line note.
+      const folderWarning = notOnDisk?.state === "unknown" ? notOnDisk.why : undefined;
+      if (folderWarning) console.warn(`[worktree] ${worktreePath}: what this folder holds cannot be told: ${folderWarning}`);
       const currentPlanBlock = await resolveCurrentPlanBlock(project);
       // @decision 81321f54 — the LAST await is above: re-read agent + project and re-resolve HERE. No await may
       // be added between this and insertSession. A refusal creates no row; a tasked one keeps the worktree.
@@ -14354,7 +14367,7 @@ export class SessionService {
               // `targetRepo` is the repo this worktree was JUST cut from and whose key is stamped on the
               // session row above — the same resolution, so the prompt can never disagree with the worktree.
               // A revive drops the agent base brief: the forked conversation already carries it (card dc13bcf1).
-              composeWorkerStartupPrompt(internal?.revive ? undefined : liveAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined, discardedOnRecut, projectWorkDir(project.id), inProgress, recutBlocked, unprotected, recutCopies),
+              composeWorkerStartupPrompt(internal?.revive ? undefined : liveAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewOf, discardedOnRecut, projectWorkDir(project.id), inProgress, recutBlocked, unprotected, recutCopies, notOnDisk ?? undefined),
               codescapeStatus.text,
               ),
               currentPlanBlock, // after the brief + kickoff + codescape, BEFORE the memory digest
@@ -14478,7 +14491,6 @@ export class SessionService {
         // identity so a sibling review spawn survives.
         else for (const m of new Set([managerSessionId, ownerSessionId])) this.capQueue.clearTasklessForAgent(m, workerAgent.id, { reviewOfWorkerSessionId: opts.reviewOfWorkerSessionId, reviewOfTaskId: opts.reviewOfTaskId });
       });
-      const reviewOf = reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined;
       // Card 548a0c7e: live capacity on the SUCCESS response — this is the exact moment a manager
       // decides whether to dispatch again, and a boot-time snapshot (see composeManagerStartupPrompt's
       // orchestration block) goes stale the instant a slot frees or fills. NO `excludeOwnClaim` here
@@ -14489,7 +14501,7 @@ export class SessionService {
       // @decision 2fd55955 — best-effort, result-fallback NULL (never an all-zero snapshot — that would
       // be FALSE DATA claiming the fleet is full when it's really just unreadable right now).
       const capacity = this.bestEffortPostSpawnResultSync("computing worker capacity", worker.id, () => this.getWorkerCapacity(ownerSessionId), null);
-      return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, setAsideWorktree, setAsideLinkNotNeutralised, discardedOnRecut, recutCopies, recutMarkerNote, staleBase, recutBlocked, unprotected, inProgress, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
+      return { ...worker, processState: "live", ...(folderWarning ? { folderWarning } : {}), shippedMatch, reusedDirtyWorktree, setAsideWorktree, setAsideLinkNotNeutralised, discardedOnRecut, recutCopies, recutMarkerNote, staleBase, recutBlocked, unprotected, inProgress, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
     } catch (e) {
       // @decision 37fe091c — decided by whether THIS call cut the worktree, not by the kind of error.
       throw tookReviewCut ? spendReview(e) : e;
@@ -14814,7 +14826,7 @@ export class SessionService {
   async spawnWorkerTracked(
     managerSessionId: string,
     opts: { taskId?: string; agentId?: string; kickoffPrompt: string; reviewOfWorkerSessionId?: string; reviewOfTaskId?: string },
-  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; recutCopies?: RecutCopies; recutMarkerNote?: string; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
+  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; folderWarning?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; recutCopies?: RecutCopies; recutMarkerNote?: string; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
     const taskRef = (opts.taskId ?? "").trim();
     // A TASKLESS REVIEW spawn (exactly one reviewOf* param) has a stable identity: (manager lineage root,
     // agentId, which reviewOf param + its raw value, hash of the trimmed kickoff). The kickoff is part of
@@ -14840,14 +14852,14 @@ export class SessionService {
     // 656e326f, Round 2) so BOTH the ownership guard below and attach() itself apply the identical rule.
     // A review spawn has no task to re-derive from, so it re-checks that the cached session itself is
     // still live instead.
-    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; recutCopies?: RecutCopies; recutMarkerNote?: string; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
+    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; folderWarning?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; recutCopies?: RecutCopies; recutMarkerNote?: string; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
       reviewIdentity ? this.db.getSession(value.id)?.processState === "live" : this.spawnResultStillUsable(value);
     // OWNERSHIP CHECK (card 656e326f, unified into attach() itself by 94725dcb): a plain taskless key is
     // unique per call, so this never finds anything for it (always passes through). A review key embeds
     // the manager lineage root, so another lineage can never match it either. A real taskRef's key is
     // shared daemon-wide — attach() refuses an attach to another manager's lineage's in-flight/
     // still-usable-retained op by feeding this predicate exactly what it's about to serve.
-    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; recutCopies?: RecutCopies; recutMarkerNote?: string; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
+    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; folderWarning?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; recutCopies?: RecutCopies; recutMarkerNote?: string; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean; noCommands?: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
       key, "spawn", managerSessionId, this.syncAttachBudgetMs,
       () => this.spawnWorker(managerSessionId, opts),
       // Card 69246a6e — a worker_spawn that degraded to {status:"pending"} and then FAILS before start
@@ -14864,11 +14876,14 @@ export class SessionService {
         const target = this.resolveSettleNudgeTarget(managerSessionId);
         const spent = outcome.error instanceof Error ? spentReviews.get(outcome.error) : undefined; // its message before the way out
         const rawError = spent ?? (outcome.error instanceof Error ? outcome.error.message : String(outcome.error));
-        // A review refusal ends in its remedy and is bounded by a branch and a path, so it goes through whole.
-        const shown = rawError.length > SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS && !(outcome.error instanceof ReviewWorktreeRefusedError) ? `${rawError.slice(0, SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS)}…` : rawError;
+        // A review refusal ends in its remedy and is bounded by a branch and a path, so it goes through whole; so does
+        // a tree that could not be restored, whose reason is Loom's own text.
+        const whole = outcome.error instanceof ReviewWorktreeRefusedError || outcome.error instanceof FullTreeNotRestoredError;
+        const shown = rawError.length > SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS && !whole ? `${rawError.slice(0, SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS)}…` : rawError;
         const lastError = spent === undefined ? shown : withReviewWayOut(shown); // the way out is never cut off
         // @decision 35564f3c — a killed, held, deleted or closed-card spawn is never offered for replay.
-        const noReplay = (outcome.error instanceof SpawnHaltedError && outcome.error.haltCause !== "pause") || isFinalReviewRefusal(outcome.error) || spent !== undefined;
+        // A tree that could not be restored says what a person does first: a replay beside that would contradict it.
+        const noReplay = (outcome.error instanceof SpawnHaltedError && outcome.error.haltCause !== "pause") || isFinalReviewRefusal(outcome.error) || spent !== undefined || outcome.error instanceof FullTreeNotRestoredError;
         if (!noReplay) this.rememberFailedSpawn(opId, managerSessionId, taskRef, opts);
         const replayHint = noReplay ? "" : `; re-call worker_spawn with {retryOpId:"${opId}"} to replay the same kickoff (kept ~${Math.round(FAILED_SPAWN_RETRY_TTL_MS / 60_000)} min), no need to re-paste it`;
         try {
@@ -22306,7 +22321,7 @@ export class SessionService {
 
   async recycleWorker(
     managerSessionId: string, workerSessionId: string, handoffSummary: string,
-  ): Promise<Session> {
+  ): Promise<Session & { folderWarning?: string }> {
     const old = this.db.getSession(workerSessionId);
     if (!old || old.parentSessionId !== managerSessionId) throw new Error("not your worker");
     // FAIL SAFE before any teardown: a blank/whitespace handoff would close the predecessor (hard stop
@@ -22332,6 +22347,16 @@ export class SessionService {
     const recycleNoted = old.worktreePath && old.branch && await standingNoteIn(old.worktreePath, old.branch, { timeoutMs: this.gitOpMs })
       ? { forWorker: INTERRUPTED_FOR_WORKER, safeOnly: true }
       : undefined;
+    // @decision f6e67afa — a successor reads the folder itself for what it lacks: nothing carries that over.
+    let recycleNotOnDisk: NotOnDisk | undefined;
+    if (old.worktreePath && recycleCurrentPlanProject) {
+      const repoPath = !old.repoKey || old.repoKey === "primary" ? recycleCurrentPlanProject.repoPath : recycleCurrentPlanProject.repos.find((r) => r.key === old.repoKey)?.path;
+      // A repository the registry no longer holds: another one answers nothing about this folder.
+      if (repoPath === undefined) console.warn(`[worktree] ${old.worktreePath}: not asked what it holds, its repo "${old.repoKey}" is no longer in the registry`);
+      else recycleNotOnDisk = await readNotOnDisk({ repoPath, worktreePath: old.worktreePath, refTimeoutMs: this.gitOpMs ?? GIT_OP_TIMEOUT_MS }) ?? undefined;
+    }
+    const folderWarning = recycleNotOnDisk?.state === "unknown" ? recycleNotOnDisk.why : undefined;
+    if (folderWarning) console.warn(`[worktree] ${old.worktreePath}: what this folder holds cannot be told: ${folderWarning}`);
     // The last await before the block below, and ahead of everything that touches the predecessor.
     // Asked of a folder listed with its landing too: 5e7ad920's refusal is on the spawn path only. A project that
     // cannot be read fails this recycle below, before the predecessor is touched.
@@ -22662,7 +22687,7 @@ export class SessionService {
           startupPrompt: appendMemoryRecallToStartupPrompt(
             appendMemoryRecallToStartupPrompt(
               appendMemoryRecallToStartupPrompt(
-                composeWorkerStartupPrompt(agent?.startupPrompt, framed, worktreePath, project.referenceRepos, undefined, undefined, recycleRepoContext, undefined, undefined, projectWorkDir(project.id), undefined, undefined, recycleNoted),
+                composeWorkerStartupPrompt(agent?.startupPrompt, framed, worktreePath, project.referenceRepos, undefined, undefined, recycleRepoContext, undefined, undefined, projectWorkDir(project.id), undefined, undefined, recycleNoted, undefined, recycleNotOnDisk),
                 codescapeStatus.text,
               ),
               recycleCurrentPlanBlock, // after the brief + handoff + codescape, BEFORE the memory digest
@@ -22756,7 +22781,7 @@ export class SessionService {
       // Card badba5a8: observability only — record whether the codescape block was injected. Card 40738f24:
       // folded onto the shared best-effort recordDiscoveryBlockInjection helper (see its own doc).
       this.recordDiscoveryBlockInjection({ managerSessionId: ownerSessionId, workerSessionId: fresh.id, taskId }, codescapeStatus);
-      return { ...fresh, processState: "live" };
+      return { ...fresh, processState: "live", ...(folderWarning ? { folderWarning } : {}) };
     } finally {
       this.recycleTeardownInFlight.delete(workerSessionId);
       // @decision c30293ae — release BEFORE maybeDrainCapQueue below, not after: that call is
@@ -26656,9 +26681,12 @@ export class SessionService {
         : `the worktree changed while the gate ran (${detail}), so its PASS describes files that match no commit`);
       // An open operation gets its own remedy: "commit or discard" would destroy its resolutions. A missing dir reads no `.git`.
       const openOp = worktreeHasGitLink(worktreePath) ? await readInProgressGitOp(repoPath, worktreePath, { timeoutMs: this.gitOpMs }) : undefined;
+      // @decision f6e67afa — after a restore that did not end, a dirty folder is never answered with "commit".
+      const cutOff = fs.existsSync(worktreePath) ? await readCutOff(sparseRestoreInput(repoPath, worktreePath, { timeoutMs: this.gitOpMs })) : null;
       // A moved submodule is often main's bump left behind: "commit" would revert it.
-      const submodules = openOp || blockedWhy || !worktreeHasGitLink(worktreePath) ? undefined : await dirtyWorktreeAdvice(worktreePath, repoPath, { timeoutMs: this.gitOpMs });
-      const next = openOp ?`${inProgressOpRemedy(openOp)} Then re-run`
+      const submodules = openOp || cutOff || blockedWhy || !worktreeHasGitLink(worktreePath) ? undefined : await dirtyWorktreeAdvice(worktreePath, repoPath, { timeoutMs: this.gitOpMs });
+      const next = cutOff ? `${cutOff}${openOp ? ` Only after that: ${inProgressOpRemedy(openOp)}` : ""} Once the folder is in order, re-run`
+        : openOp ?`${inProgressOpRemedy(openOp)} Then re-run`
         : blockedWhy ? "Have the worker do that, then re-run"
         : submodules ? `${submodules} Once that is settled, re-run`
         : "Commit or discard the worktree's uncommitted changes, then re-run";
@@ -26691,7 +26719,9 @@ export class SessionService {
     };
     // @decision 75336269 — ONE never-cached refusal for a worktree this confirm would union-merge into and gate on but that is a killed add's residue (or has no usable link).
     const refuseWorktreeReuse = async (refusal: WorktreeReuseRefusal): Promise<ConfirmMergeResult> => {
-      const detailText = `${refusal.message} Union-merge and gate never ran, canonical repo untouched, nothing was changed.${refusal.transient ? "" : " This refusal repeats until the task is re-dispatched."}`;
+      // @decision f6e67afa — a restore may have written the folder: there, only the canonical repo is said to be untouched.
+      const unchanged = refusal.kind === "worktree-full-tree-not-restored" ? "" : ", nothing was changed";
+      const detailText = `${refusal.message} Union-merge and gate never ran, canonical repo untouched${unchanged}.${refusal.transient ? "" : " This refusal repeats until the task is re-dispatched."}`;
       const { suppressed, sha } = await rejectNotify("worktree_reuse_refused", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
       evt("merge_rejected", { reason: "worktree_reuse_refused", kind: refusal.kind, sha, ...(suppressed ? { suppressed: true } : {}) });
       return { merged: false, reason: `the worktree cannot be reused in place (${refusal.kind})`, detailText, notified: !suppressed, opId: thisOpId, worktreeReuseRefused: refusal.kind };
@@ -27087,6 +27117,11 @@ export class SessionService {
       if (!preLanded) {
         const reuseRefusal = checkWorktreeReusable(worktreePath, repoPath);
         if (reuseRefusal) return refuseWorktreeReuse(reuseRefusal);
+        // @decision f6e67afa — a gate on a tree that lacks files can pass on less: full tree first, ahead of every merge and gate below.
+        const restored = await restoreFullTree(sparseRestoreInput(repoPath, worktreePath, { timeoutMs: this.gitOpMs }));
+        if (!restored.ok) {
+          return refuseWorktreeReuse(new WorktreeReuseRefusal("worktree-full-tree-not-restored", `${worktreePath}: the full tree could not be put back or confirmed (${restored.why}).`));
+        }
         const union = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, gitFactory: this.unionMergeGitFactory, raisingOpId: thisOpId }, owedBase, branch);
         noteUnion(union);
         if (!union.ok) {
@@ -34497,6 +34532,14 @@ export class SessionService {
     // below, so this worker's own self-check serializes against a same-repo merge on the identical path
     // confirmWorkerMerge resolves for that repoKey.
     const targetRepo = resolveRepoByKey(project, worker.repoKey);
+    // @decision f6e67afa — a self-check never runs on a sparse review folder. Ahead of the "no gateCommand" answer,
+    // which sends the caller to a check of its own, and of the restart latch and the peek, which this wait would
+    // otherwise outlive; it throws, so nothing is retained or cached.
+    const restored = await restoreFullTree(sparseRestoreInput(targetRepo.path, worktreePath, { timeoutMs: this.gitOpMs }));
+    if (!restored.ok) {
+      // The reader is the worker in that folder: the reason, and no step that changes git's files.
+      throw new Error(`run_gate refused: Loom could not make sure this worktree holds every tracked file, so a check here could pass on less: the full tree could not be put back or confirmed (${restored.reason.replace(/\.+$/, "")}). Do not retry and do not run git in this folder: report this to your manager. No new gate was started, and this is NOT a gate verdict.`);
+    }
     const gate = targetRepo.gateCommand;
     if (!gate) {
       return {

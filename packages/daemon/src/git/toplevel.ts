@@ -520,22 +520,54 @@ const ASK_TIMEOUT_MS = 15_000;
 export const ASK_NOW_TIMEOUT_MS = 2_000;
 const execFileAsync = promisify(execFile);
 
-/** One setting of `<gitDir>/config`, read by git itself (which follows no include here); `undefined`: unset. */
-function* settingSteps(gitDir: string, key: "core.worktree" | "core.bare" | "extensions.refStorage"): Judging<string | undefined> {
-  const file = path.join(gitDir, "config");
+type Setting = "core.worktree" | "core.bare" | "extensions.refStorage" | "extensions.worktreeConfig";
+
+/**
+ * One setting of `<gitDir>` as git would take it: `config`, overridden by `config.worktree` where
+ * `extensions.worktreeConfig` turns that file on. A writer of the git folder can create both.
+ *
+ * @decision f6e67afa — never judge a repo from `config` alone: git also reads `config.worktree`.
+ */
+function* settingSteps(gitDir: string, key: Setting): Judging<string | undefined> {
+  const shared = yield* fileSettingSteps(path.join(gitDir, "config"), key);
+  const own = path.join(gitDir, "config.worktree");
+  if (!present(own) || (yield* fileSettingSteps(path.join(gitDir, "config"), "extensions.worktreeConfig")) !== "true") return shared;
+  // Never followed: git is handed the bytes of a regular file read here, so a link put there is not opened by anybody.
+  // @decision f6e67afa — a config.worktree that is a link, no regular file or too large cannot be judged.
+  const read = readBoundedRegularFileSync(own, MAX_CONFIG_SCAN_BYTES);
+  if (!read.ok) throw new Unjudged(`${quoteInertPath(own)} cannot be read (${read.reason})`);
+  const override = yield* fileSettingSteps(own, key, read.text);
+  // `refStorage` is read with --get-all: every value counts, whichever file holds it.
+  if (key === "extensions.refStorage") return shared === undefined || override === undefined ? shared ?? override : `${shared}\n${override}`;
+  return override ?? shared;
+}
+
+/**
+ * One setting of one config file, read by git itself; `undefined`: unset. No include is followed: without
+ * `--no-includes` git follows one in a config it reads on stdin, and so opens any path the file names. With `text`,
+ * git reads that on stdin and `file` only names it in a refusal.
+ */
+function* fileSettingSteps(file: string, key: Setting, text?: string): Judging<string | undefined> {
   const env = localReadGitEnv(process.env, { LC_ALL: "C", LANGUAGE: "C" });
   stripRepoLocationEnv(env);
-  const args = ["config", "--file", file, ...(key === "core.bare" ? ["--type=bool"] : []), key === "extensions.refStorage" ? "--get-all" : "--get", key];
+  const args = ["config", "--no-includes", "--file", text === undefined ? file : "-", ...(key === "core.bare" || key === "extensions.worktreeConfig" ? ["--type=bool"] : []), key === "extensions.refStorage" ? "--get-all" : "--get", key];
   try {
     const out: string = yield {
-      now: () => execFileSync(resolveGitBinaryForSpawn(), args, { env, stdio: "pipe", timeout: ASK_NOW_TIMEOUT_MS }).toString(),
-      later: async () => (await execFileAsync(resolveGitBinaryForSpawn(), args, { env, timeout: ASK_TIMEOUT_MS, windowsHide: true })).stdout,
+      now: () => execFileSync(resolveGitBinaryForSpawn(), args, { env, stdio: "pipe", timeout: ASK_NOW_TIMEOUT_MS, ...(text === undefined ? {} : { input: text }) }).toString(),
+      later: async () => {
+        const run = execFileAsync(resolveGitBinaryForSpawn(), args, { env, timeout: ASK_TIMEOUT_MS, windowsHide: true });
+        // git may be gone before it has read everything: its own exit is the answer then.
+        run.child.stdin?.on("error", () => {});
+        run.child.stdin?.end(text ?? "");
+        return (await run).stdout;
+      },
     };
     return out.replace(/[\r\n]+$/, "");
   } catch (e) {
-    // Exit 1 is git's "not set": `status` from the sync call, `code` from the async one.
-    const failed = e as { status?: unknown; code?: unknown };
-    if (failed.status === 1 || failed.code === 1) return undefined;
+    // Exit 1 is git's "not set": `status` from the sync call, `code` from the async one. It is also what git answers
+    // for a file it cannot open, with a warning: that one is not "not set".
+    const failed = e as { status?: unknown; code?: unknown; stderr?: unknown };
+    if ((failed.status === 1 || failed.code === 1) && !/unable to access/i.test(String(failed.stderr ?? ""))) return undefined;
     throw new Unjudged(`${quoteInertPath(file)} cannot be read by git`);
   }
 }
@@ -553,8 +585,12 @@ const MAX_CONFIG_SCAN_BYTES = 256 * 1024;
 function* refStorageSteps(commonDir: string): Judging<void> {
   const file = path.join(commonDir, "config");
   if (!present(file)) return;
-  const read = readBoundedRegularFileSync(file, MAX_CONFIG_SCAN_BYTES);
-  if (read.ok && !/refstorage/i.test(read.text)) return;
+  const silent = (f: string): boolean => {
+    const read = readBoundedRegularFileSync(f, MAX_CONFIG_SCAN_BYTES);
+    return read.ok && !/refstorage/i.test(read.text);
+  };
+  const own = path.join(commonDir, "config.worktree");
+  if (silent(file) && (!present(own) || silent(own))) return;
   const set = yield* settingSteps(commonDir, "extensions.refStorage");
   if (set !== undefined && !set.split("\n").every((v) => /^(files|reftable)\r?$/.test(v))) {
     throw new Unjudged(`${quoteInertPath(file)} sets extensions.refStorage to something other than files or reftable, which can put its refs in another repository`);

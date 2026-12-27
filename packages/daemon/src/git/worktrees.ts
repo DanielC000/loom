@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import type { SimpleGit } from "simple-git";
 import { PROJECTS_WORK_ROOT, WORKTREES_DIR } from "../paths.js";
+import { cutSparseReviewWorktree, restoreFullTree, type ReviewSparseInfo } from "./review-sparse.js";
 import { listRecutCopies, saveRecutCopy, type RecutCopies, type RecutCopyLimits, type RecutCopyPlace, type SavedRecutCopy } from "./recut-copy.js";
 import { finishRecutMarker, INTERRUPTED_FOR_WORKER, notedRefusal, indexLockBeside, interruptedForManager, readRecutMarker, recutFingerprint, removeRecutMarker, standingRecutMarker, writeRecutMarker, type StandingMarker } from "./recut-marker.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
@@ -133,6 +134,10 @@ export interface WorktreeInfo {
    * reviewed tip, or boot-reconcile reads the author's real unmerged work as 0-ahead.
    */
   forkedFromReviewed: boolean;
+  /** A review worktree cut without some tracked files: what is missing. The reviewer and the manager are told. */
+  reviewSparse?: ReviewSparseInfo;
+  /** The repo asked for that cut, it failed, and this worktree holds the full tree: why. */
+  reviewSparseFailed?: string;
   /**
    * True whenever this call genuinely advanced the branch's cut base to `mainSha` — a fresh `-b` cut
    * (always; `mainSha` is real mainline's HEAD at cut time regardless of `forkFrom`), OR a reuse/reattach
@@ -871,6 +876,8 @@ export interface ProvisionDeps {
   reviewWedgeSetAside?: string;
   /** The reviewing card's own repo is not the reviewed one, so a plain spawn on the card would not reach what is kept. */
   reviewElsewhere?: boolean;
+  /** The repo's `reviewWorktreeExclude`. Used for a review's fresh cut only (card f6e67afa), ignored otherwise. */
+  reviewExclude?: readonly string[];
 }
 
 /** A review spawn's refusal, worded for the manager. `unreadable` is the only one a later try can change. */
@@ -879,6 +886,14 @@ export class ReviewWorktreeRefusedError extends Error {
     super(message);
     this.name = "ReviewWorktreeRefusedError";
   }
+}
+
+/** What {@link restoreFullTree} needs, with this module's own time bounds. */
+export function sparseRestoreInput(repoPath: string, worktreePath: string, deps: BoundedGitDeps = {}): Parameters<typeof restoreFullTree>[0] {
+  return {
+    repoPath, worktreePath, refTimeoutMs: deps.timeoutMs ?? GIT_OP_TIMEOUT_MS,
+    checkoutTimeoutMs: (files) => deps.addWorktreeTimeoutMs ?? worktreeAddTimeoutForFileCount(files), gitFactory: deps.gitFactory,
+  };
 }
 
 /** A refusal no later try of the same call can change: never offered for replay or re-queued. */
@@ -2605,6 +2620,11 @@ export async function createWorktree(
     // branch this is exactly the DESTRUCTIVE step — recutStaleReusedBranch snapshots what it's about to
     // discard BEFORE the reset (the only moment it's still there), so it can still be reported below even
     // though detectReusedDirtyWorktree's own post-recut read (next) will find it already gone.
+    // @decision f6e67afa — an implementing worker gets the full tree back before anything here is reset or merged.
+    const restored = await restoreFullTree(sparseRestoreInput(repoPath, worktreePath, gitDeps));
+    if (!restored.ok) {
+      throw new FullTreeNotRestoredError(`${worktreePath}: the full tree could not be put back or confirmed (${restored.why}) — refusing to reuse it`);
+    }
     const place: RecutCopyPlace = { root: PROJECTS_WORK_ROOT, projectId, cardKey: path.basename(worktreePath) };
     const { recut: dirReuseRecut, discardedOnRecut, inProgress, blocked, interrupted, foreignMarker } = await recutNotingStops(repoPath, worktreePath, branch, place, gitDeps);
     // @decision 4c31cc0a — every reuse start names the copies: a start that failed after its reset named them to nobody.
@@ -2697,6 +2717,8 @@ export async function createWorktree(
     killableCanonicalRaw(repoPath, args, ms, label, gitDeps.gitFactory, env);
   // @decision 62c4953a — deliberately NO `checkIndexLock`: a held lock must never block a worker/review
   // spawn (`worktree prune`/`branch --list`/`worktree add` all work fine with one present, real git 2.47).
+  let reviewSparse: ReviewSparseInfo | undefined;
+  let reviewSparseFailed: string | undefined;
   const branchExists = await withCanonicalIndexLock(repoPath, async () => {
     firePhase("prune");
     // No dir exists at worktreePath here (the reuse branch returned above), so any record for it is a stale
@@ -2726,13 +2748,38 @@ export async function createWorktree(
         console.warn(`[worktree] tracked-file count failed (${(countErr as Error).message?.split("\n")[0]?.slice(0, 120)}) — using the ${WORKTREE_ADD_TIMEOUT_MS}ms worktree-add bound`);
       }
     }
+    // @decision f6e67afa — only a review's fresh cut is ever sparse; an ordinary spawn never is.
+    let attach = exists;
+    if (!exists && reviewing && deps.reviewExclude?.length) {
+      firePhase("worktree-add-sparse");
+      const cut = await cutSparseReviewWorktree({
+        repoPath, worktreePath, branch, forkFrom: reviewing.sha, mainSha, patterns: [...deps.reviewExclude],
+        refTimeoutMs: timeoutMs, checkoutTimeoutMs: addTimeoutMs, gitFactory: gitDeps.gitFactory,
+        pin: () => pinWorktreeIdentity(repoPath, worktreePath, "cut"),
+        onRemoveFailed: async () => {
+          // Retried only while git still lists it; a folder git no longer knows is moved aside (nothing else looks there).
+          const listed = await listWorktreeLockReasons(repoPath, timeoutMs, gitDeps.gitFactory).then((m) => m.has(activeKey), () => true);
+          if (listed) {
+            scheduleAddCleanupRetry(repoPath, worktreePath, gitDeps, addTimeoutMs, 1, entryEpoch);
+            return "the removal is retried";
+          }
+          const move = moveWorktreeToTrash(worktreePath, WORKTREES_DIR, gitDeps.moveDir);
+          return move.ok ? `git no longer lists it, so it was moved to ${move.moved}` : `git no longer lists it and it could not be moved: ${move.error}`;
+        },
+      });
+      if (cut.ok) { reviewSparse = cut.info; return exists; }
+      reviewSparseFailed = cut.why;
+      attach = cut.branchMade;
+      // eslint-disable-next-line no-console
+      console.warn(`[worktree] ${worktreePath}: the sparse review cut failed, cutting the full tree (${cut.why})`);
+    }
     try {
       firePhase("worktree-add");
       // git >= 2.48 CAN write a relative gitdir/commondir pointer (checkCommondirTrust now correctly
       // verifies one — see that function's own doc), but Loom's OWN worktrees should keep the
       // absolute-pointer shape already measured and trusted. Harmless on git < 2.48 (key unused there).
       // @decision 3a5c5d4a (round 3, S1) — a defense-in-depth belt, not a requirement of the fix itself.
-      await boundedLockedRaw(exists
+      await boundedLockedRaw(attach
         ? ["-c", "worktree.useRelativePaths=false", "worktree", "add", worktreePath, branch]              // branch survived a worktree removal → re-attach
         : forkFrom
           ? ["-c", "worktree.useRelativePaths=false", "worktree", "add", worktreePath, "-b", branch, forkFrom] // review spawn → fresh branch off the reviewed tip
@@ -2848,6 +2895,8 @@ export async function createWorktree(
   firePhase("done");
   return {
     worktreePath, branch, mainSha, forkedFromReviewed, cutBaseAdvanced,
+    ...(reviewSparse ? { reviewSparse } : {}),
+    ...(reviewSparseFailed !== undefined ? { reviewSparseFailed } : {}),
     ...(staleBase ? { staleBase } : {}),
     ...(openOp ? { inProgress: openOp } : {}),
     ...(unprotected ? { unprotected } : {}),
@@ -4596,14 +4645,17 @@ export function worktreeHasGitLink(worktreePath: string): boolean {
   return fs.existsSync(path.join(worktreePath, ".git"));
 }
 
-/** Typed refusal kinds of {@link checkWorktreeReusable}. `worktree-lock-state-unreadable` is TRANSIENT (retry); the other needs a re-dispatch. */
-export type WorktreeReuseRefusalKind = "worktree-initializing-residue" | "worktree-lock-state-unreadable";
+/** Typed refusal kinds of the in-place reusers. `worktree-initializing-residue` needs a re-dispatch; the others are TRANSIENT (retry). */
+export type WorktreeReuseRefusalKind = "worktree-initializing-residue" | "worktree-lock-state-unreadable" | "worktree-full-tree-not-restored";
+
+/** A reused folder that could not be given its full tree. Its text ends in the remedy, so no notice cuts it. */
+export class FullTreeNotRestoredError extends Error {}
 
 /** Thrown (or returned as a value) by the in-place reusers; `kind` is the typed reason — never classify by message text. */
 export class WorktreeReuseRefusal extends Error {
   constructor(readonly kind: WorktreeReuseRefusalKind, message: string) { super(message); this.name = "WorktreeReuseRefusal"; }
-  /** True only for the unreadable-lock-state kind: a retry can succeed with no human action. */
-  get transient(): boolean { return this.kind === "worktree-lock-state-unreadable"; }
+  /** False only for a killed add's residue: otherwise a retry can succeed with no human action. */
+  get transient(): boolean { return this.kind !== "worktree-initializing-residue"; }
 }
 
 const WORKTREE_GITDIR_MAX_BYTES = 4096;

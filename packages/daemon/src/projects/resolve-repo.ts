@@ -40,6 +40,8 @@ export interface ResolvedRepo {
    * repo runs no safety-net check on an interval-skipped landing.
    */
   ungatedLandingCheckCommand: string | undefined;
+  /** What a review worktree of this repo is cut without; resolved like `gateCommand`, [] = the full tree. */
+  reviewWorktreeExclude: string[];
   /**
    * Per-entry no-build-gate declaration (card 22629cb2), resolved from the registry entry's own
    * `RepoRegistryEntry.noGateByDesign` — see that field's doc for the two-flag (project vs. entry)
@@ -112,6 +114,7 @@ export function resolveRepoByKey(project: Project, repoKey: string | null | unde
       path: project.repoPath,
       gateCommand: resolvedOrch.gateCommand || undefined,
       ungatedLandingCheckCommand: resolvedOrch.ungatedLandingCheckCommand || undefined,
+      reviewWorktreeExclude: resolvedOrch.reviewWorktreeExclude,
       noGateByDesign: false,
       commitTrailers: resolvedOrch.commitTrailers,
       commitLogBody: resolvedOrch.commitLogBody,
@@ -124,6 +127,7 @@ export function resolveRepoByKey(project: Project, repoKey: string | null | unde
     path: entry.path,
     gateCommand: entry.gateCommand,
     ungatedLandingCheckCommand: entry.ungatedLandingCheckCommand,
+    reviewWorktreeExclude: entry.reviewWorktreeExclude ?? [],
     noGateByDesign: !!entry.noGateByDesign,
     commitTrailers: resolvedOrch.commitTrailers,
     commitLogBody: resolvedOrch.commitLogBody,

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { RepoRegistryEntry } from "@loom/shared";
+import { reviewWorktreeExcludeProblem, type RepoRegistryEntry } from "@loom/shared";
 import { isGitRepo } from "../git/reader.js";
 import { expandTilde } from "../paths.js";
 import { splitGateSteps, gateStateOnlyStepWarning } from "../orchestration/gate-runner.js";
@@ -269,6 +269,13 @@ export async function validateRepoRegistry(
       if (stateWarning) warnings.push(`repos entry "${key}" ungatedLandingCheckCommand: ${stateWarning}`);
       ungatedLandingCheckCommand = entry.ungatedLandingCheckCommand;
     }
+    let reviewWorktreeExclude: string[] | undefined;
+    if (entry.reviewWorktreeExclude !== undefined) {
+      const bad = reviewWorktreeExcludeProblem(entry.reviewWorktreeExclude);
+      if (bad) return { ok: false, error: `repos entry "${key}" reviewWorktreeExclude ${bad}` };
+      const patterns = entry.reviewWorktreeExclude as string[];
+      if (patterns.length > 0) reviewWorktreeExclude = [...patterns];
+    }
     seenKeys.add(key);
     seenPathKeys.add(pathKey);
     out.push({
@@ -276,6 +283,7 @@ export async function validateRepoRegistry(
       ...(gateCommand === undefined ? {} : { gateCommand }),
       ...(noGateByDesign === undefined ? {} : { noGateByDesign }),
       ...(ungatedLandingCheckCommand === undefined ? {} : { ungatedLandingCheckCommand }),
+      ...(reviewWorktreeExclude === undefined ? {} : { reviewWorktreeExclude }),
     });
   }
   return { ok: true, value: out, warnings };

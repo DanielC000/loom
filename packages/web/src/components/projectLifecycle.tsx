@@ -383,6 +383,8 @@ function RepoRegistryEditor({ project }: { project: Project }) {
       path: r.path.trim(),
       gateCommand: r.gateCommand?.trim() || undefined,
       ungatedLandingCheckCommand: r.ungatedLandingCheckCommand?.trim() || undefined,
+      // The input splits on single spaces so that typing one is possible; the blanks go here.
+      reviewWorktreeExclude: r.reviewWorktreeExclude?.some(Boolean) ? r.reviewWorktreeExclude.filter(Boolean) : undefined,
     }))
     .filter((r) => r.key || r.path);
   const dirty = JSON.stringify(clean) !== JSON.stringify(saved);
@@ -435,6 +437,9 @@ function RepoRegistryEditor({ project }: { project: Project }) {
               <Input mono placeholder="ungated landing check command (optional)" value={r.ungatedLandingCheckCommand ?? ""}
                 onChange={(e) => edit(i, { ungatedLandingCheckCommand: e.target.value })}
                 aria-label={`Repo ${i + 1} ungated landing check command`} style={{ flex: "2 1 200px", minWidth: 0 }} />
+              <Input mono placeholder="left out of review worktrees, e.g. /evidence/**/*.log (optional)" value={(r.reviewWorktreeExclude ?? []).join(" ")}
+                onChange={(e) => edit(i, { reviewWorktreeExclude: e.target.value.split(" ") })}
+                aria-label={`Repo ${i + 1} left out of review worktrees`} style={{ flex: "2 1 200px", minWidth: 0 }} />
             </div>
             {!!r.ungatedLandingCheckCommand?.trim() && !r.gateCommand?.trim() && (
               <span style={{ fontSize: fs.sm, color: color.attnText, lineHeight: 1.5, paddingLeft: 126 }}>

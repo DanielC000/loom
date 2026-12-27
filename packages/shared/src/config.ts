@@ -457,6 +457,33 @@ export const ORCHESTRATION_TIMEOUT_MS_BOUNDS = {
   ungatedLandingCheckTimeoutMs: { min: 1000, max: 1_800_000 },
 } as const;
 
+/** Bounds of a repo's `reviewWorktreeExclude` (card f6e67afa). */
+export const REVIEW_EXCLUDE_MAX_PATTERNS = 20;
+export const REVIEW_EXCLUDE_MAX_PATTERN_CHARS = 200;
+
+/**
+ * Why `patterns` is not an acceptable `reviewWorktreeExclude`, or null. One rule for the project key and the
+ * registry entry. A pattern starts with "/" and a LITERAL top-level name, so none can take the whole tree away.
+ *
+ * @decision f6e67afa — never accept a pattern that is not anchored under one literal top-level name.
+ */
+export function reviewWorktreeExcludeProblem(patterns: unknown): string | null {
+  if (!Array.isArray(patterns)) return "must be a list of patterns";
+  if (patterns.length > REVIEW_EXCLUDE_MAX_PATTERNS) return `holds more than ${REVIEW_EXCLUDE_MAX_PATTERNS} patterns`;
+  for (const p of patterns) {
+    if (typeof p !== "string" || p.length === 0) return "holds an entry that is not a non-empty string";
+    if (p.length > REVIEW_EXCLUDE_MAX_PATTERN_CHARS) return `holds a pattern longer than ${REVIEW_EXCLUDE_MAX_PATTERN_CHARS} characters`;
+    // Whitespace, control and format characters, backslashes and commas (the settings field splits on spaces).
+    if (/[\s\p{C}\\,]/u.test(p)) return "holds a pattern with whitespace, a control character, a backslash or a comma";
+    const top = /^\/([^/]+)(?:\/|$)/.exec(p)?.[1];
+    if (top === undefined || /[*?[\]]/.test(top) || top.startsWith(".")) {
+      return `holds ${JSON.stringify(p)}: a pattern starts with "/" and a literal top-level name that does not start with "."`;
+    }
+    if (p.split("/").some((part) => part === "." || part === "..")) return `holds ${JSON.stringify(p)}: "." and ".." segments are not allowed`;
+  }
+  return null;
+}
+
 /** Max chars of the `orchestration.kickoffPlanFile` content injected into a kickoff (head-truncated with an
  *  explicit marker). A fixed constant on purpose — no config knob. */
 export const KICKOFF_PLAN_MAX_CHARS = 8000;
@@ -751,6 +778,13 @@ export interface OrchestrationConfig {
    * trust/omission posture. Default 600000 (10 minutes); bounds in `ORCHESTRATION_TIMEOUT_MS_BOUNDS`.
    */
   ungatedLandingCheckTimeoutMs: number;
+  /**
+   * Tracked files a REVIEW worktree of the PRIMARY repo is cut without (gitignore-style, anchored:
+   * `reviewWorktreeExcludeProblem`). [] (default) = the full tree, as every other worktree always is. A
+   * registered repo carries its own `RepoRegistryEntry.reviewWorktreeExclude` and never inherits this one.
+   * HUMAN and elevated Lead only: a pattern can hide a file from the reviewer.
+   */
+  reviewWorktreeExclude: string[];
   /**
    * Opt-in "current plan" file: a repo-relative path in the PRIMARY repo whose fresh content is injected
    * at session-START boundaries only (worker kickoff/recycle/unpark/resume/wake; manager kickoff/recycle),
@@ -2048,7 +2082,7 @@ export const PLATFORM_DEFAULTS: ResolvedConfig = {
   },
   // no automated gate by default (the two-step review is the gate); cap concurrent workers at 3;
   // the cron Scheduler is OFF by default (opt-in via config or LOOM_SCHEDULER_ENABLED=1)
-  orchestration: { gateCommand: "", mergeGate: "on", gateCommandTimeoutMs: 600000, ungatedLandingCheckCommand: "", kickoffPlanFile: "", triggerChecklists: [], ungatedLandingCheckTimeoutMs: 600000, deployCommand: "", deployCommandTimeoutMs: 120000, alertWebhookTimeoutMs: 5000, maxConcurrentWorkers: 3, maxConcurrentManagers: 3, maxConcurrentAuditors: 2, maxConcurrentGates: 1, gateRetry: { enabled: true, settleMs: 5000 }, schedulerEnabled: false, recycleAtContextRatio: 0.80, emergencyRecycleAtContextRatio: 0.90, workerContextWarnRatio: 0.60, workerContextInterruptRatio: 0.85, recycleNudgeIntervalMinutes: 20, maxUnansweredRecycleNudges: 3, managerBlindTurnMinutes: 30, recycleAtTurnsNoTelemetry: 150, idleNudgeMinutes: 45, maxUnansweredNudges: 2, idleDefaultSnoozeMinutes: 30, idleWorkerMinutes: 45, staleRequestMinutes: 1440, maxNoticesPerHour: 6, attachmentMaxBytes: 25 * 1024 * 1024, attachmentMaxCount: 10, stuckWorkerMinutes: 60, crashRecoveryMaxAttempts: 3, resumeDocFilename: "Orchestrator Log.md", rotationMarkers: [], rotationLiveCommitmentsHeading: "", rotationLiveCommitmentsFloor: 0, rotationLiveCommitmentsMarker: "", commitTrailers: "on", commitLogBody: "on", distImporterAdvisory: "auto", cardPolicies: [], tasklessGuardedPaths: [] },
+  orchestration: { gateCommand: "", mergeGate: "on", gateCommandTimeoutMs: 600000, ungatedLandingCheckCommand: "", reviewWorktreeExclude: [], kickoffPlanFile: "", triggerChecklists: [], ungatedLandingCheckTimeoutMs: 600000, deployCommand: "", deployCommandTimeoutMs: 120000, alertWebhookTimeoutMs: 5000, maxConcurrentWorkers: 3, maxConcurrentManagers: 3, maxConcurrentAuditors: 2, maxConcurrentGates: 1, gateRetry: { enabled: true, settleMs: 5000 }, schedulerEnabled: false, recycleAtContextRatio: 0.80, emergencyRecycleAtContextRatio: 0.90, workerContextWarnRatio: 0.60, workerContextInterruptRatio: 0.85, recycleNudgeIntervalMinutes: 20, maxUnansweredRecycleNudges: 3, managerBlindTurnMinutes: 30, recycleAtTurnsNoTelemetry: 150, idleNudgeMinutes: 45, maxUnansweredNudges: 2, idleDefaultSnoozeMinutes: 30, idleWorkerMinutes: 45, staleRequestMinutes: 1440, maxNoticesPerHour: 6, attachmentMaxBytes: 25 * 1024 * 1024, attachmentMaxCount: 10, stuckWorkerMinutes: 60, crashRecoveryMaxAttempts: 3, resumeDocFilename: "Orchestrator Log.md", rotationMarkers: [], rotationLiveCommitmentsHeading: "", rotationLiveCommitmentsFloor: 0, rotationLiveCommitmentsMarker: "", commitTrailers: "on", commitLogBody: "on", distImporterAdvisory: "auto", cardPolicies: [], tasklessGuardedPaths: [] },
   // auto-backup on by default: snapshot loom.db on boot + hourly + before a self-host restart, keep 48
   backup: { intervalMinutes: 60, keep: 48, enabled: true },
   // daemon-global platform tuning defaults (rate-limit numbers, watcher cadences, op timeouts). These
@@ -2707,6 +2741,7 @@ export function resolveConfig(
       // gateCommand/gateCommandTimeoutMs, no env layer, no cadence-changing semantics of its own.
       ungatedLandingCheckCommand: override.orchestration?.ungatedLandingCheckCommand ?? d.orchestration.ungatedLandingCheckCommand,
       ungatedLandingCheckTimeoutMs: override.orchestration?.ungatedLandingCheckTimeoutMs ?? d.orchestration.ungatedLandingCheckTimeoutMs,
+      reviewWorktreeExclude: override.orchestration?.reviewWorktreeExclude ?? d.orchestration.reviewWorktreeExclude,
       kickoffPlanFile: override.orchestration?.kickoffPlanFile ?? d.orchestration.kickoffPlanFile,
       triggerChecklists: (() => { const p = parseTriggerChecklists(override.orchestration?.triggerChecklists); return p.ok ? p.checklists : []; })(),
       // Scoped per-project deploy (mirrors gateCommand's resolution exactly).

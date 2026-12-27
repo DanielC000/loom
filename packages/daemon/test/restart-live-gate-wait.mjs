@@ -19,7 +19,9 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { execSync } from "node:child_process";
 import { registerForCleanup } from "./_tmp-fixture.mjs";
+import { commitAll } from "./_git-commit.mjs";
 import { waitUntil, deferred } from "./_wait.mjs";
 
 process.env.LOOM_HOME = path.join(os.tmpdir(), `lm-rlgw-${Date.now().toString(36)}-${process.pid}`);
@@ -41,6 +43,13 @@ const sfx = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}
 const DIR = path.join(os.tmpdir(), `lm-rlgw-dir-${sfx}`);
 registerForCleanup(DIR);
 fs.mkdirSync(DIR, { recursive: true });
+// run_gate asks git about the worker's folder before anything else: a real repository and a real worktree.
+const WT = path.join(os.tmpdir(), `lm-rlgw-wt-${sfx}`);
+registerForCleanup(WT);
+fs.writeFileSync(path.join(DIR, "README.md"), "# rlgw\n");
+execSync("git init -q && git config user.email rlgw@loom && git config user.name rlgw", { cwd: DIR });
+commitAll(DIR, "init", "-c user.email=rlgw@loom -c user.name=rlgw");
+execSync(`git worktree add -q -b loom/rlgw "${WT}"`, { cwd: DIR });
 
 const db = new Db(path.join(os.tmpdir(), `lm-rlgw-db-${sfx}.db`));
 const ids = { p1: `rlgw-p1-${sfx}`, p2: `rlgw-p2-${sfx}`, a1: `rlgw-a1-${sfx}`, a2: `rlgw-a2-${sfx}`, m1: `rlgw-m1-${sfx}`, m2: `rlgw-m2-${sfx}`, w2: `rlgw-w2-${sfx}`, w3: `rlgw-w3-${sfx}`, w4: `rlgw-w4-${sfx}` };
@@ -50,7 +59,7 @@ for (const [p, a] of [[ids.p1, ids.a1], [ids.p2, ids.a2]]) {
 }
 const session = (id, projectId, agentId, role, parentSessionId = null) => db.insertSession({
   id, projectId, agentId, engineSessionId: null, title: null, cwd: DIR, processState: "live", resumability: "unknown", busy: false,
-  createdAt: now, lastActivity: now, lastError: null, role, parentSessionId, ...(role === "worker" ? { worktreePath: DIR } : {}),
+  createdAt: now, lastActivity: now, lastError: null, role, parentSessionId, ...(role === "worker" ? { worktreePath: WT } : {}),
 });
 session(ids.m1, ids.p1, ids.a1, "manager");
 session(ids.m2, ids.p2, ids.a2, "manager");

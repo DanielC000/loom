@@ -37,6 +37,8 @@ export interface RepoRegistryEntry {
    * back" posture `gateCommand`'s own doc states. Omitted surfaces as `undefined` via {@link ResolvedRepo}.
    */
   ungatedLandingCheckCommand?: string;
+  /** This repo's OWN `orchestration.reviewWorktreeExclude`; never inherited from the project-level one. */
+  reviewWorktreeExclude?: string[];
 }
 
 /** A project's two bindings + its config override blob. */

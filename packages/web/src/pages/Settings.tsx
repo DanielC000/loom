@@ -585,6 +585,8 @@ interface ProjectConfigFields {
   gateCommand: string;
   ungatedLandingCheckCommand: string;
   ungatedLandingCheckTimeout: string;
+  /** `orchestration.reviewWorktreeExclude`, edited as space-separated patterns. */
+  reviewWorktreeExclude: string;
   kickoffPlanFile: string;
   cadence: CadenceDraft;
   commitMessage: CommitMessageDraft;
@@ -642,6 +644,7 @@ function projectConfigFieldsOf(ov: ProjectConfigOverride): ProjectConfigFields {
     gateCommand: orch?.gateCommand ?? "",
     ungatedLandingCheckCommand: orch?.ungatedLandingCheckCommand ?? "",
     ungatedLandingCheckTimeout: msStr(orch?.ungatedLandingCheckTimeoutMs, "s"),
+    reviewWorktreeExclude: (orch?.reviewWorktreeExclude ?? []).join(" "),
     kickoffPlanFile: orch?.kickoffPlanFile ?? "",
     cadence: cadenceDraftFrom(orch),
     commitMessage: commitMessageDraftFrom(orch),
@@ -706,6 +709,7 @@ const PROJECT_CONFIG_COMPARERS: FieldComparers<ProjectConfigFields> = {
   gateCommand: trimmedEq,
   ungatedLandingCheckCommand: trimmedEq,
   ungatedLandingCheckTimeout: trimmedEq,
+  reviewWorktreeExclude: trimmedEq,
   kickoffPlanFile: trimmedEq,
   deployCommand: trimmedEq,
   pythonInterpreter: trimmedEq,
@@ -737,6 +741,7 @@ const PROJECT_CONFIG_FIELD_LABELS: Record<keyof ProjectConfigFields, string> = {
   gateCommand: "Gate command",
   ungatedLandingCheckCommand: "Ungated landing check command",
   ungatedLandingCheckTimeout: "Ungated landing check timeout (s)",
+  reviewWorktreeExclude: "Left out of review worktrees",
   kickoffPlanFile: "Current-plan file",
   cadence: "Merge gate",
   commitMessage: "Commit message",
@@ -800,6 +805,7 @@ function ConfigEditor({ project }: { project: Project }) {
   const [ungatedLandingCheckTimeout, setUngatedLandingCheckTimeout] = useState(mounted.ungatedLandingCheckTimeout);
   // Opt-in current-plan file (repo-relative, read live from the primary checkout at session-start boundaries).
   const [kickoffPlanFile, setKickoffPlanFile] = useState(mounted.kickoffPlanFile);
+  const [reviewWorktreeExclude, setReviewWorktreeExclude] = useState(mounted.reviewWorktreeExclude);
   // Human-only merge-gate CADENCE (card e8df2659's on/off, widened to three values by card 00664e74).
   // The STORED shape stays `mergeGate: "on" | "off"` + an optional `mergeGateInterval`; the CONTROL is
   // three-valued, because "off with an interval 5" runs the gate regularly and calling that "off" would be
@@ -878,7 +884,7 @@ function ConfigEditor({ project }: { project: Project }) {
 
   // The live field values, as ONE record — what gets diffed, reconciled and narrowed into a payload below.
   const values: ProjectConfigFields = {
-    allowText, gateCommand, ungatedLandingCheckCommand, ungatedLandingCheckTimeout, kickoffPlanFile, cadence, commitMessage, distAdvisory, maxWorkers, maxManagers, recycle, emergencyRecycle,
+    allowText, gateCommand, ungatedLandingCheckCommand, ungatedLandingCheckTimeout, reviewWorktreeExclude, kickoffPlanFile, cadence, commitMessage, distAdvisory, maxWorkers, maxManagers, recycle, emergencyRecycle,
     workerCtxWarn, workerCtxInterrupt, idleNudge,
     stuckWorker, blindTurn, maxUnanswered, idleSnooze, docLint, pythonInterpreter, gateTimeout,
     webhookTimeout, deployCommand, deployTimeout, alertWebhookUrl, alertWebhookEventsText,
@@ -890,6 +896,7 @@ function ConfigEditor({ project }: { project: Project }) {
     setAllowText(v.allowText); setGateCommand(v.gateCommand);
     setUngatedLandingCheckCommand(v.ungatedLandingCheckCommand); setUngatedLandingCheckTimeout(v.ungatedLandingCheckTimeout);
     setKickoffPlanFile(v.kickoffPlanFile);
+    setReviewWorktreeExclude(v.reviewWorktreeExclude);
     setCadence(v.cadence);
     setCommitMessage(v.commitMessage);
     setDistAdvisory(v.distAdvisory);
@@ -958,6 +965,11 @@ function ConfigEditor({ project }: { project: Project }) {
     if (include("ungatedLandingCheckCommand")) {
       if (ungatedLandingCheckCommand.trim()) orch.ungatedLandingCheckCommand = ungatedLandingCheckCommand.trim();
       else unset.push("orchestration.ungatedLandingCheckCommand");
+    }
+    if (include("reviewWorktreeExclude")) {
+      const patterns = reviewWorktreeExclude.split(/\s+/).filter(Boolean);
+      if (patterns.length > 0) orch.reviewWorktreeExclude = patterns;
+      else unset.push("orchestration.reviewWorktreeExclude");
     }
     if (include("kickoffPlanFile")) {
       if (kickoffPlanFile.trim()) orch.kickoffPlanFile = kickoffPlanFile.trim();
@@ -1385,6 +1397,11 @@ function ConfigEditor({ project }: { project: Project }) {
             {ungatedLandingCheckCommand.trim() && !gateCommand.trim() && (
               <Hint style={{ color: color.attnText }}>no gate command is configured for this project — this check is nested inside the same gate-skip logic, so with no gate command there is no interval to skip and it will never run</Hint>
             )}
+          </label>
+          <label style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 420, marginTop: 8 }}>
+            <span style={fieldLabel}>Left out of review worktrees</span>
+            <Input mono value={reviewWorktreeExclude} onChange={(e) => setReviewWorktreeExclude(e.target.value)} placeholder="e.g. /evidence/**/*.log (blank = full tree)" />
+            <Hint>space-separated patterns, each starting with / and a top-level name · only a REVIEW worker's worktree of the primary repo is cut without them, and the reviewer is told · files the reviewed branch changes stay · the first such cut turns extensions.worktreeConfig on in the repo's own git config, for good, and moves core.worktree (a submodule) or core.bare = true (a bare repo) from config to config.worktree</Hint>
           </label>
           <label style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 420, marginTop: 8 }} data-testid="kickoff-plan-file-field">
             <span style={fieldLabel}>Current-plan file</span>

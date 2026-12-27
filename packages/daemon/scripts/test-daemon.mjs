@@ -1363,6 +1363,11 @@ const TEST_TIMEOUT_OVERRIDES = {
   "merge-gate-reuse-robustness": 230_000, // 77s against the 120s default
   "project-checkout-branch-create": 230_000, // 76s against the 120s default
   "cut-base-sha-confirm-and-batch": 230_000, // 74s against the 120s default
+  // card f6e67afa: some thirty real-git worlds, one after another; solo 119s to 267s (the last on a loaded host)
+  "review-sparse-worktree": 540_000,
+  // card f6e67afa: a table of every state of a folder and real spawns after each way out; solo 112s to 187s
+  "review-sparse-pointers": 420_000,
+  "landed-folder-sparse": 450_000, // card f6e67afa: real landings and two reviews; 82s to 217s on one loaded win32 host
 };
 // Card fc53ea74: codex-doctrine-real-spawn's own 300_000 override moved to
 // `_codex-real-spawn-lock.mjs`'s `CODEX_OWN_WORK_BUDGET_MS` (that file's own doc carries card 3791b14e's

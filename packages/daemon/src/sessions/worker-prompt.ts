@@ -1,6 +1,7 @@
 import type { Project, RepoRegistryEntry } from "@loom/shared";
 import type { ResolvedRepo } from "../projects/resolve-repo.js";
-import type { ReusedDirtyWorktreeInfo, DiscardedOnRecutInfo, StaleBaseInfo } from "../git/worktrees.js";
+import type { NotOnDisk } from "../git/review-sparse.js";
+import { nulPathLabel, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo } from "../git/worktrees.js";
 import { handMerge, INTENT_TO_ADD_FACT, LINK_CHECK_FACT } from "../git/forward-preflight.js";
 import { recutCopiesText, type RecutCopies } from "../git/recut-copy.js";
 import { MOVE_HOW, SHELL_NAME_FACT } from "../git/shell-name.js";
@@ -19,6 +20,56 @@ export interface ReviewOfInfo {
   /** That branch's tip commit sha AT SPAWN TIME — a pinned snapshot, not a live pointer (see the block's
    *  own text: the worker is told explicitly that a later push to the reviewed branch is NOT reflected). */
   headSha: string;
+  /** Set when the worktree was cut without some tracked files (the repo's `reviewWorktreeExclude`). */
+  notOnDisk?: { patterns: string[]; leftOut: number | null; kept: number };
+  /** For the manager: that cut was asked for and failed, so the worktree holds the full tree. */
+  fullTreeWarning?: string;
+}
+
+const NOT_SEEN_BY_RUNS = "A build or test run here does not see them either; `run_gate` puts them back first.";
+/** How many of the folder's own pattern lines a kickoff names. */
+const MAX_PATTERNS_SHOWN = 20;
+
+/** A text a worker could have written (a pattern line, an error naming a path): one line, shortened, no live frame. */
+const workerText = (s: string): string => nulPathLabel(s).replace(/`/g, "'");
+
+/**
+ * The reviewer's notice about files that are not on disk.
+ * @decision f6e67afa — never cut a review worktree sparse without saying so in the reviewer's own kickoff.
+ */
+function notOnDiskText(n: NonNullable<ReviewOfInfo["notOnDisk"]>): string {
+  return `\n\n**⚠ Not every tracked file is on disk here.** This worktree was cut without what matches ${n.patterns.map((p) => `\`${p}\``).join(", ")}: ` +
+    `${n.leftOut ?? "an uncounted number of"} tracked file(s) are missing from the folder but ARE part of the commit. Every file the reviewed branch adds or changes is on disk. ` +
+    `${NOT_SEEN_BY_RUNS} ` +
+    "Read any other one with `git show HEAD:<path>`; `git ls-files -v` marks the missing ones with `S`. Searching the folder does not see them " +
+    "(`git grep <text> HEAD` does). Never conclude that a file does not exist because it is not on disk.";
+}
+
+/** The same notice for an EXISTING folder, from what the folder itself answered. */
+function lackingText(n: NotOnDisk): string {
+  const read = "Read one with `git show HEAD:<path>`, search them with `git grep <text> HEAD` (searching the folder does not see them), " +
+    "and `git ls-files -v` marks the missing ones with `S`. Never conclude that a file does not exist because it is not on disk.";
+  // A short text of its own: the reason is written for a person, and cut it loses its warnings.
+  const ended = n.state === "unknown" && n.unfinished === "may" ? "may not have finished" : "did not finish";
+  const alsoCut = n.state === "unknown" && n.unfinished ? ` An earlier restore of the full tree ${ended}, so files on disk may be CUT OFF.` : "";
+  if (n.state === "unknown" && n.kind === "unfinished") {
+    return "\n\n**⚠ An earlier restore of the full tree did not finish, so files on disk may be CUT OFF:** `git status` names them. " +
+      "Report this to your manager before you run a check.";
+  }
+  if (n.state === "unknown" && n.kind === "no-answer") {
+    return "\n\n**⚠ git did not answer about this folder, so nothing is known and tracked files may be missing:** " +
+      "ask your manager for another try before you run a check." + alsoCut;
+  }
+  if (n.state === "unknown") {
+    return "\n\n**⚠ Tracked files may be missing from this folder, or its git data is mixed up.** Run no check here and no git command " +
+      "that writes: report this to your manager first." + alsoCut;
+  }
+  const more = n.patterns.length - MAX_PATTERNS_SHOWN;
+  const shown = n.patterns.slice(0, MAX_PATTERNS_SHOWN).map((p) => `\`${workerText(p)}\``).join(", ") + (more > 0 ? ` (+${more} more)` : "");
+  const left = n.patterns.length > 0 ? ` (left out: ${shown})` : "";
+  return `\n\n**⚠ Not every tracked file is on disk here:** ${n.count} tracked file(s) are missing from the folder${left} but ARE part of the commit. ` +
+    `${NOT_SEEN_BY_RUNS} ${read}` +
+    (n.unfinished ? " An earlier restore of the full tree did not finish, so files that ARE on disk may be cut off; `git status` names them." : "");
 }
 
 /**
@@ -158,6 +209,8 @@ export function composeWorkerStartupPrompt(
   unprotected?: { forWorker: string; safeOnly: boolean },
   // `WorktreeInfo.recutCopies`: Loom's copies of edits this card's re-cuts discarded.
   recutCopies?: RecutCopies,
+  // What an existing folder lacks (`readNotOnDisk`); omitted when nothing.
+  notOnDisk?: NotOnDisk,
 ): string {
   const base = brief?.trim();
   const body = base ? `${base}\n\n---\n\n${dynamicPart}` : dynamicPart;
@@ -279,11 +332,12 @@ export function composeWorkerStartupPrompt(
       `cut from the TIP of \`${reviewOf.branch}\` at commit \`${reviewOf.headSha}\`, not from the mainline. ` +
       "Ordinary `Read`/`Grep` already shows the reviewed code; no `git show <branch>:<path>` needed. It is " +
       "a PINNED SNAPSHOT from spawn time: later pushes to that branch are not reflected — say so in your " +
-      "report if timing matters, and ask for a fresh review spawn for the latest tip."
+      "report if timing matters, and ask for a fresh review spawn for the latest tip." +
+      (reviewOf.notOnDisk ? notOnDiskText(reviewOf.notOnDisk) : "")
     : "";
   const safeBlock = unprotected ? `\n\n**⚠ Before anything else in this worktree:** ${unprotected.forWorker}` : "";
   const recutBlock = recutBlocked && !unprotected
     ?`\n\n**⚠ Loom did not reset this worktree** because ${recutBlocked.why}. ${recutBlocked.remedy}`
     : "";
-  return `${block}${refBlock}${repoBlock}${dirtyBlock}${discardedBlock}${safeBlock}${recutBlock}${opBlock}${staleBlock}${reviewBlock}\n\n${body}`;
+  return `${block}${refBlock}${repoBlock}${dirtyBlock}${discardedBlock}${safeBlock}${recutBlock}${opBlock}${staleBlock}${reviewBlock}${notOnDisk ? lackingText(notOnDisk) : ""}\n\n${body}`;
 }
