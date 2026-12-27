@@ -29,11 +29,10 @@ No engine was started for this card.
 - That a deny by bare name removes `PowerShell`, `Monitor`, `REPL`, `Artifact` and the rest as it does any tool.
 - That the CLI ignores a name it does not have (`MultiEdit` has been on the list without trouble).
 
-No row drives the real `createPty` with the flag on. The rows check the built list and `buildSpawnArgs`; that `createPty` hands the flag to `disallowedToolsForSpawn` is read from the code.
+The rows of this record check the built list and `buildSpawnArgs`. That `createPty` hands the flag to `disallowedToolsForSpawn` is driven by `test/restricted-survives-run-and-plain.mjs`.
 
 ## Not covered
 
-- A run, and a forced plain start, do not apply `restrictedTools` at all (card `f6152255`). The Profiles help text says so; that card takes the sentence out again.
 - A restricted role-less session started by a person loses `SendMessage`, but still **receives** from other sessions: the inbound refusal follows `crossSessionLockdown`, which does not look at the flag.
 - A chat message that starts with `!` (card `4050bdf1`).
 - Hooks and plugin monitors run commands without the model.

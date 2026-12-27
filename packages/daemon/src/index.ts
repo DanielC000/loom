@@ -880,6 +880,7 @@ async function main(): Promise<void> {
     // than throwing into the spawn hot path — the capability just spawns without its credential.
     getCapabilityCatalog: () => db.listCapabilityDefs(),
     getSessionMailAccess: (sid) => db.getSession(sid)?.mailAccess ?? null,
+    getSessionRestrictedTools: (sid) => db.getSession(sid)?.restrictedTools === true,
     getSessionRemoteControl: (sid) => db.getSession(sid)?.remoteControl ?? null,
     // Card f2abce7e: fail-closed project scope check BEFORE decrypting — a project-scoped connection
     // resolves ONLY when this spawn's own projectId matches (null on the connection = global, unchanged

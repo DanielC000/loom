@@ -8453,6 +8453,8 @@ export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   "packages/daemon/test/canonical-git-worktree-backpointer.mjs",
   // Card 64cba82c: presence regex over compiled dist/index.js for the PtyHost Remote Control wiring line.
   "packages/daemon/test/remote-control-wiring-pin.mjs",
+  // Card f6152255: presence regex over compiled dist/index.js for the PtyHost restricted-tools reader line.
+  "packages/daemon/test/restricted-tools-wiring-pin.mjs",
   // Card 96c8bd32: presence regexes over real src/index.ts TEXT for the first-prompt record's two wiring lines.
   "packages/daemon/test/first-prompt-wiring.mjs",
 ];

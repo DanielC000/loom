@@ -266,9 +266,10 @@ export const PROFILE_FIELD_CONSUMERS: Record<string, FieldConsumption> = {
         // compiled dist/ output, comments included (tsc keeps them by default), for that feature's name
         // outside its own accepted baseline, and even a comment quoting it here would compile straight
         // into the shipped npm package. This shorter prefix is still unique within the claude-create-pty
-        // region and still proves the real thing: restrictedTools feeds disallowedToolsForSpawn.
-        pattern: `disallowedToolsForSpawn(opts.role, opts.restrictedTools,`,
-        note: "createPty unions RESTRICTED_NATIVE_TOOLS into --disallowedTools when opts.restrictedTools is set.",
+        // region and still proves the real thing: restrictedTools feeds disallowedToolsForSpawn, through
+        // `restrictedForSpawn` (opts.restrictedTools OR the session row's).
+        pattern: `disallowedToolsForSpawn(opts.role, this.restrictedForSpawn(opts),`,
+        note: "createPty unions RESTRICTED_NATIVE_TOOLS into --disallowedTools when opts.restrictedTools or the session row is restricted.",
       },
       {
         // Card 0770d916 fix: codex's ENTIRE permission model is exactly two coarse, session-wide levers

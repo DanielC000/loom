@@ -8952,17 +8952,41 @@ export class Db {
     const s = this.getSession(sessionId);
     if (s) this.db.prepare("UPDATE sessions SET remote_control = ? WHERE id = ?").run(this.currentRemoteControlPin(s.agentId, s.projectId), sessionId);
   }
-  /** Inserts the row. A `mailAccess` pin is clamped to the agent's current profile and written back onto `s`. */
-  insertSession(s: Session): void {
+  /**
+   * The `restrictedTools` a NEW row holds. A row that continues another (`sourceId`) takes that row's STORED value;
+   * any other row is a new start: restricted if the caller says so OR the agent's current profile does. A new start
+   * that takes over a conversation (`revivedId`) is also restricted if that row is. A missing agent, or a null or
+   * dangling profile, adds nothing. A lookup that throws fails the insert.
+   *
+   * @decision f6152255 — never take a carried value from the caller, and never re-read the profile for a carried
+   * row or an existing one: the owner switches a restriction off per session, and that must hold. A revive is not
+   * a carried row: the manager makes it, so never let the source's `false` beat the profile there.
+   */
+  private restrictedToolsForInsert(s: Session, sourceId: string | undefined, revivedId: string | undefined): boolean {
+    const source = sourceId ? this.getSession(sourceId) : undefined;
+    if (source) return source.restrictedTools === true;
+    if (revivedId && this.getSession(revivedId)?.restrictedTools === true) return true;
+    if (s.restrictedTools === true) return true;
+    const profileId = this.getAgent(s.agentId)?.profileId;
+    return !!profileId && this.getProfile(profileId)?.restrictedTools === true;
+  }
+  /**
+   * Inserts the row. A `mailAccess` pin is clamped to the agent's current profile and `restrictedTools` is set by
+   * {@link restrictedToolsForInsert}; both are written back onto `s`. `continuesSessionId` names the row a fork
+   * comes from; a recycle successor's `recycledFrom` names it by itself. `revivesSessionId` names the merged worker
+   * whose conversation a revive takes over: the new row is still a new start.
+   */
+  insertSession(s: Session, opts: { continuesSessionId?: string; revivesSessionId?: string } = {}): void {
+    const sourceId = opts.continuesSessionId ?? s.recycledFrom ?? undefined;
     // @decision 4bd01bb0 — the one place a successor joins its predecessor's pause: before the row exists.
     const pause = s.recycledFrom ? this.recycleObserver : undefined;
-    if (!pause) this.writeSessionRow(s);
+    if (!pause) this.writeSessionRow(s, sourceId, opts.revivesSessionId);
     else {
       try {
         // @decision b4256302 — a successor's row and its place in a standing pause are written together or not at all.
         this.runInTransaction(() => {
           const changed = pause.recycleLinked(s.recycledFrom!, s.id);
-          this.writeSessionRow(s);
+          this.writeSessionRow(s, sourceId, opts.revivesSessionId);
           if (changed) pause.save();
         });
       } catch (e) {
@@ -8975,8 +8999,9 @@ export class Db {
     this.notifySessionChanged(s.id);
   }
 
-  private writeSessionRow(s: Session): void {
+  private writeSessionRow(s: Session, sourceId: string | undefined, revivedId: string | undefined): void {
     if (s.mailAccess) s.mailAccess = this.mailPinForInsert(s.agentId, s.mailAccess);
+    s.restrictedTools = this.restrictedToolsForInsert(s, sourceId, revivedId);
     this.db.prepare(
       `INSERT INTO sessions (
          id,project_id,agent_id,engine_session_id,title,cwd,process_state,resumability,busy,

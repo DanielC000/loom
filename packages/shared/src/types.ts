@@ -259,8 +259,7 @@ export interface Profile {
    * Opt-in RESTRICTED-tools capability (blast-radius control for a chat-reachable Companion): when true, a
    * session under this rig is spawned with a curated, HARDCODED set of dangerous NATIVE tools (the list is
    * `RESTRICTED_NATIVE_TOOLS` in the daemon's `pty/host.ts`) REMOVED from the model's tool list
-   * (appended to `--disallowedTools`, unioned with the role's human-prompt disallow). A run and a forced
-   * plain start do not apply the flag yet (card f6152255). SUBTRACTIVE — unlike
+   * (appended to `--disallowedTools`, unioned with the role's human-prompt disallow). SUBTRACTIVE — unlike
    * browserTesting/documentConversion it confers no capability, it withdraws one. Default OFF (absent/false)
    * and fully additive — a rig without it spawns byte-identically to today (the disallow list is exactly the
    * role's human-prompt tools). Least-privilege by construction: the tool set is fixed, never agent- or
@@ -745,6 +744,11 @@ export interface AgentRun {
   createdAt: string;
   startedAt: string | null;
   endedAt: string | null;
+  /**
+   * Whether the run's session lost the restricted tools. Set only by the human runs routes, from the session
+   * row (not a column of the run); null when there is no session row to read, which is unknown.
+   */
+  restrictedTools?: boolean | null;
 }
 
 /**

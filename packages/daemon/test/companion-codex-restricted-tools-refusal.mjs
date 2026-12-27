@@ -72,6 +72,7 @@ const mkSession = (harness) => {
     id, projectId: projId, agentId, engineSessionId: eng, title: null, cwd, processState: "exited", resumability: "resumable",
     busy: false, createdAt: now, lastActivity: now, lastError: null, role: "assistant", restrictedTools: false, harness,
   });
+  db.setRestrictedTools(id, false); // a row from before its profile was restricted; a new one takes the flag
   const tp = engineTranscriptPath(cwd, eng);
   fs.mkdirSync(path.dirname(tp), { recursive: true });
   fs.writeFileSync(tp, JSON.stringify({ type: "user", message: { content: "hi" } }) + "\n");

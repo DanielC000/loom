@@ -69,6 +69,9 @@ db.insertSession({
   processState: "live", resumability: "resumable", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "assistant",
   restrictedTools: false,
 });
+// A new row takes the Profile's `true` (card f6152255): both companions are switched off afterwards, as an owner does.
+db.setRestrictedTools(companionSessId, false);
+db.setRestrictedTools(otherSessId, false);
 
 // A non-assistant (worker) session, to prove the route refuses a companion-shaped request on the wrong role.
 const workerAgentId = randomUUID();

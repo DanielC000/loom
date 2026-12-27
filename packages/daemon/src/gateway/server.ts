@@ -7056,16 +7056,22 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // MCP surface (no agent reaches it). Project-scoped (not key-scoped): the human operator sees ALL of a
   // project's runs across every key, with the FULL row (incl. keyId/input/result/usage/error/timestamps).
   // The per-run view is a DISTINCT path from the key-authed GET /api/runs/:id (which stays own-run-scoped). ---
+  // `restrictedTools` is read off the run's session row, so the owner sees what the run was denied. null = no
+  // session row to read (the run never got one, or it is gone): unknown, not "unrestricted".
+  const withRunRestriction = (run: AgentRun): AgentRun => ({
+    ...run,
+    restrictedTools: (run.sessionId ? deps.db.getSession(run.sessionId)?.restrictedTools : undefined) ?? null,
+  });
   app.get("/api/projects/:id/runs", async (req, reply) => {
     const id = (req.params as { id: string }).id;
     if (!deps.db.getProject(id)) return reply.code(404).send({ error: "project not found" });
-    return deps.db.listRuns(id); // full AgentRun rows, newest first
+    return deps.db.listRuns(id).map(withRunRestriction); // full AgentRun rows, newest first
   });
   app.get("/api/projects/:id/runs/:runId", async (req, reply) => {
     const { id, runId } = req.params as { id: string; runId: string };
     const run = deps.db.getRun(runId);
     if (!run || run.projectId !== id) return reply.code(404).send({ error: "run not found" });
-    return run; // full AgentRun row (human view)
+    return withRunRestriction(run); // full AgentRun row (human view)
   });
   // A run's transcript for the R4b Runs detail pane. R2 retains a snapshot at `transcriptRef` so the
   // transcript survives JSONL pruning, but the session-transcript route (GET /api/sessions/:id/transcript)

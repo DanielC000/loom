@@ -159,6 +159,7 @@ const eventsFor = (id) => db.listEventsForSession(id).filter((e) => e.kind === "
     mkProfile("profR", { restrictedTools: true });
     mkAgent("agentR", "profR");
     mk("s-restr", "agentR", "manager");
+    db.setRestrictedTools("s-restr", false); // pinned before the profile was tightened; a new row takes the flag
     const tight = await get("s-restr");
     check("(14) restrictedTools-only drift: drifted:true, restrictedTools false->true, counts unchanged, otherChanged names it",
       tight.body.drifted === true && tight.body.restrictedTools?.pinned === false && tight.body.restrictedTools?.current === true

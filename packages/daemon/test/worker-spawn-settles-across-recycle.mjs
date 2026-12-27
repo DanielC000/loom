@@ -294,7 +294,7 @@ try {
   const srcText = fs.readFileSync(new URL("../src/sessions/service.ts", import.meta.url), "utf8");
   const sliceBetween = (text, from, to) => { const a = text.indexOf(from); const b = a < 0 ? -1 : text.indexOf(to, a); return a < 0 || b < 0 ? null : text.slice(a, b); };
   const spawnSlice = sliceBetween(strip(srcText), "const ownerSessionId = this.resolveSpawnOwner(", 'this.db.setProcessState(worker.id, "live")');
-  check("(H) spawnWorker: resolveSpawnOwner ... insertSession ... live flip is found and contains insertSession", !!spawnSlice && spawnSlice.includes("this.db.insertSession(worker)"));
+  check("(H) spawnWorker: resolveSpawnOwner ... insertSession ... live flip is found and contains insertSession", !!spawnSlice && spawnSlice.includes("this.db.insertSession(worker,"));
   check("(H) spawnWorker: NO await between resolveSpawnOwner and the live flip", !!spawnSlice && !/\bawait\b/.test(spawnSlice));
   const recycleSlice = sliceBetween(strip(srcText), "this.db.insertRecycleSuccessor(fresh, oldManagerId)", "this.attemptManagerOwnershipTransfer(oldManagerId, fresh.id)");
   check("(H) recycleManager: successor link precedes attemptManagerOwnershipTransfer", !!recycleSlice);

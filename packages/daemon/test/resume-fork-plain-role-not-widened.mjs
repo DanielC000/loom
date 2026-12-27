@@ -153,6 +153,9 @@ function seedSource(id, role, agentId = "agPlain") {
     role, browserTesting: false, documentConversion: false, capabilities: [], restrictedTools: false,
     noCommit: false, skills: null, connections: [], vaultWrite: false, harness: null,
   });
+  // A new row takes a restricted profile's flag (card f6152255). This one stands for a row written before its
+  // profile was tightened, so switch it off the way only an existing row can be.
+  db.setRestrictedTools(id, false);
   const tpath = engineTranscriptPath(repo, engId);
   fs.mkdirSync(path.dirname(tpath), { recursive: true });
   fs.writeFileSync(tpath, JSON.stringify({ type: "user", message: { content: "hi" } }) + "\n");

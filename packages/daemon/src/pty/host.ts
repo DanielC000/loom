@@ -7778,6 +7778,16 @@ export class PtyHost {
    * pinned value the router later re-reads on every call — one source, never threaded site by site.
    */
   private readonly getSessionMailAccess: (sessionId: string) => MailAccess | null;
+  /** The `restrictedTools` stored on the session ROW. A lookup that throws fails the spawn. */
+  private readonly getSessionRestrictedTools: (sessionId: string) => boolean;
+  /**
+   * Whether this spawn loses the restricted tools: the caller says so, OR the session row does.
+   *
+   * @decision f6152255 — only ever in that direction: never let a caller's `false` lift the row's restriction.
+   */
+  private restrictedForSpawn(opts: SpawnOpts): boolean {
+    return opts.restrictedTools === true || this.getSessionRestrictedTools(opts.sessionId);
+  }
   /**
    * The Remote Control value pinned on the session ROW, read at the `createPty` chokepoint so every spawn path
    * (fresh/resume/fork/recycle/boot) writes the same one. A codex spawn never reads it.
@@ -7879,6 +7889,7 @@ export class PtyHost {
       getCapabilityCatalog?: () => CapabilityDefRow[];
       resolveConnectionSecret?: (connectionId: string, projectId?: string) => string | undefined;
       getSessionMailAccess?: (sessionId: string) => MailAccess | null;
+      getSessionRestrictedTools?: (sessionId: string) => boolean;
       getSessionRemoteControl?: (sessionId: string) => RemoteControlPin;
       getIntegrationPaths?: () => { codescape?: string };
       getCodescapeSupervisorState?: () => { port: number | null; resolveProjectId: (repoPath: string) => string | null };
@@ -7898,6 +7909,7 @@ export class PtyHost {
     this.getCapabilityCatalog = opts?.getCapabilityCatalog ?? (() => []);
     this.resolveConnectionSecret = opts?.resolveConnectionSecret ?? (() => undefined);
     this.getSessionMailAccess = opts?.getSessionMailAccess ?? (() => null);
+    this.getSessionRestrictedTools = opts?.getSessionRestrictedTools ?? (() => false);
     this.getSessionRemoteControl = opts?.getSessionRemoteControl ?? (() => null);
     this.getIntegrationPaths = opts?.getIntegrationPaths ?? (() => ({}));
     this.getCodescapeSupervisorState = opts?.getCodescapeSupervisorState ?? (() => ({ port: null, resolveProjectId: () => null }));
@@ -8653,7 +8665,7 @@ export class PtyHost {
     }
     // Card b94fcb72: codex ignores restrictedTools (its only consumer is the claude createPty disallow list), so a
     // session that arrives here with it on would run UNrestricted — report it in the SAME single report.
-    if (opts.restrictedTools === true) unsupportedItems.push({ id: "restrictedTools", reason: CODEX_RESTRICTED_TOOLS_REASON });
+    if (this.restrictedForSpawn(opts)) unsupportedItems.push({ id: "restrictedTools", reason: CODEX_RESTRICTED_TOOLS_REASON });
     // Card 7955458e, Code Review MAJOR fix — claude's permission.deny chokepoint (inside createPty ONLY)
     // never runs for codex. LOOM_HOME writes need no entry (codex's own sandbox already blocks those —
     // docs/decisions/37310431) but these four items have no codex-side equivalent; disclosed in a SEPARATE
@@ -10406,6 +10418,11 @@ export class PtyHost {
     }
   }
 
+  protected launchClaudePty(bin: string, args: string[], options: Parameters<typeof spawn>[2]): IPty {
+    // The last step of `createPty`, apart so a test can run all of it and read the argv with no process started.
+    return spawn(bin, args, options);
+  }
+
   /**
    * Build the interactive `claude` pty for a session — the spike-validated, gate-free spawn recipe
    * (absolute bin path for the Windows node-pty agent, env scrub of CLAUDECODE/CLAUDE_CODE_*,
@@ -10647,7 +10664,7 @@ export class PtyHost {
     const imageGenMountKeys = mcpServers["image-gen"] && !imageGenPackageKeys.includes("image-gen")
       ? [...imageGenPackageKeys, "image-gen"]
       : imageGenPackageKeys;
-    const disallowedTools = disallowedToolsForSpawn(opts.role, opts.restrictedTools, !!mcpServers.codescape, !!mcpServers.playwright, imageGenMountKeys, opts.humanInteractive);
+    const disallowedTools = disallowedToolsForSpawn(opts.role, this.restrictedForSpawn(opts), !!mcpServers.codescape, !!mcpServers.playwright, imageGenMountKeys, opts.humanInteractive);
     // Card f9b47cd1: gate `-n <name>` on the installed claude version HERE (the single spawn chokepoint),
     // NOT in the caller — an older claude REJECTS the unknown flag and would break EVERY spawn (the
     // load-bearing gate-free recipe). getCachedClaudeVersion() is a NON-BLOCKING read (see its doc) —
@@ -10751,7 +10768,7 @@ export class PtyHost {
     // LOOM_PTY_USE_CONPTY_DLL=1 (default OFF) — see isPtyUseConptyDllEnabled's own doc. When on, node-pty's
     // WindowsPtyAgent.kill() takes the branch that skips forking conpty_console_list_agent (the confirmed
     // AttachConsole-failed trigger) entirely — this does NOT flip the production default.
-    const pty = spawn(bin, args, {
+    const pty = this.launchClaudePty(bin, args, {
       name: "xterm-256color",
       cols: opts.geometry.cols,
       rows: opts.geometry.rows,

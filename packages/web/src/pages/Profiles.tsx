@@ -865,8 +865,7 @@ function ProfileEditor({ profile, onSave, saving, saved, saveError, onDelete, de
               stands out AMONG the dimmed ones, which is the whole point of triaging by failure direction. */}
           <span style={fieldLabel}>Restricted tools</span>
           <span style={{ fontWeight: 400, color: color.text3, fontSize: fs.sm, lineHeight: 1.5 }}>
-            Lock down blast radius: remove the dangerous native tools from this rig's tool list (an API run
-            and a plain start do not apply this switch yet) — shells and code (Bash / PowerShell / Monitor / REPL), host writes (Edit / Write and the
+            Lock down blast radius: remove the dangerous native tools from this rig's tool list — shells and code (Bash / PowerShell / Monitor / REPL), host writes (Edit / Write and the
             like), other agents (Task / Agent / Workflow), worktree switching, network or publishing tools
             (WebFetch / WebSearch / Artifact and uploads), scheduling, messaging other sessions and notifying
             you directly. Read / Glob / Grep and the Loom MCP tools stay. Turn ON for a companion

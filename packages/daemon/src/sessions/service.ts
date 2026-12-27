@@ -13181,7 +13181,7 @@ export class SessionService {
       // worker would otherwise run the PRIMARY project's gateCommand inside a SECONDARY worktree.
       repoKey: src.repoKey ?? null,
     };
-    this.db.insertSession(session);
+    this.db.insertSession(session, { continuesSessionId: src.id });
     this.recordSessionSpawned(session, opts.origin ?? "internal", opts.caller ?? { kind: "daemon" }, { forkedFrom: src.id });
     // Re-resolve the agent's spawn so the fork keeps its profile's LAYERED allowlist (baseline
     // mcp__loom-tasks + profile allowDelta), not the bare config.permission — exactly as resume() does.
@@ -13344,7 +13344,21 @@ export class SessionService {
     // @decision acd3c688 — skip the carryover check: every AGENT_FORBIDDEN_PROFILE_KEYS field is
     // hardcoded false/absent on the spawned run session regardless of what the profile resolves, so a
     // role mismatch here can never actually carry a grant (see the decision record's "run" exemption).
-    const { model, skills, harness } = this.resolveAgentSpawn(liveAgent, config, "run", false, undefined, { skipGrantCarryoverCheck: true });
+    // @decision f6152255 — a run keeps the profile's tool restriction; dropping the grants above never drops it.
+    const { model, skills, harness, restrictedTools } = this.resolveAgentSpawn(liveAgent, config, "run", false, undefined, { skipGrantCarryoverCheck: true });
+    // Codex cannot remove single tools, so a restricted run on it would run unrestricted. Refused, and recorded.
+    if (restrictedTools && harness === "codex") {
+      const reason = `run refused: the agent's profile has "Restricted tools" on and harness "codex", which cannot remove single tools. Set the profile's harness to claude, or turn "Restricted tools" off.`;
+      this.db.insertRun({
+        id: runId, projectId: project.id, agentId: agent.id, sessionId: null, keyId,
+        status: "failed", input: opts.input, schema, result: null, usage: null, transcriptRef: null,
+        error: reason,
+        webhookUrl: opts.webhook ?? null, idempotencyKey: opts.idempotencyKey ?? null,
+        createdAt: now, startedAt: null, endedAt: now,
+      });
+      await removeRunSnapshot(sessionId);
+      throw new Error(reason);
+    }
 
     const run: AgentRun = {
       id: runId, projectId: project.id, agentId: agent.id, sessionId,
@@ -13361,7 +13375,7 @@ export class SessionService {
       cwd: snapshotDir, // the disposable snapshot — NEVER the live repoPath
       processState: "starting", resumability: "unknown", busy: false,
       createdAt: now, lastActivity: now, lastError: null,
-      role: "run", browserTesting: false, documentConversion: false, capabilities: [], restrictedTools: false, noCommit: false,
+      role: "run", browserTesting: false, documentConversion: false, capabilities: [], restrictedTools, noCommit: false,
       skills, // profile-pinned skill subset, pinned on the row (null ⇒ deliver all — today's behavior)
       connections: [], // a run never mounts loom-tasks (buildMcpServers: ONLY loom-run), so this is moot
       vaultWrite: false, // a run never mounts loom-tasks (buildMcpServers: ONLY loom-run), so this is moot
@@ -13393,7 +13407,7 @@ export class SessionService {
         browserTesting: false,
         documentConversion: false,
         capabilities: [],
-        restrictedTools: false,
+        restrictedTools,
         model, // profile-pinned model → `--model` (undefined ⇒ no `--model`, byte-identical to today)
         skills, // profile-pinned skill subset → injectSkills delivers only these (null ⇒ all, byte-identical)
         sessionName: composeRoleSessionName("run", project.name), // card f9b47cd1: `loom-<project>-run`
@@ -14282,7 +14296,8 @@ export class SessionService {
         reviewOfTaskId: reviewOfTaskIdToStamp,
         repoKey: targetRepo.key === "primary" ? null : targetRepo.key, // stamped once — see Session.repoKey's doc
       };
-      this.db.insertSession(worker);
+      // @decision f6152255 — a revive must name its source here: the source row's restriction is read at the insert.
+      this.db.insertSession(worker, { revivesSessionId: internal?.revive?.sourceSessionId });
       this.recordSessionSpawned(worker, "agent-tool", { kind: "session", sessionId: managerSessionId, role: "manager" }, { repoKey: worker.repoKey ?? null });
       // A revive's harness is pinned, never default-derived — a "default skipped" record would be misleading.
       this.recordHarnessDefaultSkipped(worker, managerSessionId, internal?.revive ? undefined : workerSpawn.harnessDefaultSkipped);
