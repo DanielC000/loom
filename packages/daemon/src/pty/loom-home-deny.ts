@@ -1,6 +1,6 @@
 import path from "node:path";
-import type { SessionRole } from "@loom/shared";
-import { LOOM_HOME, LOOM_HOME_WRITE_DENY_REGISTRY, LOOM_HOME_INSTRUCTION_WRITE_DENY_REGISTRY } from "../paths.js";
+import { isLoomDrivenRole, type SessionRole } from "@loom/shared";
+import { LOOM_HOME, LOOPBACK_SECRET_PATH, LOOM_HOME_WRITE_DENY_REGISTRY, LOOM_HOME_INSTRUCTION_WRITE_DENY_REGISTRY } from "../paths.js";
 import { canonicalizeExistingPath, comparisonKey } from "../projects/repos.js";
 import { claudeAbsoluteRules, assertGlobSafeRoot, unsafeGlobRootReason, ALLOW_UNSAFE_DENY_ROOTS_ENV } from "./permission-rules.js";
 
@@ -58,6 +58,34 @@ export function claudeConfigDirUnsafeDenyRootBootLine(
   return env[ALLOW_UNSAFE_DENY_ROOTS_ENV] === "1"
     ? `[boot] CLAUDE_CONFIG_DIR "${dir}" contains ${reason}; ${ALLOW_UNSAFE_DENY_ROOTS_ENV}=1 is set, so sessions will spawn but the transcript deny rules may not match (the deny may fail open)`
     : `[boot] CLAUDE_CONFIG_DIR "${dir}" contains ${reason}; every spawn of a transcript-deny role (the Platform Lead included) will be REFUSED, because its transcript deny rules would silently fail to match. Move it to a path without glob characters, or start the daemon with ${ALLOW_UNSAFE_DENY_ROOTS_ENV}=1 to spawn anyway (the deny may then fail open)`;
+}
+
+/**
+ * Read() deny rules for the owner's loopback key, for the configured LOOM_HOME spelling and its resolved real
+ * path. The trailing `*` also covers the atomic write's `.tmp-<pid>-<rand>` sibling. Stops an agent that
+ * reaches for the key BY NAME only; what stays open is listed in the record.
+ *
+ * @decision 8bac2cd7 — a Read() rule is not a boundary; never describe it as "agents can't read the key".
+ */
+export const LOOPBACK_KEY_READ_DENY_RULES: readonly string[] = Object.freeze([
+  ...new Set([LOOM_HOME, LOOM_HOME_REAL].flatMap((home) =>
+    claudeAbsoluteRules("Read", path.join(home, path.basename(LOOPBACK_SECRET_PATH)), "*"))),
+]);
+
+/** The ONE role scope of the key's Read deny AND of the shell guard: today the Loom-driven roles.
+ *  @decision 8bac2cd7 — widening it to manager/platform/plain sessions is an owner decision (da1a4a1b). */
+export function protectsLoopbackKey(role?: SessionRole | null): boolean {
+  return isLoomDrivenRole(role);
+}
+
+/** Union {@link LOOPBACK_KEY_READ_DENY_RULES} into `permission.deny` for a protected role; else untouched. */
+export function withLoopbackKeyReadDenyForSpawn<P extends { deny: string[] }>(permission: P, role?: SessionRole | null): P {
+  if (!protectsLoopbackKey(role)) return permission;
+  // @decision 4719181f — refuse a root whose path would be read as a gitignore pattern (deny fails open).
+  assertGlobSafeRoot("LOOM_HOME", [LOOM_HOME, LOOM_HOME_REAL_UNFOLDED]);
+  const missing = LOOPBACK_KEY_READ_DENY_RULES.filter((r) => !permission.deny.includes(r));
+  if (!missing.length) return permission;
+  return { ...permission, deny: [...permission.deny, ...missing] };
 }
 
 /** A directory gets a recursive `Edit(<path>/**)` glob; a file gets an exact `Edit(<path>)` — the CLI's

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse(Bash) guard for Loom-driven agent roles: refuse a shell command that NAMES the real
+// PreToolUse guard on the shell tools (SHELL_GUARD_TOOLS in pty/claude-settings.ts) for Loom-driven agent roles: refuse a shell command that NAMES the real
 // LOOM_HOME's database, its backups, or its secret key (decision record: docs/decisions/da1a4a1b-*.md).
 //
 // Standalone asset (invoked as `node bash-loom-home-guard.mjs <realLoomHome>`), zero imports from the
@@ -36,8 +36,12 @@ function norm(s, win) {
 export const MAX_COMMAND_CHARS = 65536;
 export const TOO_LONG_REASON = "command too long for the Loom Bash guard";
 
-/** Single-pass lexical `.`/`..` collapse of ONE path token (already `/`-normalised). Linear in its length. */
-function collapseToken(tok) {
+/**
+ * Single-pass lexical `.`/`..` collapse of ONE path token (already `/`-normalised). Linear in its length.
+ * With `keepUnknown`, a `..` never cancels a segment that holds a `$` or ends in `..` (`$V`, `a,..`): what it
+ * expands to may be several levels, or not a folder name at all.
+ */
+function collapseToken(tok, keepUnknown = false) {
   if (!tok.includes("/")) return tok;
   const segs = tok.split("/");
   const rooted = segs[0] === "" || /^[a-z]:$/i.test(segs[0]);
@@ -52,8 +56,10 @@ function collapseToken(tok) {
     if (s === "") { if (i === segs.length - 1) trailing = true; continue; }
     if (s === ".") continue;
     if (s === "..") {
-      if (rooted) { if (out.length > 1) out.pop(); } // `..` right after the root is dropped
-      else if (out.length && out[out.length - 1] !== "..") out.pop();
+      const last = out[out.length - 1];
+      if (keepUnknown && last !== undefined && (last.includes("$") || last.endsWith(".."))) out.push("..");
+      else if (rooted) { if (out.length > 1) out.pop(); } // `..` right after the root is dropped
+      else if (out.length && last !== "..") out.pop();
       else out.push("..");
       continue;
     }
@@ -79,8 +85,19 @@ export function checkCommand(command, realLoomHome, opts = {}) {
   // `cat ../"loom.db"` and `cat ..'/.env'` read as what bash executes), then (b) slashes/case/expansion,
   // then (c) the single-pass path collapse below. Every rule operates on the normalised text only, so a
   // per-rule quote or separator tolerance is no longer the thing that has to be right.
-  let cmd = command.replace(/["']/g, "").replace(/\\/g, "/");
+  let cmd = command.replace(/["']/g, "");
+  // PowerShell's backtick is an escape (`gate`way` reads `gateway`). NOT for Bash, where it substitutes commands.
+  if (opts.powershell) cmd = cmd.replace(/`/g, "");
+  cmd = cmd.replace(/\\/g, "/");
   if (win) cmd = cmd.toLowerCase();
+  // `${env:NAME}` is the brace spelling of `$env:NAME`.
+  cmd = cmd.replace(/\$\{env:([A-Za-z_][A-Za-z0-9_]*)\}/gi, "$env:$1");
+  // A drive's admin share on THIS machine (`//localhost/c$/…`) is that drive. Before `//` is collapsed below.
+  if (win) {
+    const self = (opts.hostname ?? os.hostname()).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Anchored to the START of a slash run: unanchored, a long run costs the square of its length.
+    cmd = cmd.replace(new RegExp("(?<!/)/{2,}(?:\\?/unc/)?(?:localhost|127\\.0\\.0\\.1|" + self + ")/+([a-z])\\$(?=/)", "g"), "$1:");
+  }
 
   // No LOOM_HOME-reassignment exemption: bash expands `$LOOM_HOME` BEFORE a prefix assignment applies
   // (`LOOM_HOME=/tmp/x cp $LOOM_HOME/loom.db y` reads the REAL db), so honouring one is a bypass. The
@@ -106,6 +123,16 @@ export function checkCommand(command, realLoomHome, opts = {}) {
   }
   pairs.push([/%loom_home%/gi, home], [/\$env:loom_home/gi, home]);
   pairs.push([win ? /\$\{?loom_home\}?/g : /\$\{?LOOM_HOME\}?/g, home]);
+  // The other session env vars that point into the home: the daemon's home stamp IS the home; the scratch
+  // dir sits three levels below it, so a `../../..` from it climbs back in.
+  for (const [name, value] of [["LOOM_DAEMON_HOME", home], ["LOOM_SCRATCH_DIR", home + "/tmp/scratch/_"]]) {
+    const n = win ? name.toLowerCase() : name;
+    pairs.push(
+      [new RegExp("%" + n + "%", "gi"), value],
+      [new RegExp("\\$env:" + n, "gi"), value],
+      [new RegExp("\\$\\{?" + n + "\\}?", "g"), value],
+    );
+  }
   for (const [re, rep] of pairs) cmd = cmd.replace(re, rep);
   cmd = cmd.replace(/\/{2,}/g, "/");
   // `/c/Users/x` (Git Bash) and `c:/Users/x` name the same place: normalise to the drive form BEFORE collapsing
@@ -115,10 +142,11 @@ export function checkCommand(command, realLoomHome, opts = {}) {
   // segment stack, so it is linear (the previous regex fixpoint loop was quadratic). A `..` right after a root
   // (`/`, `x:`) is dropped, as the OS does. A `..` that climbs out of a RELATIVE start (`cd <home>/tmp && cat
   // ../loom.db`) cannot be collapsed here; the traversal rule below covers it.
-  cmd = cmd.replace(/[^\s;&|<>()=]+/g, collapseToken);
-  cmd = cmd.replace(/\/{2,}/g, "/");
+  // @decision 8bac2cd7 — judge BOTH collapses, either refuses. The careful one alone would lose the split
+  // form below (`$X/../.loom/<name>` no longer collapses to `.loom/<name>`).
+  const collapse = (keepUnknown) => cmd.replace(/[^\s;&|<>()=]+/g, (tok) => collapseToken(tok, keepUnknown)).replace(/\/{2,}/g, "/");
 
-  for (const hay of [cmd]) {
+  for (const hay of new Set([collapse(false), collapse(true)])) {
     for (const name of SENSITIVE) {
       const target = home + "/" + (win ? name.toLowerCase() : name);
       let i = hay.indexOf(target);
@@ -145,9 +173,22 @@ export function checkCommand(command, realLoomHome, opts = {}) {
         }
       }
     }
+    // The SPLIT form, only when the home is `<user home>/.loom`: the user home named on its own plus a separate
+    // relative `.loom/<sensitive>` argument (`Join-Path $HOME .loom\gateway-loopback.key`, `cd ~; cat .loom/…`).
+    if (home === userHome + "/.loom") {
+      const userDirRe = new RegExp(userHome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "/?(?=$|[\\s;&|<>)])");
+      if (userDirRe.test(hay)) {
+        for (const name of SENSITIVE) {
+          const rel = ".loom/" + (win ? name.toLowerCase() : name);
+          const i = hay.search(new RegExp("(^|[\\s=(<>])" + rel.replace(/\./g, "\\.") + (DIR_ENTRIES.has(name) ? "(?![A-Za-z0-9_-])" : "")));
+          if (i !== -1) return `names ${userHome} together with ${rel}`;
+        }
+      }
+    }
     // A DESCENDANT of the home named (`cd <home>/tmp`, `<home>/logs/x`) plus a sensitive bare token reached
-    // through `../` (`cat ../loom.db`, `cp ../../../secret.key x`). The worker's own scratch usage never needs
-    // `../<sensitive>`, so the scratch false-positives stay allowed.
+    // through `../` (`cat ../loom.db`, `cp ../../../secret.key x`).
+    // @decision 8bac2cd7 — NO exception here, for any name (`ls ../.env` beside a scratch write is refused too):
+    // how far a `../` really climbs can't be read from the command text.
     if (hay.includes(home + "/")) {
       for (const tok of BARE_TOKENS) {
         if (tokRe(tok, "\\.\\./").test(hay)) return `names a descendant of ${home} and reaches ${tok} through ../`;
@@ -160,7 +201,11 @@ export function checkCommand(command, realLoomHome, opts = {}) {
 export const REFUSAL_PREFIX =
   "Refused: this command names the real Loom data directory's database, backups or secret key. " +
   "Worker/agent sessions must never open the owner's real loom.db, its backups, secret.key, gateway-loopback.key, .env or session settings (they hold " +
-  "credentials and all project data). For a test, use a temp LOOM_HOME of your own. ";
+  "credentials and all project data). For a test, use a temp LOOM_HOME of your own. " +
+  "To only mention the file (a commit message, a search, a doc), write <LOOM_HOME>/gateway-loopback.key or the " +
+  "bare file name, not its real path. If you mean a file of your own (a repo's .env, your temp home's loom.db), " +
+  "don't reach it through ../ in a command that also names the Loom data directory (your scratch folder is inside it): " +
+  "run the two as separate commands, or give that file by its full path. ";
 
 async function readStdin() {
   const chunks = [];
@@ -169,32 +214,40 @@ async function readStdin() {
 }
 
 async function main() {
-  // argv[2] is the real LOOM_HOME, either plain or `b64:<base64url>` (the daemon passes the latter so no
-  // character in the path — backslash, `$`, `%`, quote — can break the hook command's shell quoting).
+  // Each argument is one SPELLING of the real LOOM_HOME (the configured one, then the resolved one when it
+  // differs), plain or `b64:<base64url>` (the daemon passes the latter so no character in the path —
+  // backslash, `$`, `%`, quote — can break the hook command's shell quoting).
   // A malformed/missing argument fails CLOSED and visibly (exit 2): a silently-unguarded worker is worse than
   // a loudly-blocked one. Only an unparseable stdin PAYLOAD below fails open.
-  const arg = process.argv[2] ?? "";
   const bad = (why) => {
     process.stderr.write(`Loom Bash guard misconfigured: ${why}. Report this to your manager.\n`);
     process.exit(2);
   };
-  let realLoomHome = arg;
-  if (arg.startsWith("b64:")) {
-    const enc = arg.slice(4);
-    realLoomHome = Buffer.from(enc, "base64url").toString("utf8");
-    if (!enc || Buffer.from(realLoomHome, "utf8").toString("base64url") !== enc) bad("the LOOM_HOME argument is not valid base64url");
-  } else if (!arg) {
-    bad("no LOOM_HOME argument was given");
-  }
-  if (!path.win32.isAbsolute(realLoomHome) && !path.posix.isAbsolute(realLoomHome)) bad("the LOOM_HOME argument is not an absolute path");
+  const decode = (arg) => {
+    let home = arg;
+    if (arg.startsWith("b64:")) {
+      const enc = arg.slice(4);
+      home = Buffer.from(enc, "base64url").toString("utf8");
+      if (!enc || Buffer.from(home, "utf8").toString("base64url") !== enc) bad("the LOOM_HOME argument is not valid base64url");
+    } else if (!arg) {
+      bad("no LOOM_HOME argument was given");
+    }
+    if (!path.win32.isAbsolute(home) && !path.posix.isAbsolute(home)) bad("the LOOM_HOME argument is not an absolute path");
+    return home;
+  };
+  const args = process.argv.slice(2);
+  const homes = (args.length ? args : [""]).map(decode);
   let command = "";
+  let powershell = false;
   try {
     const payload = JSON.parse(await readStdin());
     command = payload?.tool_input?.command ?? "";
+    powershell = payload?.tool_name === "PowerShell";
   } catch {
     process.exit(0); // unparseable payload: fail open (advisory layer; never wedge the session)
   }
-  const reason = checkCommand(command, realLoomHome);
+  let reason = null;
+  for (const home of homes) reason ??= checkCommand(command, home, { powershell });
   if (reason === TOO_LONG_REASON) {
     process.stderr.write(`Refused: ${TOO_LONG_REASON} (over ${MAX_COMMAND_CHARS} characters). Split it into smaller commands or put the script in a file.\n`);
     process.exit(2);

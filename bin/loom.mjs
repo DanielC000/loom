@@ -28,7 +28,7 @@ import { CHANNELS, isValidChannel, installSpecFor, readChannel, writeChannel } f
 import { commandLineOf, matchesRecordedEntry } from "./lib/cmdline-identity.mjs";
 import { acquireStartGuard } from "./lib/start-guard.mjs";
 import { loadDotEnvFile, fillEnvDefaults } from "./lib/env-file.mjs";
-import { agentSessionOnRealHomeRefusal, agentSessionStopRefusal } from "./lib/agent-session-home.mjs";
+import { agentSessionOnRealHomeRefusal, agentSessionStopRefusal, agentSessionOpenRefusal } from "./lib/agent-session-home.mjs";
 import { loopbackUncRefusal } from "./lib/canonical-home.mjs";
 
 // UV_THREADPOOL_SIZE (task dea6728e, defense-in-depth): the default libuv pool is only 4 threads, so a
@@ -73,6 +73,9 @@ Commands:
                    below) for a browser on another device, e.g. behind an SSH
                    port-forward. The URL is a LIVE CREDENTIAL — it goes to
                    stdout only when you explicitly ask; treat it like a password.
+                   Refused inside a Loom agent session on the real data dir; if
+                   that is you at your own keyboard, set
+                   LOOM_ALLOW_REAL_HOME_IN_SESSION=1.
   service <action> Register Loom to autostart in the background on login.
                    Actions: install | uninstall | status. Uses the OS service
                    manager (systemd --user / launchd / Task Scheduler).
@@ -774,6 +777,8 @@ async function status({ port }) {
 
 // --- open: open the browser to a running daemon ----------------------------------------------------
 async function openCmd({ port, printUrl, host }) {
+  const why = agentSessionOpenRefusal({ loomHome: loomHomeRaw() }); // @decision 8bac2cd7 — before either path
+  if (why) { console.error(`loom: refusing to open: ${why}`); return 1; }
   if (printUrl) return printUrlCmd({ port, host });
   const rec = readPidFile();
   const probePort = port ?? rec?.port ?? (process.env.LOOM_PORT ? Number(process.env.LOOM_PORT) : DEFAULT_PORT);

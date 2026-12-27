@@ -6,6 +6,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //       This is the row that protects the owner's decision ccd0d05f (their own unrestricted Companion
 //       keeps Bash).
 //   (3) the argv carries the names.
+//   (4) every shell tool the loom-home guard watches is on the restricted list.
 //   (5) every name of a role list is sorted: on the restricted list or in NATIVE_TOOLS_NOT_RESTRICTED.
 // Not covered: the real createPty with the flag on.
 //
@@ -111,6 +112,13 @@ for (const [role, base] of UNRESTRICTED) {
   const to = args.indexOf("--strict-mcp-config");
   const listed = args.slice(from, to);
   check("(3) restricted assistant argv names every tool inside --disallowedTools", from > 0 && NAMED.every((t) => listed.includes(t)));
+}
+
+// ── (4) card 8bac2cd7: what the loom-home shell guard watches is a shell, so a restricted session has none ───
+{
+  const { SHELL_GUARD_TOOLS } = await import("../dist/pty/claude-settings.js");
+  const open = SHELL_GUARD_TOOLS.filter((t) => !RESTRICTED_NATIVE_TOOLS.includes(t));
+  check(`(4) every SHELL_GUARD_TOOLS name is on RESTRICTED_NATIVE_TOOLS (open: ${open.join(",") || "none"})`, SHELL_GUARD_TOOLS.length > 0 && open.length === 0);
 }
 
 // ── (5) sorted ──────────────────────────────────────────────────────────────────────────────────────────

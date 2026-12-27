@@ -14,6 +14,7 @@ import path from "node:path";
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
+import { reserveHermeticPort } from "./_hermetic-port.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -27,9 +28,9 @@ const home = fs.mkdtempSync(path.join(os.tmpdir(), "loom-print-url-"));
 const SECRET = "s3cr3t-TOKEN_0123456789abcdef";
 fs.writeFileSync(path.join(home, "gateway-loopback.key"), SECRET + "\n");
 
-function runLoom(args, loomHome = home) {
+function runLoom(args, loomHome = home, extra = {}) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, [BIN, ...args], { env: hermeticSpawnEnv({ loomHome, port: "" }), stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(process.execPath, [BIN, ...args], { env: hermeticSpawnEnv({ loomHome, port: "", extra }), stdio: ["ignore", "pipe", "pipe"] });
     let stdout = "", stderr = "";
     child.stdout.on("data", (c) => (stdout += c));
     child.stderr.on("data", (c) => (stderr += c));
@@ -144,6 +145,40 @@ try {
     check("bad port rejected", parseArgs(["open", "--print-url", "--port", "0"]).exitCode === 2 && parseArgs(["open", "--print-url", "--port", "x"]).exitCode === 2);
     const r = await runLoom(["open", "--print-url", "--host", "a.com/x"]);
     check("subprocess: bad host → exit 2, nothing on stdout", r.code === 2 && r.stdout === "");
+  }
+  // (8) card 8bac2cd7: `open` (with and without --print-url) refuses from an agent session on a real home.
+  // "Real" is the LOOM_DAEMON_HOME stamp == this temp home; the real ~/.loom is never involved. The port is a
+  // free one with no daemon on it, so a plain `open` that is NOT refused stops at "no daemon" and never
+  // launches a browser.
+  {
+    const port = String(await reserveHermeticPort());
+    const AGENT = { LOOM_WORKTREE: "x", LOOM_SCRATCH_DIR: undefined, LOOM_PROJECT_WORK_DIR: undefined, LOOM_ALLOW_REAL_HOME_IN_SESSION: undefined, LOOM_DAEMON_HOME: home };
+    const HUMAN = { ...AGENT, LOOM_WORKTREE: undefined };
+    const run = (args, extra) => runLoom(args, home, extra);
+    const refused = (r) => r.code === 1 && /refusing to open/.test(r.stderr) && !(r.stdout + r.stderr).includes(SECRET);
+    check("agent session, real home: open --print-url refused, no key printed", refused(await run(["open", "--print-url", "--port", port], AGENT)));
+    const plain = await run(["open", "--port", port], AGENT);
+    check("agent session, real home: plain open refused", refused(plain));
+    check("the refusal an agent reads names the way out but not the opt-in variable",
+      /\+ Shell/.test(plain.stderr) && !/LOOM_ALLOW_REAL_HOME/.test(plain.stdout + plain.stderr));
+    check("`loom --help` names the opt-in for the owner", (await run(["--help"], HUMAN)).stdout.includes("LOOM_ALLOW_REAL_HOME_IN_SESSION=1"));
+    const human = await run(["open", "--print-url", "--port", port], HUMAN);
+    check("control: no agent marker (the owner's own terminal) still prints", human.code === 0 && human.stdout.includes(SECRET));
+    const humanOpen = await run(["open", "--port", port], HUMAN);
+    check("control: no agent marker, plain open reaches the daemon probe", humanOpen.code === 1 && /no daemon is running/.test(humanOpen.stderr));
+    const optIn = await run(["open", "--print-url", "--port", port], { ...AGENT, LOOM_ALLOW_REAL_HOME_IN_SESSION: "1" });
+    check("control: the human-only opt-in lets it through", optIn.code === 0 && optIn.stdout.includes(SECRET));
+    const throwaway = await run(["open", "--print-url", "--port", port], { ...AGENT, LOOM_DAEMON_HOME: path.join(home, "elsewhere") });
+    check("control: an agent on a home that is not the real one still prints", throwaway.code === 0 && throwaway.stdout.includes(SECRET));
+    // The "ambiguous home" refusal, asked of the predicate itself: a UNC spelling nothing can resolve (win32),
+    // a `..` after a folder that does not exist yet (POSIX). Identity is stubbed, so no share is contacted.
+    const { agentSessionOpenRefusal } = await import(new URL("../../../bin/lib/agent-session-home.mjs", import.meta.url).href);
+    const vague = agentSessionOpenRefusal({
+      env: { LOOM_WORKTREE: "x" }, homeDir: home, canonicalize: (p) => p, identityOf: () => null,
+      loomHome: process.platform === "win32" ? "\\\\nohost\\share\\h" : `${home}/not-yet/..`,
+    });
+    check("the ambiguous-home refusal names the owner's way out too, not the variable",
+      /ambiguous/.test(vague) && /\+ Shell/.test(vague) && /loom --help/.test(vague) && !/LOOM_ALLOW_REAL_HOME/.test(vague));
   }
 } finally {
   fs.rmSync(home, { recursive: true, force: true });

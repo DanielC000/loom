@@ -215,12 +215,21 @@ if (process.platform !== "win32") {
   // logic (no readdir, no disk dependency) — so its exact rule set can be computed in-process and
   // compared EXACTLY, rather than hand-deriving a shape-only "every other entry starts with Edit(" check
   // the way round 1's readdir-dependent, disk-content-dependent count required.
-  const { loomHomeWriteDenyRules } = await import("../dist/pty/loom-home-deny.js");
+  // Card 8bac2cd7: the loopback key's Read deny is unioned in at the same chokepoint for Loom-driven roles.
+  const { loomHomeWriteDenyRules, LOOPBACK_KEY_READ_DENY_RULES } = await import("../dist/pty/loom-home-deny.js");
   ensureDirs();
   registerForCleanup(WORKTREES_DIR); // sibling of LOOM_HOME, created by production ensureDirs()
 
   const events = { onEngineSessionId() {}, onBusy() {}, onContextStats() {}, onRateLimited() {}, onExit() {} };
-  const host = new PtyHost(events);
+  // Card 8bac2cd7: exit reap and root verify are switched off in BOTH hosts below, so this file picks NO
+  // process by parent PID (no row here is about reaping; each pty is ended by its own stop() alone).
+  class NoReapHost extends PtyHost {
+    reapExitedDescendants() {}
+    sweepOrphanedDescendants() {}
+    async captureRootCreationRow() { return null; }
+    async probeRootSurvival() { return { foundAlive: false, identityConfirmed: false, enumerationFailed: false }; }
+  }
+  const host = new NoReapHost(events);
 
   const readWrittenDeny = (sessionId) => {
     const file = path.join(SETTINGS_DIR, `${sessionId}.json`);
@@ -254,7 +263,7 @@ if (process.platform !== "win32") {
     check("(real) worker spawn: WRITTEN settings.json permissions.deny has NO role-scoped (transcript-root) entry leaked", !writtenWorker.includes(ROLE_DENY));
     check("(real) worker spawn: WRITTEN settings.json permissions.deny carries the unconditional SETTINGS_DIR rule(s) (card ed0757d6)", SETTINGS_DIR_READ_DENY_RULES.every((r) => writtenWorker.includes(r)));
     check("(real) worker spawn: every OTHER entry is EXACTLY the LOOM_HOME write-deny's own computed rule set (card 37310431) — no more, no fewer, never an unaccounted third source",
-      JSON.stringify(writtenWorker.filter((r) => !SETTINGS_RULE_SET.has(r)).sort()) === JSON.stringify([...expectedLoomHomeWorker].sort()));
+      JSON.stringify(writtenWorker.filter((r) => !SETTINGS_RULE_SET.has(r)).sort()) === JSON.stringify([...expectedLoomHomeWorker, ...LOOPBACK_KEY_READ_DENY_RULES].sort()));
     check("(real) worker spawn: at least one LOOM_HOME write-deny rule was actually added (so the check above can fail)", expectedLoomHomeWorker.length > 0);
 
     // (c) role="assistant" with a project's OWN custom deny — union survives through the REAL write.
@@ -273,7 +282,7 @@ if (process.platform !== "win32") {
     // Card 37310431 (round 2): same exact-comparison fix as (b) above — see that block's comment for why.
     const expectedLoomHomeCustom = loomHomeWriteDenyRules({ role: "assistant", sessionId: sidCustom });
     check("(real) assistant+custom-deny spawn: every OTHER entry is EXACTLY the LOOM_HOME write-deny's own computed rule set, never an unaccounted third source",
-      JSON.stringify(customWritten.filter((r) => r !== CUSTOM_DENY && r !== ROLE_DENY && r !== ABSOLUTE_PROJECTS_DENY && r !== PLAIN_SLASHED_PROJECTS_DENY && !SETTINGS_RULE_SET.has(r)).sort()) === JSON.stringify([...expectedLoomHomeCustom].sort()));
+      JSON.stringify(customWritten.filter((r) => r !== CUSTOM_DENY && r !== ROLE_DENY && r !== ABSOLUTE_PROJECTS_DENY && r !== PLAIN_SLASHED_PROJECTS_DENY && !SETTINGS_RULE_SET.has(r)).sort()) === JSON.stringify([...expectedLoomHomeCustom, ...LOOPBACK_KEY_READ_DENY_RULES].sort()));
     check("(real) assistant+custom-deny spawn: at least one LOOM_HOME write-deny rule was actually added (so the check above can fail)", expectedLoomHomeCustom.length > 0);
 
     // (d)-(f) card d78f8217: manager/platform/setup are now BLANKET-denied too.
@@ -297,7 +306,7 @@ if (process.platform !== "win32") {
     { id: "proj-other-a", repoPath: "/repos/other-a" },
     { id: "proj-other-b", repoPath: "/repos/other-b" },
   ];
-  const hostWithProjects = new PtyHost(events, { getOtherProjects: (projectId) => ALL_PROJECTS.filter((p) => p.id !== projectId) });
+  const hostWithProjects = new NoReapHost(events, { getOtherProjects: (projectId) => ALL_PROJECTS.filter((p) => p.id !== projectId) });
   const scopedSpawned = [];
   try {
     const sidScopedWorker = "trdc-real-worker-scoped";
@@ -315,7 +324,7 @@ if (process.platform !== "win32") {
     // Card 37310431 (round 2): same exact-comparison fix as (b)/(c) above — see (b)'s comment for why.
     const expectedLoomHomeScoped = loomHomeWriteDenyRules({ role: "worker", sessionId: sidScopedWorker });
     check("(real, project-scoped) worker's deny: every entry beyond the other-project rules + SETTINGS_DIR is EXACTLY the LOOM_HOME write-deny's own computed rule set, never an unaccounted third source",
-      JSON.stringify(scopedDeny.filter((r) => !expectedOther.includes(r) && !SETTINGS_RULE_SET.has(r)).sort()) === JSON.stringify([...expectedLoomHomeScoped].sort()));
+      JSON.stringify(scopedDeny.filter((r) => !expectedOther.includes(r) && !SETTINGS_RULE_SET.has(r)).sort()) === JSON.stringify([...expectedLoomHomeScoped, ...LOOPBACK_KEY_READ_DENY_RULES].sort()));
     check("(real, project-scoped) worker's deny: at least one LOOM_HOME write-deny rule was actually added (so the check above can fail)", expectedLoomHomeScoped.length > 0);
 
     // A worker spawned FOR one of the "other" projects gets denied the OTHER two, but not its own.

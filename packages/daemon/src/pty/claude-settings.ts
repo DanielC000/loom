@@ -5,6 +5,7 @@ import { LOOM_HOME, BASH_LOOM_HOME_GUARD_SCRIPT, SETTINGS_DIR, RELAY_SCRIPT, VAU
 import { WATCHED_TOOLS } from "./tool-attribution.js";
 import { canonicalizeExistingPath, comparisonKey } from "../projects/repos.js";
 import { claudeAbsoluteRules, assertGlobSafeRoot } from "./permission-rules.js";
+import { LOOM_HOME_REAL_UNFOLDED } from "./loom-home-deny.js";
 
 /** @decision d15c9f36 — derived from `tool-attribution.ts`'s `WATCHED_TOOLS`, the single source for both
  *  this matcher and `WATCHED_TOOL_NAMES` — widen `WATCHED_TOOLS`, not this string. See record. */
@@ -21,6 +22,11 @@ const RESUME_GATE_ENV_OVERRIDE: Record<string, string> = {
   // Comfortably above any real context window; suppresses the gate via the token check too.
   CLAUDE_CODE_RESUME_TOKEN_THRESHOLD: "999999999",
 };
+
+/** The engine tools that run a shell command: what the LOOM_HOME guard hook is matched on.
+ *  @decision 8bac2cd7 — a new engine tool that runs a shell command is added HERE (tests import it). */
+export const SHELL_GUARD_TOOLS: readonly string[] = ["Bash", "PowerShell", "Monitor"];
+export const SHELL_GUARD_MATCHER = SHELL_GUARD_TOOLS.join("|");
 
 /** @decision 9c03f5a6 — BEST-EFFORT reverse-engineered suppression of Claude Code's auto-mode
  *  entry-warning dialog; the settings-scope mapping was never confirmed against a real CLI. Purely
@@ -264,7 +270,7 @@ export function writeSessionSettings(
   // manager/platform/a plain session. OMITTED/false ⇒ the settings object carries no such key,
   // byte-identical to before this param existed.
   disableSkillShellExecution?: boolean,
-  // Card da1a4a1b: same LOOM_DRIVEN_ROLES signal as above — wires the PreToolUse(Bash) guard that refuses a
+  // Card da1a4a1b: `protectsLoopbackKey` (the Read deny's own predicate) — wires the shell-tool guard that refuses a
   // command naming the real LOOM_HOME's DB/backups/secret.key. OMITTED/false ⇒ byte-identical to before.
   guardLoomHomeFromBash?: boolean,
   // Card 4b43a21c: true for EVERY Loom-spawned role (a role-less plain session omits it) — receive side of the
@@ -321,10 +327,13 @@ export function writeSessionSettings(
     // attribution matcher stays untouched.
     //
     // @decision da1a4a1b — string-based interim layer, not a sandbox; never extend the attribution group.
+    // Both spellings of the home, like the key's Read rule: the resolved one is added only when it differs.
+    const homes = [path.resolve(LOOM_HOME)];
+    if (comparisonKey(LOOM_HOME_REAL_UNFOLDED) !== comparisonKey(homes[0]!)) homes.push(LOOM_HOME_REAL_UNFOLDED);
     (hooks.PreToolUse as unknown[]).push({
-      matcher: "Bash",
+      matcher: SHELL_GUARD_MATCHER,
       // b64: so no path character (trailing backslash, `$`, `%`, quote) can break the shell quoting into a silent fail-open.
-      hooks: [{ type: "command", command: `node "${BASH_LOOM_HOME_GUARD_SCRIPT}" b64:${Buffer.from(path.resolve(LOOM_HOME), "utf8").toString("base64url")}` }],
+      hooks: [{ type: "command", command: `node "${BASH_LOOM_HOME_GUARD_SCRIPT}" ${homes.map((h) => `b64:${Buffer.from(h, "utf8").toString("base64url")}`).join(" ")}` }],
     });
   }
   const postToolUse: unknown[] = [];

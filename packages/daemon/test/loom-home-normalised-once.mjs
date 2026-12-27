@@ -72,7 +72,7 @@ const repo = (rel) => fs.readFileSync(new URL(`../../../${rel}`, import.meta.url
 const idx = repo("packages/daemon/src/index.ts");
 check("(2) index.ts runs the early prechecks on LOOM_HOME_RAW", /runEarlyBootPrechecks\(LOOM_HOME_RAW\)/.test(idx) && !/runEarlyBootPrechecks\(LOOM_HOME\)/.test(idx));
 const cli = repo("bin/loom.mjs");
-check("(2) bin/loom.mjs: every agent-session refusal reads loomHomeRaw()", (cli.match(/agentSession\w+Refusal\(\{ loomHome: loomHomeRaw\(\) \}\)/g) ?? []).length === 3 && !/agentSession\w+Refusal\(\{ loomHome: loomHome\(\) \}\)/.test(cli));
+check("(2) bin/loom.mjs: every agent-session refusal reads loomHomeRaw()", (cli.match(/agentSession\w+Refusal\(\{ loomHome: loomHomeRaw\(\) \}\)/g) ?? []).length === 4 && !/agentSession\w+Refusal\(\{ loomHome: loomHome\(\) \}\)/.test(cli));
 check("(2) bin/loom.mjs: loomHome() is the path.resolve'd copy", /function loomHome\(\) \{ return path\.resolve\(loomHomeRaw\(\)\); \}/.test(cli));
 const sup = repo("scripts/daemon-supervisor.mjs");
 check("(2) supervisor: refusal reads the raw copy, derivations read the resolved one", /agentSessionOnRealHomeRefusal\(\{ loomHome: LOOM_HOME_RAW \}\)/.test(sup) && /const LOOM_HOME = path\.resolve\(LOOM_HOME_RAW\);/.test(sup));

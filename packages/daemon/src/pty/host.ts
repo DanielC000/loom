@@ -42,7 +42,7 @@ import { scanCwdSkillsForPermissionFrontmatter, CWD_SKILLS_SCAN_SCOPE, skillPerm
 import { readContextStats, type ContextStats, isToolResultOnly, userTurnText } from "../sessions/context.js";
 import { engineTranscriptExists, engineTranscriptPath } from "../sessions/transcript.js";
 import { transcriptRootReadDenyRules, otherProjectTranscriptDenyRules, isEngineTaskNotification as isEngineTaskNotificationReport } from "./claude-transcript.js";
-import { withLoomHomeWriteDenyForSpawn } from "./loom-home-deny.js";
+import { withLoomHomeWriteDenyForSpawn, withLoopbackKeyReadDenyForSpawn, protectsLoopbackKey } from "./loom-home-deny.js";
 import { detectUsageLimit, isWeeklyUsageLimitSentinel, rateLimitedUntil } from "../orchestration/usage-limit.js";
 import { detectBarePastePlaceholderTripwire, isPasteRecoveryAttempt, buildPasteRecoveryText, PASTE_RECOVERY_TAG, detectPastePlaceholderLengthLoss, PASTE_LOSS_CALIBRATED_BYTES_PER_LINE, PASTE_LOSS_EXPLAIN_WINDOW, computeWrittenLineCounts, matchEmbeddedPlaceholderToken, PASTE_TRIPWIRE_TOKEN_WINDOW, type PasteLengthLossCandidate, type WrittenLineCountEntry, type SeenPlaceholderTokenEntry } from "../orchestration/paste-tripwire.js";
 import { kickWorktreeSettingsRoutingScan } from "./claude-settings-routing-scan.js";
@@ -10581,10 +10581,11 @@ export class PtyHost {
     // LOOM_HOME), not just LOOM_HOME itself. Card d332c969 does NOT cover the harness's ancestor-directory
     // walk above cwd, nor the fixed `~/.claude/CLAUDE.md`/`~/.claude/rules/**` user-level files — see the
     // 37310431 record's "Not closed here" section; that's an owner decision, not built here.
-    const permission = withLoomHomeWriteDenyForSpawn(
+    // Card 8bac2cd7: the loopback key's Read deny, Loom-driven roles only (see protectsLoopbackKey).
+    const permission = withLoopbackKeyReadDenyForSpawn(withLoomHomeWriteDenyForSpawn(
       withSettingsDirDenyForSpawn(withTranscriptRootDenyForSpawn(permissionWithAllow, opts.role, workerProjectDenyRules)),
       { role: opts.role, sessionId: opts.sessionId, platformHomePaths: this.getPlatformHomePaths() },
-    );
+    ), opts.role);
     // Card 51926260 — computed HERE (before writeSessionSettings) and reused verbatim at buildSpawnArgs
     // below: the settings.json `permissions.defaultMode` and the `--permission-mode` CLI flag must agree,
     // or the two boot-mode mechanisms could disagree about where this session actually lands. See
@@ -10604,7 +10605,7 @@ export class PtyHost {
     // Card 015fdb23: every LOOM_DRIVEN_ROLES role, never manager/platform/a plain session — see
     // isLoomDrivenRole's own doc + the decision record for why `assistant` needs no special-casing here.
     const remoteControl = this.getSessionRemoteControl(opts.sessionId);
-    const settingsPath = writeSessionSettings(opts.sessionId, { ...permission, mode: bootMode }, hookToken ?? "", opts.vaultPath, opts.cwd, opts.docLint, isLoomDrivenRole(opts.role), isLoomDrivenRole(opts.role), crossSessionLockdown(opts.role, opts.humanInteractive), pinsAutoCompactOff(opts.role), pinsAutoMemoryOff(opts.role), remoteControl === null ? undefined : remoteControl === "on");
+    const settingsPath = writeSessionSettings(opts.sessionId, { ...permission, mode: bootMode }, hookToken ?? "", opts.vaultPath, opts.cwd, opts.docLint, isLoomDrivenRole(opts.role), protectsLoopbackKey(opts.role), crossSessionLockdown(opts.role, opts.humanInteractive), pinsAutoCompactOff(opts.role), pinsAutoMemoryOff(opts.role), remoteControl === null ? undefined : remoteControl === "on");
     // Card ed0757d6 Code Review fix, WIDENED by card a50b8afd's own Code Review: everything from HERE
     // (not just from the eventual node-pty spawn call) can throw — in particular `writeSessionMcpConfig`
     // below (a Windows renameSync EPERM, a real documented footgun) — and a throw anywhere in this whole

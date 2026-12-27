@@ -11068,7 +11068,7 @@ export function partitionQuarantinesByRegistration(
  */
 /** Credential clause for human-facing text that points at a `/internal/merge-quarantine/*` route: every
  *  `/internal/*` route requires the loopback secret (card a31b18fa). */
-export const INTERNAL_ROUTE_CREDENTIAL_HINT = "(every /internal route needs the header `Authorization: Bearer <contents of <LOOM_HOME>/gateway-loopback.key>`)";
+export const INTERNAL_ROUTE_CREDENTIAL_HINT = "(every /internal route needs the header `Authorization: Bearer <contents of <LOOM_HOME>/gateway-loopback.key>`; a human runs this)";
 
 export function assertRepoNotQuarantined(repoPath: string): { ok: true } | { ok: false; reason: string } {
   const q = resolveQuarantineFor(repoPath);

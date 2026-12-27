@@ -50,7 +50,22 @@ export function agentSessionStopRefusal(opts = {}) {
     `to deliberately stop the real daemon set ${ALLOW_REAL_HOME_IN_SESSION_ENV}=1 (human-only).`;
 }
 
-function ambiguousRefusal(hit, doing) {
+/**
+ * Sibling for `loom open` (with or without `--print-url`): it hands out the loopback key, which stands for the
+ * OWNER, so an agent session on a real home gets the same predicate and opt-in. null = proceed.
+ * @decision 8bac2cd7 — the command names no file, so neither the Read deny nor the shell guard can see it.
+ */
+export function agentSessionOpenRefusal(opts = {}) {
+  const hit = agentSessionRealHomeHit(opts);
+  if (!hit) return null;
+  // The opt-in variable is deliberately NOT named here (an agent reads this); `loom --help` names it for the owner.
+  if (hit.ambiguous) return ambiguousRefusal(hit, "Opening the daemon from here", { nameOptIn: false });
+  return `this process runs inside a Loom agent session (${hit.marker} is set) and LOOM_HOME resolves to a real Loom home (${hit.home}). ` +
+    `\`loom open\` hands out the owner's access credential, which agents must not hold. To look at a UI, start a daemon of your own ` +
+    `with a throwaway LOOM_HOME. The owner runs it from their own terminal or a "+ Shell" terminal in the web page.`;
+}
+
+function ambiguousRefusal(hit, doing, { nameOptIn = true } = {}) {
   const why = hit.ambiguous === "unresolvable"
     ? "LOOM_HOME cannot be resolved physically (a path component is unreadable, not a directory, or a symlink loop)"
     : hit.ambiguous === "tail-dotdot"
@@ -58,7 +73,10 @@ function ambiguousRefusal(hit, doing) {
       : "LOOM_HOME resolves differently through a symlink and `..`";
   return `this process runs inside a Loom agent session (${hit.marker} is set) and ${why} (${hit.home}): the daemon derives its paths lexically ` +
     `while the OS resolves them physically, so the home it would touch is ambiguous. ${doing} here is refused; use a plain path with no \`..\` after a symlink ` +
-    `(a throwaway LOOM_HOME and a free LOOM_PORT), or set ${ALLOW_REAL_HOME_IN_SESSION_ENV}=1 (human-only).`;
+    `(a throwaway LOOM_HOME and a free LOOM_PORT)` +
+    (nameOptIn
+      ? `, or set ${ALLOW_REAL_HOME_IN_SESSION_ENV}=1 (human-only).`
+      : `. The owner runs it from their own terminal or a "+ Shell" terminal in the web page; \`loom --help\` names the human-only override.`);
 }
 
 /**
