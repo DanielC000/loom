@@ -27,7 +27,7 @@ import { seedDefaultProfiles, seedProfileBaseSnapshots } from "./profiles/seed.j
 import { seedDefaultCapabilities, migrateGithubCapabilityToBinary, migrateImageGenCapabilityToNpmPinned, migrateImageGenNpmPinnedVersionBump } from "./capabilities/seed.js";
 import { prewarmNpmPinnedForProfilesAtBoot } from "./capabilities/prewarm.js";
 import { seedPlatformHome, migratePlatformPrompts, refreshPlatformPromptsPristine, getPlatformHomePaths } from "./platform/seed.js";
-import { refreshSetupHomePromptsPristine, seedSetupHome,seedSetupProjectRename, seedSetupAgentRename, seedSetupAuditorAgent, seedCompanionAgent, migrateSetupHomeToLead, fileCredentialGrantFanoutNoticeOnce } from "./setup/seed.js";
+import { refreshSetupHomePromptsPristine, seedSetupHome,seedSetupProjectRename, seedSetupAgentRename, seedSetupAuditorAgent, seedCompanionAgent, migrateSetupHomeToLead, fileLeadRestrictionNoticeOnce, fileCredentialGrantFanoutNoticeOnce } from "./setup/seed.js";
 import { retireOperatorRole } from "./setup/retire-operator.js";
 import { maybeAutoLaunchSetup } from "./setup/first-run.js";
 import { backfillColumnRoles, migrateHumanHoldToHeld } from "./tasks/columns.js";
@@ -401,6 +401,12 @@ async function main(): Promise<void> {
     else if (leadUpgrade.offered) console.log("[boot] filed the one-time Platform Lead upgrade-available card");
   } catch (err) {
     console.warn(`[boot] setup-home Lead upgrade migration failed (continuing boot): ${(err as Error).message}`);
+  }
+  // Card bc00728b: tell the owner once when an earlier upgrade dropped the Setup profile's tool restriction.
+  try {
+    if (fileLeadRestrictionNoticeOnce(db)) console.log("[boot] filed the one-time Platform Lead restriction notice");
+  } catch (err) {
+    console.warn(`[boot] Platform Lead restriction notice failed (continuing boot): ${(err as Error).message}`);
   }
   // Card afe1bc90: the one-time notice about the credential-grant fan-out (the fan-out itself already ran
   // in the Db constructor chain, so reach is correct whether or not this finds a home to file on yet).

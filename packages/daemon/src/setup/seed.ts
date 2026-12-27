@@ -5,6 +5,7 @@ import { LOOM_HOME, isLoomDev } from "../paths.js";
 import type { Db, CredentialGrantFanoutSummary } from "../db.js";
 import { resolveHomeLeadAgent } from "../projects/live-lead-home.js";
 import { refreshPristinePrompts, type PristinePromptSpec } from "./pristine-prompt-refresh.js";
+import { LEAD_RESTRICTION_NOTICE_ID, cardName, changedAgentSettings, changedProfileSettings, offerCardExplanation, restrictionNoticeBody } from "./lead-upgrade.js";
 import {
   SETUP_HOME_PROJECT_ID_KEY,
   PLATFORM_HOME_PROJECT_ID_KEY,
@@ -397,21 +398,44 @@ export function seedSetupAgentRename(db: Db): string | null {
   return SETUP_AGENT_NAME;
 }
 
+/** Is this a prompt Loom itself shipped for the Setup operator, current or earlier? */
+function isShippedSetupPrompt(prompt: string): boolean {
+  return prompt === SETUP_ASSISTANT_PROMPT || SETUP_ASSISTANT_PROMPT_PRIOR_VALUES.includes(prompt);
+}
+
+/** What the offer card says about this agent: why it was not upgraded and what rebinding it would change. */
+function offerExplanation(db: Db, agent: Agent): string {
+  const profile = agent.profileId ? db.getProfile(agent.profileId) : undefined;
+  const lead = db.listProfiles().find((p) => p.name === PLATFORM_LEAD_PROFILE_NAME);
+  const row = profile ? db.getProfileRow(profile.id) : undefined;
+  return offerCardExplanation({
+    agentName: agent.name,
+    promptChanged: !isShippedSetupPrompt(agent.startupPrompt),
+    profileName: profile?.name ?? null,
+    onSetupProfile: profile?.name === SETUP_PROFILE_NAME,
+    profileSettings: row ? changedProfileSettings(row) : [],
+    agentSettings: changedAgentSettings(db.getAgentRow(agent.id) ?? {}),
+    toolsRestricted: profile?.restrictedTools === true,
+    leadToolsRestricted: lead?.restrictedTools === true,
+    leadProfileName: PLATFORM_LEAD_PROFILE_NAME,
+  });
+}
+
 /**
  * File the Decision-4 "upgrade available" board card onto the home, exactly once ever
  * (SETUP_LEAD_UPGRADE_OFFER_CARD_KEY) — never re-seeded even if the user dismisses or deletes it. `agent`
- * is the home's own operator agent when one could be identified (the card then gives concrete,
- * copy-pasteable opt-in steps naming it); null when none could be resolved at all (a generic card, plus a
- * console.warn so the gap is visible in boot logs). Returns whether it filed a new card.
+ * is the home's own operator agent when one could be identified (the card then says why it was not
+ * upgraded, what rebinding changes, and gives opt-in steps naming it); null when none could be resolved at
+ * all (a generic card, plus a console.warn so the gap is visible in boot logs). Returns whether it filed.
  */
 function fileLeadUpgradeOfferCardOnce(db: Db, home: Project, agent: Agent | null): boolean {
   if (db.getMeta(SETUP_LEAD_UPGRADE_OFFER_CARD_KEY)) return false; // filed once, ever — never re-seed
   const now = new Date().toISOString();
   const cols = resolveConfig(home.config).kanbanColumns;
   const landing = columnKeyForRole(cols, "defaultLanding") ?? cols[0]?.key ?? "backlog";
-  const steps = `1. On the Agents page, rebind ${agent ? `"${agent.name}"` : "your workspace operator agent"} to the "${PLATFORM_LEAD_PROFILE_NAME}" profile.\n2. Replace its startup prompt with:\n\n${PLATFORM_LEAD_OPERATOR_PROMPT}\n\n3. Click "Start Platform" to go live as the Lead.`;
+  const steps = `1. On the Agents page, rebind ${agent ? `"${cardName(agent.name)}"` : "your workspace operator agent"} to the "${PLATFORM_LEAD_PROFILE_NAME}" profile.\n2. Replace its startup prompt with:\n\n${PLATFORM_LEAD_OPERATOR_PROMPT}\n\n3. Click "Start Platform" to go live as the Lead.`;
   const body = agent
-    ? `Platform can now run as a full, human-equivalent Platform Lead with cross-project capability — not just the curated setup surface. Because your "${agent.name}" agent's startup prompt has been customized, it was never auto-upgraded (an automatic rewrite would have overwritten what you wrote).\n\nTo opt in:\n${steps}\n\nThis card is filed once; dismissing or deleting it won't bring it back.`
+    ? `Platform can now run as a full, human-equivalent Platform Lead with cross-project capability — not just the curated setup surface.\n\n${offerExplanation(db, agent)}\n\nTo opt in:\n${steps}\n\nThis card is filed once; dismissing or deleting it won't bring it back.`
     : `Platform can now run as a full, human-equivalent Platform Lead with cross-project capability — not just the curated setup surface. We couldn't identify your workspace operator agent (it may have been renamed or removed), so nothing was changed automatically.\n\nTo opt in:\n${steps}\n\nThis card is filed once; dismissing or deleting it won't bring it back.`;
   const task: Task = {
     id: randomUUID(), projectId: home.id, title: "Upgrade Platform to a full Platform Lead", body,
@@ -504,6 +528,9 @@ export function fileCredentialGrantFanoutNoticeOnce(db: Db): { filed: boolean; r
  * @decision be9cb999 — never auto-apply onto a customized agent, but DO stamp the Lead marker onto its
  * id anyway — otherwise a user who later manually opts in is wrongly refused by startPlatformLead's
  * one-Lead guard, which checks that marker by id equality.
+ *
+ * @decision bc00728b — "customized" is any setting a person chose, the Setup profile's tool restriction
+ * included, not only the prompt and the profile's name.
  */
 export function migrateSetupHomeToLead(db: Db): { migrated: boolean; offered: boolean } {
   if (isLoomDev()) return { migrated: false, offered: false }; // dev install — never upgrade the Getting-Started agent
@@ -525,7 +552,9 @@ export function migrateSetupHomeToLead(db: Db): { migrated: boolean; offered: bo
       if (db.getMeta(SETUP_HOME_LEAD_AGENT_ID_KEY) !== agent.id) db.setMeta(SETUP_HOME_LEAD_AGENT_ID_KEY, agent.id);
     } else if (
       profile?.name === SETUP_PROFILE_NAME &&
-      (agent.startupPrompt === SETUP_ASSISTANT_PROMPT || SETUP_ASSISTANT_PROMPT_PRIOR_VALUES.includes(agent.startupPrompt))
+      isShippedSetupPrompt(agent.startupPrompt) &&
+      changedProfileSettings(db.getProfileRow(profile.id) ?? {}).length === 0 &&
+      changedAgentSettings(db.getAgentRow(agent.id) ?? {}).length === 0
     ) {
       const leadProfile = db.listProfiles().find((p) => p.name === PLATFORM_LEAD_PROFILE_NAME);
       // Card be9cb999 round 2, item 9: the Platform-lead profile isn't seeded yet (sequencing — it
@@ -543,6 +572,57 @@ export function migrateSetupHomeToLead(db: Db): { migrated: boolean; offered: bo
   }
   db.setMeta(SETUP_LEAD_UPGRADE_MIGRATION_KEY, new Date().toISOString()); // stamp last — the one-shot guarantee
   return { migrated, offered };
+}
+
+/** One-shot guard: this install has been judged for the restriction notice, whether or not one was filed. */
+export const SETUP_LEAD_RESTRICTION_NOTICE_KEY = "setup.platformLeadRestrictionNoticeChecked";
+
+/**
+ * For an install upgraded before the upgrade looked at the Setup profile's settings: tell the owner, once,
+ * that their Platform agent no longer restricts tools. It changes nothing else. Run after
+ * migrateSetupHomeToLead; until that has stamped, it judges nothing.
+ *
+ * @decision bc00728b — judge an install ONCE: asked again at a later boot, a restriction ticked on the then
+ * unused Setup profile would read as one the upgrade dropped.
+ */
+export function fileLeadRestrictionNoticeOnce(db: Db): boolean {
+  if (isLoomDev() || db.getMeta(SETUP_LEAD_RESTRICTION_NOTICE_KEY)) return false;
+  const upgradedAt = db.getMeta(SETUP_LEAD_UPGRADE_MIGRATION_KEY);
+  const home = resolveSetupHome(db);
+  if (!upgradedAt || !home) return false; // not upgraded yet — judge at a later boot
+  const now = new Date().toISOString();
+  const judged = (): false => { db.setMeta(SETUP_LEAD_RESTRICTION_NOTICE_KEY, now); return false; };
+  // An offered home was never rebound by Loom, so nothing was dropped there.
+  if (db.getMeta(SETUP_LEAD_UPGRADE_OFFER_CARD_KEY)) return judged();
+  const agent = resolveHomeLeadAgent(db);
+  if (!agent) return false; // nothing to judge with — a later boot
+  const bound = agent.profileId ? db.getProfile(agent.profileId) : undefined;
+  const setup = db.listProfiles().find((p) => p.name === SETUP_PROFILE_NAME);
+  // The Lead rig by its role, whatever it is now called. A flag that is neither 0 nor 1 never restricted anything.
+  const lost = bound?.role === "platform" && !bound.restrictedTools && setup?.restrictedTools === true;
+  // An earlier setup session is what tells an upgraded install from a fresh one, seeded as the Lead.
+  const sessions = lost ? db.listSetupSessionPins(agent.id, upgradedAt) : [];
+  const last = sessions.at(-1);
+  if (!bound || !last) return judged();
+  // The inbox, not the home's board: somebody who never opens that board has to hear this.
+  db.runInTransaction(() => {
+    db.insertQuestion({
+      id: LEAD_RESTRICTION_NOTICE_ID, sessionId: last.sessionId, filedBySessionId: last.sessionId, projectId: home.id,
+      type: "notice", title: "Check \"Restricted tools\" for your Platform agent",
+      body: restrictionNoticeBody({ agentName: agent.name, upgradedAt, ranRestricted: sessions.some((s) => s.restricted), leadProfileName: bound.name, setupPrompt: SETUP_ASSISTANT_PROMPT }),
+      options: null, recommendation: null, taskId: null,
+      permissionAction: null, permissionScopeHint: null, permissionExpiresAt: null,
+      decidedScope: null, decidedExpiresAt: null,
+      credentialEnvVar: null, credentialByteLength: null, provisionTarget: null, fulfillmentTarget: null,
+      provisionConnectionId: null, provisionBindingState: "none",
+      state: "notice", chosenOption: null, note: null,
+      createdAt: now, answeredAt: now, consumedAt: null,
+      cancelledReason: null, cancelledBy: null, cancelledAt: null,
+      escalatedAt: null, acknowledgedUntil: null, readAt: null, dismissedAt: null, attachments: [],
+    });
+    db.setMeta(SETUP_LEAD_RESTRICTION_NOTICE_KEY, now);
+  });
+  return true;
 }
 
 /** The bundled profile the Workspace Auditor agent runs under (seeded ungated by seedDefaultProfiles). */

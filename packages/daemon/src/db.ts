@@ -10,6 +10,7 @@ import { parseMainlineWatermark, mainlineWatermarkKey, MAINLINE_DIVERT_EPISODE_P
 import { resolveTrustedToplevel, type CommondirTrustPin, type WorktreeIdentityRecord } from "./git/bounded.js";
 import { literalRepoPathKey } from "./git/repo-lock.js";
 import { DeferredResumes } from "./sessions/deferred-resume.js";
+import { LEAD_RESTRICTION_NOTICE_ID } from "./setup/lead-upgrade.js";
 // `secretEnvelopeByteLength` (card 82b22817) is the ONE deliberate exception to this file never touching
 // crypto: it derives a SIZE from the ciphertext's own structure, never decrypts, never sees plaintext —
 // see toQuestion's own comment at `credentialByteLength` for why this stays consistent with "this layer
@@ -8425,6 +8426,20 @@ export class Db {
     const r = this.db.prepare("SELECT * FROM profiles WHERE id = ?").get(id) as Row | undefined;
     return r ? toProfile(r) : undefined;
   }
+  /** The stored columns, unparsed: the Platform Lead upgrade judges these (setup/lead-upgrade.ts). */
+  getProfileRow(id: string): Record<string, unknown> | undefined {
+    return this.db.prepare("SELECT * FROM profiles WHERE id = ?").get(id) as Row | undefined;
+  }
+  /** As getProfileRow, for an agent. */
+  getAgentRow(id: string): Record<string, unknown> | undefined {
+    return this.db.prepare("SELECT * FROM agents WHERE id = ?").get(id) as Row | undefined;
+  }
+  /** The restriction pin of each `setup`-role session of this agent made before `before`, oldest first, archived ones included. */
+  listSetupSessionPins(agentId: string, before: string): Array<{ sessionId: string; restricted: boolean }> {
+    const rows = this.db.prepare("SELECT id, restricted_tools AS v FROM sessions WHERE agent_id = ? AND role = 'setup' AND created_at < ? ORDER BY created_at")
+      .all(agentId, before) as Array<{ id: string; v: number }>;
+    return rows.map((r) => ({ sessionId: r.id, restricted: r.v === 1 }));
+  }
   insertProfile(p: Profile): void {
     this.db.prepare(
       `INSERT INTO profiles (id,name,role,description,allow_delta,skills,model,icon,browser_testing,document_conversion,vault_write,restricted_tools,no_commit,harness,codex_provider,mail_access)
@@ -13528,8 +13543,8 @@ export class Db {
   countRecentNoticesForAgent(agentId: string, sinceIso: string): number {
     const row = this.db.prepare(
       `SELECT COUNT(*) AS n FROM questions q JOIN sessions s ON s.id = q.session_id
-       WHERE s.agent_id = ? AND q.type = 'notice' AND q.created_at >= ?`,
-    ).get(agentId, sinceIso) as { n: number };
+       WHERE s.agent_id = ? AND q.type = 'notice' AND q.created_at >= ? AND q.id <> ?`,
+    ).get(agentId, sinceIso, LEAD_RESTRICTION_NOTICE_ID) as { n: number };
     return row.n;
   }
   /**

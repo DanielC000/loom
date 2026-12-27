@@ -40,7 +40,7 @@ the ORDER that was wrong, not the outcome for the common case (no stray same-nam
    (`seedSetupHome`), or a prior boot already migrated it. Nothing to change; just make sure the Lead
    marker (`SETUP_HOME_LEAD_AGENT_ID_KEY`) points at this agent's id (covers an install that upgraded
    before the marker existed).
-2. **Pristine match** (Decision 4 of the parent spec, success path) — bound to the bundled "Setup
+2. **Pristine match** (Decision 4 of the parent spec, success path; card `bc00728b` narrows it: every setting of the profile and the agent must be unchanged too, see its record) — bound to the bundled "Setup
    Assistant" profile (role `"setup"`) AND `startupPrompt` byte-identical to `SETUP_ASSISTANT_PROMPT` OR
    any of the four historical shipped values (`SETUP_ASSISTANT_PROMPT_PRIOR_VALUES`, round 2 item 3).
    Rebind to `"Platform-lead"`, overwrite the prompt with `PLATFORM_LEAD_OPERATOR_PROMPT`, and stamp the
