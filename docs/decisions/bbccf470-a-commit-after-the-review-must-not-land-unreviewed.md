@@ -24,4 +24,4 @@ The latest `merge_request` event for the BRANCH and repoKey (a `worker_recycle` 
 - Do not add a second reader of "the reviewed tip" or a hand-written check at a call site — a rule enforced in N places drifts into N rules.
 - Do not route a moved batch candidate into the solo fallback, on any path: it would gate and land the unreviewed commit.
 - Do not let the batch re-read the branch ref after the check; pass the verified sha.
-- Do not treat a never-reviewed worker as refusable here without a new decision.
+- Do not treat a never-reviewed worker as refusable here without a new decision. (Card 5a432ac6 is one: a branch that landed before and has something since is refused.)

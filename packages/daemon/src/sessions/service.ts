@@ -41,11 +41,12 @@ import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../g
 import type { RecutCopies } from "../git/recut-copy.js";
 import { formatPaths } from "../git/forward-preflight.js";
 import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type BatchCandidate, type BatchGateResult, type BatchGitDeps } from "../git/batch-merge.js";
-import { checkLandingKept, landingGoneText, type LandingKept } from "../git/landing-kept.js";
+import { checkLandingKept, landingGoneText, landingOnBase, lookOnlyWay, newCardWay, type LandingKept } from "../git/landing-kept.js";
+import { lookSinceLanding, type LandingRecord, type SinceLanding } from "../git/landed-since.js";
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
 import type { SimpleGit } from "simple-git";
-import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, GitOutputTooLargeError, quoteUntrustedText } from "../git/bounded.js";
+import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, GitOutputTooLargeError, quoteUntrustedText, describeGitFailure } from "../git/bounded.js";
 import { classifyMainlineMove, mainlineWatermarkKey, mainlineBootAlertKey, mainlineDivertEpisodeKey, mainlineDeferStreakKey, MAINLINE_FIRST_SIGHT_DEFER_ALERT_THRESHOLD, parseMainlineWatermark, readMainlineWatermarkStrict, parseMainlineBootAlert, mainlineMovedNudgeText, MAINLINE_BOOT_ALERT_PREFIX, MAINLINE_WATERMARK_MISSING_REASON, MAINLINE_LOOM_TIP_CAP_REASON, type MainlineBootAlert, type MainlineEvidence, isAncestorCommit, readFirstParent, readMainlineFacts, readMainlineHead, readMainlineTrustGap, mergeOfMainHeadSet, MainlineDeadlineError } from "../git/mainline-watch.js";
 import { GitReader } from "../git/reader.js";
 import { GitWriter, unsafeBranchNameReason } from "../git/writer.js";
@@ -791,7 +792,9 @@ type GateRejectionDetail = {
  *  - "at-finalize": caught after the worker's hard stop — nothing finalized, worker kept (stopped).
  *  - "ref-kept-after-finalize": the CAS ref delete refused after finalize had already run — FINALIZED, only the ref kept. */
 /** Card bbccf470 — {@link SessionService.reviewedTipVerdict}'s result. `tip` is the live branch tip that verdict read (null when unreadable) — the batch pins THAT sha. */
-type ReviewedTipVerdict = { state: "never-reviewed" | "unmoved"; tip: string | null } | { state: "moved"; reviewed: string | null; live: string | null; text: string; why: string; tip: string | null };
+type ReviewedTipVerdict = ({ state: "never-reviewed" | "unmoved"; tip: string | null } | { state: "moved"; reviewed: string | null; live: string | null; text: string; why: string; tip: string | null })
+  /** Set when the branch landed before and has something since that landing (card 5a432ac6). */
+  & { since?: true };
 type BranchAdvancedDuringGate = {
   assembledTip: string | null; liveTip: string | null; phase: "pre-stop" | "at-finalize" | "ref-kept-after-finalize";
   /** @decision f2b4d684 — set when THIS retain's cause is an UNVERIFIABLE landed-tip trailer read at
@@ -2015,7 +2018,7 @@ function keptFolderAdvice(look: Extract<RetryLook, { keep: true }>): string {
 }
 
 /** The way on for a folder Loom stopped retrying. A commit made since the landing is landed by that call. */
-const PARKED_WAY_ON = "run worker_merge_confirm again, without forceRemoveWorktree: it looks first. Commits made on the branch since the landing would land with this call: look at them with worker_merge first.";
+const PARKED_WAY_ON = "run worker_merge_confirm again, without forceRemoveWorktree: it looks first. Commits made on the branch since the landing are not landed unreviewed: look at them with worker_merge first.";
 
 function dirtyWorktreeRetainedWarning(d: DirtyWorktreeRetained, worktreePath: string): string {
   const again = d.parked ? PARKED_WAY_ON : "re-run worker_merge_confirm with forceRemoveWorktree:true to remove the worktree and branch (removing the directory by hand leaks the loom/* branch ref forever).";
@@ -3551,6 +3554,51 @@ export class SessionService {
       goneBranchLedger: this.db.getGoneBranchLedgerFacts(projectId, repoKey), workerTipLedger: this.db.getWorkerTipLedgerFacts(projectId, repoKey),
     }, opts);
   }
+  private readonly landedSinceGitFactory?: BoundedGitDeps["gitFactory"];
+
+  /**
+   * What Loom wrote down about `branch` landing. A tip counts only while it is on the branch (`lookSinceLanding`);
+   * a `merge_done` counts only for this worker and those it was recycled from.
+   * @decision 5a432ac6 — never read another run's `merge_done`: a branch cut fresh on an old card lands as any other.
+   */
+  private landingRecord(branch: string, repoKey: string | null, projectId: string, workerSessionId?: string): LandingRecord {
+    const inScope = (e: OrchestrationEvent): boolean => !e.detail || !Object.prototype.hasOwnProperty.call(e.detail, "repoKey") || (typeof e.detail.repoKey === "string" ? e.detail.repoKey : "primary") === (repoKey ?? "primary");
+    // Each tip goes with the commit that landed it, where one was recorded: the look asks whether that is on main.
+    const tips: LandingRecord["tips"] = this.db.getWorkerTipLedgerFacts(projectId, repoKey ?? "primary").landingsForBranch(branch);
+    for (const e of [...this.db.listEventsForBranch(branch, "batch_merge_branch_retained"), ...this.db.listEventsForBranch(branch, "merge_branch_retained")].filter(inScope)) {
+      const landedSha = typeof e.detail?.landedSha === "string" ? e.detail.landedSha : undefined;
+      for (const tip of [e.detail?.landedTip, e.detail?.assembledTip]) if (typeof tip === "string") tips.push({ tip, landedSha });
+    }
+    const folder = workerSessionId ? this.db.getSession(workerSessionId)?.worktreePath : undefined;
+    const listed = folder ? this.db.getWedgedWorktree(folder)?.landed : undefined;
+    if (listed?.branch === branch) tips.push({ tip: listed.tip });
+    let landed = false;
+    const seen = new Set<string>();
+    // Events outlive their session, so the walk asks about an id before it needs that row.
+    for (let id: string | null | undefined = workerSessionId; id && !landed && !seen.has(id); id = this.db.getSession(id)?.recycledFrom) {
+      seen.add(id);
+      landed = this.db.listEventsForWorker(id).some((e) => e.kind === "merge_done" && e.detail?.reconciled !== true && inScope(e) && (e.detail?.branch == null || e.detail.branch === branch));
+    }
+    return { tips, landed };
+  }
+
+  /** THE one question "what has this branch got since it landed?": the review rule, the verdict cache and `worker_merge` ask here. */
+  private async sinceLanding(branch: string, repoPath: string, repoKey: string | null, projectId: string, workerSessionId?: string, tip?: string | null): Promise<SinceLanding> {
+    try {
+      const watermark = this.resolveMainlineWatermarkRef(projectId, repoKey);
+      const record = this.landingRecord(branch, repoKey, projectId, workerSessionId);
+      // Never ask HEAD in place of a mainline that cannot be read: a checkout holding the late work would answer "nothing new".
+      if (watermark.state === "unreadable" && (record.landed || record.tips.length)) return { state: "unread", why: "the recorded mainline could not be read", mainline: "main" };
+      const base = (watermark.state === "unreadable" ? undefined : watermark.ref) ?? "HEAD";
+      const key = repoKey ?? "primary";
+      return await lookSinceLanding(repoPath, branch, base, record, {
+        timeoutMs: this.gitOpMs, gitFactory: this.landedSinceGitFactory,
+        goneBranchLedger: this.db.getGoneBranchLedgerFacts(projectId, key), workerTipLedger: this.db.getWorkerTipLedgerFacts(projectId, key),
+      }, { tip });
+    } catch (e) {
+      return { state: "unread", why: quoteUntrustedText(e instanceof Error ? e.message : String(e), 200), mainline: "main" };
+    }
+  }
   /** @decision 1e7d6956 — TEST SEAM, same style as {@link preLandedLookupGitFactory}: threaded ONLY into
    *  `attributeStaleGenerationOwnLanding`'s own `findAllLandedTrailerCommits` call — see this card's own
    *  decision record. `undefined` ⇒ real `canonicalGit`, byte-identical to before this seam existed. */
@@ -4426,6 +4474,8 @@ export class SessionService {
       preLandedLookupGitFactory?: BoundedGitDeps["gitFactory"];
       /** TEST SEAM (card 9b8e00bd): git factory for the "does main still hold what this branch landed" check alone. */
       landingKeptGitFactory?: BoundedGitDeps["gitFactory"];
+      /** TEST SEAM (card 5a432ac6): git factory for the "what since the landing" look only. */
+      landedSinceGitFactory?: BoundedGitDeps["gitFactory"];
       /** TEST SEAM (card 1e7d6956): git factory for `attributeStaleGenerationOwnLanding`'s own
        *  `findAllLandedTrailerCommits` discovery call only — see the field's own doc. */
       staleGenerationDiscoveryGitFactory?: BoundedGitDeps["gitFactory"];
@@ -4485,6 +4535,7 @@ export class SessionService {
     this.alreadyLandedGitFactory = opts?.alreadyLandedGitFactory;
     this.preLandedLookupGitFactory = opts?.preLandedLookupGitFactory;
     this.landingKeptGitFactory = opts?.landingKeptGitFactory;
+    this.landedSinceGitFactory = opts?.landedSinceGitFactory;
     this.staleGenerationDiscoveryGitFactory = opts?.staleGenerationDiscoveryGitFactory;
     this.staleGenerationChainGitFactory = opts?.staleGenerationChainGitFactory;
     this.heldProbeGitFactory = opts?.heldProbeGitFactory;
@@ -25642,9 +25693,10 @@ export class SessionService {
     // range it still owes main is shown separately; a held branch whose range cannot be determined says so instead (worker_merge_confirm refuses it too — same resolver).
     let lateRange: Awaited<ReturnType<SessionService["reviewWorkerMerge"]>>["lateRange"];
     let heldWarning: string | undefined;
+    let heldOffMain = false;
     try {
       const owed = await this.resolveOwedRange(worker.branch, repoPath, worker.repoKey ?? null, project.id);
-      if (owed.kind === "refuse") heldWarning = `HELD BRANCH: ${owed.reason}.`;
+      if (owed.kind === "refuse") { heldWarning = `HELD BRANCH: ${owed.reason}.`; heldOffMain = !!owed.offMain; }
       else if (owed.kind === "range") {
         // What will ACTUALLY land — the same computeOwedLanding worker_merge_confirm's union uses: the branch's own NON-MERGE commits in assembledTip..liveTip that main does not reach,
         // cherry-picked onto current main. The commit list and the diffstat come from that one computation, so they cannot disagree.
@@ -25662,7 +25714,15 @@ export class SessionService {
     } catch (e) {
       heldWarning = `HELD BRANCH: the late range could not be computed for review (${e instanceof Error ? e.message.split("\n")[0] : String(e)}) — worker_merge_confirm re-derives it and refuses if it cannot.`;
     }
-    const warning = [strandedWarning, staleWarning, denyGlobWarning, retractedPremiseWarning, entityWarning, commentBlockWarning, heldWarning].filter((w): w is string => !!w).join(" ") || undefined;
+    // Card 5a432ac6: the diff above also holds what already landed, so the review is told which commits are new.
+    const since = await this.sinceLanding(worker.branch, repoPath, worker.repoKey ?? null, project.id, workerSessionId, reviewedTip);
+    // A held branch whose landing is off main has said so above, and that no confirm lands it: say no more.
+    const sinceWarning = heldOffMain ? undefined : since.state === "since"
+      ? `LANDED BEFORE: ${since.commits} commit(s) on this branch since its landing${since.subjects.length ? `, newest first: ${since.subjects.map((s) => quoteUntrustedText(neutraliseOneLineText(s), 80)).join(", ")}` : ""}${since.ownMerges.length ? `; ${since.ownMerges.length} merge(s) with changes of their own` : ""}. The diff above also holds what already landed.`
+      : since.state === "untold" ? `LANDED BEFORE: Loom cannot tell where that earlier work is, or which commits came after it; the diff above may hold what already landed.${lateRange ? " lateRange is what a confirm lands." : ""}`
+      : since.state === "unread" ? `LANDED BEFORE: Loom could not check what came since the landing (${since.why}).`
+      : undefined;
+    const warning = [strandedWarning, staleWarning, denyGlobWarning, retractedPremiseWarning, entityWarning, commentBlockWarning, heldWarning, sinceWarning].filter((w): w is string => !!w).join(" ") || undefined;
     // @decision c7dc99bf — round 5: the UNFILTERED path set from `diff.machinePathSet`'s DEDICATED
     // machine-readable call, never `diff.allFiles`'s `--stat` DISPLAY text (lossy for a non-ASCII or
     // brace-containing name; see `machineReadablePathSet`'s own doc). Over-cap/unreadable stamps truncated.
@@ -26363,7 +26423,7 @@ export class SessionService {
       return { merged: false, reason: rt.text, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, reviewedTipMoved: true };
     };
     {
-      const rt = await this.reviewedTipVerdict(branch, repoPath, worker.repoKey ?? null, undefined, project.id);
+      const rt = await this.reviewedTipVerdict(branch, repoPath, worker.repoKey ?? null, undefined, project.id, undefined, workerSessionId);
       if (rt.state === "moved") {
         const landing = await lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger });
         if (landing.state === "unread") return refuseLandingUnread(landing.why);
@@ -28842,7 +28902,7 @@ export class SessionService {
       else if (tipRead.kind === "git-failed") squashTipFailure = tipRead.detail;
     }
     {
-      const rt = await this.reviewedTipVerdict(branch, repoPath, worker.repoKey ?? null, squashTip ?? null, project.id, squashTipFailure);
+      const rt = await this.reviewedTipVerdict(branch, repoPath, worker.repoKey ?? null, squashTip ?? null, project.id, squashTipFailure, workerSessionId);
       if (rt.state === "moved") {
         const landing = await lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger });
         if (landing.state === "unread") return refuseLandingUnread(landing.why, { gateRan, ...(reusedOpId ? { reusedOpId } : {}), ...gatePassRefusalExtras() });
@@ -28863,6 +28923,11 @@ export class SessionService {
       const noGateLanded = await lookUpLandedSquash(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, gitFactory: this.preLandedLookupGitFactory, goneBranchLedger, workerTipLedger });
       if (noGateLanded.state === "unread") return refuseLandingUnread(noGateLanded.why);
       if (noGateLanded.state === "landed") expectAlreadyLanded = true;
+    }
+    // @decision 5a432ac6 — never squash a tip the review rule did not read: mergeBranch would read the branch again, unpinned.
+    if (squashTip === undefined && !expectAlreadyLanded) {
+      const why = "the branch tip could not be read";
+      return refuseReviewedTipMoved({ state: "moved", reviewed: null, live: null, tip: null, why, text: `Loom could not read the tip of ${branch}${squashTipFailure ? ` (git failed: ${squashTipFailure})` : ""}, so nothing was landed. Call worker_merge_confirm again.` }, "pre-squash");
     }
     // @decision 1ac74580 — never move this earlier: every refusal above this point (incl. the
     // landed-content-diverged refusal just below, inside mergeBranch) already logs its own event or
@@ -29499,13 +29564,17 @@ export class SessionService {
    * `heldRecordedTip` coming back `unverifiable`) carries `transient:true`; a genuinely-absent/invalid
    * recorded tip stays an ordinary, stably-cacheable refusal — a caller must classify the two distinctly.
    */
-  private async resolveOwedRange(branch: string, repoPath: string, repoKey: string | null, projectId?: string): Promise<{ kind: "none" } | { kind: "range"; base: string; tip: string } | { kind: "refuse"; reason: string; transient?: boolean }> {
+  private async resolveOwedRange(branch: string, repoPath: string, repoKey: string | null, projectId?: string): Promise<{ kind: "none" } | { kind: "range"; base: string; tip: string } | { kind: "refuse"; reason: string; transient?: boolean; offMain?: true }> {
     const held = await this.isBranchHeld(branch, repoPath, repoKey, projectId);
     if (!held) return { kind: "none" };
     const guidance = "inspect the branch by hand and cherry-pick what is still owed onto a follow-up card's worker";
     // @decision f2b4d684 (round 6) — `transient:true` also covers PERMANENT causes (gc'd/forged/gone)
     // with no automatic release path; append the manual remedy rather than stranding a manager.
     const transientGuidance = `a transient git error is possible — re-confirm once it clears; if it persists, ${guidance}`;
+    // Asked before "release could not be verified": a landing that is no longer under HEAD reads as that, for ever.
+    const tip = held.recorded.tip ? await resolveBranchTip(repoPath, branch, { timeoutMs: this.gitOpMs }) : undefined;
+    const offMain = held.recorded.tip && tip ? await this.heldLandingOffMain(branch, repoPath, repoKey, projectId, held.retain, held.recorded.tip, tip) : undefined;
+    if (offMain?.offMain) return offMain;
     if (held.gitUnverified) return { kind: "refuse", reason: `${branch} is HELD and its release could not be verified (reading main for a later Loom-Worker-Branch commit failed) — ${transientGuidance}`, transient: true };
     // @decision f2b4d684 (round 7) — read ONCE: `held.recorded` IS isBranchHeld's own trailer read, never
     // re-derived here. Round 6 still called heldRecordedTip a SECOND time for this value alone, and the
@@ -29518,7 +29587,6 @@ export class SessionService {
       return { kind: "refuse", reason: `${branch} is HELD, but the landed tip could not be verified from Loom's own record or a strict trailer, so nothing is known to be owed (its retain event records no readable assembledTip/landedTip) — ${guidance}` };
     }
     const base = held.recorded.tip;
-    const tip = await resolveBranchTip(repoPath, branch, { timeoutMs: this.gitOpMs });
     if (!tip) return { kind: "refuse", reason: `${branch} is HELD and its current tip could not be read — ${guidance}` };
     let baseIsCommit = false;
     let baseIsAncestor = false;
@@ -29528,7 +29596,36 @@ export class SessionService {
     } catch { /* fall through: unreadable ⇒ not provably an ancestor ⇒ refuse below */ }
     if (!baseIsCommit) return { kind: "refuse", reason: `${branch} is HELD but its recorded assembledTip ${base.slice(0, 8)} could not be read as a commit, so the range it still owes main cannot be determined — ${guidance}` };
     if (!baseIsAncestor) return { kind: "refuse", reason: `${branch} is HELD but its recorded assembledTip ${base.slice(0, 8)} is not an ancestor of the branch tip ${tip.slice(0, 8)} (the branch was rewritten), so the range it still owes main cannot be determined — ${guidance}` };
-    return { kind: "range", base, tip };
+    return offMain ?? { kind: "range", base, tip };
+  }
+  /**
+   * A held branch lands only what came after its own landed tip. Where the commit that landed that tip is known and is
+   * not on this main, the rest would be left out and its branch deleted, so it is refused. Unknown lets the range land.
+   * @decision 5a432ac6 — never land a late range over a landing that is known not to be on main.
+   */
+  private async heldLandingOffMain(
+    branch: string, repoPath: string, repoKey: string | null, projectId: string | undefined, retain: OrchestrationEvent, landedTip: string, tip: string,
+  ): Promise<{ kind: "refuse"; reason: string; transient?: boolean; offMain?: true } | undefined> {
+    if (!projectId) return undefined;
+    try {
+      const landings = this.db.getWorkerTipLedgerFacts(projectId, repoKey ?? "primary").landingsForBranch(branch).filter((r) => r.tip === landedTip).map((r) => r.landedSha);
+      if (typeof retain.detail?.landedSha === "string") landings.push(retain.detail.landedSha);
+      if (!landings.length) return undefined;
+      const watermark = this.resolveMainlineWatermarkRef(projectId, repoKey);
+      if (watermark.state === "unreadable") throw new Error("the recorded mainline could not be read");
+      const base = watermark.ref ?? "HEAD";
+      const timeoutMs = this.gitOpMs ?? 15_000;
+      const git = this.landedSinceGitFactory?.(repoPath, timeoutMs) ?? canonicalGit(repoPath, timeoutMs, undefined, undefined, undefined, undefined, undefined, true);
+      const read = async (...args: string[]) => (await git.raw(args)).trim();
+      const baseSha = await read("rev-list", "--no-walk", "--end-of-options", base);
+      for (const landed of landings) if (await landingOnBase(read, baseSha, landed)) return undefined;
+      const named = await read("rev-parse", "--abbrev-ref", "--end-of-options", base);
+      const mainline = named && named !== "HEAD" ? named.split("\n").pop()! : "main";
+      const { command } = lookOnlyWay({ branchTip: tip, baseSha });
+      return { kind: "refuse", offMain: true, reason: `The earlier landing isn't on ${mainline}: a confirm would leave its work out. Look at \`${command}\` and take what you want over on a new card. ${branch} is HELD` };
+    } catch (e) {
+      return { kind: "refuse", transient: true, reason: `${branch} is HELD and Loom could not check that its earlier landing is on main (${quoteUntrustedText(describeGitFailure(e).text, 200)}) — re-run worker_merge_confirm` };
+    }
   }
   /**
    * Card bd9a483b (CR round 4) — THE ONE place that turns an owed-base into {@link verifyReviewedTipChain}'s `extraUnionBases`, so the in-lock
@@ -29549,7 +29646,7 @@ export class SessionService {
    *  - reviewed tip unreadable (`tip:null`), tip unreadable, or any git error in the walk ⇒ `moved` (fail CLOSED).
    * @decision bbccf470 — one resolver; state is derived from git, never stored (no agent-writable edge); never re-derive "reviewed tip" at a call site.
    */
-  private async reviewedTipVerdict(branch: string, repoPath: string, repoKey: string | null, tip?: string | null, projectId?: string, tipFailure?: string): Promise<ReviewedTipVerdict> {
+  private async reviewedTipVerdict(branch: string, repoPath: string, repoKey: string | null, tip?: string | null, projectId?: string, tipFailure?: string, workerSessionId?: string): Promise<ReviewedTipVerdict> {
     const last = this.db.listEventsForBranch(branch, "merge_request").filter((e) => (e.detail?.repoKey ?? null) === repoKey).at(-1);
     let live: string | null;
     let tipGitFailure = tipFailure;
@@ -29560,6 +29657,9 @@ export class SessionService {
       live = tr.ok ? tr.sha : null;
       if (!tr.ok && tr.kind === "git-failed") tipGitFailure = tr.detail;
     }
+    // @decision 5a432ac6 — asked ahead of "never reviewed": what a branch got since its landing needs a review, whoever made it.
+    const since = projectId ? await this.sinceLanding(branch, repoPath, repoKey, projectId, workerSessionId, live) : undefined;
+    if (since && since.state !== "none") return this.verdictSinceLanding(since, { branch, repoPath, repoKey, projectId: projectId!, workerSessionId, live, last });
     if (!last || !Object.prototype.hasOwnProperty.call(last.detail ?? {}, "tip")) return { state: "never-reviewed", tip: live };
     const recorded = typeof last.detail?.tip === "string" && last.detail.tip ? last.detail.tip : null;
     let why = recorded === null ? "the reviewed tip could not be read at review time" : live === null ? (tipGitFailure ? `the branch tip could not be read — git failed while reading it: ${tipGitFailure}` : "the branch tip could not be read") : "";
@@ -29578,6 +29678,50 @@ export class SessionService {
     const text = `${branch} advanced after your last worker_merge review (reviewed ${short(recorded)}, now ${short(live)}: ${why}) — the new content could not be verified as the reviewed work plus Loom's own union-merge of main, so it was NOT merged; ` +
       `re-review with worker_merge, then re-run. (Loom's own union-merge of main does not count; a worker that was never reviewed is not refused.)`;
     return { state: "moved", reviewed: recorded, live, text, why, tip: live };
+  }
+  /**
+   * The verdict for a branch with something since its landing: a review must cover its present tip, and where no
+   * review can help (it conflicts, or there is no worktree to confirm in) the way on is a new card. A text serves a
+   * manager and a person alike, and a notice cuts it at 220 characters, so the way on comes first.
+   */
+  private async verdictSinceLanding(
+    since: Exclude<SinceLanding, { state: "none" }>,
+    a: { branch: string; repoPath: string; repoKey: string | null; projectId: string; workerSessionId?: string; live: string | null; last: OrchestrationEvent | undefined },
+  ): Promise<ReviewedTipVerdict> {
+    const recorded = typeof a.last?.detail?.tip === "string" && a.last.detail.tip ? a.last.detail.tip : null;
+    const refuse = (text: string, why: string): ReviewedTipVerdict => ({ state: "moved", reviewed: recorded, live: a.live, text, why, tip: a.live, since: true });
+    if (since.state === "unread") return refuse(`Loom could not check what ${a.branch} has since its landing (${since.why}); not landed. Call worker_merge_confirm again.`, "what came since the landing could not be read");
+    const owed = await this.resolveOwedRange(a.branch, a.repoPath, a.repoKey, a.projectId);
+    if (since.state === "since") {
+      const session = a.workerSessionId ? this.db.getSession(a.workerSessionId) : undefined;
+      const folder = session?.worktreePath ?? session?.cwd;
+      const gone = !!session && (!folder || !fs.existsSync(folder));
+      // A held branch lands its late range over its own landed tip, so the whole branch against main says nothing about it.
+      if (gone || (since.conflicts && owed.kind === "none")) {
+        const way = newCardWay(since);
+        const trouble = gone ? "and its worktree is gone" : `that conflict with ${since.mainline}`;
+        // With no commit but merges, the cherry-pick would pick nothing.
+        const on = since.commits ? `On a new card: \`${way.command}\`${way.merge ? `; ${way.merge}` : ""}.` : `No new commits, only ${way.merge}; redo on a new card what you want of it.`;
+        return refuse(`${a.branch} has ${since.commits ? "commits" : "a merge"} after its landing ${trouble}. ${on} Not landed.`, gone ? "commits after its landing and no worktree" : "commits after its landing that conflict");
+      }
+    } else {
+      const session = a.workerSessionId ? this.db.getSession(a.workerSessionId) : undefined;
+      const folder = session?.worktreePath ?? session?.cwd;
+      // No review can be made in a folder that is gone, and nothing says what a cherry-pick should carry: only look.
+      if (session && (!folder || !fs.existsSync(folder))) {
+        const way = lookOnlyWay(since);
+        return refuse(`On a new card, take over what you want from \`${way.command}\`${way.merge ? `; ${way.merge}` : ""}. These commits aren't on ${since.mainline} as such, some may have landed as a squash or been reverted there. ${a.branch} landed before and its worktree is gone. Not landed.`, "landed before, where is not on record, and no worktree");
+      }
+    }
+    if (recorded !== null && a.live !== null) {
+      const chain = await verifyReviewedTipChain(a.repoPath, recorded, a.live, { timeoutMs: this.gitOpMs }, this.extraUnionBasesForOwedBase(owed.kind === "range" ? owed.base : undefined));
+      if (chain.ok) return { state: "unmoved", tip: a.live, since: true };
+    }
+    const what = since.state === "untold" ? "landed before, and Loom cannot tell where that work is, or that nothing was committed since"
+      : since.commits ? `has ${since.commits} commit${since.commits === 1 ? "" : "s"} after its landing that no review covers`
+      : "has a merge with changes of its own after its landing that no review covers";
+    // The human Merge button shows this too, and only the worker's manager (or its successor) can review.
+    return refuse(`The manager session reviews first: worker_merge on this worker, then worker_merge_confirm. If that session is stopped, resume it. ${a.branch} ${what}. Not landed.`, "commits after its landing that no review covers");
   }
   /**
    * @decision 293d418e — the ONE solo "the branch's work is already on main → finish it" path, shared by confirmWorkerMerge's worktree-gone/task-terminal early block and its
@@ -29943,12 +30087,15 @@ export class SessionService {
     //  a real non-reconciled merge_done OR the landed-squash git fact, and FAIL-CLOSED: a git read that errors keeps it held, flagged
     //  `gitUnverified`); the rules and Do-nots are in docs/decisions/42daa283-*.md, not restated here. A manager's own worker_merge_confirm
     //  on a held candidate stays allowed.
-    const retainedOutstanding = new Map<string, { branch: string; assembledTip: string | null; liveTip: string | null; phase: BranchAdvancedDuringGate["phase"]; gitUnverified: boolean; tipUnverifiable: boolean; solo?: boolean }>();
+    const retainedOutstanding = new Map<string, { branch: string; assembledTip: string | null; liveTip: string | null; phase: BranchAdvancedDuringGate["phase"]; gitUnverified: boolean; tipUnverifiable: boolean; solo?: boolean; offMain?: string }>();
     for (const cand of resolved) {
       const heldC = await this.isBranchHeld(cand.branch, finalRepoPath, cand.repoKey, finalProjectId); // BRANCH-keyed (a recycle successor shares the branch)
       if (!heldC) continue;
       const ev = heldC.retain;
+      // Where no confirm would take it either, the batch's text says that and not "review, then confirm".
+      const owed = await this.resolveOwedRange(cand.branch, finalRepoPath, cand.repoKey, finalProjectId);
       retainedOutstanding.set(cand.workerSessionId, {
+        ...(owed.kind === "refuse" && owed.offMain ? { offMain: owed.reason } : {}),
         // @decision 5958c149 — falls back to heldC.recorded.tip (isBranchHeld's own ledger/trailer-
         // resolved read) when the retain event itself recorded neither field, so a ledger-resolved hold
         // never displays "landed unknown".
@@ -29965,14 +30112,19 @@ export class SessionService {
 
     // REVIEWED-TIP REFUSAL (card bbccf470): a candidate whose branch tip moved after its last worker_merge review is NOT assembled, NOT stranded-checked and NEVER
     // solo-fallback-confirmed — like a held candidate it counts toward neither K nor the `< 2` check, and is reported `started:false` with the re-review message.
-    // A finished candidate (worktree gone) and a never-reviewed one are not refused; the verdict comes from the ONE resolver `reviewedTipVerdict`.
+    // A finished candidate (worktree gone) and a never-reviewed one are not refused, except for what came since a landing (card 5a432ac6): that is
+    // asked of every candidate. The verdict comes from the ONE resolver `reviewedTipVerdict`.
     const reviewMoved = new Map<string, string>();
+    const sinceLanded = new Set<string>(); // candidates with something since a landing: never "finished", whatever their folder or card says
     const verifiedTip = new Map<string, string>(); // candidate → the tip its verdict read; assembly cherry-picks exactly this sha (never re-reads the ref)
     for (const cand of resolved) {
       if (retainedOutstanding.has(cand.workerSessionId)) continue;
       const w = this.db.getSession(cand.workerSessionId);
-      if (!w || !fs.existsSync(w.worktreePath ?? w.cwd)) continue;
-      const rt = await this.reviewedTipVerdict(cand.branch, finalRepoPath, cand.repoKey, undefined, finalProjectId);
+      if (!w) continue;
+      const rt = await this.reviewedTipVerdict(cand.branch, finalRepoPath, cand.repoKey, undefined, finalProjectId, undefined, cand.workerSessionId);
+      if (rt.since) sinceLanded.add(cand.workerSessionId);
+      // A finished candidate is not refused, but what may be assembled of it is still only the tip read here.
+      else if (!fs.existsSync(w.worktreePath ?? w.cwd)) { if (rt.tip) verifiedTip.set(cand.workerSessionId, rt.tip); continue; }
       if (rt.state === "moved") reviewMoved.set(cand.workerSessionId, rt.text);
       else if (rt.tip) verifiedTip.set(cand.workerSessionId, rt.tip);
     }
@@ -30073,10 +30225,11 @@ export class SessionService {
       // Card b801bad0 — `noStart` also accepts a STRING, an outcome-specific tail (branchDiverted's/unverified's own manager guidance) in place of the generic "batch cancelled" wording every no-start outcome used to carry regardless of which one applied.
       const tail = noStart ? ` (${typeof noStart === "string" ? noStart : "batch cancelled — not started"})` : "";
       const out: MergeBatchResult["fallback"] = [];
-      const heldReason = (h: { branch: string; assembledTip: string | null; liveTip: string | null; phase: BranchAdvancedDuringGate["phase"]; gitUnverified: boolean; tipUnverifiable: boolean; solo?: boolean }) =>
+      const heldReason = (h: { branch: string; assembledTip: string | null; liveTip: string | null; phase: BranchAdvancedDuringGate["phase"]; gitUnverified: boolean; tipUnverifiable: boolean; solo?: boolean; offMain?: string }) =>
         // @decision f2b4d684 (round 7, item 3) — a transient cause (either source) must never get the
         // generic "never gated" text below, and must always carry the manual-remedy fallback.
-        (h.gitUnverified || h.tipUnverifiable)
+        h.offMain ? `held, NOT re-attempted: ${h.offMain}`
+        : (h.gitUnverified || h.tipUnverifiable)
           ? `held, NOT re-attempted: ${h.solo ? describeSoloRetained(h.branch, h.assembledTip ?? undefined, h.liveTip, h.phase) : describeBranchRetained(h.branch, h.assembledTip, h.liveTip, h.phase)} — its release could not be VERIFIED (${h.gitUnverified ? "reading main for a later Loom-Worker-Branch commit failed" : "its recorded landed tip could not be read"}); this is usually transient, re-run merge_batch or restart the daemon to re-check — if it persists, inspect the branch by hand and cherry-pick what is still owed onto a follow-up card's worker`
         : h.phase === "ref-kept-after-finalize"
           // FINALIZED: the worker is done and its worktree is gone, so worker_merge_confirm has nothing to act on.
@@ -30162,7 +30315,7 @@ export class SessionService {
         const terminalKey = task ? this.columnKeyForProjectRole(task.projectId, "terminal") : undefined;
         return !!task && !!terminalKey && task.columnKey === terminalKey;
       })();
-      return worktreeGone || taskAlreadyTerminal;
+      return (worktreeGone || taskAlreadyTerminal) && !sinceLanded.has(c.workerSessionId);
     };
     if (liveChosen.length < 2 && !(retainedOutstanding.size > 0 && liveChosen.length >= 1 && liveChosen.every(candidateFinished))) {
       // Nothing to batch (0 or 1 eligible candidate) — a solo confirm buys nothing over the ordinary path.
@@ -30825,7 +30978,7 @@ export class SessionService {
           // @decision 0eaaa693 (round 5) — `?? null`: BatchCandidate.cutBaseSha is now REQUIRED
           // (`string | null`, never `| undefined`), while Session.cutBaseSha stays optional in its own
           // shared type; this is the one coercion site that bridges the two.
-          const batchCandidates: BatchCandidate[] = liveChosenAtMint.map((c) => ({ workerSessionId: c.workerSessionId, taskId: c.taskId, branch: c.branch, taskTitle: c.taskTitle, cutBaseSha: c.cutBaseSha ?? null, ...(verifiedTip.has(c.workerSessionId) ? { tip: verifiedTip.get(c.workerSessionId)! } : {}) }));
+          const batchCandidates: BatchCandidate[] = liveChosenAtMint.map((c) => ({ workerSessionId: c.workerSessionId, taskId: c.taskId, branch: c.branch, taskTitle: c.taskTitle, cutBaseSha: c.cutBaseSha ?? null, tip: verifiedTip.get(c.workerSessionId) ?? null }));
           // @decision c24dd48a — release the held repo guard in THIS `finally` (every exit after a passing gate), never inline after it;
           //  scoped to end at the squash, not the outer `finally` (finalize never moves main's HEAD).
           let result: Awaited<ReturnType<typeof runBatchedMerge>>;
@@ -33726,6 +33879,18 @@ export class SessionService {
       mgRes = this.reserveMergeGate(worker.projectId, mgRepoKey, 1);
     }
     const mergeGateValue: "on" | "off" = mergeGateDecision?.identityValue ?? "on";
+    // @decision 5a432ac6 — a finished card skips the identity check below, so this look is what keeps a cached "merged"
+    // from answering for a branch with something since its landing. An unread look counts: the run then refuses.
+    let branchMovedSinceLanding = false;
+    if (alreadyFinished && worker?.branch) {
+      const project = this.db.getProject(worker.projectId);
+      if (project) {
+        try {
+          const repo = resolveRepoByKey(project, worker.repoKey);
+          branchMovedSinceLanding = (await this.sinceLanding(worker.branch, repo.path, worker.repoKey ?? null, project.id, workerSessionId)).state !== "none";
+        } catch { branchMovedSinceLanding = true; }
+      }
+    }
     if (!alreadyFinished) {
       try {
         if (worker?.branch) {
@@ -34051,7 +34216,9 @@ export class SessionService {
         // look, and its note points at force): the call runs for real, without force.
         // While a removal of that folder is running it IS served: a run beside it can meet the landed branch just
         // deleted, and answer merged:false for a landed card.
-        rerunInsteadOfServing: (v) => v.merged === true && this.hasListedWorktree(workerSessionId) && !(worktreePath && this.worktreeRemovalInFlight(worktreePath)),
+        // @decision 5a432ac6 — nor is one served for a branch with something since its landing.
+        rerunInsteadOfServing: (v) => v.merged !== true || (worktreePath && this.worktreeRemovalInFlight(worktreePath)) ? false
+          : branchMovedSinceLanding ? "branch-moved" : this.hasListedWorktree(workerSessionId),
         // @decision e3e40167 — originated by card edc1ec12, generalized here: mints the durable tombstone
         // row the MOMENT this op is created, covering the fast path too, not just surfaced-pending.
         onOpMinted: (opId) => {
@@ -35593,7 +35760,7 @@ export class SessionService {
     const entry = this.db.getWedgedWorktree(worktreePath);
     if (!entry?.gaveUp || entry.gaveUpTold) return;
     const days = Math.round((Date.now() - Date.parse(entry.firstWedgedAt)) / 86_400_000);
-    const text = `[loom:worktree-kept] worktree ${worktreePath} could not be removed after ${entry.attempts} ${entry.attempts === 1 ? "try" : "tries"} over ${days} day(s), so Loom has stopped trying by itself. Nothing in it was removed. Release what holds the folder (a restart of this computer releases everything) and move anything in it that may belong to a person to a place outside. Then, for a merged card, worker_merge_confirm makes one more try: it looks first, and keeps the folder if anything in it would be lost. Commits made on the branch since the landing would land with this call: look at them with worker_merge first.`;
+    const text = `[loom:worktree-kept] worktree ${worktreePath} could not be removed after ${entry.attempts} ${entry.attempts === 1 ? "try" : "tries"} over ${days} day(s), so Loom has stopped trying by itself. Nothing in it was removed. Release what holds the folder (a restart of this computer releases everything) and move anything in it that may belong to a person to a place outside. Then, for a merged card, worker_merge_confirm makes one more try: it looks first, and keeps the folder if anything in it would be lost. Commits made on the branch since the landing are not landed unreviewed: look at them with worker_merge first.`;
     if (this.tellAboutFolder(repoPath, worktreePath, text)) this.db.updateWedgedWorktree(worktreePath, { gaveUpTold: true });
   }
 

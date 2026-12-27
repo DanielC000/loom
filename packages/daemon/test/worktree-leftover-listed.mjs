@@ -137,7 +137,7 @@ const keptNotes = (f) => told.filter((t) => t.text.includes(f.wt) && / is KEPT, 
     check(`(54) given up, ${label}: neither answer nor note says that Loom removes it by itself`, ![warning, ...keptNotes(f).map((t) => t.text)].some((t) => /removes the folder by itself/.test(t)));
     if (label === "a changed ignored file") {
       const stopped = told.find((t) => t.text.includes(f.wt) && /stopped trying/.test(t.text))?.text ?? "";
-      check("(55) the give-up note says to look at later commits first", /commits made on the branch since the landing would land/i.test(stopped) && /worker_merge first/.test(stopped));
+      check("(55) the give-up note says to look at later commits first", /commits made on the branch since the landing are not landed unreviewed/i.test(stopped) && /worker_merge first/.test(stopped));
     }
     done(f);
   }

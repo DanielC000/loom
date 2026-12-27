@@ -27,6 +27,7 @@ await row("B10 no record of the landing, only its trailer", async () => {
 await row("B11 the newest record is the one asked", async () => {
   const { w, s } = await landed("batch");
   later(s);
+  await F.confirmRefusedThenReviewed("B11 the later work", w, s);
   let second; // the tip the gate saw: the branch after Loom's union-merge, which a retained branch still has
   w.onGate = () => { second = sh(s.worktreePath, "rev-parse", "HEAD"); };
   const c = await w.confirm(s);
@@ -36,6 +37,7 @@ await row("B11 the newest record is the one asked", async () => {
   sh(w.repo, "revert", "--no-edit", "HEAD");
   write(s.worktreePath, "d.txt", "d\n");
   commit(s.worktreePath, "feat(test): more work");
+  await F.batchRefusedThenReviewed("B11 more work", w, s);
   const out = await batchWithOther(w, s);
   check("B11: the second landing was reverted, so it is held back", out.entry?.started === false && onMain(w, "c.txt") === "-" && onMain(w, "d.txt") === "-", out.r);
   check("B11: the way on starts after the second landing", reason(out).includes(second.slice(0, 8)), reason(out));
@@ -57,8 +59,10 @@ await row("B12 two recorded tips that are not one line", async () => {
   sh(w.repo, "revert", "--no-edit", Ly);
   db.recordBatchLandedWorkerTip(w.P, "primary", s.branch, s.tip, Lx);
   db.recordBatchLandedWorkerTip(w.P, "primary", s.branch, y, Ly);
+  await F.batchRefusedThenReviewed("B12", w, s); // the merge of the two tips has changes against this main (card 5a432ac6)
   const out = await batchWithOther(w, s);
   check("B12: the tip that main no longer holds holds the branch back", out.entry?.started === false && onMain(w, "y.txt") === "-", out.r);
+  check("B12: it is the landed check that holds it, not the review rule", out.entry?.heldByLandedCheck === true, out.entry);
 });
 
 // The same two tips the other way round: whichever of the two is asked first, one of B12 and B12b asks a kept one first.
@@ -78,6 +82,7 @@ await row("B12b the other of two tips is the one main lost", async () => {
   sh(w.repo, "revert", "--no-edit", Lx);
   db.recordBatchLandedWorkerTip(w.P, "primary", s.branch, s.tip, Lx);
   db.recordBatchLandedWorkerTip(w.P, "primary", s.branch, y, Ly);
+  await F.batchRefusedThenReviewed("B12b", w, s);
   const out = await batchWithOther(w, s);
   check("B12b: the tip that main no longer holds holds the branch back", out.entry?.heldByLandedCheck === true && onMain(w, "x.txt") === "-", out.r);
 });
@@ -86,6 +91,7 @@ await row("B13 a check that could not be read", async () => {
   const { w, s } = await landed("batch");
   revertWhole(w, s);
   later(s);
+  await F.batchRefusedThenReviewed("B13", w, s);
   for (const [what, call] of [["the merge preview", "merge-tree"], ["the lookup", "log"]]) {
     // Only this branch's reads fail: the preview runs for it alone, the lookup names it.
     w.fault = (args) => args[0] === call && (call === "merge-tree" || args.some((a) => a.includes(s.branch)));
@@ -103,6 +109,7 @@ await row("B14 the notice", async () => {
   const { w, s } = await landed("batch");
   revertWhole(w, s);
   later(s);
+  await F.batchRefusedThenReviewed("B14", w, s);
   const before = w.nudges.length;
   const budget = w.svc.syncAttachBudgetMs;
   check("B14 precondition: the service has the budget field this row turns down", typeof budget === "number");
@@ -143,6 +150,7 @@ await row("B15 a mainline that is not called main", async () => {
   const { w, s } = await landed("batch", { mainline: LONG });
   revertWhole(w, s);
   later(s);
+  await F.batchRefusedThenReviewed("B15", w, s);
   const out = await batchWithOther(w, s);
   checkHeldBack("B15 long mainline", w, s, out);
   check("B15: the text names that mainline, and the way out is there", reason(out).startsWith(`${LONG} no longer holds`) && F.wayOut(reason(out))?.includes(`--not ${s.tip.slice(0, 8)}`), reason(out));
@@ -152,6 +160,7 @@ await row("B16 a second registered repository", async () => {
   const { w, s } = await landed("batch", { second: true });
   revertWhole(w, s);
   later(s);
+  await F.batchRefusedThenReviewed("B16", w, s);
   checkHeldBack("B16 second repository", w, s, await batchWithOther(w, s));
 });
 
@@ -188,6 +197,7 @@ await row("B20 a merge with a change of its own, alone", async () => {
   const { w, s } = await landed("batch");
   revertWhole(w, s);
   const m = mergeWithOwnChange(s);
+  await F.batchRefusedThenReviewed("B20", w, s);
   const out = await batchWithOther(w, s);
   check("B20: the merge is named, and it is never called no new work", reason(out).includes(`merge ${m.slice(0, 7)} may have own changes`) && !/no new work|cherry-pick/.test(reason(out)), reason(out));
 });
@@ -197,6 +207,7 @@ await row("B21 a merge with a change of its own, then a commit", async () => {
   revertWhole(w, s);
   const m = mergeWithOwnChange(s);
   later(s);
+  await F.batchRefusedThenReviewed("B21", w, s);
   const out = await batchWithOther(w, s);
   check("B21: the command and the merge are both named", !!F.wayOut(reason(out)) && reason(out).includes(`merge ${m.slice(0, 7)} may have own changes`), reason(out));
   const fresh = await w.worker("fresh", { "note.txt": "n\n" });
@@ -215,6 +226,7 @@ await row("B23 two merges with changes of their own, then a commit", async () =>
   write(s.worktreePath, "own2.txt", "o\n");
   commit(s.worktreePath, "chore: merge main and fix another");
   later(s);
+  await F.batchRefusedThenReviewed("B23", w, s);
   const out = await batchWithOther(w, s);
   check("B23: the number of merges to look at is right", reason(out).includes(`merge ${first.slice(0, 7)} (and 1 more) may have own changes`), reason(out));
 });
@@ -237,6 +249,7 @@ await row("B22 two landed tips that are not one line, both lost", async () => {
   sh(w.repo, "revert", "--no-edit", Lx);
   db.recordBatchLandedWorkerTip(w.P, "primary", s.branch, s.tip, Lx);
   db.recordBatchLandedWorkerTip(w.P, "primary", s.branch, y, Ly);
+  await F.batchRefusedThenReviewed("B22", w, s);
   const out = await batchWithOther(w, s);
   const fresh = await w.worker("fresh", { "note.txt": "n\n" });
   F.takeWayOut(fresh.worktreePath, reason(out));
@@ -247,13 +260,15 @@ await row("B22 two landed tips that are not one line, both lost", async () => {
 await row("B17 a revert of the revert after a red batch is not answered from the cache", async () => {
   const { w, s } = await landed("batch");
   revertWhole(w, s);
+  const reverted = F.mainTip(w); // by sha below: the refused batch lands its other candidate on top of it
   later(s);
+  await F.batchRefusedThenReviewed("B17", w, s);
   const workers = [s, await w.worker("one", { "one.txt": "1\n" }), await w.worker("two", { "two.txt": "2\n" })];
   w.gatePasses = false;
   const red = await w.batch(workers);
   check("B17 precondition: a red batch that held the subject back", red.ok === false && red.fallback.find((f) => f.workerSessionId === s.id)?.heldByLandedCheck === true, red);
   w.gatePasses = true;
-  sh(w.repo, "revert", "--no-edit", "HEAD");
+  sh(w.repo, "revert", "--no-edit", reverted);
   const again = await w.batch(workers);
   check("B17: the same call runs afresh and lands it", again.cacheHit === undefined && onMain(w, "c.txt") === "c1", again);
 });

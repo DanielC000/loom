@@ -54,6 +54,13 @@ await row("R6 a commit after the landing", async () => {
 
 await row("R7 landed twice", async () => {
   const { w, s } = await landed(); write(s.worktreePath, "two.txt", "2\n"); commit(s.worktreePath, "feat(test): two");
+  // Card 5a432ac6: a commit after a landing lands only after a review.
+  const mainBefore = sh(w.repo, "rev-parse", "main");
+  const unreviewed = await confirm(w, s);
+  check("R7: the second landing is refused without a review", unreviewed.merged === false && /has 1 commit after its landing that no review covers/.test(textOf(unreviewed)), unreviewed);
+  check("R7: that refusal left main unmoved", sh(w.repo, "rev-parse", "main") === mainBefore);
+  const reviewed = await w.tool("worker_merge", { workerSessionId: s.id });
+  check("R7: the review was made", !reviewed.error, reviewed);
   await land(w, s);
   await refused("R7", w, s);
 });

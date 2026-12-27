@@ -91,6 +91,8 @@ const ALLOWLIST = [
     "a genuinely absent (`unverifiable:false`) tip, which stays an ordinary stable refusal. pinnedTipForLandedSquash does NOT fold it either, and (CR round 3) " +
     "does NOT pin the SOLO_TIP_UNVERIFIABLE literal either — it returns `{}` (no landedTip key) so nothing trailer-derived is ever persisted into the retain event; round " +
     "2's own fix pinned that literal, which a LATER call read back as a live git revision argument. See docs/decisions/f2b4d684-*.md for the full mapping + both repros."],
+  ["git/landing-kept.ts", ".baseSha", 2,
+    "UNRELATED namesake — newCardWay's and lookOnlyWay's `a.baseSha` comes from `rev-list` on main (checkLandingKept, lookSinceLanding, heldLandingOffMain), never from a trailer, and only stands in a printed command"],
   ["mcp/orchestration.ts", ".baseSha", 1,
     "UNRELATED namesake — worker_spawn's STALE BRANCH BASE advisory text (`worker.staleBase.baseSha`), a human-readable string interpolation, never a git argv"],
   ["sessions/worker-prompt.ts", ".baseSha", 1,

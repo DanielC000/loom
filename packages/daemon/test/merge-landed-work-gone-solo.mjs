@@ -40,6 +40,7 @@ await row("S1 gated, whole revert, new commit", async () => {
   const again = await w.confirm(s);
   check("S1: a second call asks again, no cached answer", again.merged === false && again.cacheHit === undefined, again);
   sh(w.repo, "revert", "--no-edit", "HEAD");
+  await F.confirmRefusedThenReviewed("S1 reverted back", w, s);
   const back = await w.confirm(s);
   check("S1: after a revert of the revert the same branch lands", back.merged === true && onMain(w, "c.txt") === "c1" && onMain(w, "a.txt") === "a1", back);
 });
@@ -68,6 +69,8 @@ await row("S4 part revert, main merged into the branch", async () => {
   const before = mainTip(w);
   const r = await w.confirm(s);
   check("S4 main merged in by hand: not merged, main did not move", r.merged === false && mainTip(w) === before && onMain(w, "b.txt") === "-", r);
+  // The late commit is unreviewed, so the review rule would refuse too: say which check this row is about.
+  check("S4: it is the landed check that refuses", new RegExp(`no longer holds landing ${s.landedSha.slice(0, 7)}`).test(r.reason ?? ""), r);
 });
 
 await row("S5 unchanged branch, changed by a later card", async () => {
@@ -81,6 +84,7 @@ await row("S5 unchanged branch, changed by a later card", async () => {
 await row("S6 kept on main, plus a new commit", async () => {
   const { w, s } = await landed("batch");
   later(s);
+  await F.confirmRefusedThenReviewed("S6", w, s);
   const r = await w.confirm(s);
   check("S6 kept on main: the new work lands", r.merged === true && onMain(w, "c.txt") === "c1", r);
 });
@@ -107,6 +111,7 @@ await row("S8 held branch: late commits after a revert of the first part", async
   const b = await w.batch([s, partner]);
   check("S8 precondition: the branch is held", !!b.landed.find((l) => l.workerSessionId === s.id)?.branchAdvancedDuringGate, b);
   sh(w.repo, "revert", "--no-edit", sh(w.repo, "log", "--format=%H", "-1", "-F", "--grep=feat(test): subject", "main"));
+  await F.confirmRefusedThenReviewed("S8", w, s);
   const r = await w.confirm(s);
   check("S8: the late commits land", r.merged === true && onMain(w, "late.txt") === "l", r);
   check("S8: the reverted first part stays out", onMain(w, "a.txt") === "-" && onMain(w, "b.txt") === "-", [onMain(w, "a.txt"), onMain(w, "b.txt")]);
@@ -116,6 +121,10 @@ await row("S9 the production git handle: a git that dies without a word, at both
   const { w, s } = await landed("batch", { realGit: true });
   revertWhole(w, s);
   later(s);
+  // Reviewed before the fault is switched on (card 5a432ac6). The batch door asks for the review first, so its landed
+  // check would not be reached. The confirm door asks the landed check first; there the review keeps the row red if
+  // silence were read as "no branch".
+  await F.batchRefusedThenReviewed("S9", w, s);
   const before = mainTip(w);
   // The read that says whether the branch exists: taken for silence, it says "no branch" and the content lands.
   const swap = { match: (args) => args.includes("--no-walk") && args.includes(`refs/heads/${s.branch}`), code: 1 };

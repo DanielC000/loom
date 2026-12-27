@@ -149,6 +149,12 @@ try {
 
   // ── (late range) A's late commit only REVERTS part of A's own change, so a squash of its live tip against the fork point nets to nothing — the old behaviour was a
   // ── refusal with cherry-pick guidance. Since card 13fc5227 confirm lands exactly the late range (assembledTip..liveTip): main loses extra-a.txt and A is released. ─────
+  // Card 5a432ac6: the late revert is a commit after the batch landing, so nothing of it lands until a review covers it.
+  const mainBeforeReview = git(repo, "rev-parse HEAD");
+  const aRefused = await offSvc.confirmWorkerMerge(mgrId, wA);
+  check("(late range) without a review A is refused for the missing review", aRefused.merged === false && /has 1 commit after its landing that no review covers/.test(aRefused.reason ?? ""));
+  check("(late range) the refusal left main unmoved", git(repo, "rev-parse HEAD") === mainBeforeReview && fs.existsSync(path.join(repo, "extra-a.txt")));
+  await offSvc.reviewWorkerMerge(mgrId, wA);
   const aRes = await offSvc.confirmWorkerMerge(mgrId, wA);
   check("(late range) confirming A lands its late range (merged:true)", aRes.merged === true);
   check("(late range) main ends WITHOUT the reverted extra-a.txt and still WITH feature-a.txt", !fs.existsSync(path.join(repo, "extra-a.txt")) && fs.existsSync(path.join(repo, "feature-a.txt")));

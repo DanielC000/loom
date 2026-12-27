@@ -1010,6 +1010,10 @@ const TEST_TIMEOUT_OVERRIDES = {
   "merge-landed-work-gone-records": 1_140_000,
   "merge-landed-work-gone-healthy": 960_000,
   "merge-landed-work-gone-solo": 540_000,
+  // card 5a432ac6: real landings one after another; solo once, one loaded host: 198s, 183s, 178s
+  "merge-late-commit-review-solo": 450_000,
+  "merge-late-commit-review-records": 450_000,
+  "merge-late-commit-review-batch": 450_000,
   // card cb762c4b: many real-git landings, four at a time; solo 133s once, one host
   "canonical-landing-steering": 330_000,
   // card b992a91a: generated text, 1 MiB to 16 MiB linearity runs and real gate steps; 59s once, one host
@@ -1089,7 +1093,7 @@ const TEST_TIMEOUT_OVERRIDES = {
   "landed-folder-doors": 360_000, // card 5b0ffa29: real-git landings; solo 97-180s (n=3), one loaded win32 host
   "landed-folder-history": 480_000, // card 5b0ffa29: real-git landings; solo 103-232s (n=3), one loaded win32 host
   "landed-folder-text": 240_000, // card 5b0ffa29: real-git landings; solo 84-118s (n=2), one loaded win32 host
-  "landed-folder-refused": 330_000, // card 5b0ffa29: real-git landings; solo 144s (n=2), one loaded win32 host
+  "landed-folder-refused": 480_000, // card 5a432ac6 added a refusal and a review to R7: 213s with one other lane beside it (n=1), one loaded win32 host; ~2.25x. Before: solo 144s (n=2, card 5b0ffa29)
   "worktree-leftover-giveup": 400_000, // card 5e7ad920: real-git landings; solo 148s (n=1), one loaded win32 host
   "worktree-leftover-listed": 660_000, // card 5e7ad920: real-git landings; 147s, 291s, 303s, 316s, 317s (alone, card 5b0ffa29), one loaded win32 host
   "worktree-leftover-look": 400_000, // card 5e7ad920: real-git landings; 172s with one sibling beside it (n=1), one loaded win32 host

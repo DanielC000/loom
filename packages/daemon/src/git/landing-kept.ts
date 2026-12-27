@@ -49,9 +49,7 @@ export async function checkLandingKept(
     else {
       for (const r of deps.workerTipLedger?.landingsForBranch(branch) ?? []) {
         if (!own.has(r.tip)) continue; // not on this branch any more, or already part of main
-        // Only a landing on this line of main counts.
-        const exists = await read("rev-list", "--ignore-missing", "--no-walk", "--end-of-options", r.landedSha);
-        if (exists && !(await read("rev-list", "--max-count=1", "--end-of-options", `${baseSha}..${r.landedSha}`))) landed.set(r.tip, r.landedSha);
+        if (await landingOnBase(read, baseSha, r.landedSha)) landed.set(r.tip, r.landedSha);
       }
     }
     if (!landed.size) return { state: "kept" };
@@ -66,13 +64,7 @@ export async function checkLandingKept(
       if (!preview.conflict && preview.tree === baseTree) continue;
       const since = [branchTip, ...newest.map((t) => `^${t}`), `^${baseSha}`];
       const work = !!(await read("rev-list", "--max-count=1", "--no-merges", "--end-of-options", ...since));
-      // @decision 9b8e00bd — a merge is left out of the new work only by the rule every replay uses (card bc2240d7).
-      const merges = await lines("rev-list", "--reverse", "--merges", "--end-of-options", ...since);
-      const ownMerges: string[] = [];
-      for (const merge of merges.slice(0, MAX_MERGE_COMMITS_CHECKED)) {
-        if (await mergeCommitBlocksLinearization(git, merge, baseSha, timeoutMs)) ownMerges.push(merge);
-      }
-      ownMerges.push(...merges.slice(MAX_MERGE_COMMITS_CHECKED)); // too many to look at: each counts
+      const ownMerges = await ownMergesIn(git, await lines("rev-list", "--reverse", "--merges", "--end-of-options", ...since), baseSha, timeoutMs);
       return { state: "gone", tips: newest, landedSha: landed.get(tip)!, newer: !newest.includes(branchTip), work, ...(ownMerges.length ? { ownMerges } : {}), ...(opts.onlyNewer ? { noConfirm: true } : {}), branchTip, baseSha, mainline };
     }
     return { state: "kept" };
@@ -82,25 +74,67 @@ export async function checkLandingKept(
 }
 
 /**
+ * Whether the commit a landing made is on the line of `baseSha`. A commit git no longer has is not on it; a git that
+ * cannot be read throws.
+ *
+ * @decision 5a432ac6 — only a landing on this line of main counts, for every door that asks.
+ */
+export async function landingOnBase(read: (...args: string[]) => Promise<string>, baseSha: string, landedSha: string): Promise<boolean> {
+  const exists = await read("rev-list", "--ignore-missing", "--no-walk", "--end-of-options", landedSha);
+  return !!exists && !(await read("rev-list", "--max-count=1", "--end-of-options", `${baseSha}..${landedSha}`));
+}
+
+/** Which of `merges` carry changes of their own, so that a replay which leaves merges out would lose them. */
+export async function ownMergesIn(git: Parameters<typeof mergeCommitBlocksLinearization>[0], merges: string[], baseSha: string, timeoutMs: number): Promise<string[]> {
+  // @decision 9b8e00bd — a merge is left out of the new work only by the rule every replay uses (card bc2240d7).
+  const own: string[] = [];
+  for (const merge of merges.slice(0, MAX_MERGE_COMMITS_CHECKED)) {
+    if (await mergeCommitBlocksLinearization(git, merge, baseSha, timeoutMs)) own.push(merge);
+  }
+  return [...own, ...merges.slice(MAX_MERGE_COMMITS_CHECKED)]; // too many to look at: each counts
+}
+
+/**
+ * THE one command for work after a landing, and the merges it cannot carry. Shas, not names, so that a long name can
+ * never push the command past the cut.
+ */
+export function newCardWay(a: { branchTip: string; tips: string[]; baseSha: string; ownMerges?: string[] }): { merge?: string; command: string } {
+  const merge = ownMergesNote(a.ownMerges);
+  // `--not`, never `^`: cmd.exe swallows a `^`, and the pasted command would then pick the reverted commit.
+  return { ...(merge ? { merge } : {}), command: `git cherry-pick --no-merges ${[shortSha(a.branchTip), "--not", ...a.tips.map(shortSha), shortSha(a.baseSha)].join(" ")}` };
+}
+
+const shortSha = (sha: string) => sha.slice(0, 8);
+
+/** "may": the rule also blocks a merge of something that is not on main, and one it could not read. */
+function ownMergesNote(ownMerges: string[] | undefined): string | undefined {
+  return ownMerges?.length ? `merge ${ownMerges[0]!.slice(0, 7)}${ownMerges.length > 1 ? ` (and ${ownMerges.length - 1} more)` : ""} may have own changes, look at them` : undefined;
+}
+
+/**
+ * Where Loom cannot say what of a branch has landed: a command that only looks. Never a cherry-pick of everything,
+ * which would stop on empty commits or bring back work that was reverted on main.
+ */
+export function lookOnlyWay(a: { branchTip: string; baseSha: string; ownMerges?: string[] }): { merge?: string; command: string } {
+  const merge = ownMergesNote(a.ownMerges);
+  return { ...(merge ? { merge } : {}), command: `git log --oneline --no-merges ${shortSha(a.branchTip)} --not ${shortSha(a.baseSha)}` };
+}
+
+/**
  * What a manager reads. A notice cuts a reason at 220 characters, so the ways on come first and are kept short, also
  * for a long mainline name. `gated`: without a gate command a confirm does not finish a branch with nothing newer.
  */
 export function landingGoneText(gone: Extract<LandingKept, { state: "gone" }>, gated: boolean): string {
-  const { mainline, tips, landedSha, newer, work, ownMerges, noConfirm, branchTip, baseSha } = gone;
-  const short = (sha: string) => sha.slice(0, 8);
+  const { mainline, landedSha, newer, work, noConfirm } = gone;
+  const { merge, command } = newCardWay(gone);
   const head = `${mainline} no longer holds landing ${landedSha.slice(0, 7)}.`;
   const back = "Old work: revert the revert there.";
   if (!newer) {
     const later = gated && !noConfirm ? "worker_merge_confirm finishes it" : "nothing is left to land, close the card by hand";
     return `${head} Nothing newer on the branch. Changed by a later card: ${later}. ${back} Not landed.`;
   }
-  // "may": the rule also blocks a merge of something that is not on main, and one it could not read.
-  const merge = ownMerges ? `merge ${ownMerges[0]!.slice(0, 7)}${ownMerges.length > 1 ? ` (and ${ownMerges.length - 1} more)` : ""} may have own changes, look at them` : undefined;
   if (!work) return `${head} ${merge ? `Since then ${merge}` : "Only merges since, no new work"}. ${back} Not landed.`;
-  // One way out for every branch with new work: on a NEW card, because the landed one gives back its kept folder. Shas,
-  // not names, so that a long name can never push the command past the cut.
-  // `--not`, never `^`: cmd.exe swallows a `^`, and the pasted command would then pick the reverted commit.
-  const command = `git cherry-pick --no-merges ${[short(branchTip), "--not", ...tips.map(short), short(baseSha)].join(" ")}`;
+  // One way out for every branch with new work: on a NEW card, because the landed one gives back its kept folder.
   const way = `On a new card: \`${command}\`${merge ? `; ${merge}` : ""}.`;
   return `${head} ${way} ${merge ? "Old: revert the revert." : back} Not landed: the branch as it is would bring back, or conflict with, what was taken out or changed since.`;
 }

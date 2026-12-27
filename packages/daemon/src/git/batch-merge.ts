@@ -135,7 +135,7 @@ export interface BatchCandidate {
   taskTitle?: string | null;
   /** Card bbccf470: the branch tip the caller VERIFIED (the reviewed-tip check). When set, assembly cherry-picks exactly this sha and never re-reads the branch ref,
    *  so a commit added after the check cannot ride into the batch; it is stripped from the landed/dropped rows. */
-  tip?: string;
+  tip?: string | null;
   /** @decision 0eaaa693 — this candidate's own `Session.cutBaseSha`, threaded through so {@link
    *  landBranchCommitsIndividually} can run the fork-point ancestry check before cherry-picking. REQUIRED
    *  (round 5) — null (grandfathered, never refused) must be an explicit caller choice, not an omission. */
@@ -401,7 +401,7 @@ export async function landedTreeDivergesFromExpected(
 async function landBranchCommitsIndividually(
   // @decision 0eaaa693 (round 5) — same required-`string | null` posture as {@link mergeBranch}'s own
   // param (worktrees.ts) — `= null` (not a bare `?`) excludes `undefined` from the type.
-  repoPath: string, batchWorktreePath: string, branch: string, deps: BatchGitDeps, pinnedTip?: string, cutBaseSha: string | null = null,
+  repoPath: string, batchWorktreePath: string, branch: string, deps: BatchGitDeps, pinnedTip?: string | null, cutBaseSha: string | null = null,
   // @decision 043d83d2 (S1) — appended, optional: the tip {@link assembleBatchBranches}'s own loop expects
   // `batchHeadBefore` (read fresh below) to equal, right before THIS candidate lands. `undefined` (every
   // caller outside that one loop) skips the check entirely — unchanged behavior for every other caller.
@@ -424,6 +424,8 @@ async function landBranchCommitsIndividually(
     // @decision 56c10535 — a bare (or even refs/heads/-qualified, DWIM-reachable-when-missing) branch
     // revision resolves a decoy ahead of the real branch; use resolveBranchTip's exact lookup instead,
     // whenever there is no already-resolved `pinnedTip` sha to use directly.
+    // @decision 5a432ac6 — `null` is a caller whose review check read no tip: never read the ref in its place.
+    if (pinnedTip === null) return { ok: false, reason: `failed to resolve branch tip: the review check read no tip for ${branch} (it does not resolve to an exact refs/heads/${branch}, or git failed)` };
     let resolved = pinnedTip;
     if (resolved === undefined) {
       const tipRes = await resolveBranchTipChecked(batchWorktreePath, branch, deps);

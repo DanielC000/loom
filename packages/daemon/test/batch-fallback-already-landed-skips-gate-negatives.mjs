@@ -1,8 +1,10 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
 // Card 293d418e — a branch whose content is PROVEN already on main finishes as ALREADY_MERGED WITHOUT running the merge gate.
 // REAL git on temp repos + an INJECTED `runGate` counter (the batch-post-gate-throw-outcome.mjs POST fixture: FF lands, then finishAlreadyMerged throws once; a same-ids re-call drops both to the solo fallback).
-//   (B1) NEGATIVE: a late commit adding a NEW path never takes the skip — the ordinary path runs for real.
-//   (B2) NEGATIVE: a late commit on an ALREADY-CHANGED path never takes the skip (the content proof is non-empty).
+//   (B1) NEGATIVE: a late commit adding a NEW path never takes the skip — after a review the ordinary path runs for real.
+//   (B2) NEGATIVE: a late commit on an ALREADY-CHANGED path never takes the skip. Since card 5a432ac6 it is refused
+//        with the review rule's conflict text. That refusal stands only where the content proof says "not landed", so
+//        the proof still decides this row.
 //   (C) NEGATIVE: a dirty worktree is never finished by the skip.
 //
 // SPLIT OFF batch-fallback-already-landed-skips-gate.mjs (card 45d6e631): that file ran 82-120s solo-in-suite
@@ -99,29 +101,45 @@ async function landedFixture(label, orchExtra = {}) {
   return { P, db, a, b, ctx, svc };
 }
 
+const tipOf = (P) => execSync("git rev-parse HEAD", { cwd: P.repo }).toString().trim();
+/** A confirm that is refused before the gate: main unmoved, branch and worktree there. */
+async function checkRefused(label, P, a, ctx, svc, text) {
+  const before = ctx.calls;
+  const main = tipOf(P);
+  const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
+  const v = r.value?.ok ? r.value.value : undefined;
+  check(`(${label}) refused, and the reason says why`, v?.merged === false && text.test(v?.reason ?? ""));
+  check(`(${label}) no gate call and main unmoved`, ctx.calls === before && tipOf(P) === main);
+  check(`(${label}) branch and worktree are there`, fs.existsSync(a.worktreePath) && execSync(`git branch --list ${a.branch}`, { cwd: P.repo }).toString().trim() !== "");
+}
+
 try {
-  // (B1) NEGATIVE: a late commit adding a NEW path (branch ahead of its landed commit): the ordinary path runs — the gate runs and the late commit lands for real.
+  // (B1) NEGATIVE: a late commit adding a NEW path (branch ahead of its landed commit): refused until a review, then the
+  // ordinary path runs — the gate runs and the late commit lands for real.
   {
     const { P, db, a, ctx, svc } = await landedFixture("dl");
     fs.writeFileSync(path.join(a.worktreePath, "src", "dla-late.ts"), "export const dlaLate = 999;\n");
     commitAll(a.worktreePath, "feat(x): late change dla", GIT_ID);
+    await checkRefused("B1 unreviewed", P, a, ctx, svc, /^The manager session reviews first: worker_merge on this worker, .* has 1 commit after its landing that no review covers\. Not landed\./);
+    await svc.reviewWorkerMerge(P.mgrId, a.workerId);
     const before = ctx.calls;
     const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
     const v = r.value?.ok ? r.value.value : undefined;
     check(`(B1) a late commit adding a new path STILL gates (gate calls +${ctx.calls - before})`, ctx.calls - before >= 1);
+    check("(B1) …and the late file is on main", fs.existsSync(path.join(P.repo, "src", "dla-late.ts")) &&execSync("git ls-tree --name-only HEAD src/dla-late.ts", { cwd: P.repo }).toString().trim() !== "");
     check("(B1) …and is never reported as a gate-skipped finish", v?.gateSkipped === undefined && eventsOf(db, "merge_done", a.workerId).every((e) => e.detail?.gateSkipped === undefined));
   }
-  // (B2) a late commit on an ALREADY-CHANGED path (the landed file gets new content): the content check is non-empty, so the skip is NOT taken — nothing finishes, nothing is deleted.
+  // (B2) a late commit on an ALREADY-CHANGED path (the landed file gets new content): it conflicts with main, so no
+  // review can help — refused before the gate, before and after one, with the way on a new card. Nothing finishes.
   {
     const { P, db, a, ctx, svc } = await landedFixture("dc");
     fs.writeFileSync(path.join(a.worktreePath, "src", "dca.ts"), "export const dca = 12345;\n");
     commitAll(a.worktreePath, "feat(x): late edit of an already-landed path", GIT_ID);
-    const before = ctx.calls;
-    const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
-    const v = r.value?.ok ? r.value.value : undefined;
-    check("(B2) a late commit on an already-changed path does NOT take the gate-skip path", v?.gateSkipped === undefined && v?.merged !== true && eventsOf(db, "merge_done", a.workerId).length === 0);
-    check("(B2) …and the branch and worktree are untouched", fs.existsSync(a.worktreePath) && execSync(`git branch --list ${a.branch}`, { cwd: P.repo }).toString().trim() !== "");
-    void before;
+    const conflict = /has commits after its landing that conflict with \S+\. On a new card: `git cherry-pick --no-merges /;
+    await checkRefused("B2 unreviewed", P, a, ctx, svc, conflict);
+    await svc.reviewWorkerMerge(P.mgrId, a.workerId);
+    await checkRefused("B2 reviewed", P, a, ctx, svc, conflict);
+    check("(B2) …and it never finishes", eventsOf(db, "merge_done", a.workerId).length === 0);
   }
 
   // (C) NEGATIVE: a dirty worktree is never finished by the skip.

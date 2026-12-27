@@ -449,6 +449,14 @@ try {
       commitAll(repo, "chore: unrelated main advance during u11's held-branch landing check", GIT_ID);
       return { passed: true, steps: [] };
     };
+    // Card 5a432ac6: the late revert is a commit after the batch landing, so it lands only after a review. The refused
+    // call gets a check that moves nothing, so that only the landing under test moves main.
+    const unmoved = mkU11({ runGate: async () => ({ passed: true, steps: [] }) });
+    const mainBeforeReview = execSync("git rev-parse HEAD", { cwd: repo, encoding: "utf8" });
+    const unreviewed = await confirm(unmoved, mgrId, wA);
+    check("(11) without a review the held branch is refused for the missing review", unreviewed.merged === false && /has 1 commit after its landing that no review covers/.test(unreviewed.reason ?? ""));
+    check("(11) that refusal left main unmoved", execSync("git rev-parse HEAD", { cwd: repo, encoding: "utf8" }) === mainBeforeReview && fs.existsSync(path.join(repo, "extra-u11a.txt")));
+    await unmoved.reviewWorkerMerge(mgrId, wA);
     const svc11 = mkU11({ runGate: movingLandingCheck });
     // WIRING SPY (the actual round-4 fix): record every owedBase the stale re-check's helper is called
     // with — proves the in-lock stale re-check derives its extraUnionBases from the SAME source (the
@@ -458,7 +466,9 @@ try {
     check("(11) setup: the retain event records a readable assembledTip to compare the spy against", typeof expectedOwedBase === "string" && expectedOwedBase.length > 0);
     const helperCalls = [];
     const origHelper = svc11.extraUnionBasesForOwedBase.bind(svc11);
-    svc11.extraUnionBasesForOwedBase = (owedBase) => { helperCalls.push(owedBase); return origHelper(owedBase); };
+    // Card 5a432ac6: with a review recorded, the two review looks ask this helper too. Their calls are left out, or
+    // the check below would pass without the stale re-check ever asking.
+    svc11.extraUnionBasesForOwedBase = (owedBase) => { if (!/verdictSinceLanding|reviewedTipVerdict/.test(new Error().stack)) helperCalls.push(owedBase); return origHelper(owedBase); };
     const v = await confirm(svc11, mgrId, wA);
     check("(11) precondition: the landing check actually ran and moved main", movedMain === true);
     check("(11) WIRING: the stale re-check routed through extraUnionBasesForOwedBase with the branch's real owedBase (never omitted, never a different value)", helperCalls.length >= 1 && helperCalls.includes(expectedOwedBase));

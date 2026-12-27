@@ -51,6 +51,14 @@ const openDbs = [];
 const PASS = { passed: true, steps: [] };
 const sfxOf = (tag) => `${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const confirm = (sessions, mgrId, workerId) => settleTracked(() => sessions.confirmWorkerMergeTracked(mgrId, workerId), { label: "confirmWorkerMergeTracked" });
+// Card 5a432ac6: what the branch got since its landing is refused until a review covers it, and the refusal moves nothing.
+async function refusedThenReviewed(tag, t) {
+  const before = t.git("rev-parse HEAD");
+  const r = await confirm(t.sessions, t.mgrId, t.workerId);
+  check(`(${tag}) without a review the re-confirm is refused for the missing review`, r.settled === true && r.ok && r.value.merged === false && /has 1 commit after its landing that no review covers/.test(r.value.reason ?? ""));
+  check(`(${tag}) that refusal left main unmoved`, t.git("rev-parse HEAD") === before);
+  await t.sessions.reviewWorkerMerge(t.mgrId, t.workerId);
+}
 
 // Card 3493d0b6 (round 2, speed-up): this file's 17 scenarios each called `makeRepo()` fresh — a real
 // `git init` + config + commit per call. `merge-gate-interval.mjs` (card 8b5e002d) already proved a
@@ -129,6 +137,7 @@ async function setup(sfx, { gateCommand = "pnpm gate" } = {}) {
   check("(A) one merge_branch_retained event: source solo, phase at-finalize, landedTip != liveTip", ev.length === 1 && ev[0].detail.source === "solo" && ev[0].detail.phase === "at-finalize" && ev[0].detail.liveTip === late && !!ev[0].detail.landedTip && ev[0].detail.landedTip !== late && ev[0].detail.branch === t.wt.branch);
   check("(A) HELD through the ONE definition (isBranchHeld) while the event kind stays distinct from the batch's", t.db.listEventsForBranch(t.wt.branch, "batch_merge_branch_retained").length === 0 && !!(await t.sessions.isBranchHeld(t.wt.branch, t.repo)));
   check("(A) the result carries the dedicated branchRetainedWarning field (echoed on the async nudge)", r.ok && /advanced after this merge landed/.test(r.value.branchRetainedWarning ?? ""));
+  await refusedThenReviewed("A", t);
   const r2 = await confirm(t.sessions, t.mgrId, t.workerId);
   check("(A) re-confirm (non-empty squash) goes Green through the held path and lands the late commit, releasing the hold", r2.settled === true && r2.ok && r2.value.merged === true && r2.value.emptyKind === undefined && fs.existsSync(path.join(t.repo, "late.txt")));
 }
@@ -146,6 +155,7 @@ async function setup(sfx, { gateCommand = "pnpm gate" } = {}) {
   const am = t.pushes.filter((m) => m.includes("[loom:already-merged]"));
   check("(H) exactly one [loom:already-merged] push, sent after finalize, saying RETAINED and NOT 'finishing the worktree cleanup'", am.length === 1 && /RETAINED, NOT cleaned up/.test(am[0]) && !/finishing the worktree cleanup/.test(am[0]));
   check("(H) the ALREADY_MERGED result carries branchRetainedWarning", r.ok && /advanced after this merge landed/.test(r.value.branchRetainedWarning ?? ""));
+  await refusedThenReviewed("B", t);
   const r2 = await confirm(t.sessions, t.mgrId, t.workerId);
   check("(B) re-confirm goes Green (not ALREADY_MERGED) and lands the late commit", r2.settled === true && r2.ok && r2.value.merged === true && r2.value.emptyKind === undefined && fs.existsSync(path.join(t.repo, "late.txt")));
 }
@@ -189,6 +199,7 @@ async function setup(sfx, { gateCommand = "pnpm gate" } = {}) {
   t.hooks.onStop = () => { fs.rmSync(path.join(t.wt.worktreePath, "feature.txt")); commitAll(t.wt.worktreePath, "revert-feature", GIT_ID); };
   const r1 = await confirm(t.sessions, t.mgrId, t.workerId);
   check("(G) first confirm: merged, retained (not finalized), HELD", r1.settled === true && r1.ok && r1.value.merged === true && t.branchExists() && t.mergeDone() === 0 && !!(await t.sessions.isBranchHeld(t.wt.branch, t.repo)));
+  await refusedThenReviewed("G", t);
   const r2 = await confirm(t.sessions, t.mgrId, t.workerId);
   check("(G) re-confirm of the held branch lands its late range (merged:true), not a refusal", r2.settled === true && r2.ok && r2.value.merged === true);
   check("(G) main lost the reverted feature.txt and the branch was finalized (merge_done filed, hold released)", !fs.existsSync(path.join(t.repo, "feature.txt")) && !t.branchExists() && t.mergeDone() === 1 && (await t.sessions.isBranchHeld(t.wt.branch, t.repo)) === undefined);

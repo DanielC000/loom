@@ -22,9 +22,10 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //     must genuinely re-derive and finalize — never replay the first call's retain from
 //     `retainVerdictUntilSuperseded`'s until-superseded cache forever (the round-4 CR3 finding: classifyOutcome
 //     mapped this retain to plain "merged", which is cacheable).
-// (d-control) a GENUINE late-commit retain (no fault at all) — the opposite polarity — IS still served
-//     from that same cache on an identical plain re-confirm, proving the fix is scoped to the
-//     UNVERIFIABLE cause only and does not regress the existing cache for a real, resolved retain.
+// (d-control) no fault at all — the opposite polarity: a finished landing with nothing since IS still
+//     served from that same cache on a plain re-confirm, proving the fix is scoped to the UNVERIFIABLE
+//     cause only. With a commit since the landing (a genuine retain) the cached answer is NOT served
+//     (card 5a432ac6): the call runs afresh.
 // (d2) HELD-BRANCH OWED-RANGE REFUSAL, THROUGH confirmWorkerMergeTracked (round 5, CR4, session
 //     d5cf586f): a SECOND confirm while the SAME fault still persists reaches a DIFFERENT path than (d)'s
 //     own — confirmWorkerMerge's EARLY held-branch check (resolveOwedRange) — and used to carry no
@@ -317,13 +318,25 @@ async function landOnce(sfx, extraServiceOpts = {}) {
   check("(d) SECOND confirm's own result does NOT carry landedTipUnverifiable (a clean finalize, not a retain)", !r2.value?.landedTipUnverifiable);
 }
 
-// ── (d-control) a GENUINE late-commit retain IS still served from the cache on re-confirm ───────────────
+// ── (d-control) the until-superseded cache still serves where nothing came since the landing ─────────────
 {
-  // The OPPOSITE polarity of (d): no fault at all — a REAL late commit after landing. This retain is NOT
-  // caused by an UNVERIFIABLE trailer (`landedTipUnverifiable` must stay unset), so it classifies as plain
-  // "merged" exactly as before this card — still cacheable. A plain re-confirm at the SAME (unchanged)
-  // branch head must be served the cached verdict, proving THE FIX is scoped to the UNVERIFIABLE cause
-  // only and does not regress the existing until-superseded cache for a real, resolved retain.
+  // The OPPOSITE polarity of (d): no fault at all, so the answer is a plain "merged" and stays cacheable. THE FIX
+  // is scoped to the UNVERIFIABLE cause; a plain re-confirm of a finished landing is served the cached verdict.
+  const t = await landOnce(sfxOf("nothing-since"));
+  t.db.updateTask(t.taskId, { columnKey: "done" });
+  const r1 = await confirm(t.sessions, t.mgrId, t.workerId);
+  check("(d-control) setup: a finished landing with nothing since is finalized", r1.value?.merged === true && !t.branchExists() && t.mergeDone() === 1);
+  // The branch back on the tip that landed, so that the look since the landing has a real branch to read.
+  t.git(`branch ${t.wt.branch} ${t.originalLandedTip}`);
+  const r2 = await confirm(t.sessions, t.mgrId, t.workerId);
+  check("(d-control) with nothing since the landing a plain re-confirm IS still served from cache", r2.cacheHit != null && r2.value?.merged === true);
+  check("(d-control) nothing was finalized twice", t.mergeDone() === 1 && t.branchExists());
+}
+
+// ── (d-control, late commit) a commit since the landing: the cached answer is NOT served (card 5a432ac6) ──
+{
+  // A genuine retain (not an UNVERIFIABLE cause), but with a commit since the landing a cached "merged" would
+  // answer for work that is not on main. The call runs afresh and the finish path refuses the held branch.
   const t = await landOnce(sfxOf("genuine-late"));
   // A late WHOLE-FILE REVERT, same shape as (c-i)/(c-ii)/(c-iii)'s own late commit (never an ADDED file —
   // `findLandedSquashCommit`'s content-equivalence check compares the branch's NET diff from its fork
@@ -339,9 +352,11 @@ async function landOnce(sfx, extraServiceOpts = {}) {
   check("(d-control) setup: FIRST confirm's own result does NOT carry landedTipUnverifiable", !r1.value?.landedTipUnverifiable);
   check("(d-control) setup: a merge_branch_retained event was filed", t.retained().length === 1);
 
+  const mainBefore = t.git("rev-parse HEAD");
   const r2 = await confirm(t.sessions, t.mgrId, t.workerId);
-  check("(d-control) a genuine retain IS still served from cache on a plain re-confirm (unaffected by THE FIX)", r2.cacheHit != null);
-  check("(d-control) still retained, no finalize happened on the cached re-confirm", t.mergeDone() === 0 && t.branchExists());
+  check("(d-control) with a commit since the landing the re-confirm is NOT served from cache", r2.cacheHit == null);
+  check("(d-control) that fresh run refuses the held branch and leaves main unmoved", r2.value?.merged === false && /is HELD/.test(r2.value?.reason ?? "") && t.git("rev-parse HEAD") === mainBefore);
+  check("(d-control) still retained, no finalize happened on that re-confirm", t.mergeDone() === 0 && t.branchExists());
 }
 
 // ── (d2) HELD-BRANCH OWED-RANGE REFUSAL: a SECOND confirm while the fault persists must not cache ───────

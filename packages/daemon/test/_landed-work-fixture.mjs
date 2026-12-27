@@ -93,19 +93,31 @@ export async function world({ trailersOff = false, mainline = "main", realGit = 
       onContextStats() {}, onRateLimited() {}, onExit(id) { db.setProcessState(id, "exited"); },
     });
   }
-  w.svc = new SessionService(db, pty, new OrchestrationControl(), {
-    gateOpRetainMs: 0, syncAttachBudgetMs: 300_000,
-    runGate: async () => { w.onGate?.(); return w.gatePasses ? { passed: true } : { passed: false, reason: "test: red gate", outputTail: "red" }; },
-    ...(realGit ? {} : { landingKeptGitFactory: (cwd) => ({ raw: (args) => faultable(cwd, args) }) }),
-  });
-  const server = new OrchestrationMcpRouter(db, w.svc).buildServer(mgr, "manager");
-  const [clientT, serverT] = InMemoryTransport.createLinkedPair();
-  await server.connect(serverT);
-  const client = new Client({ name: "lwg", version: "0" });
-  await client.connect(clientT);
+  let client;
+  /** A service and a tool client of their own: called again, it is the daemon after a restart (no verdict cache). */
+  w.restart = async () => {
+    w.svc = new SessionService(db, pty, new OrchestrationControl(), {
+      gateOpRetainMs: 0, syncAttachBudgetMs: 300_000,
+      runGate: async () => { w.onGate?.(); return w.gatePasses ? { passed: true } : { passed: false, reason: "test: red gate", outputTail: "red" }; },
+      ...(realGit ? {} : {
+        landingKeptGitFactory: (cwd) => ({ raw: (args) => faultable(cwd, args) }),
+        landedSinceGitFactory: (cwd) => ({ raw: async (args) => {
+          if (w.sinceFault?.(args)) throw new Error("injected: git could not be read");
+          return killableCanonicalRaw(cwd, args, 60_000, `test ${args[0]}`);
+        } }),
+      }),
+    });
+    const server = new OrchestrationMcpRouter(db, w.svc).buildServer(mgr, "manager");
+    const [clientT, serverT] = InMemoryTransport.createLinkedPair();
+    await server.connect(serverT);
+    client = new Client({ name: "lwg", version: "0" });
+    await client.connect(clientT);
+  };
+  await w.restart();
   const tool = async (name, args) => JSON.parse((await client.callTool({ name, arguments: args }, undefined, { timeout: 600_000 })).content[0].text);
   w.batch = (workers) => tool("merge_batch", { workerSessionIds: workers.map((s) => s.id) });
   w.confirm = (s) => tool("worker_merge_confirm", { workerSessionId: s.id });
+  w.review = (s) => tool("worker_merge", { workerSessionId: s.id });
   w.gateless = () => db.setProjectConfig(P, config(false));
   /** The second repository keeps no gate command; the primary's stays. */
   w.secondGateless = () => db.updateProject(P, { repos: [{ key: repoKey, path: repo }] });
@@ -170,6 +182,37 @@ export const later = (s) => { write(s.worktreePath, "c.txt", "c1\n"); return com
 export const wayOut = (reason) => /`git (cherry-pick [^`]+)`/.exec(reason ?? "")?.[1];
 /** Run what the text prints, in `worktree`. */
 export const takeWayOut = (worktree, reason) => sh(worktree, ...wayOut(reason).split(" "));
+
+/** The text a branch is refused with where only a review can clear it (card 5a432ac6). */
+export const NEEDS_REVIEW = /reviews first: worker_merge .* (after its landing that no review covers|landed before, and Loom cannot tell)/;
+
+/** `s` is refused for the missing review and main is unmoved; then its manager reviews it. */
+export async function confirmRefusedThenReviewed(label, w, s) {
+  const before = mainTip(w);
+  const r = await w.confirm(s);
+  check(`${label}: without a review a confirm is refused for the missing review`, r.merged === false && NEEDS_REVIEW.test(r.reason ?? ""), r);
+  check(`${label}: that refusal left main unmoved`, mainTip(w) === before);
+  await reviewRecorded(label, w, s);
+}
+
+/** `worker_merge` answers a failed review with `{ error }` and does not throw. */
+export async function reviewRecorded(label, w, s) {
+  const reviewed = await w.review(s);
+  check(`${label}: the review was made`, !reviewed.error, reviewed);
+}
+
+/**
+ * The same at the batch door. The other candidate of that batch lands (its own `<name>-unreviewed.txt`), so main is
+ * compared without it.
+ */
+export async function batchRefusedThenReviewed(label, w, s) {
+  const name = `unreviewed-${++seq}`;
+  const before = mainTip(w);
+  const out = await batchWithOther(w, s, name);
+  check(`${label}: without a review the batch refuses it for the missing review`, out.entry?.started === false && NEEDS_REVIEW.test(out.entry.reason ?? ""), out.r);
+  check(`${label}: that refusal left main as it was, but for the other candidate`, sh(w.repo, "diff", "--name-only", before, w.mainline) === `${name}.txt`, sh(w.repo, "diff", "--name-only", before, w.mainline));
+  await reviewRecorded(label, w, s);
+}
 
 /** merge_batch with `s` and a fresh healthy worker. */
 export async function batchWithOther(w, s, label = "other") {

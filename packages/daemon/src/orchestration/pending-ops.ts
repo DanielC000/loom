@@ -161,7 +161,7 @@ export interface FreshMintInfo {
    *  @decision 3a460d4a — `"identity-unresolved"` (one or both sides `undefined`) is distinct from
    *  `"identity-mismatch"` (two DEFINED, different identities): a caller's note must never claim a tip
    *  "moved" when neither side ever resolved. */
-  reason: "identity-mismatch" | "identity-unresolved" | "forced" | "genuinely-new" | "main-advanced" | "parked-folder";
+  reason: "identity-mismatch" | "identity-unresolved" | "forced" | "genuinely-new" | "main-advanced" | "parked-folder" | "branch-moved";
   priorIdentity?: string;
   /** Set ONLY by a caller that re-labels to `"main-advanced"` (card c06f876a): the mainline tips the prior verdict was
    *  earned against and this call resolved, for reporting. */
@@ -693,9 +693,10 @@ export class PendingOpRegistry {
        *  byte-identical to before. Never consulted for a re-call's own comparison (that is `verdictIdentity`). */
       identityFromValue?: (value: T) => string | undefined;
       isRetainedResultUsable?: (value: T) => boolean;
-      /** Card 5e7ad920 — true for a cached `ok:true` value that must not be served now (either cache): the call runs
-       *  for real and its {@link FreshMintInfo.reason} is `"parked-folder"`. Unlike `bypassRetained`, per value. */
-      rerunInsteadOfServing?: (value: T) => boolean;
+      /** Card 5e7ad920 — truthy for a cached `ok:true` value that must not be served now (either cache): the call runs
+       *  for real and its {@link FreshMintInfo.reason} is `"parked-folder"`, or `"branch-moved"` where that is what was
+       *  returned (card 5a432ac6). Unlike `bypassRetained`, per value. */
+      rerunInsteadOfServing?: (value: T) => boolean | "branch-moved";
       /** Card b1fcb6a7 — gates the TTL'd `retained`-map WRITE (never the read) on an `ok:false` settle
        *  only: `undefined`/`true` (every existing caller) is byte-identical to before this opt existed —
        *  a thrown error still gets a brief retained view exactly like a success does (merge/gate legitimately
@@ -800,11 +801,11 @@ export class PendingOpRegistry {
       }
       let untilSupersededMiss = false;
       const priorVerdict = opts?.retainVerdictUntilSuperseded ? this.untilSupersededVerdicts.get(key) : undefined;
-      let refusedCached = false;
-      const refused = (raw: { ok: boolean; value?: unknown }): boolean => raw.ok && opts?.rerunInsteadOfServing?.(raw.value as T) === true;
+      let refusedCached: false | true | "branch-moved" = false;
+      const refused = (raw: { ok: boolean; value?: unknown }): boolean | "branch-moved" => (raw.ok && opts?.rerunInsteadOfServing?.(raw.value as T)) || false;
       if (priorVerdict && !opts?.bypassRetained) {
         refusedCached = refused(priorVerdict.rawOutcome);
-        if (!refusedCached && (opts?.identityOptional || (priorVerdict.identity !== undefined && priorVerdict.identity === opts?.verdictIdentity))) {
+        if (refusedCached === false && (opts?.identityOptional || (priorVerdict.identity !== undefined && priorVerdict.identity === opts?.verdictIdentity))) {
           // OWNER CHECK — UNTIL-SUPERSEDED HIT (card 94725dcb): `existing` is `undefined` here by
           // construction — this cache stores no `managerSessionId` (see OwnerCheck's own doc / the
           // decision record's named limitation). Harmless for every caller today, which doesn't consult it.
@@ -826,7 +827,8 @@ export class PendingOpRegistry {
       // caller (`peekAttachable`/`foreignSpawnGuard`) can ask the identical question — see that helper's
       // own doc for the expiry/NEVER_CACHED_OUTCOMES/usability logic it now owns.
       let retainedHit = (untilSupersededMiss || opts?.bypassRetained) ? undefined : this.usableRetainedHit<T>(key, opts?.isRetainedResultUsable);
-      if (retainedHit && refused(retainedHit.rawOutcome)) { refusedCached = true; retainedHit = undefined; }
+      const retainedRefused = retainedHit ? refused(retainedHit.rawOutcome) : false;
+      if (retainedRefused) { refusedCached = retainedRefused; retainedHit = undefined; }
       if (retainedHit) {
         // OWNER CHECK — TTL RETAINED HIT (card 94725dcb): `retainedHit` IS a `PendingOpView` (RetainedView
         // extends it), so a caller whose check depends on the existing op's own owner (spawn/revive) gets
@@ -857,7 +859,7 @@ export class PendingOpRegistry {
       const freshMint: FreshMintInfo | undefined = !opts?.retainVerdictUntilSuperseded
         ? undefined
         : refusedCached
-        ? { reason: "parked-folder", ...(priorVerdict?.identity !== undefined ? { priorIdentity: priorVerdict.identity } : {}) }
+        ? { reason: refusedCached === "branch-moved" ? "branch-moved" : "parked-folder", ...(priorVerdict?.identity !== undefined ? { priorIdentity: priorVerdict.identity } : {}) }
         : opts?.bypassRetained
         ? { reason: "forced",...(priorVerdict?.identity !== undefined ? { priorIdentity: priorVerdict.identity } : {}) }
         : untilSupersededMiss

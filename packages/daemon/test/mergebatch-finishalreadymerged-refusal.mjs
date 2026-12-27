@@ -254,6 +254,15 @@ try {
     check("(T3) x's live tip has genuinely moved past the cached finishRefused entry's own assembledTip",
       lateSha !== r1.value.finishRefused[0].assembledTip);
 
+    // Card 5a432ac6: the late commit came after x's landing, so it lands only after a review. Before the review the
+    // re-fire must refuse x for it and move nothing (that call returns before the batch cache is asked).
+    const mainBeforeReview = mainTip();
+    const unreviewed = await svc.mergeBatchTracked(mgrId, [x.workerId, y.workerId]);
+    const refused = unreviewed.value?.fallback?.find((f) => f.workerSessionId === x.workerId);
+    check("(T3) without a review the re-fire refuses x for the missing review", refused?.started === false && /has 1 commit after its landing that no review covers/.test(refused.reason ?? ""));
+    check("(T3) that refusal left main unmoved", mainTip() === mainBeforeReview);
+    await svc.reviewWorkerMerge(mgrId, x.workerId);
+
     const r2 = await svc.mergeBatchTracked(mgrId, [x.workerId, y.workerId]);
     check("(T3) re-fire with a late commit is NOT a cache replay (falls through to a fresh run)", !r2.cacheHit);
     // The solo fallback finalizes via a real squash — a NEW commit, not `lateSha` itself (same shape the

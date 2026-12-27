@@ -157,7 +157,8 @@ try {
     commitAll(a.worktreePath, "after-review", GIT_ID);
     const mainBefore = git(repo, "rev-parse HEAD");
     const res = await mk({ runGate: async () => ({ passed: true }) }).confirmWorkerMerge(mgrId, wA);
-    check("(moved, regression guard: also passes on pre-13fc5227 code) confirm is REFUSED by the reviewed-tip rule (nothing merged)", res.merged === false && /worker_merge review|reviewed/i.test(res.reason ?? ""));
+    // Card 5a432ac6: the late revert and the after-review commit both came after the batch landing, so the refusal is worded for that.
+    check("(moved, regression guard: also passes on pre-13fc5227 code) confirm is REFUSED by the reviewed-tip rule (nothing merged)", res.merged === false && /has 2 commits after its landing that no review covers/.test(res.reason ?? ""));
     check("(moved, regression guard) main did not move; the after-review commit is not on main", git(repo, "rev-parse HEAD") === mainBefore && !fs.existsSync(path.join(repo, "after-review.txt")));
   }
 } finally {
