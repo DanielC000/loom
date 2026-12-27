@@ -113,7 +113,7 @@ const profileSchema = z
     // Setup Assistant's/Platform Lead's own profile-writing tools.
     //
     // Opt-in RESTRICTED-tools (default off). Blast-radius control for a chat-reachable Companion: when on,
-    // the curated dangerous native tools (Bash/Edit/Write/NotebookEdit/MultiEdit) are appended to
+    // the curated dangerous native tools (RESTRICTED_NATIVE_TOOLS, pty/host.ts) are appended to
     // --disallowedTools at spawn. A companion (assistant role) has no profile write tool of its own
     // either way, so it can never self-widen.
     restrictedTools: z.boolean().optional(),

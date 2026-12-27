@@ -59,10 +59,22 @@ const { resolveProfile } = await import("@loom/shared");
 
 const AGENT = { startupPrompt: "agent own prompt" };
 const mcpServers = { "loom-tasks": { type: "http", url: `http://127.0.0.1:${process.env.LOOM_PORT || 4317}/mcp/s1` } };
-const RESTRICTED = ["Bash", "Edit", "Write", "NotebookEdit", "MultiEdit", "Task", "Agent", "WebFetch", "WebSearch"];
+const RESTRICTED = ["Bash", "Edit", "Write", "NotebookEdit", "MultiEdit", "Task", "Agent", "WebFetch", "WebSearch",
+  "PowerShell", "Monitor", "REPL", "Workflow", "Artifact",
+  "SendToProject", "SavePlugin", "ShareOnboardingGuide", "CodeHost", "EnterWorktree", "ExitWorktree",
+  "ArtifactComments", "ArtifactData", "ArtifactCheck", "DesignSync", "SendFeedback",
+  "ScheduleWakeup", "CronCreate", "CronDelete", "CronList", "RemoteTrigger",
+  "ListAgents", "SendMessage", "PushNotification", "SendUserFile"];
+// The names of RESTRICTED an unrestricted worker loses by its own role. Literals: a name leaking into the
+// worker's role list must not excuse itself.
+const WORKER_OWN = ["Workflow", "Artifact", "EnterWorktree", "ExitWorktree",
+  "ScheduleWakeup", "CronCreate", "CronDelete", "CronList", "RemoteTrigger",
+  "ListAgents", "SendMessage", "PushNotification", "SendUserFile"];
+// A role list already holds some of these: the union keeps one of each.
+const union = (...lists) => [...new Set(lists.flat())];
 
 // ===================== (P) the restricted set + the merge helper =====================
-check("(P) RESTRICTED_NATIVE_TOOLS = shell/host-writes + subagent-delegation (Task/Agent) + network egress (WebFetch/WebSearch)",
+check("(P) RESTRICTED_NATIVE_TOOLS = shell/host-writes + agents + network/publishing + worktree switching + scheduling + messaging + human reach",
   eq([...RESTRICTED_NATIVE_TOOLS], RESTRICTED));
 check("(P) the residual-bypass tools are in the set: subagent-delegation (Task+Agent) + network egress (WebFetch+WebSearch)",
   ["Task", "Agent", "WebFetch", "WebSearch"].every((t) => RESTRICTED_NATIVE_TOOLS.includes(t)));
@@ -85,7 +97,7 @@ for (const role of ["worker", "assistant", "manager", null, undefined]) {
 {
   const merged = disallowedToolsForSpawn("worker", true);
   check("(P) ON worker: union = human-prompt + harness-scheduling tools + restricted native set (role tools first)",
-    eq(merged, [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS, ...WORKER_WORKTREE_SWITCH_TOOLS, ...RESTRICTED]));
+    eq(merged, union(HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS, HARNESS_CROSS_SESSION_TOOLS, HARNESS_HUMAN_REACH_TOOLS, WORKER_WORKTREE_SWITCH_TOOLS, RESTRICTED)));
   check("(P) ON worker: every restricted native tool present", RESTRICTED.every((t) => merged.includes(t)));
   check("(P) ON worker: the human-prompt disallow is STILL present (union, not replacement)",
     HUMAN_PROMPT_TOOLS.every((t) => merged.includes(t)));
@@ -97,7 +109,7 @@ for (const role of ["worker", "assistant", "manager", null, undefined]) {
 check("(P) ON null role: only the restricted native set (orthogonal to role)",
   eq(disallowedToolsForSpawn(null, true, false, false, false, true), RESTRICTED)); // humanInteractive:true — a non-human plain spawn also carries the cross-session pair (card 4b43a21c)
 check("(P) ON manager: union = manager's task-tracking base tools + restricted native set (role tools first)",
-  eq(disallowedToolsForSpawn("manager", true), [...disallowedToolsForRole("manager"), ...RESTRICTED]));
+  eq(disallowedToolsForSpawn("manager", true), union(disallowedToolsForRole("manager"), RESTRICTED)));
 // The returned array is a fresh copy (no shared-state mutation of the frozen constant / role list).
 {
   const a = disallowedToolsForSpawn("worker", true);
@@ -108,7 +120,7 @@ check("(P) ON manager: union = manager's task-tracking base tools + restricted n
   // dimension is added to the role (card 7a624213 already drifted this once) — the POINT of this check is
   // that mutating a returned array never leaks into a later call, not a specific number.
   check("(P) returns a fresh array (no shared-state mutation)",
-    disallowedToolsForSpawn("worker", true).length === disallowedToolsForRole("worker").length + RESTRICTED.length &&
+    disallowedToolsForSpawn("worker", true).length === union(disallowedToolsForRole("worker"), RESTRICTED).length &&
     disallowedToolsForSpawn("worker", true)[0] === disallowedToolsForRole("worker")[0]);
 }
 
@@ -137,7 +149,9 @@ check("(P) ON manager: union = manager's task-tracking base tools + restricted n
   const off = buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers, startupPrompt: "x", disallowedTools: disallowedToolsForSpawn("worker", false) });
   const legacy = buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers, startupPrompt: "x", disallowedTools: disallowedToolsForRole("worker") });
   check("(A) OFF worker: argv byte-identical to the pre-flag (disallowedToolsForRole) argv", eq(off, legacy));
-  check("(A) OFF worker: NO restricted native tool leaked into the argv", !RESTRICTED.some((t) => off.includes(t)));
+  // A worker's own role list already takes some of these names; only a name the role does not take counts.
+  check("(A) OFF worker: NO restricted native tool leaked into the argv",
+    !RESTRICTED.some((t) => !WORKER_OWN.includes(t) && off.includes(t)));
   // A plain/role-less session (no base disallow) with the flag OFF has NO --disallowedTools at all
   // (fully additive). manager is no longer this example — it carries its task-tracking base regardless
   // of restrictedTools (see disallow-task-tools.mjs).
@@ -230,7 +244,7 @@ try {
   check("(e2e) companion: returned session.restrictedTools === true", sC.restrictedTools === true);
   check("(e2e) companion: DB persists restricted_tools=1 (pins it for respawns)", db.getSession(sC.id).restrictedTools === true);
   check("(e2e) companion: the spawn's disallow list = human-prompt + harness-scheduling + restricted union (dangerous native tools removed)",
-    eq(disallowedToolsForSpawn(oC.role, oC.restrictedTools), [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS, ...RESTRICTED]));
+    eq(disallowedToolsForSpawn(oC.role, oC.restrictedTools), union(HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS, HARNESS_HUMAN_REACH_TOOLS, RESTRICTED)));
 
   // startNew on a plain agent → false, byte-identical (no restriction beyond role).
   const sPlain = svc.startNew("agentPlain");
@@ -266,7 +280,7 @@ try {
   check("(e2e) spawnWorker(restricted rig): spawn opts.restrictedTools === true", oWRW?.restrictedTools === true);
   check("(e2e) spawnWorker(restricted rig): DB row persists restricted_tools=1", db.getSession(wRW.id).restrictedTools === true);
   check("(e2e) spawnWorker(restricted rig): the worker disallow list unions human-prompt + harness-scheduling + restricted set",
-    eq(disallowedToolsForSpawn(oWRW.role, oWRW.restrictedTools), [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS, ...WORKER_WORKTREE_SWITCH_TOOLS, ...RESTRICTED]));
+    eq(disallowedToolsForSpawn(oWRW.role, oWRW.restrictedTools), union(HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS, HARNESS_CROSS_SESSION_TOOLS, HARNESS_HUMAN_REACH_TOOLS, WORKER_WORKTREE_SWITCH_TOOLS, RESTRICTED)));
 
   // RECYCLE the restricted worker → the successor carries the restriction from the old row.
   host.capture.length = 0;

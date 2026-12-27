@@ -14,6 +14,7 @@ None needed: `createCodexPty` has no per-tool lever and never reads `disallowedT
 ## Do not
 
 - Do not add `manager`/`platform` or a plain session to the human-reach list: they are human-facing by design.
+- Do not undo the spread of this list into `RESTRICTED_NATIVE_TOOLS` (card `54c8b0d3`): a `restrictedTools` session of any role loses these names.
 - Do not extend the worktree-switch list to other roles without checking that role's doctrine for a legitimate need.
 - Do not treat this as a substitute for the merge gate's own branch checks; it removes the tools from the model's list, nothing more.
 - Do not assume codex can receive an equivalent disallow.

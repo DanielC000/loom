@@ -1632,9 +1632,10 @@ function RestrictToolsSection({ sessionId }: { sessionId: string }) {
               Restricted tools <span style={{ fontWeight: 400, letterSpacing: 0, color: on ? color.liveFg : color.text3 }}>· {on ? "on" : "off"}</span>
             </span>
             <span style={{ ...hint, margin: 0 }}>
-              Remove the dangerous native tools — shell (Bash), host writes (Edit / Write / NotebookEdit /
-              MultiEdit), subagent delegation (Task / Agent), and network egress (WebFetch / WebSearch) —
-              from this companion's tool list. Read / Glob / Grep and the Loom tools stay. Keep it ON for a
+              Remove the dangerous native tools — shells and code (Bash / PowerShell / Monitor / REPL), host
+              writes (Edit / Write and the like), other agents (Task / Agent / Workflow), worktree switching,
+              network or publishing tools (WebFetch / WebSearch / Artifact and uploads), scheduling,
+              messaging other sessions and notifying you directly — from this companion's tool list. Read / Glob / Grep and the Loom tools stay. Keep it ON for a
               companion reachable from untrusted chat.
             </span>
           </span>

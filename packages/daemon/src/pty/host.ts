@@ -5167,7 +5167,8 @@ export const TASK_TRACKING_TOOLS: readonly string[] = ["TaskCreate", "TaskGet", 
  *    cannot see into, so it closes with the rest of the trio rather than leaving one member reachable.
  *  - `RemoteTrigger` — the most powerful of the five: can create/run a claude.ai routine that keeps firing
  *    independently of this session, entirely outside Loom, even after this session ends.
- * NOT included: `Monitor` (watches an already-running process/stream, not a scheduler), `PushNotification`/
+ * NOT included: `Monitor` (runs a command and streams its output; not a scheduler — a restricted session
+ * loses it, {@link RESTRICTED_NATIVE_TOOLS}), `PushNotification`/
  * `FetchInboxMessage` (messaging, a disjoint concern), `TaskOutput`/`TaskStop` (the harness's native
  * task-tracking tools — see {@link TASK_TRACKING_TOOLS}, a disjoint concern with its own disallow scope).
  *
@@ -5188,7 +5189,7 @@ export const HARNESS_SCHEDULING_TOOLS: readonly string[] = ["ScheduleWakeup", "C
  * `run`/`platform` for scheduling-specific reasons (no idle boundary to collide at / human-driven). The
  * hazard here is cross-session REACH, which applies to EVERY Loom-spawned role — the Platform Lead most of
  * all, as an inbound target. Do not "align" the two lists. A role-less session is exempt ONLY when a human
- * started it interactively (see {@link crossSessionLockdown}).
+ * started it interactively (see {@link crossSessionLockdown}); `restrictedTools` takes the pair from it anyway.
  *
  * @decision 4b43a21c — every Loom-spawned claude session except a human-started plain one. Codex is NOT
  * covered: it ships its own send_message/list_agents tools and has no per-tool disallow lever (card 7e993344).
@@ -5228,6 +5229,7 @@ export const WORKER_UNUSED_HARNESS_TOOLS: readonly string[] = ["Artifact", "Work
  * with — `createCodexPty` has no `--disallowedTools` equivalent and never reads this list.
  *
  * @decision 18d41d88 — Loom-driven roles only; never manager/platform/plain, every other argv byte-identical.
+ * That is the role list: {@link RESTRICTED_NATIVE_TOOLS} takes both names from any restricted session.
  */
 export const HARNESS_HUMAN_REACH_TOOLS: readonly string[] = ["PushNotification", "SendUserFile"];
 
@@ -5283,10 +5285,15 @@ export function disallowedToolsForRole(role?: SessionRole | null): string[] {
 /**
  * The CURATED, HARDCODED set of dangerous NATIVE tools a `restrictedTools` session spawns WITHOUT —
  * removed from the model's tool list via `--disallowedTools` (blast-radius control for a chat-reachable
- * Companion driven by UNTRUSTED inbound chat; CLAUDE.md load-bearing rule #5). Four categories:
+ * Companion driven by UNTRUSTED inbound chat; CLAUDE.md load-bearing rule #5).
+ *
+ * @decision 54c8b0d3 — name every shell, agent and outward tool here; never lean on the CLI removing one
+ * because another is denied. Every other native tool we know is sorted in
+ * {@link NATIVE_TOOLS_NOT_RESTRICTED}. Nothing tells us of a NEW tool: see docs/releasing.md.
  *
  *  RAW SHELL / HOST-WRITES (the direct-damage surface):
  *   - `Bash`         — arbitrary shell / process execution.
+ *   - `PowerShell` / `Monitor` / `REPL` — the other ways to run a command or code.
  *   - `Edit` / `Write` / `NotebookEdit` — host filesystem writes (auto-accepted under acceptEdits).
  *   - `MultiEdit`    — the multi-hunk write tool. Included DEFENSIVELY: it is NOT present in the current
  *                      engine's native toolset (Edit's replace_all subsumed it), so disallowing it is a
@@ -5306,6 +5313,15 @@ export function disallowedToolsForRole(role?: SessionRole | null): string[] {
  *   - `WebFetch` / `WebSearch` — outbound network. A companion exposed to untrusted input should not have a
  *                      data-exfiltration / SSRF channel; a companion that genuinely needs web runs with the
  *                      flag OFF (the human widens deliberately).
+ *   - `Artifact*` / `DesignSync` / `SendFeedback` / `SendToProject` / `SavePlugin` /
+ *     `ShareOnboardingGuide` / `CodeHost` — publish, upload or write to somebody else's store.
+ *     `ArtifactCheck` goes with its family; it is not judged harmless.
+ *
+ *  ARMS LATER WORK, REACHES ANOTHER SESSION OR THE OWNER: {@link HARNESS_SCHEDULING_TOOLS},
+ *  {@link HARNESS_CROSS_SESSION_TOOLS}, {@link HARNESS_HUMAN_REACH_TOOLS}, spread in from those constants.
+ *
+ *  ALSO: `Workflow` (starts agents, like Task/Agent) and `EnterWorktree` / `ExitWorktree` (git writes,
+ *  leaves the session's folder).
  *
  * NOT restricted: Read/Glob/Grep (read-only — a companion needs context) and the MCP tools
  * (my_context/chat_reply/skill_*). FIXED by construction — never agent- or free-form-configurable; the
@@ -5313,7 +5329,38 @@ export function disallowedToolsForRole(role?: SessionRole | null): string[] {
  */
 export const RESTRICTED_NATIVE_TOOLS: readonly string[] = Object.freeze([
   "Bash", "Edit", "Write", "NotebookEdit", "MultiEdit", "Task", "Agent", "WebFetch", "WebSearch",
+  "PowerShell", "Monitor", "REPL", "Workflow", "Artifact",
+  "SendToProject", "SavePlugin", "ShareOnboardingGuide", "CodeHost", "EnterWorktree", "ExitWorktree",
+  "ArtifactComments", "ArtifactData", "ArtifactCheck", "DesignSync", "SendFeedback",
+  // Restricted means restricted, whatever the role: the role lists leave some roles these, so take them here.
+  ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS,
 ]);
+
+/**
+ * Every other native tool name we have looked at, i.e. NOT on {@link RESTRICTED_NATIVE_TOOLS}:
+ *  - `role` — a role list above decides it (a role that list leaves out keeps it, restricted or not).
+ *             Only the human-prompt and task-tracking tools: they reach nobody outside.
+ *  - `kept` — a restricted session keeps it: it runs no command, writes no file, starts no agent and
+ *             publishes nothing of itself. Two need a word: `EndConversation` ends the conversation
+ *             (the model's own way out of abuse; only the model calls it), and `Skill` can run a skill's
+ *             inline shell in a restricted manager, platform or role-less session (that switch is by role).
+ *  - `open` — kept for now, NOT judged harmless: an inbound channel or a subscription.
+ *
+ * Every name in a role list must be here or on the restricted list (test/restricted-native-tools.mjs).
+ * @decision 54c8b0d3 — this table spawns nothing and notices nothing; a new tool in a newer CLI is in
+ * neither place until someone looks.
+ */
+export const NATIVE_TOOLS_NOT_RESTRICTED: Readonly<Record<string, "role" | "kept" | "open">> = Object.freeze({
+  AskUserQuestion: "role", ExitPlanMode: "role", EnterPlanMode: "role",
+  TaskCreate: "role", TaskGet: "role", TaskList: "role", TaskOutput: "role", TaskStop: "role", TaskUpdate: "role",
+  Read: "kept", Glob: "kept", Grep: "kept", LSP: "kept", ToolSearch: "kept", WaitForMcpServers: "kept",
+  ReadMcpResourceTool: "kept", ListMcpResourcesTool: "kept", McpTaskCheck: "kept", Skill: "kept",
+  TodoWrite: "kept", ReportFindings: "kept", SubagentHandback: "kept", EndConversation: "kept",
+  SendToProjectContext: "kept", SearchSkills: "kept", ListSkills: "kept", ListPlugins: "kept",
+  SearchPlugins: "kept", SuggestConnectors: "kept", SuggestPluginInstall: "kept", SuggestSkills: "kept",
+  propose_skills: "kept", ListConnectors: "kept", SearchMcpRegistry: "kept",
+  McpEvents: "open", FetchInboxMessage: "open", ReadNotifications: "open",
+});
 
 /**
  * True when a spawn of `role` must carry `--no-chrome`: every Loom-driven role except `manager` and

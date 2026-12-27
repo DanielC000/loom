@@ -257,9 +257,10 @@ export interface Profile {
   documentConversion?: boolean;
   /**
    * Opt-in RESTRICTED-tools capability (blast-radius control for a chat-reachable Companion): when true, a
-   * session under this rig is spawned with a curated, HARDCODED set of dangerous NATIVE tools (raw shell +
-   * host-writes: `Bash`/`Edit`/`Write`/`NotebookEdit`/`MultiEdit`) REMOVED from the model's tool list
-   * (appended to `--disallowedTools`, unioned with the role's human-prompt disallow). SUBTRACTIVE — unlike
+   * session under this rig is spawned with a curated, HARDCODED set of dangerous NATIVE tools (the list is
+   * `RESTRICTED_NATIVE_TOOLS` in the daemon's `pty/host.ts`) REMOVED from the model's tool list
+   * (appended to `--disallowedTools`, unioned with the role's human-prompt disallow). A run and a forced
+   * plain start do not apply the flag yet (card f6152255). SUBTRACTIVE — unlike
    * browserTesting/documentConversion it confers no capability, it withdraws one. Default OFF (absent/false)
    * and fully additive — a rig without it spawns byte-identically to today (the disallow list is exactly the
    * role's human-prompt tools). Least-privilege by construction: the tool set is fixed, never agent- or
@@ -1108,8 +1109,8 @@ export interface Session {
   documentConversion?: boolean;
   /**
    * Restricted-tools capability, resolved from the session's Profile at spawn and PINNED here (mirrors
-   * `browserTesting`): when true, the curated dangerous NATIVE tools (Bash/Edit/Write/NotebookEdit/
-   * MultiEdit) are appended to this session's `--disallowedTools`. Persisted so EVERY respawn path
+   * `browserTesting`): when true, the curated dangerous NATIVE tools (the daemon's
+   * `RESTRICTED_NATIVE_TOOLS`) are appended to this session's `--disallowedTools`. Persisted so EVERY respawn path
    * (resume / fork / recycle / boot) re-applies the restriction — a resumed Companion keeps its locked-down
    * tool surface, exactly as role is re-passed. Absent/false on every existing session ⇒ no restriction,
    * byte-identical spawn.

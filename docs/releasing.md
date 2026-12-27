@@ -25,6 +25,9 @@ Once the owner's one-time setup is done (see *Automated release (CI)* below), cu
 
 1. **Land everything** for the release on `main` and confirm green: `pnpm build` + the hermetic
    daemon suite (`pnpm --filter @loom/daemon test:daemon`).
+   - **Look at the Claude CLI's tool list** (its tools reference page, and the tools a current session offers).
+     A tool in neither `RESTRICTED_NATIVE_TOOLS` nor `NATIVE_TOOLS_NOT_RESTRICTED` (`packages/daemon/src/pty/host.ts`)
+     is open to restricted sessions, and nothing tells you it is there (card `54c8b0d3`).
    - **The local merge/self-host gate is NOT sufficient proof `main` is releasable.** It runs on the
      Windows self-host, *with* an ambient git identity and whatever else the host happens to have, so it
      can't catch Linux/POSIX-specific failures (path case-sensitivity, separators, permissions) or a test

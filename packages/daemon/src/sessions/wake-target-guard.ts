@@ -4,8 +4,8 @@ import type { SessionRole } from "@loom/shared";
 /**
  * Whether an unattended wake-mode driver (webhook endpoint / event trigger / poll job) may target this session row.
  * A role-less session a human started interactively (`humanInteractive === true`) is EXEMPT from the
- * cross-session lock-down ({@link crossSessionLockdown}) — it keeps ListAgents/SendMessage and accepts
- * inbound — so resuming it unattended and feeding it attacker-reachable payload text would reopen the very
+ * cross-session lock-down ({@link crossSessionLockdown}) — it keeps ListAgents/SendMessage (unless
+ * `restrictedTools`) and accepts inbound — so resuming it unattended and feeding it attacker-reachable payload text would reopen the very
  * hole the lock-down closes, via wake instead of spawn. The predicate is exactly "role-less AND not locked
  * down", reusing crossSessionLockdown's own notion rather than a second one.
  *
