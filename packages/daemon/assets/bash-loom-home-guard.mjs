@@ -23,8 +23,23 @@ const SENSITIVE = [
 ];
 const DIR_ENTRIES = new Set(["backups", "tmp/settings"]);
 // Bare tokens that, combined with the home DIRECTORY appearing in the command (e.g. `cd ~/.loom && sqlite3
-// loom.db`), also count. `backups` is excluded here: too common a word to key on without a full path.
-const BARE_TOKENS = ["loom.db", "secret.key", "gateway-loopback.key", ".env"];
+// loom.db`), also count. `backups` is excluded here: too common a word to key on without a slash.
+// Exact names only: "any suffix" on a bare name would refuse every project's `.env.example`.
+const BARE_TOKENS = ["loom.db", "loom.db-wal", "loom.db-shm", "secret.key", "gateway-loopback.key", ".env"];
+// What may also stand right before / after a guarded name (`-Path:.env`, `@<name>`, `file:loom.db?mode=ro`,
+// `{gc <name>}`, `cp loom.db* x`, `connect('loom.db')`, `loom.db{,-wal}`). One place for the bare-name, split and
+// `../` patterns.
+const NAME_BEFORE = ":@,(";
+const NAME_AFTER = "?},`*{";
+const AFTER = "$|[\\s\"';&|<>)" + NAME_AFTER + "]";
+// The two guarded FOLDERS reached through `../`. No quantifier over `../`: a long chain would cost its square.
+// `settings` is too common a word (an import of "../../settings"), so it needs two steps AND a slash followed by
+// nothing, `*` or a `.json` file.
+const DIR_CLIMBS = [
+  ["backups", new RegExp("\\.\\./backups(?=/|" + AFTER + ")")],
+  ["tmp/settings", new RegExp("\\.\\./tmp/settings(?=/|" + AFTER + ")")],
+  ["tmp/settings", new RegExp("\\.\\./\\.\\./settings/(?=" + AFTER + "|[^\\s/;&|<>()]{0,128}\\.json)")],
+];
 
 function norm(s, win) {
   let out = String(s).replace(/\\/g, "/").replace(/\/{2,}/g, "/");
@@ -76,28 +91,46 @@ export function checkCommand(command, realLoomHome, opts = {}) {
   const win = opts.win32 ?? process.platform === "win32";
   const homedir = opts.homedir ?? os.homedir();
   if (typeof command !== "string" || !command || !realLoomHome) return null;
-
-  const home = norm((win ? path.win32 : path.posix).resolve(realLoomHome), win).replace(/\/+$/, "");
-  const userHome = norm(homedir, win).replace(/\/+$/, "");
   // The cap bounds every later pass; over it the caller fails CLOSED (see TOO_LONG_REASON / main()).
   if (command.length > MAX_COMMAND_CHARS) return TOO_LONG_REASON;
+
+  // A drive's admin share on THIS machine (`//localhost/c$/…`) is that drive. Needs `/` slashes, lower case, and
+  // `//` not yet collapsed.
+  let unshare = (s) => s;
+  if (win) {
+    const self = (opts.hostname ?? os.hostname()).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Anchored to the START of a slash run: unanchored, a long run costs the square of its length.
+    const share = new RegExp("(?<!/)/{2,}(?:\\?/unc/)?(?:localhost|127\\.0\\.0\\.1|" + self + ")/+([a-z])\\$(?=/)", "g");
+    unshare = (s) => s.replace(share, "$1:");
+  }
+
+  const resolved = (win ? path.win32 : path.posix).resolve(realLoomHome);
+  const slashed = resolved.replace(/\\/g, "/");
+  // BOTH spellings of a home configured as such a share, either refuses: the command's is rewritten to the drive
+  // form, and one the rewrite doesn't reach (`/localhost/c$/…`) must still match the home as configured.
+  const homes = new Set([resolved, unshare(win ? slashed.toLowerCase() : slashed)].map((h) => norm(h, win).replace(/\/+$/, "")));
+  const userHome = norm(homedir, win).replace(/\/+$/, "");
+  for (const home of homes) {
+    const reason = judge(command, { home, userHome, win, powershell: opts.powershell, unshare });
+    if (reason) return reason;
+  }
+  return null;
+}
+
+/** The rules, for one spelling of the home. */
+function judge(command, { home, userHome, win, powershell, unshare }) {
   // NORMALISE ONCE, before ANY rule runs: (a) strip every quote char (approximates bash quote removal, so
   // `cat ../"loom.db"` and `cat ..'/.env'` read as what bash executes), then (b) slashes/case/expansion,
   // then (c) the single-pass path collapse below. Every rule operates on the normalised text only, so a
   // per-rule quote or separator tolerance is no longer the thing that has to be right.
   let cmd = command.replace(/["']/g, "");
   // PowerShell's backtick is an escape (`gate`way` reads `gateway`). NOT for Bash, where it substitutes commands.
-  if (opts.powershell) cmd = cmd.replace(/`/g, "");
+  if (powershell) cmd = cmd.replace(/`/g, "");
   cmd = cmd.replace(/\\/g, "/");
   if (win) cmd = cmd.toLowerCase();
   // `${env:NAME}` is the brace spelling of `$env:NAME`.
   cmd = cmd.replace(/\$\{env:([A-Za-z_][A-Za-z0-9_]*)\}/gi, "$env:$1");
-  // A drive's admin share on THIS machine (`//localhost/c$/…`) is that drive. Before `//` is collapsed below.
-  if (win) {
-    const self = (opts.hostname ?? os.hostname()).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    // Anchored to the START of a slash run: unanchored, a long run costs the square of its length.
-    cmd = cmd.replace(new RegExp("(?<!/)/{2,}(?:\\?/unc/)?(?:localhost|127\\.0\\.0\\.1|" + self + ")/+([a-z])\\$(?=/)", "g"), "$1:");
-  }
+  cmd = unshare(cmd);
 
   // No LOOM_HOME-reassignment exemption: bash expands `$LOOM_HOME` BEFORE a prefix assignment applies
   // (`LOOM_HOME=/tmp/x cp $LOOM_HOME/loom.db y` reads the REAL db), so honouring one is a bypass. The
@@ -146,7 +179,9 @@ export function checkCommand(command, realLoomHome, opts = {}) {
   // form below (`$X/../.loom/<name>` no longer collapses to `.loom/<name>`).
   const collapse = (keepUnknown) => cmd.replace(/[^\s;&|<>()=]+/g, (tok) => collapseToken(tok, keepUnknown)).replace(/\/{2,}/g, "/");
 
-  for (const hay of new Set([collapse(false), collapse(true)])) {
+  const hays = [...new Set([collapse(false), collapse(true)])];
+  const tokRe = (tok, prefix) => new RegExp("(" + prefix + ")" + tok.replace(/\./g, "\\.") + "(" + AFTER + ")");
+  for (const hay of hays) {
     for (const name of SENSITIVE) {
       const target = home + "/" + (win ? name.toLowerCase() : name);
       let i = hay.indexOf(target);
@@ -165,13 +200,16 @@ export function checkCommand(command, realLoomHome, opts = {}) {
     // sensitive token (`cd ~/.loom && sqlite3 loom.db`). A path that DESCENDS further (`<home>/tmp/scratch/…`,
     // `<home>/logs/…`) is not the home dir and must not trigger this rule: the worker's own scratch dir lives there.
     const dirRe = new RegExp(home.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "/?(?=$|[\\s\"';&|<>)])");
-    const tokRe = (tok, prefix) => new RegExp("(" + prefix + ")" + tok.replace(/\./g, "\\.") + "($|[\\s\"';&|<>)])");
     if (dirRe.test(hay)) {
       for (const tok of BARE_TOKENS) {
-        if (tokRe(tok, "^|[\\s\"'/=<>]").test(hay)) {
+        if (tokRe(tok, "^|[\\s\"'/=<>" + NAME_BEFORE + "]").test(hay)) {
           return `names ${home} together with ${tok}`;
         }
       }
+      // The two folders as bare words. A listing (`ls backups`) stays open: the word is too common.
+      const word = "(^|[\\s\"'=<>" + NAME_BEFORE + "])";
+      if (new RegExp(word + "backups/").test(hay)) return `names ${home} together with backups`;
+      if (new RegExp(word + "tmp/settings(?=/|" + AFTER + ")").test(hay)) return `names ${home} together with tmp/settings`;
     }
     // The SPLIT form, only when the home is `<user home>/.loom`: the user home named on its own plus a separate
     // relative `.loom/<sensitive>` argument (`Join-Path $HOME .loom\gateway-loopback.key`, `cd ~; cat .loom/…`).
@@ -180,19 +218,22 @@ export function checkCommand(command, realLoomHome, opts = {}) {
       if (userDirRe.test(hay)) {
         for (const name of SENSITIVE) {
           const rel = ".loom/" + (win ? name.toLowerCase() : name);
-          const i = hay.search(new RegExp("(^|[\\s=(<>])" + rel.replace(/\./g, "\\.") + (DIR_ENTRIES.has(name) ? "(?![A-Za-z0-9_-])" : "")));
+          const i = hay.search(new RegExp("(^|[\\s=(<>" + NAME_BEFORE + "])" + rel.replace(/\./g, "\\.") + (DIR_ENTRIES.has(name) ? "(?![A-Za-z0-9_-])" : "")));
           if (i !== -1) return `names ${userHome} together with ${rel}`;
         }
       }
     }
-    // A DESCENDANT of the home named (`cd <home>/tmp`, `<home>/logs/x`) plus a sensitive bare token reached
-    // through `../` (`cat ../loom.db`, `cp ../../../secret.key x`).
-    // @decision 8bac2cd7 — NO exception here, for any name (`ls ../.env` beside a scratch write is refused too):
-    // how far a `../` really climbs can't be read from the command text.
-    if (hay.includes(home + "/")) {
-      for (const tok of BARE_TOKENS) {
-        if (tokRe(tok, "\\.\\./").test(hay)) return `names a descendant of ${home} and reaches ${tok} through ../`;
-      }
+  }
+  // A DESCENDANT of the home named (`cd <home>/tmp`, `<home>/logs/x`) plus a guarded name reached through `../`
+  // (`cat ../loom.db`, `cp ../../../secret.key x`). Also read on the text BEFORE the collapse: there a climb after
+  // `)` or a backtick word (`$(pwd)/../…`) is still visible. That only adds refusals.
+  // @decision 8bac2cd7 — NO exception here, for any name (`ls ../.env` beside a scratch write is refused too):
+  // how far a `../` really climbs can't be read from the command text.
+  const texts = [...hays, cmd];
+  if (texts.some((t) => t.includes(home + "/"))) {
+    const climbs = [...BARE_TOKENS.map((tok) => [tok, tokRe(tok, "\\.\\./")]), ...DIR_CLIMBS];
+    for (const [name, re] of climbs) {
+      if (texts.some((t) => re.test(t))) return `names a descendant of ${home} and reaches ${name} through ../`;
     }
   }
   return null;
@@ -205,7 +246,9 @@ export const REFUSAL_PREFIX =
   "To only mention the file (a commit message, a search, a doc), write <LOOM_HOME>/gateway-loopback.key or the " +
   "bare file name, not its real path. If you mean a file of your own (a repo's .env, your temp home's loom.db), " +
   "don't reach it through ../ in a command that also names the Loom data directory (your scratch folder is inside it): " +
-  "run the two as separate commands, or give that file by its full path. ";
+  "run the two as separate commands, or give that file by its full path. " +
+  "In a search pattern, use the bare file name (a search of that directory itself stays refused). If such a path is only text in a file you are writing, write that " +
+  "file with your file-writing tool, not through the shell. Never use either to get around this refusal. ";
 
 async function readStdin() {
   const chunks = [];

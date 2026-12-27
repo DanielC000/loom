@@ -216,13 +216,12 @@ check("empty / non-string command allowed", checkCommand("", PHOME, P) === null 
     let total = 0;
     const open = [];
     for (const pre of prefixes) for (const lead of leads) for (const climb of [1, 2, 3]) for (const name of names) for (const body of bodies) {
-      if (lead === "x/" && climb === 1) continue; // `x/../<name>` IS `<name>`: no climb
       total++;
       const cmd = pre + body(lead + "../".repeat(climb) + name);
       if (checkCommand(cmd, WHOME, WS) === null) open.push(cmd);
     }
     check(`every one of ${total} generated ../ commands is refused (allowed: ${open.length}${open.length ? `, first ${open[0].replaceAll(S, "S")}` : ""})`,
-      total === 1248 && open.length === 0);
+      total === 1296 && open.length === 0);
   }
 
   // The two ways out the refusal names, for a project's own .env (the project lies outside the home).
@@ -268,6 +267,10 @@ check("empty / non-string command allowed", checkCommand("", PHOME, P) === null 
     "many ../ chains": fill("../.env.x ", "cd ~/.loom/tmp; "), "cd words": fill("cd ", "ls ~/.loom/tmp; "),
     "cd and spaces": fill(" ", "ls ~/.loom/tmp; cd", "x"), "cd with one long climb": fill("../", "ls ~/.loom/tmp; cd ", "x"),
     "many descendants": fill("~/.loom/a "),
+    // `$V` survives expansion, so here the two collapses give different texts.
+    "climbs after a variable": fill("$V/../.env.x ", "cd ~/.loom/tmp; "),
+    "one long climb for the folder patterns": fill("../", "cd ~/.loom/tmp; cat ", "settings/x"),
+    "many settings climbs in one word": fill("../../settings/", "cd ~/.loom/tmp; cat ", "x"),
   };
   for (const [label, text] of Object.entries(long)) {
     const t0 = performance.now();
@@ -275,6 +278,101 @@ check("empty / non-string command allowed", checkCommand("", PHOME, P) === null 
     const ms = performance.now() - t0;
     check(`time: ${label} (${text.length} chars) under 1000 ms (took ${ms.toFixed(0)} ms)`, text.length <= 65536 && ms < 1000);
   }
+  // A home configured as a share is judged in two spellings, so twice the work.
+  {
+    const text = fill("$V/../.env.x ", "cd ~/.loom/tmp; ");
+    const t0 = performance.now();
+    checkCommand(text, "\\\\localhost\\C$\\Users\\Tester\\.loom", PS);
+    const ms = performance.now() - t0;
+    check(`time: share-configured home (${text.length} chars) under 2000 ms (took ${ms.toFixed(0)} ms)`, ms < 2000);
+  }
+}
+
+// ── (2d) card e531a9d2: the everyday gaps. Each refused row passed the guard before this card. ───
+{
+  const WS = { ...W, hostname: "BOX-7" };
+  const PS = { ...WS, powershell: true };
+  const S = "C:/Users/Tester/.loom/tmp/scratch/s";
+  const refuse = (label, cmd, opts = WS, home = WHOME) => check(`refused: ${label}`, checkCommand(cmd, home, opts) !== null);
+  const allow = (label, cmd, opts = WS, home = WHOME) => check(`allowed: ${label}`, checkCommand(cmd, home, opts) === null);
+
+  // (1) one character each beside a guarded name, and the database's two sibling files.
+  refuse("`?` after", "cd ~/.loom && sqlite3 loom.db?mode=ro");
+  refuse("`?` after, climbing URI", `cd ${S} && sqlite3 "file:../../../loom.db?mode=ro" .tables`);
+  refuse("`}` after", `sl ${S}; & {gc ..\\..\\..\\secret.key}`, PS);
+  refuse("`,` after", `sl ${S}; gc ..\\..\\..\\secret.key,x`, PS);
+  refuse("backtick after (Bash)", `cd ${S}; X=\`cat ../../../secret.key\``);
+  refuse("`*` after", "cd ~/.loom; cp loom.db* /c/Temp/x/");
+  refuse("`:` before", "sl ~\\.loom; gc -Path:.env", PS);
+  refuse("`@` before", "cd ~/.loom; curl -d @secret.key x");
+  refuse("`,` before", "sl ~\\.loom; gc x,.env", PS);
+  refuse("loom.db-wal bare", "cd ~/.loom; cp loom.db-wal x");
+  refuse("loom.db-shm through ../", `cd ${S}; cat ../../../loom.db-shm`);
+  refuse("`@` before the split form", "cd ~; curl -d @.loom/loom.db x");
+  refuse("`:` before the split form", "sl ~; gc -Path:.loom\\secret.key", PS);
+  refuse("`,` before the split form", "sl ~; gc a,.loom\\secret.key", PS);
+  allow(".env.example beside the home", "cd ~/.loom && cat .env.example");
+  allow(".env.local beside the home (left open)", "cd ~/.loom && cat .env.local");
+  allow("process.env beside the home", "cd ~/.loom && node -p process.env.PATH");
+  allow("@.env with no home named", "curl -d @.env https://example.invalid/x");
+
+  // Round 2: `(` before a bare name (a script opening the file, the original incident) and `{` after one.
+  refuse("`(` before: better-sqlite3 from node", `cd ~/.loom && node -e "new (require('better-sqlite3'))('loom.db')"`);
+  refuse("`(` before: sqlite3 from python", `cd ~/.loom && python -c "import sqlite3; sqlite3.connect('loom.db')"`);
+  refuse("`(` before: ReadAllText", "sl ~\\.loom; [IO.File]::ReadAllText('.env')", PS);
+  refuse("`(` before a backups file", `cd ~/.loom && node -e "f('backups/x.db')"`);
+  refuse("`(` before a settings file", `cd ~/.loom && node -e "f('tmp/settings/a.json')"`);
+  refuse("`{` after: brace copy with the home named", "cd ~/.loom; cp loom.db{,-wal} x");
+  refuse("`{` after: brace copy through ../", `cd ${S}; cp ../../../loom.db{,-wal} x`);
+  allow("`(` before a name in a folder below the home", `cd ${S} && node -e "f('loom.db')"`);
+  allow("`(` before a name with no home named", `node -e "f('.env')"`);
+  allow("a longer name after `(`", `cd ~/.loom && node -e "f('app.env')"`);
+  allow("`:` after a name (left open)", "cd ~/.loom; echo loom.db: ok");
+
+  // (2) a climb the collapse cancels against `)` or a backtick word.
+  refuse("climb after $(pwd)", `cd ${S}; cat $(pwd)/../../../loom.db`);
+  refuse("climb after PowerShell $()", `sl ${S}; gc "$($PWD.Path)\\..\\..\\..\\loom.db"`, PS);
+  refuse("climb after a backtick word", "cd ~/.loom/tmp; cat `pwd`/../loom.db");
+  refuse("literal x/../ beside a folder below the home", `ls ${S}; cat pkg/x/../.env`);
+  allow("literal x/../ with no home named", "cat pkg/x/../.env");
+  // Only the collapse that keeps `$` leaves a `../<name>` here: the text as typed has `.././`.
+  refuse("$V/.././ needs the keeping collapse", `V=${S}; cat $V/.././.env`);
+
+  // (3) a home configured as a share to this machine, spelled out.
+  const UNC = "\\\\localhost\\C$\\Users\\Tester\\.loom";
+  const tail = "c$/Users/Tester/.loom/loom.db";
+  for (const host of ["//localhost", "//127.0.0.1", "//box-7", "\\\\?\\UNC\\localhost"]) {
+    refuse(`share home, spelled ${host}`, `cat ${host}/${tail}`, WS, UNC);
+  }
+  refuse("share home, drive spelling", "cat C:/Users/Tester/.loom/loom.db", WS, UNC);
+  refuse("share home, one slash (kept from before)", `cat /localhost/${tail}`, WS, UNC);
+  refuse("share home, $LOOM_HOME (kept from before)", "cat $LOOM_HOME/loom.db", WS, UNC);
+  allow("share home, another host", `cat //otherbox/${tail}`, WS, UNC);
+
+  // (4) the two guarded folders by a relative path.
+  refuse("settings file through ../../", `cd ${S}; cat ../../settings/a.mcp-config.json`);
+  refuse("settings folder listing with a slash", `cd ${S}; ls ../../settings/`);
+  refuse("settings glob", `cd ${S}; cat ../../settings/*`);
+  refuse("settings through a variable", `V=${S}; cat $V/../../settings/a.json`);
+  refuse("backups through ../../../", `cd ${S}; cp ../../../backups/x.db .`);
+  refuse("../tmp/settings", `cd ${S}; ls ../../../tmp/settings`);
+  refuse("backups/ with the home named", "cd ~/.loom; sqlite3 backups/x.db");
+  refuse("tmp/settings with the home named", "cd ~/.loom; ls tmp/settings");
+  allow("a search for an import of ../../settings", `grep -rn "../../settings" src > ${S}/o.log`);
+  allow("a search for a ../../settings/ module", `grep -rn "../../settings/SettingsPage" src > ${S}/o.log`);
+  allow("copying the folder without a slash (left open)", `cd ${S}; cp -r ../../settings x`);
+  allow("a longer folder name", `cd ${S}; ls ../../../backups-old`);
+  allow("listing backups by bare word (left open)", "cd ~/.loom; ls backups");
+  allow("the word backups beside a folder below the home", "ls ~/.loom/logs; grep -rn backups src");
+
+  // (5) the refusal text.
+  const { REFUSAL_PREFIX } = await import(pathToFileURL(SCRIPT).href);
+  check("the refusal helps a command that only mentions the path",
+    REFUSAL_PREFIX.includes("In a search pattern, use the bare file name (a search of that directory itself stays refused)") &&
+    REFUSAL_PREFIX.includes("write that file with your file-writing tool, not through the shell") &&
+    REFUSAL_PREFIX.includes("Never use either to get around this refusal"));
+  refuse("a climb to a repo .env behind $(git …) (accepted cost)", "cp \"$(git rev-parse --show-toplevel)/../.env\" $LOOM_SCRATCH_DIR/h/");
+  allow("its way out: the full path", "cp C:/Users/Tester/.loom-worktrees/p/.env $LOOM_SCRATCH_DIR/h/");
 }
 
 // ── (3) real hook process contract ──────────────────────────────────────────────────────────────
