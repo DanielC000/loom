@@ -13,7 +13,8 @@ import { RepoQuarantinedError, findExistingAncestorRealpath, resolveGitDirsSync,
 import { openRegularNoBlockSync } from "../fs-bounded-read.js";
 import { WIN_JOB_LAUNCHER_PATH, LOOM_HOME, WORKTREES_DIR } from "../paths.js";
 import { envKeysNamed as sharedEnvKeysNamed, deleteEnvKeys as sharedDeleteEnvKeys } from "../env-key-match.js";
-import { maskName } from "../security/mask-credentials.js";
+import { maskName, scrubLines } from "../security/mask-credentials.js";
+import { shownLine, tailWindow } from "./shown-text.js";
 
 /**
  * Neutral extraction (card 9df3ea71) of the bounded-git primitives six independent copies across this
@@ -1965,7 +1966,7 @@ export class CanonicalGitWorkTreeRefusal extends CanonicalGitCommondirRefusal {
  *  never worded as a redirect (card 2bc8a1e5). */
 export class CanonicalGitWorkTreeUncheckedRefusal extends CanonicalGitRefusal {
   constructor(public readonly expectedFolder: string, why: string) {
-    super(`canonicalGit: refusing — could not check which folder git resolves for ${quoteUntrustedPath(expectedFolder)}: ${quoteUntrustedText(why, 200)} (docs/decisions/2bc8a1e5).`);
+    super(`canonicalGit: refusing — could not check which folder git resolves for ${quoteUntrustedPath(expectedFolder)}: ${quoteUntrustedText(scrubLines(tailWindow(why)), 200)} (docs/decisions/2bc8a1e5).`);
     this.name = "CanonicalGitWorkTreeUncheckedRefusal";
   }
 }
@@ -2096,14 +2097,18 @@ async function assertExpectedWorkTree(git: Pick<SimpleGit, "raw">, globals: read
 }
 
 /** One shared way to describe a git failure in a result `reason`:the first line of the message (capped), whether it was a {@link CanonicalGitRefusal} (nothing changed), and three narrower flags nested inside that — whether it was specifically a {@link CanonicalGitCommondirRefusal} (a commondir redirect, not a merge-driver refusal), a {@link CanonicalGitBoundWorktreeRefusal} (the bound repo is itself a linked worktree), or a {@link CanonicalGitUnpinnedRefusal} (a subdir-bound repo with no durable pin yet) — so a caller can render each case distinctly rather than the generic "refused, nothing changed". */
-export function describeGitFailure(e: unknown): { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string; workTree?: { expected: string; resolved?: string; unreadableName?: boolean } } {
-  const text = String((e as Error)?.message ?? e).split(/\r?\n/, 1)[0]!.slice(0, 400);
+export function describeGitFailure(e: unknown): { text: string; matchLine: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string; workTree?: { expected: string; resolved?: string; unreadableName?: boolean } } {
+  const message = String((e as Error)?.message ?? e);
+  // `text` is what gets shown. `matchLine` is for a pattern to read and is NEVER shown: it holds what git or a hook said.
+  const text = shownLine(message, 400);
+  const matchLine = message.split(/\r?\n/, 1)[0]!.slice(0, 400);
   // @decision a8bc0404 — a CanonicalGitPinMismatchRefusal IS-A CanonicalGitCommondirRefusal (manager
   // amendment A3), so `commondirRedirect` below is also true for it; `pinMismatch` exists for
   // canonicalFailureMessage to pick the sharper wording, never to replace commondirRedirect elsewhere.
   const asPinMismatch = e instanceof CanonicalGitPinMismatchRefusal ? e : undefined;
   return {
     text,
+    matchLine,
     // A CanonicalGitWorkingTreeListingRefusal is a caller bug, not a trust/merge-driver refusal: reporting `refusal:true` would let every `.refusal`-gated
     // site relabel it `canonicalTrustRefusal`. Its own message (which names the rule) still reaches `text`.
     refusal: e instanceof CanonicalGitRefusal && !(e instanceof CanonicalGitWorkingTreeListingRefusal),

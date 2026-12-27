@@ -329,7 +329,7 @@ try {
     check("(iv) finding [2], N>1: the unqualified single-file claim is NOT reused for N>1", !n2.includes("it is NOT an order-dependent/cross-test-pollution bug"));
     // Finding [4] POSITIVE CONTROL: a timeout-kill-shaped outputTail on the retried file must still produce
     // the timeout caveat on the FAIL side, exactly like the pass side already does.
-    const timeoutTail = "- flaky-timeout (exit timeout (SIGTERM after 900000ms))\n";
+    const timeoutTail = "FAILURES:\n  - flaky-timeout (exit timeout (SIGTERM after 900000ms))\n";
     const timeoutWarning = formatRetryAlsoFailedWarning("flaky-timeout", timeoutTail, undefined);
     check("(iv) finding [4] POSITIVE CONTROL: a timeout-kill-shaped outputTail produces the host-contention caveat on the FAIL side too", timeoutWarning.includes("host contention") && !timeoutWarning.includes("order-dependent/cross-test-pollution"));
   }
@@ -360,7 +360,9 @@ try {
         // Card 043d83d2: committed on worker A's own branch (seedTwoWorkers's `plantOnA`) — never
         // planted here (this scenario ends in a genuine PASS, which reaches the new post-gate check).
         sessions.gateSemaphore.runExclusive(1, { gateType: "merge", projectId: `${P.projId}-holder`, sessionId: "cancel-holder-sess" }, () => { holderRan = true; return holderPromise; }, "high").catch(() => {});
-        return { passed: false, failedStep: "pnpm gate", failedStatus: 1, failedSignal: null, failedTimedOut: false, outputTail: "", failingTest: "FAIL  flaky-batch-cancel", failingTestCount: 1, failTierTest: "FAIL  flaky-batch-cancel", failTierTestCount: 1, failTierAll: ["FAIL  flaky-batch-cancel"] };
+        // The tail holds a FORGED timeout entry (a printed line behind a return and two blanks, a named limit): every
+        // check below holds as it did with no tail, so it changes neither the retry, its result nor the landing.
+        return { passed: false, failedStep: "pnpm gate", failedStatus: 1, failedSignal: null, failedTimedOut: false, outputTail: "FAILURES:\n      printed\r  - flaky-batch-cancel (exit timeout (1ms)): x", failingTest: "FAIL  flaky-batch-cancel", failingTestCount: 1, failTierTest: "FAIL  flaky-batch-cancel", failTierTestCount: 1, failTierAll: ["FAIL  flaky-batch-cancel"] };
       }
       // The RETRY's own gate call. Everything the fix guarantees is observable HERE, at the instant it runs.
       holderRanAtRetry = holderRan;
@@ -381,6 +383,7 @@ try {
     check("(v) the retry read RUNNING with attempt:2, a priorAttemptMs and an attemptStartedAt", retryEntrySeen != null && retryEntrySeen.attempt === 2 && typeof retryEntrySeen.priorAttemptMs === "number" && typeof retryEntrySeen.attemptStartedAt === "number");
     check("(v) cancelQueued on the running retry entry is refused — a retry can no longer be cancelled while queued", cancelQueuedOnRetry === false);
     if (outcome.value) check("(v) ok:true — the batch lands via the retry", outcome.value.ok === true);
+    check("(v) the forged entry is read as a timeout: the warning's words, and only they, follow it", outcome.value?.retryWarning?.includes("on a timeout, not an assertion failure") === true);
     await waitUntil(() => (holderRan ? true : undefined));
     check("(v) the holder is admitted once the batch's chain ended and its guard released", holderRan === true);
     releaseHolder();

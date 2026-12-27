@@ -11,6 +11,7 @@ import path from "node:path";
 import { O_NOFOLLOW_IF_POSIX, O_NONBLOCK_IF_POSIX } from "../fs-bounded-read.js";
 import type { RawGit } from "./forward-preflight.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
+import { shownLine } from "./shown-text.js";
 
 export const RECUT_MARKER_NAME = "loom-recut-in-progress.json";
 const MARKER_MAX_BYTES = 64 * 1024;
@@ -74,7 +75,13 @@ export async function readRecutMarker(worktreePath: string, branch: string): Pro
     } finally {
       await handle.close();
     }
-    const m = JSON.parse(text) as Partial<RecutMarker>;
+    let m: Partial<RecutMarker>;
+    try {
+      m = JSON.parse(text) as Partial<RecutMarker>;
+    } catch {
+      // Never the parser's message: it quotes the file, cut wherever it likes, and no masking can judge the piece.
+      throw new Error("it is not valid JSON");
+    }
     const strings = Array.isArray(m.to) && m.to.length > 0 && [m.worktree, m.branch, m.from, m.at, ...m.to].every((v) => typeof v === "string");
     if (!strings || !(m.copy === null || typeof m.copy === "string")) throw new Error("it does not hold what Loom writes");
     const marker = m as RecutMarker;
@@ -103,7 +110,7 @@ export async function writeRecutMarker(note: Omit<RecutMarker, "to"> & { to: str
   });
   if (there !== null && !there.isFile()) throw new Error("a folder or a link stands at the note's name");
   const old = await readRecutMarker(note.worktree, note.branch);
-  if (old?.kind === "unreadable") throw new Error(`the note already there cannot be read (${old.detail})`);
+  if (old?.kind === "unreadable") throw new Error(`the note already there cannot be read (${field(old.detail, FIELD_CAP.path)})`);
   const marker: RecutMarker = old?.kind === "ours"
     ? { ...old.marker, to: [...new Set([...old.marker.to, note.to])], copy: old.marker.copy ?? note.copy }
     : { ...note, to: [note.to] };
@@ -174,7 +181,7 @@ export async function standingRecutMarker(worktreePath: string, branch: string, 
     if (found.kind === "ours" && head !== found.marker.from && !found.marker.to.includes(head)) {
       const from = COMMIT_ID.test(found.marker.from) ? found.marker.from : head;
       const commits = await raw(["log", "--format=%h %s", "--max-count=10", "--end-of-options", `${from}..${head}`]).catch(() => "");
-      return { ...found, over: { head, commits: commits.trim().split("\n").join("; ") } };
+      return { ...found, over: { head, commits: commits.trim() } };
     }
   } catch {
     return found;
@@ -196,7 +203,7 @@ export const NOTED_REFUSAL = "this worktree carries Loom's note of an interrupte
 export function notedRefusal(found: StandingMarker, worktreePath: string): string {
   // The way out cannot remove a folder, so it is named before the steps.
   const move = found.kind === "unreadable" && found.notAFile
-    ? ` Loom never writes a folder or a link there: look at what stands at ${found.file} and move it away by hand.`
+    ? ` Loom never writes a folder or a link there: look at what stands at ${quotedPath(found.file)} and move it away by hand.`
     : "";
   return `${NOTED_REFUSAL}${move} ${interruptedForManager(found, worktreePath)}`;
 }
@@ -232,6 +239,56 @@ export async function recutFingerprint(worktreePath: string, to: string, raw: Ra
 
 const line = (s: string): string => neutraliseOneLineText(s).replace(/`/g, "'");
 
+/** The most shown of each field of a note: more than a real one holds. A path may be as long as any system takes. */
+const FIELD_CAP = { path: 4096, branch: 300, commit: 100, commits: 600 };
+
+/** A text a worker can write, as one line of a message: masked, bounded, and one that was cut says so. The line breaks
+ *  are joined between the two masks: joined in front of them, they take what says that a secret is one. */
+function oneLine(value: string, cap: number): string {
+  return shownLine(value, cap, (masked) => masked.replace(/[\r\n]+/g, " "));
+}
+
+/** A value in quotes, so that prose in it does not read as Loom's own. A quote inside becomes `'`. */
+const quoted = (shown: string): string => `"${shown.replace(/"/g, "'")}"`;
+
+/** Loom's word behind a value that was cut, outside the quotes. */
+const cutNote = (value: string, cap: number): string => (value.length > cap ? `… (cut, it holds ${value.length} characters)` : "");
+
+/** One field of the note for a message: the note is a file a worker can write. */
+const field = (value: string, cap: number): string => `${quoted(oneLine(value, cap).replace(/`/g, "'"))}${cutNote(value, cap)}`;
+
+/** A path that came from a file a worker can write, for a message. An ordinary one stands between the quotes byte for
+ *  byte, so that a person finds the file. */
+export const quotedPath = (file: string): string => `${quoted(oneLine(file, FIELD_CAP.path))}${cutNote(file, FIELD_CAP.path)}`;
+
+/** The command that removes the note, or null where the finished command would not be read as it is written.
+ *
+ * @decision 9a7fe016 — judge the command as it is printed, after {@link bashPath}: its `/` for `\` takes away the
+ * backslash that stood in front of a `[loom:`. */
+function removeCommand(file: string): string | null {
+  const command = `rm -f -- ${bashPath(file)}`;
+  // A backtick ends the quoted command early.
+  const asItIs = !file.includes("`") && oneLine(file, FIELD_CAP.path) === file && shownLine(command, command.length) === command;
+  return asItIs ? command : null;
+}
+
+/** What is said of a note that names another worktree or branch. */
+export function foreignNoteText(file: string, marker: RecutMarker): string {
+  return `${quotedPath(file)} named another worktree or branch (${field(marker.worktree, FIELD_CAP.path)}, ${field(marker.branch, FIELD_CAP.branch)}), so Loom did not follow it.`;
+}
+
+/** The commits of a note, each one masked, then joined and bounded. */
+function joined(commits: string[], cap: number): string {
+  const all = commits.map((commit) => field(commit, cap)).join(", then ");
+  if (all.length <= cap) return all;
+  const head = sliceByCodePoints(all, cap);
+  // a quote the cut left open is closed
+  return `${head}${head.split('"').length % 2 === 0 ? '"' : ""}… (cut, it holds ${commits.length} commits)`;
+}
+
+/** The most commits of a note that a way out names in its commands. */
+const NAMED_COMMITS_MAX = 16;
+
 /** A path as one single-quoted word for Git Bash. */
 const bashPath = (p: string): string => `'${(process.platform === "win32" ? p.replaceAll("\\", "/") : p).replaceAll("'", "'\\''")}'`;
 
@@ -262,18 +319,20 @@ const IGNORED_CHECK =
 export function interruptedForManager(found: StandingMarker, worktreePath: string): string {
   const note = found.kind === "unreadable" ? undefined : found.marker;
   const over = found.kind === "ours" ? found.over : undefined;
+  const remove = removeCommand(found.file);
   const what = note === undefined
-    ? `Loom's note of an interrupted re-cut at ${found.file} cannot be read (${line(found.kind === "unreadable" ? found.detail : "")}).`
-    : `A re-cut was interrupted: branch ${line(note.branch)}, from ${line(note.from)} to ${line(note.to.join(", then "))}, first at ${line(note.at)}; ` +
-      (note.copy ? `the edits it discarded are saved in ${line(note.copy)}.` : "it had no edits to save.");
+    ? `Loom's note of an interrupted re-cut at ${quotedPath(found.file)} cannot be read (${field(found.kind === "unreadable" ? found.detail : "", FIELD_CAP.path)}).`
+    // Each commit is masked by itself: joined first, the next one hides how the one before it ended.
+    : `A re-cut was interrupted: branch ${field(note.branch, FIELD_CAP.branch)}, from ${field(note.from, FIELD_CAP.commit)} to ${joined(note.to, FIELD_CAP.commits)}, first at ${field(note.at, FIELD_CAP.commit)}; ` +
+      (note.copy ? `the edits it discarded are saved in ${field(note.copy, FIELD_CAP.path)}.` : "it had no edits to save.");
   const made = over
     ? ` Commits were made over the interrupted re-cut, and HEAD is now ${line(over.head)}` +
-      (over.commits ? ` (${sliceByCodePoints(line(over.commits), 800)})` : "") +
+      (over.commits ? ` (${quoted(shownLine(over.commits, 800, (masked) => masked.split(/\r?\n/).join("; ")).replace(/`/g, "'"))})` : "") +
       ": look whether they take back something of main, or of this branch's own earlier work, before anything lands."
     : "";
   // A name no earlier way out has used: nothing saved before is ever written over.
   const folder = `recut-way-out-${new Date().toISOString().replace(/[-:.]/g, "")}-${randomBytes(3).toString("hex")}`;
-  const known = note !== undefined && [note.from, ...note.to].every((c) => COMMIT_ID.test(c));
+  const known = note !== undefined && note.to.length <= NAMED_COMMITS_MAX && [note.from, ...note.to].every((c) => COMMIT_ID.test(c));
   const check = known ? stagedCheck([...new Set([note.from, ...note.to, "HEAD"])]) : "git diff --cached --name-only HEAD --";
   // With no commit to name there is no command: a placeholder in one would be read by the shell.
   const look = known
@@ -297,7 +356,10 @@ export function interruptedForManager(found: StandingMarker, worktreePath: strin
     "xargs -0 -r cp -RP --parents -t \"$d\"/ -- < \"$d\".names && xargs -0 -r -I{} diff -r -q --no-dereference -- {} \"$d\"/{} < \"$d\".names`; " +
     "(6) only when (5) ran without a message: `git reset --hard HEAD`; " +
     `(7) ${look}; ` +
-    `(8) then remove the note: \`rm -f -- ${bashPath(found.file)}\`; ` +
+    // A path that may not be shown gets no command: one would have to hold it as it is.
+    (remove !== null
+      ? `(8) then remove the note: \`${remove}\`; `
+      : "(8) then remove the note by hand: it is the file named above, and no command is given, since its path would not stand in one as it is; ") +
     "(9) start the card again (if that start names files in the way, do what it says).\n\n" +
     "If (2) printed anything: run (5), which only reads, then write the staged versions out as files with " +
     `\`d="$LOOM_PROJECT_WORK_DIR"/${folder} && git diff --cached --name-only -z --no-renames --diff-filter=d HEAD -- | ` +

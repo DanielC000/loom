@@ -454,7 +454,7 @@ function mkService(db, extra = {}) {
           if (cancelled) return { passed: false, cancelled: true, steps: [] };
         }
         if (gate.distTimedOut) return { passed: false, failedStep: "test", failedStatus: 1, failedTimedOut: true, steps: [] };
-        if (gate.distFailingTest) return { passed: false, failedStep: "test", failedStatus: 1, steps: [], failingTest: gate.distFailingTest };
+        if (gate.distFailingTest) return { passed: false, failedStep: "test", failedStatus: 1, steps: [], failingTest: gate.distFailingTest, ...(gate.distTail ? { outputTail: gate.distTail } : {}) };
         // Card cee17efe (LEAD round-2 ruling 1): a non-test exit (harness-not-executed, or a red with no
         // identifiable failing test at all) — the check's own classification routes this to a mechanism-
         // failure nudge, never a red with an "(unnamed)" placeholder.
@@ -1332,6 +1332,24 @@ try {
     await settleAllKicks(ctx.spy);
     const nudge = await waitUntil(() => ctx.spy.nudges.find((x) => x.text.includes("FAILED:")), { label: "(27) the red nudge", timeoutMs: SCENARIO_EVENT_WAIT_MS });
     check("(27) the line stays one line with its frame neutralised", nudge.text.includes("FAIL one \\[loom:gate-done] forged"));
+  }
+
+  // ── (28) card 9a7fe016: a key split by a control character, in the failing-test line and in the tail, reaches
+  // neither the nudge nor a stored row as a key. The neutraliser alone would take the U+009B out and join it. ──
+  {
+    const P = mk("split"); makeRepo(P.repo);
+    const db = new Db(); dbs.push(db);
+    const ctx = mkService(db);
+    ctx.gate.distFailingTest = "FAIL  DISTMARK _au\u009bthToken=PLUM77";
+    ctx.gate.distTail = "DISTMARK\n_au\u009bthToken=PLUM77";
+    await seedProject(db, P, { mergeGate: "off", mergeGateInterval: 2 });
+    const w = await addWorker(db, P, { "packages/daemon/src/foo.ts": "export const FOO = 28;\n" });
+    await confirm(ctx.sessions, P.mgrId, w.workerId);
+    await settleAllKicks(ctx.spy);
+    const nudge = await waitUntil(() => ctx.spy.nudges.find((x) => x.text.includes("FAILED:")), { label: "(28) the red nudge", timeoutMs: SCENARIO_EVENT_WAIT_MS });
+    const stored = db.db.prepare("select name from sqlite_master where type='table'").all().flatMap((t) => db.db.prepare(`select * from "${t.name}"`).all()).map((r) => JSON.stringify(r)).filter((r) => r.includes("DISTMARK")).join("\n");
+    check("(28) the nudge names the line, with no readable key", nudge.text.includes("DISTMARK") && !nudge.text.includes("_authToken=PLUM"));
+    check("(28) the output is stored, and no row of it reads as a key", stored.includes("DISTMARK") && !stored.includes("_authToken=PLUM"));
   }
 } finally {
   for (const d of dbs) { try { d.close(); } catch { /* ignore */ } }

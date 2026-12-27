@@ -127,11 +127,10 @@ try {
         // seedTwoWorkers's `plantOnA`) — never planted here, which would land as uncommitted dirt in the
         // already-assembled batch worktree.
         // Same specimen shape as the solo file's own (P): step 2 of 3 fails, step 3 never spawns.
-        // outputTail starts with the `- <name> (exit timeout` marker at position 0 (no leading `\n` —
-        // control chars incl. `\n` are stripped before storage; see the solo test's own note).
+        // outputTail writes the `- <name> (exit timeout` entry as the harness does; see the solo test's own note.
         return {
           passed: false, failedStep: "node packages/daemon/test/flaky-batch-mid.mjs", failedStatus: 1, failedSignal: null, failedTimedOut: false,
-          outputTail: "- flaky-batch-mid (exit timeout (120000ms)):", failingTest: "FAIL  flaky-batch-mid", failingTestCount: 1, failTierTest: "FAIL  flaky-batch-mid", failTierTestCount: 1, failTierAll: ["FAIL  flaky-batch-mid"],
+          outputTail: "FAILURES:\n  - flaky-batch-mid (exit timeout (120000ms)):", failingTest: "FAIL  flaky-batch-mid", failingTestCount: 1, failTierTest: "FAIL  flaky-batch-mid", failTierTestCount: 1, failTierAll: ["FAIL  flaky-batch-mid"],
           steps: [{ step: "pnpm build", durationMs: 10, status: 0 }, { step: "node packages/daemon/test/flaky-batch-mid.mjs", durationMs: 20, status: 1 }],
         };
       }

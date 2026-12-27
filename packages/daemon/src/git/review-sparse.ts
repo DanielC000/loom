@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { canonicalFailureMessage, CanonicalGitRefusal, CanonicalGitWorktreeIdentityRefusal, describeGitFailure, GitOutputTooLargeError, killableCanonicalRaw, treeDeathConfirmed, treeDeathUnconfirmed, WithTimeoutExpiry } from "./bounded.js";
-import { neutraliseOneLineText } from "../sessions/current-plan.js";
+import { shownLine, shownOutputLine } from "./shown-text.js";
 import { advise, AGAIN, BEGUN, classify, cutOffAdvice, earlierWrite,identityRefused, ledEntry, MAY_HAVE_BEGUN, type Wrote } from "./review-verdict.js";
 import { adminRootOnDisk, FRESH_CUT, linkedGitDir, lstatOrNull, MarkerReadFailed, restoreNote,SPARSE_MARKER, sparsePatterns, takePicture, writeRestoreNote } from "./worktree-admin.js";
 
@@ -129,11 +129,13 @@ const READ_FAILED = /cannot be read|could not be read|no readable|cannot be lsta
 function reasonOf(e: unknown, mayHaveWritten: boolean): string {
   if (!(e instanceof CanonicalGitRefusal)) return firstLine(e);
   // The templates end the reason with their own full stop.
-  const text = e.message.split(/\r?\n/, 1)[0]!.replace(/\.+$/, "");
+  const read = e.message.split(/\r?\n/, 1)[0]!.replace(/\.+$/, "");
+  // Masked before the line is taken out: the `@` that makes an address one may stand on the next.
+  const text = shownLine(e.message, Number.POSITIVE_INFINITY).replace(/\.+$/, "");
   const got = { ...describeGitFailure(e), text };
-  const noPointer = !got.workTree && !got.identityMismatch && !got.pinMismatch && !POINTER_FOUND.test(text);
+  const noPointer = !got.workTree && !got.identityMismatch && !got.pinMismatch && !POINTER_FOUND.test(read);
   // Something that could not be read may be read the next time: that is never "do not retry".
-  const said = noPointer && READ_FAILED.test(text) ? `${AGAIN}refused, nothing changed: ${text}. The Platform Lead or the owner has to look.`
+  const said = noPointer && READ_FAILED.test(read) ? `${AGAIN}refused, nothing changed: ${text}. The Platform Lead or the owner has to look.`
     : noPointer && got.commondirRedirect ? `refused, nothing changed: ${text}. Do not retry: the Platform Lead or the owner has to look.`
     : canonicalFailureMessage(got, text);
   // "nothing changed" speaks of that one call; beside an earlier write it would read as said of the folder.
@@ -147,7 +149,7 @@ function reasonOf(e: unknown, mayHaveWritten: boolean): string {
 export async function readNotOnDisk(input: Parameters<typeof askFolder>[0]): Promise<NotOnDisk | null> {
   const got = await askFolder(input);
   // The reason goes to a manager and the log: a path or a name in it is a worker's to choose.
-  return got?.state === "unknown" ? { ...got, why: neutraliseOneLineText(got.why) } : got;
+  return got?.state === "unknown" ? { ...got, why: shownOutputLine(got.why) } : got;
 }
 
 async function askFolder(input: { repoPath: string; worktreePath: string; refTimeoutMs: number; gitFactory?: GitFactory }): Promise<NotOnDisk | null> {
@@ -228,7 +230,7 @@ export function restoreFullTree(input: RestoreFullTreeInput): Promise<Restored> 
     // One exit for every reason: what a write leaves to say, and a path or a file name is a worker's to choose.
     .then((r) => {
       if (r.ok) return r;
-      const said = (text: string): string => neutraliseOneLineText(r.wrote && !text.includes(BEGUN) ? `${text} ${BEGUN}` : text);
+      const said = (text: string): string => shownOutputLine(r.wrote && !text.includes(BEGUN) ? `${text} ${BEGUN}` : text);
       return { ...r, why: said(r.why), reason: said(r.reason) };
     })
     .finally(() => restoring.delete(input.worktreePath));
@@ -338,7 +340,7 @@ export async function readCutOff(input: { repoPath: string; worktreePath: string
     const root = adminRootOnDisk(repoPath) ?? await adminRootFromGit(repoPath, refTimeoutMs, gitFactory);
     const picture = takePicture(repoPath, worktreePath, root);
     const { wrote } = earlierWrite(picture);
-    return wrote === "yes" || wrote === "may" ? neutraliseOneLineText(cutOffAdvice(picture, wrote)) : null;
+    return wrote === "yes" || wrote === "may" ? shownOutputLine(cutOffAdvice(picture, wrote)) : null;
   } catch {
     return null;
   }
@@ -349,7 +351,8 @@ export function sparseIncludeLine(file: string): string {
   return `/${file.replace(/[\\*?[\]]/g, "\\$&").replace(/ $/, "\\ ")}`;
 }
 
-const firstLine = (e: unknown): string => String((e as CanonicalGitRefusal)?.message ?? e).split(/\r?\n/, 1)[0]!.slice(0, 300);
+/** git's or the file system's first line, masked before it is cut: it goes to an answer, a kickoff and the log. */
+const firstLine = (e: unknown): string => shownLine(String((e as CanonicalGitRefusal)?.message ?? e), 300);
 const onDisk = (root: string, file: string): boolean => {
   try { fs.lstatSync(path.join(root, file)); return true; } catch { return false; }
 };

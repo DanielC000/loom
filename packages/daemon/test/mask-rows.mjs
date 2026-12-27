@@ -25,6 +25,15 @@ const check = (label, ok, extra) => {
   else { failures++; console.log(`FAIL  ${label}${extra === undefined ? "" : `  — ${JSON.stringify(extra)}`}`); }
 };
 
+const ESC = "\u001b";
+const green = `${ESC}[32m`;
+const sgr = (t) => t.replace(/\x1b\[[0-9;]*[a-zA-Z]/g, "");
+
+// The rows run in families, side by side: this file runs the rules; `mask-time-*.mjs` set MASK_FAMILY and import it
+// for one of the others. The blocks below are not indented for it.
+const family = globalThis.MASK_FAMILY ?? "rules";
+
+if (family === "rules") {
 // --- 1: the shared table ---
 const raw = fs.readFileSync(new URL("./fixtures/mask-rows.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const blob = createHash("sha1").update(`blob ${Buffer.byteLength(raw)}\0${raw}`).digest("hex");
@@ -46,7 +55,6 @@ for (const [at, row] of rows.entries()) {
 }
 
 // --- 2: the gate runner strips colour codes itself, before it masks ---
-const ESC = "\u001b";
 const coloured = `shell${ESC}[32m_auth=INVENTEDSECRET`;
 const trackers = [
   ["failing test", createFailingTestTracker, "", `AssertionError ${coloured}`],
@@ -206,7 +214,6 @@ for (const [text, shown] of [
 ]) check(`gitError of ${JSON.stringify(text)}`, gitError(new Error(text)) === shown, gitError(new Error(text)));
 
 // --- 4d: colour codes between `=` and a quote or a blank. Ahead of the Rust table, which owes these rows. ---
-const green = `${ESC}[32m`;
 for (const [given, shown] of [
   [`_authToken=${green}"INVENTEDSECRET"`, `_authToken=${green}"***"`],
   [`_password=${ESC}[1;32m INVENTEDSECRET`, `_password=${ESC}[1;32m ***`],
@@ -242,8 +249,7 @@ for (const [label, shown, expected] of [
 ]) check(label, shown === expected, shown);
 
 // --- 4f: a credential that a return or a terminal code cut off (card b992a91a). TypeScript only, so far ---
-const sgr = (t) => t.replace(/\x1b\[[0-9;]*[a-zA-Z]/g, "");
-const same = (label, fn, given) => check(`unchanged, ${label}: ${JSON.stringify(given)}`, mask[fn](given) === given, mask[fn](given));
+const same =(label, fn, given) => check(`unchanged, ${label}: ${JSON.stringify(given)}`, mask[fn](given) === given, mask[fn](given));
 const turns = (label, fn, given, shown) => check(`${label}: ${fn} ${JSON.stringify(given)}`, mask[fn](given) === shown, mask[fn](given));
 const CR_URL = "https://bot:PLUM77";
 const PADDED = "        \rremote: ";
@@ -338,14 +344,174 @@ for (const code of [`${ESC}[36m`, "[36m", "36m", "6m", "m", "\u009b36m", `${ESC}
 check("lost start: a blank is enough", mask.maskCut(null, "36m PLUM77 end") === "*** end", mask.maskCut(null, "36m PLUM77 end"));
 check("lost start: a word that is no code takes no second word", mask.maskCut(null, 'item "kept" end') === '*** "kept" end', mask.maskCut(null, 'item "kept" end'));
 
-// A mark must not stand in for a code whose ESC ended something, or whose `=` the strip takes away
+// A mark must not stand in for a code whose ESC ended something, or whose `=` the strip takes away. A title without an
+// end does not take that ESC along, so the code behind it goes whole and none of it is left to stand for a value.
 for (const [label, given, shown] of [
-  ["a code that ends a title, then a key", `${ESC}]0;x=${ESC}[32m "a" _authToken=${ESC}[32mPLUM77`, '[32m "a" _authToken=***'],
-  ["...a quoted key and a BEL", `${ESC}]0;x=${ESC}[m "_authToken=\u0007PLUM77`, '[m "_authToken=***'],
-  ["...a URL", `${ESC}]0;x=${ESC}[32m "a" https://bot:${ESC}[1mPLUM77@host.example/x`, '[32m "a" https://***@host.example/x'],
+  ["a code that ends a title, then a key", `${ESC}]0;x=${ESC}[32m "a" _authToken=${ESC}[32mPLUM77`, ' "a" _authToken=***'],
+  ["...a quoted key and a BEL", `${ESC}]0;x=${ESC}[m "_authToken=\u0007PLUM77`, ' "_authToken=***'],
+  ["...a URL", `${ESC}]0;x=${ESC}[32m "a" https://bot:${ESC}[1mPLUM77@host.example/x`, ' "a" https://***@host.example/x'],
   ["an `=` inside an unfinished sequence", `_authToken${ESC}[=${ESC}[m =PLUM77`, "_authToken =***"],
-  ["a harmless line behind a title is not lost", `${ESC}]0;x=${ESC}[32m "a" https://bot:PLUM77@host.example/x`, '[32m "a" https://***@host.example/x'],
+  ["a harmless line behind a title is not lost", `${ESC}]0;x=${ESC}[32m "a" https://bot:PLUM77@host.example/x`, ' "a" https://***@host.example/x'],
+  ["a key in a title without an end", `\\${ESC}]a_auth${ESC}[38:5:1mToken=PLUM77`, "\\Token=***"],
 ]) for (const fn of ["scrubLines", "scrub", "scrubLastWritten"]) turns(label, fn, given, shown);
+// The title does not take the ESC of the designation, so nothing of that stands for the value.
+turns("a title without an end, then a designation for a value", "scrub", `_authToken=${ESC}]${ESC}(B\rPLUM77`, "_authToken=***");
+
+// A key can be split INSIDE a code, where only a view reads it, and a secret can sit in a code behind a split key
+// outside it. The functions that keep codes must mask it all the same: a cut or an eviction behind them takes the
+// code's introducer off, and what it held is then plain text.
+{
+  const { shownRunner, shownOutput } = await import("../dist/git/shown-text.js");
+  const { neutraliseOneLineText } = await import("../dist/sessions/neutralise-frames.js");
+  const HOLDERS = {
+    "a title": [`${ESC}]0;`, "\u0007"], "a title ended by ESC backslash": [`${ESC}]0;`, `${ESC}\\`], "a link": [`${ESC}]8;;`, "\u0007"],
+    "an 8-bit title": ["\u009d0;", "\u009c"], "a device string": [`${ESC}P`, `${ESC}\\`], "an application string": [`${ESC}_`, `${ESC}\\`],
+    "an 8-bit device string": ["\u0090", "\u009c"],
+  };
+  const INVISIBLE = { "nothing": "", "a zero-width space": "\u200b", "a soft hyphen": "\u00ad", "a word joiner": "\u2060" };
+  const KEYS = [["_auth", "Token=PLUM77"], ["_pass", "word=PLUM77"], ["?to", "ken=PLUM77"], ["https:/", "/bot:PLUM77@h.invalid/"]];
+  const evicted = (t, run) => { const cut = t.indexOf("PLUM"); return run(mask.growCutStart("", t.slice(0, cut)), t.slice(cut)); };
+  const ENTRIES = {
+    maskCredentials: (t) => mask.maskCredentials(t), maskCut: (t) => mask.maskCut("", t),
+    createMaskedTail: (t) => { const tail = mask.createMaskedTail(4096); tail.push(t); return tail.read(); },
+  };
+  const bad = {};
+  const judge = (entry, out, what) => { if (out.includes("PLUM")) (bad[entry] ??= []).push(what); };
+  for (const [holder, [open, close]] of Object.entries(HOLDERS)) {
+    for (const [name, gap] of Object.entries(INVISIBLE)) {
+      for (const [first, rest] of KEYS) {
+        const text = `${open}${first}${gap}${rest}${close} ok`;
+        for (const [entry, run] of Object.entries(ENTRIES)) judge(`${entry}, the key in the code`, run(text), `${holder}, ${name}, ${first}`);
+      }
+    }
+    // The secret in the code, its key in front of it: split by what only a view reads through.
+    for (const gap of ["\u200b", "\u0001", "\u007f"]) {
+      for (const [first, rest] of [["_auth", "Token="], ["?to", "ken="]]) {
+        const text = `${first}${gap}${rest}${open}PLUM77${close} ok`;
+        for (const [entry, run] of Object.entries(ENTRIES)) judge(`${entry}, the key outside`, run(text), `${holder}, ${JSON.stringify(gap)}, ${first}`);
+      }
+    }
+  }
+  // Behind a key split by a CONTROL, parameters are a named limit: the key reads only once the codes are gone.
+  for (const gap of ["\u200b"]) {
+    for (const [first, rest] of [["_auth", "Token="], ["?to", "ken="]]) {
+      const out = mask.maskCredentials(`${first}${gap}${rest}${ESC}[770770770770Ax`);
+      check(`long parameters behind a key split by ${JSON.stringify(gap)}: masked in their code`, !out.includes("770770"), out);
+    }
+  }
+  // Split by a control inside the code, no view that takes the code out whole looks at it: the body is judged alone.
+  for (const [holder, [open, close]] of Object.entries(HOLDERS)) {
+    for (const gap of ["\u0001", "\u007f", "\u000f"]) {
+      for (const [first, rest] of KEYS) {
+        const text = `${open}${first}${gap}${rest}${close} ok`;
+        for (const [entry, run] of Object.entries(ENTRIES)) judge(`${entry}, the key in the code`, run(text), `${holder}, ${JSON.stringify(gap)}, ${first}`);
+      }
+    }
+  }
+  for (const title of ["C:\\Users\\me\\repo", "user@host: ~/src/_auth", "build #12 \u2014 pnpm test", "\u200bvim = token?", "npm\u0001run _authToken", "git@h.invalid:org/repo"]) {
+    for (const [open, close] of [[`${ESC}]0;`, "\u0007"], [`${ESC}P`, `${ESC}\\`]]) {
+      same("an ordinary title or device string", "maskCredentials", `${open}${title}${close} ok`);
+    }
+  }
+  for (const entry of Object.keys(ENTRIES)) {
+    for (const where of ["the key in the code", "the key outside"]) {
+      const got = bad[`${entry}, ${where}`];
+      check(`${entry}, ${where}: what a code holds is masked`, got === undefined, got?.slice(0, 4));
+    }
+  }
+  // A title may hold a return and U+009B: what a code holds is what the pattern that found the code read, or the
+  // rest of it stays. A title or a device string, a key in front of it split by what only a view reads through.
+  for (const [held, content] of [["a return", "a\rPLUM77"], ["U+009B", "a\u009bPLUM77"]]) {
+    for (const gap of ["\u200b", "\u0001"]) {
+      for (const [first, rest] of [["_auth", "Token="], ["?to", "ken="]]) {
+        const text = `${first}${gap}${rest}${ESC}]0;${content}\u0007 ok`;
+        const run = {
+          ...ENTRIES, scrub: mask.scrub, scrubLines: mask.scrubLines, scrubLastWritten: mask.scrubLastWritten, maskName: mask.maskName,
+          gitError: (t) => gitError(new Error(t)), "lookFailure's chain": (t) => neutraliseOneLineText(mask.maskCredentials(t)),
+          // It does not look through a control character, so a key split by one is none to it (main too).
+          ...(gap === "\u0001" ? {} : { maskCutStripped: (t) => mask.maskCutStripped("", t, sgr) }),
+          "maskCut of an evicted front, then shownOutput": (t) => shownOutput(evicted(t, mask.maskCut)),
+          "createMaskedTail cut at the secret": (t) => { const tail = mask.createMaskedTail(t.length - t.indexOf("PLUM")); tail.push(t); return tail.read(); },
+        };
+        const shows = Object.entries(run).filter(([, fn]) => fn(text).includes("PLUM")).map(([name]) => name);
+        check(`a title that holds ${held}, key split by ${JSON.stringify(gap)}, ${first}: nothing of it is shown`, shows.length === 0, shows);
+      }
+    }
+  }
+  // The key needs no splitting for it: `valueStart` ends a title where the other patterns do.
+  for (const [held, content] of [["a return", "a\rPLUM77"], ["U+009B", "a\u009bPLUM77"]]) {
+    for (const key of ["_authToken=", "?token="]) {
+      const run = { ...ENTRIES, "lookFailure's chain": (t) => neutraliseOneLineText(mask.maskCredentials(t)) };
+      // With nothing visible behind the title no other reading finds a value there to be replaced by what it holds.
+      for (const behind of [" ok", "", "\nnext"]) {
+        const text = `${key}${ESC}]0;${content}\u0007${behind}`;
+        const shows = Object.entries(run).filter(([, fn]) => fn(text).includes("PLUM")).map(([name]) => name);
+        check(`a title that holds ${held}, the key whole, ${key}, then ${JSON.stringify(behind)}: nothing of it is shown`, shows.length === 0, shows);
+      }
+    }
+  }
+  // A title that begins with the return or the CSI introducer: what `valueStart` reads alone decides it.
+  for (const [held, content] of [["a return first", "\rPLUM77"], ["U+009B first", "\u009bPLUM77"]]) {
+    for (const key of ["_authToken=", "?token="]) {
+      const text = `${key}${ESC}]${content}\u0007`;
+      const run = { ...ENTRIES, "lookFailure's chain": (t) => neutraliseOneLineText(mask.maskCredentials(t)) };
+      const shows = Object.entries(run).filter(([, fn]) => /LUM77/.test(fn(text))).map(([name]) => name);
+      check(`a title with ${held}, the key whole, ${key}: nothing of it is shown`, shows.length === 0, shows);
+    }
+  }
+  // A key behind a return in a title: only the body's own reading sees one split by a control such as VT.
+  for (const [holder, [open, close]] of Object.entries(HOLDERS)) {
+    if (holder.includes("device") || holder.includes("application")) continue;
+    const out = mask.maskCredentials(`${open}x\r_auth\u000bToken=PLUM77${close} ok`);
+    check(`a key behind a return, split by VT, in ${holder}: masked`, !out.includes("PLUM"), out);
+  }
+  // What only the body's own reading sees, and where it puts the mask: not one character early or late.
+  for (const [name, split] of [["VT", "\u000b"], ["FF", "\u000c"], ["U+2028", "\u2028"], ["U+2029", "\u2029"], ["U+009B", "\u009b"]]) {
+    const given = `${ESC}]0;_auth${split}Token=PLUM77 x\u0007 ok`;
+    const got = mask.maskCredentials(given);
+    check(`a key split by ${name} in a title: exactly the value is masked`, got === `${ESC}]0;_auth${split}Token=*** x\u0007 ok`, got);
+  }
+  // A title without an end: only its introducer is stepped over, so what is masked behind a key does not grow.
+  for (const [given, shown] of [
+    [`_authToken=${ESC}]\rordinary words stand here`, `_authToken=${ESC}]\rordinary words stand here`],
+    [`_authToken=${ESC}]0;ordinary\rmore words`, `_authToken=${ESC}]***\rmore words`],
+    ["_authToken=\u009d\rordinary words", "_authToken=\u009d\rordinary words"],
+    [`?token=${ESC}]title\r\nnext line`, `?token=${ESC}]***\r\nnext line`],
+  ]) same_as_before(given, shown);
+  function same_as_before(given, shown) {
+    const got = mask.maskCredentials(given);
+    check(`a title without an end masks no more than before: ${JSON.stringify(given)}`, got === shown, got);
+  }
+  // The same through the real gate runner: its ring takes the front off, and with it what says a title stands there.
+  {
+    const { runGateSequential } = await import("../dist/orchestration/gate-runner.js");
+    const dir = mkdtempManaged("loom-mask-title-");
+    const gate = shownRunner(runGateSequential);
+    for (const [held, content] of [["a return", "a\rPLUM77"], ["U+009B", "a\u009bPLUM77"]]) {
+      const text = `_auth\u200bToken=${ESC}]0;${content}\u0007 \n`;
+      // filled up so that the ring, of 4096, starts at the secret, or where its mask stands
+      const masked = mask.maskCut("", `${text}b`).slice(0, -1);
+      const from = masked.indexOf("PLUM");
+      fs.writeFileSync(path.join(dir, "emit.js"), `process.stdout.write(${JSON.stringify(text + "b".repeat(4096 - (from < 0 ? masked.length - 12 : masked.length - from)))})`);
+      const result = await gate("node emit.js", dir, 120_000);
+      check(`a title that holds ${held}, the real gate runner's tail through shownRunner: not shown`, result.passed && !result.outputTail.includes("PLUM"), result.outputTail.slice(0, 40));
+    }
+  }
+  // The chains: each takes the front or the ESC off behind the mask.
+  const inTitle = `${ESC}]0;_auth\u200bToken=PLUM77\u0007 ok`;
+  const chains = {
+    "maskCut of an evicted front, then shownOutput": () => shownOutput(evicted(inTitle, mask.maskCut)),
+    "a slice behind the mask, then shownOutput": () => { const out = mask.maskCut("", inTitle); return shownOutput(out.slice(Math.max(0, out.indexOf("PLUM")))); },
+    "lookFailure's chain": () => neutraliseOneLineText(mask.maskCredentials(inTitle)),
+    "createMaskedTail, a compute host's stored tail": () => ENTRIES.createMaskedTail(inTitle),
+  };
+  for (const [name, run] of Object.entries(chains)) {
+    const out = run();
+    check(`${name}: what the title held is not shown`, !out.includes("PLUM"), out);
+  }
+  const gate = await shownRunner(async () => ({ outputTail: evicted(inTitle, mask.maskCut) }))();
+  check("an evicted gate tail through shownRunner: what the title held is not shown", !gate.outputTail.includes("PLUM"), gate.outputTail);
+}
 
 // The rule itself, on generated text: what is hidden when no code is marked stays hidden when codes are marked. A
 // text that already holds every mark gets none, so the same text behind all of them is the reference.
@@ -390,6 +556,100 @@ for (const [label, given, shown] of [
   check("generated text: the corpus hides secrets to lose", hidden > 500, hidden);
   check("generated text: no mark shows what was hidden without it", leaks.length === 0, [leaks.length, ...leaks.sort((a, b) => a[1].length - b[1].length).slice(0, 3)]);
   check("generated text: in time", ms < 30_000, ms);
+}
+
+// --- 4f2: several patterns describe a code. Where each ends, over every character, is held here: a pattern that
+// changes moves a row, and each difference between two rows is wanted, or a leak. ---
+{
+  const invisible = await import("../dist/security/invisible.js");
+  const patterns = {
+    UNSEEN_AT: invisible.UNSEEN_AT, COMPLETE_CODES: invisible.COMPLETE_CODES, TERMINAL_CODES: invisible.TERMINAL_CODES,
+    TERMINAL_SEQUENCES: invisible.TERMINAL_SEQUENCES, CODE_BODIES: invisible.CODE_BODIES, CODE: mask.CODE, SKIPPED: mask.SKIPPED,
+  };
+  const characters = [...Array.from({ length: 0xa1 }, (_, i) => i), 0x200b, 0x2028, 0xfeff];
+  const hex = (c) => c.toString(16).padStart(2, "0");
+  const ranges = (list) => {
+    const parts = [];
+    for (let i = 0; i < list.length; i++) {
+      const from = i;
+      while (list[i + 1] === list[i] + 1) i++;
+      parts.push(i > from ? `${hex(list[from])}-${hex(list[i])}` : hex(list[from]));
+    }
+    return parts.join(" ");
+  };
+  /** The characters behind `head` that the pattern does not go past, or null when it goes past none. */
+  const stops = (pattern, head, behind) => {
+    const at = new RegExp(pattern.source, `${pattern.flags.replace(/[gy]/g, "")}y`);
+    const held = characters.filter((c) => {
+      at.lastIndex = 0;
+      const found = at.exec(`${head}${String.fromCharCode(c)}${behind}`);
+      return !found || found[0].length <= head.length + 1;
+    });
+    return held.length === characters.length ? null : ranges(held);
+  };
+  // A CSI ends at its final character, a control and anything behind `~`. CODE, and SKIPPED with it, has no
+  // intermediates (20-2f): they are the codes the gate's runner strips and a colour or charset switch writes.
+  const CSI = "00-1f 40-a0 200b 2028 feff";
+  const CSI_PLAIN = "00-2f 40-a0 200b 2028 feff";
+  // A title ends at a BEL (07), a line feed (0a), an ESC and U+009C. Beyond that:
+  // - U+009D: a title holds no introducer of its own where a failed one would be read again from the next.
+  // - the DCS-like introducers (90 98 9e 9f): CODE_BODIES takes each string's body by itself.
+  // A return (0d) and U+009B end no title: what one pattern holds, each does, or what follows would show.
+  const TITLE = "07 0a 1b 9c";
+  const COMPLETE_TITLE = "07 0a 1b 9c-9d";
+  // A DCS-like string holds no line break, ESC or introducer of one. CODE_BODIES reads titles too: a BEL (07) ends a
+  // body there, and a return does not, so a key behind one is judged.
+  const STRING = "0a 0d 1b 90 98 9c 9e-9f";
+  const BODY = "07 0a 1b 90 98 9c-9f";
+  const CODES = { CODE: CSI_PLAIN, SKIPPED: CSI_PLAIN };
+  const title = { UNSEEN_AT: COMPLETE_TITLE, COMPLETE_CODES: COMPLETE_TITLE, TERMINAL_CODES: TITLE, TERMINAL_SEQUENCES: TITLE, CODE_BODIES: BODY };
+  const csi = { UNSEEN_AT: CSI, COMPLETE_CODES: CSI, TERMINAL_CODES: CSI, TERMINAL_SEQUENCES: CSI, ...CODES };
+  const string = { UNSEEN_AT: STRING, COMPLETE_CODES: STRING, TERMINAL_CODES: STRING, CODE_BODIES: BODY };
+  for (const [name, head, behind, expected] of [
+    ["CSI", `${ESC}[1`, "m", csi], ["8-bit CSI", "\u009b1", "m", csi],
+    ["title", `${ESC}]a`, "b\u0007", title], ["8-bit title", "\u009da", "b\u009c", title],
+    ["device string", `${ESC}Pa`, `b${ESC}\\`, string], ["8-bit device string", "\u0090a", "b\u009c", string],
+  ]) {
+    const got = Object.fromEntries(Object.entries(patterns).map(([pattern, at]) => [pattern, stops(at, head, behind)]).filter(([, held]) => held !== null));
+    const moved = Object.keys({ ...got, ...expected }).filter((pattern) => got[pattern] !== expected[pattern]);
+    check(`code patterns, ${name}: each ends where the table says`, moved.length === 0, moved.map((p) => [p, got[p] ?? "goes past none"]));
+  }
+}
+
+// --- 4f3: a text too long to mask whole: the line its window cuts goes whole, wherever the cut falls in it. A cut
+// line may have lost the `@`, and what a code took of its `//` or a device string's `/` then reads as the end. ---
+{
+  const { shownHead, shownLine, maskableEnds } = await import("../dist/git/shown-text.js");
+  const WINDOW = 64 * 1024;
+  const SECRET = "PLUM77QUAD88";
+  const pieces = Array.from({ length: SECRET.length - 2 }, (_, i) => SECRET.slice(i, i + 3));
+  const run = {
+    shownHead: (t) => shownHead(t, Number.POSITIVE_INFINITY),
+    shownLine: (t) => shownLine(t, Number.POSITIVE_INFINITY),
+    maskableEnds: (t) => mask.scrubKeepingReturns(maskableEnds(t)),
+    gitError: (t) => gitError(new Error(t)),
+  };
+  const shows = {};
+  for (const address of [`https:\u009b//${SECRET}@h.invalid/x`, `https://bot:${SECRET}${ESC}Pa/b${ESC}\\@h.invalid/x`]) {
+    for (let cut = 1; cut <= address.length; cut++) {
+      // on the first line, and on a line behind others
+      for (const front of ["", "ok\n".repeat(20)]) {
+        const text = `${front}${"y ".repeat(WINDOW).slice(0, WINDOW - cut - front.length)}${address} ${"z".repeat(200)}`;
+        for (const [name, read] of Object.entries(run)) {
+          const out = read(text);
+          if (pieces.some((piece) => out.includes(piece))) (shows[name] ??= []).push([cut, front.length, address.slice(0, 12)]);
+        }
+      }
+    }
+  }
+  for (const name of Object.keys(run)) check(`${name}: no piece of a secret on the window's edge, at every cut`, shows[name] === undefined, shows[name]?.slice(0, 3));
+  // One note about the length, not two, for a text whose start is blank and the rest one line too long to mask.
+  const long = `\n${"y".repeat(3 * WINDOW)}`;
+  const said = gitError(new Error(long));
+  check("a git text of one long line: one note about its length", said.match(/withheld/g)?.length === 1 && !said.includes("git printed"), said);
+  // A long first line is withheld, and what git said behind it is still read.
+  const behind = gitError(new Error(`${"y".repeat(3 * WINDOW)}\nerror: failed to push some refs`));
+  check("a git text with a long first line: the line behind it is read", behind.startsWith("error: failed to push some refs ("), behind);
 }
 
 // --- 4g: the same through the real gate runner: its ring, its splitter and its trackers ---
@@ -461,7 +721,9 @@ for (const [label, given, shown] of [
   const lost = await gate([`${"q".repeat(5000)} _auth=`, `${green} "PLUM77" end`, `\n${"z".repeat(4040)}\n`], 0);
   check("gate ring: a lost start before a code", lost.outputTail.includes("*** end") && !lost.outputTail.includes("PLUM77"), lost.outputTail.slice(0, 40));
 }
+}
 
+if (family === "runs") {
 // --- 4h: the returns and codes above stay linear. A quadratic pass over 1 MiB takes minutes. ---
 for (const [label, head, unit] of [
   ["//u and a return", "", "//u\r"], ["//u, a return and a colon", "", "//u\r:"], ["blanks and returns", "//u", " \r"], ["codes and blanks after =", "_auth=", `${ESC}[m `],
@@ -543,7 +805,9 @@ for (const [label, make] of [
     }
   }
 }
+}
 
+if (family === "throws") {
 // --- 5c: a long run of what may stand before a value: a pattern that repeats a group throws instead ---
 for (const [label, unit] of [["quotes", '"'], ["blanks", " "], ["colour codes and blanks", `${green} `]]) {
   const run = unit.repeat(Math.floor((16 << 20) / unit.length));
@@ -555,7 +819,190 @@ for (const [label, unit] of [["quotes", '"'], ["blanks", " "], ["colour codes an
     const ms = Math.round(performance.now() - started);
     // after `;` and `#` a bare blank is not passed over, so the run ends at its first one
     const hidden = !(unit === " " && (key === ";token=" || key === "#id_token="));
-    check(`16 MiB of ${label} after ${key}: no throw`, !shown.startsWith("threw") && shown.includes("INVENTEDSECRET") !== hidden, `${ms} ms ${shown.slice(0, 40)}`);
+    check(`16 MiB of ${label} after ${key}: no throw`, !shown.startsWith("threw") &&shown.includes("INVENTEDSECRET") !== hidden, `${ms} ms ${shown.slice(0, 40)}`);
+  }
+}
+}
+
+if (family === "rules") {
+// --- 6: a character nobody sees hides no credential (card 9a7fe016). TypeScript only, so far ---
+const ZWSP = "\u200b";
+const BOM = "\ufeff";
+const TAG = "\u{e0041}";
+for (const [how, given, shown] of [
+  ["maskCredentials", `_auth${ZWSP}Token=PLUM77`, `_auth${ZWSP}Token=***`],
+  ["maskCredentials", `_authToken${ZWSP}=PLUM77`, `_authToken${ZWSP}=***`],
+  ["maskCredentials", `https:/${ZWSP}/bot:PLUM77@h.invalid/`, `https:/${ZWSP}/***@h.invalid/`],
+  ["maskCredentials", `?to${BOM}ken=PLUM77&a=1`, `?to${BOM}ken=***&a=1`],
+  ["maskCredentials", `_au${TAG}th=PLUM77`, `_au${TAG}th=***`],
+  // what else the text holds that nobody sees stays: only the credential goes
+  ["maskCredentials", `\u26a0\ufe0f _auth${ZWSP}Token=PLUM77 \u{1f469}\u200d\u{1f4bb}`, `\u26a0\ufe0f _auth${ZWSP}Token=*** \u{1f469}\u200d\u{1f4bb}`],
+  ["scrubLines", `a\n_auth${ZWSP}Token=PLUM77`, `a\n_auth${ZWSP}Token=***`],
+  ["scrub", `_auth${ZWSP}Token=PLUM77`, `_auth${ZWSP}Token=***`],
+  ["scrubLastWritten", `_auth\u00adToken=PLUM77`, `_auth\u00adToken=***`],
+  ["maskName", `dir/_auth${ZWSP}Token=PLUM77`, `dir/_auth${ZWSP}Token=***`],
+]) {
+  const got = mask[how](given);
+  check(`invisible, ${how}: ${JSON.stringify(given)}`, got === shown, got);
+}
+// a colour code in front of a key that is itself split: stripping joins the word before it to the key
+for (const given of [`x${ESC}[0m_a${ZWSP}uth=PLUM77`, `x${ESC}[0m_au${BOM}t${ZWSP}h=PLUM77`]) {
+  const got = mask.scrubLines(given);
+  check(`invisible and a colour code: ${JSON.stringify(given)}`, !got.includes("PLUM") && got.endsWith("h=***"), got);
+}
+{
+  const got = mask.maskCut(`_auth${ZWSP}To`, "ken=PLUM77 x");
+  // the whole masked line comes back, the cut-off start with it
+  check("invisible: a key split by the cut", got === `_auth${ZWSP}Token=*** x`, got);
+}
+{
+  // every character the neutraliser takes out, inside a key: none lets the secret through to a reader
+  const shows = [];
+  let tried = 0;
+  for (let cp = 0; cp <= 0xe0fff; cp++) {
+    const c = String.fromCodePoint(cp);
+    if (!/[\p{Default_Ignorable_Code_Point}\p{Cf}\u007f]/u.test(c)) continue;
+    tried++;
+    if (mask.scrubLines(`_auth${c}Token=PLUM77`).includes("PLUM")) shows.push(cp.toString(16));
+  }
+  check(`invisible: none of ${tried} characters hides a key`, tried > 4000 && shows.length === 0, shows.slice(0, 20));
+}
+// a control character or a colour code that a later step removes, in text the masker is given as written
+for (const [how, given, shown] of [
+  ["maskCredentials", "_auth\u0001Token=PLUM77 x", "_auth\u0001Token=*** x"],
+  ["maskCredentials", "_auth\u0008Token=PLUM77 x", "_auth\u0008Token=*** x"],
+  ["maskCredentials", `_auth${ESC}[0mToken=PLUM77 x`, `_auth${ESC}[0mToken=*** x`],
+  ["scrubLines", `x${ESC}[0m_a${ESC}[0muth=PLUM77`, "x_auth=***"],
+  ["scrubLines", `x${ESC}[0m_a\u0001uth=PLUM77`, "x_auth=***"],
+]) {
+  const got = mask[how](given);
+  check(`removed later, ${how}: ${JSON.stringify(given)}`, got === shown, got);
+}
+for (const text of [
+  `\u26a0\ufe0f done \u{1f469}\u200d\u{1f4bb} ${ZWSP}${BOM}\u00ad\u200e`,
+  `my_au${ZWSP}th=1 and MY_AUTH${ZWSP}=on`,
+  `see https:/${ZWSP}/h.invalid:8080/a?x=1`,
+  `access_${ZWSP}token=x`,
+]) check(`invisible, no credential: byte-identical ${JSON.stringify(text)}`, mask.maskCredentials(text) === text && mask.scrubLines(text) === text, mask.maskCredentials(text));
+for (const [label, unit] of [["a character between every two", `a${ZWSP}`], ["split keys", `_au${ZWSP}th=x `], ["split URLs", `/${ZWSP}/u:p@h `]]) {
+  const big = unit.repeat(Math.floor((1 << 20) / unit.length));
+  const started = performance.now();
+  mask.scrubLines(big);
+  const ms = Math.round(performance.now() - started);
+  check(`1 MiB of ${label} stays linear`, ms < 20_000, `${ms} ms`);
+}
+
+}
+
+// A hook or a gate's output chooses what stands behind a `_`: looking for a key there is linear. Each text in a child
+// of its own, which the limit ends, so that a text that holds the thread is a red row and not a stuck file.
+if (family === "child") {
+  const masker = new URL("../dist/security/mask-credentials.js", import.meta.url).href;
+  const CHILD = `const [, url, spec, how = "maskCredentials"] = process.argv; const mask = await import(url);
+const text = JSON.parse(spec).map(([unit, times]) => unit.repeat(times)).join("");
+const sgr = (line) => line.replace(/\\x1b\\[[0-9;]*[a-zA-Z]/g, "");
+const run = how === "maskCutStripped" ? () => mask.maskCutStripped("", text, sgr) : how === "maskCut" ? () => mask.maskCut("", text) : () => mask[how](text);
+const from = performance.now(); run(); process.stdout.write(String(Math.round(performance.now() - from)));`;
+  const timed = (spec, how) => {
+    try {
+      return Number(execFileSync(process.execPath, ["--input-type=module", "-e", CHILD, masker, JSON.stringify(spec), how], { timeout: 8000, encoding: "utf8" }));
+    } catch (e) {
+      return e.code === "ETIMEDOUT" ? "ended after 8 s" : String(e.message).slice(0, 200);
+    }
+  };
+  // A terminal title ends at a BEL or at `ESC \`, and each is a control character too: one text through every entry.
+  const shownText = new URL("../dist/git/shown-text.js", import.meta.url).href;
+  const ALL = `const [, maskUrl, shownUrl, spec] = process.argv; const mask = await import(maskUrl); const shown = await import(shownUrl);
+const text = JSON.parse(spec).map(([unit, times]) => unit.repeat(times)).join("");
+const sgr = (line) => line.replace(/\\x1b\\[[0-9;]*[a-zA-Z]/g, "");
+const entries = {
+  scrub: () => mask.scrub(text), scrubKeepingReturns: () => mask.scrubKeepingReturns(text), scrubLastWritten: () => mask.scrubLastWritten(text),
+  maskName: () => mask.maskName(text), maskCut: () => mask.maskCut("", text), maskCutStripped: () => mask.maskCutStripped("", text, sgr),
+  shownHead: () => shown.shownHead(text, 4000), shownLine: () => shown.shownLine(text, 400), shownTail: () => shown.shownTail(text, 1500),
+};
+for (const [name, run] of Object.entries(entries)) { const from = performance.now(); run(); process.stdout.write(name + " " + Math.round(performance.now() - from) + "\\n"); }`;
+  for (const [name, unit] of [["ended by BEL", `${ESC}]0;t\u0007`], ["ended by ESC backslash", `${ESC}]0;t${ESC}\\`]]) {
+    for (const [times, limit] of [[23, 250], [65_536, 3000]]) {
+      let out;
+      try {
+        out = execFileSync(process.execPath, ["--input-type=module", "-e", ALL, masker, shownText, JSON.stringify([["_", 1], [unit, times]])], { timeout: 30_000, encoding: "utf8" });
+      } catch (e) {
+        out = String(e.stdout ?? "");
+      }
+      const took = out.trim().split("\n").filter(Boolean).map((l) => l.split(" "));
+      const slow = took.filter(([, ms]) => !(Number(ms) < limit));
+      check(`every entry: _, ${times} title codes ${name}: under ${limit} ms each`, took.length === 9 && slow.length === 0, { answered: took.length, slow });
+    }
+  }
+  // Unfinished sequences, a key in front of each: a walk from every `_` over all that stands behind it costs the
+  // square of the text. 32 KiB of them.
+  for (const how of ["maskCut", "scrubLines", "maskCredentials", "maskCutStripped"]) {
+    for (const [name, unit] of [["_ESC[0", `_${ESC}[0`], ["_ESC]a", `_${ESC}]a`]]) {
+      const took = timed([[unit, (32 * 1024) / unit.length]], how);
+      check(`${how}: ${name} repeated to 32 KiB: under 700 ms`, typeof took === "number" && took < 700, took);
+    }
+  }
+  // Where a value starts is walked by each key: a code with no end behind each must not be read to the far end again,
+  // and a chain of codes that end in `=` not from each `=`.
+  for (const how of ["maskCredentials", "scrub", "scrubLines", "maskCut", "maskCutStripped"]) {
+    for (const [name, spec, limit] of [
+      ["_auth=ESC] repeated to 64 KiB", [[`_auth=${ESC}]`, 8192]], 2000],
+      ["_auth=U+009D repeated to 64 KiB", [["_auth=\u009d", 9362]], 2000],
+      ["_auth=ESC] repeated to 1 MiB", [[`_auth=${ESC}]`, 131_072]], 7000],
+      ["_auth=U+009D repeated to 1 MiB", [["_auth=\u009d", 149_796]], 7000],
+      ["= and ESC(= to 64 KiB", [["=", 1], [`${ESC}(=`, 21_845]], 2000],
+      ["_auth=U+0090 repeated to 64 KiB", [["_auth=\u0090", 9362]], 2000],
+      ["_auth=ESC P repeated to 64 KiB", [[`_auth=${ESC}P`, 8192]], 2000],
+      ["_auth=ESC and blanks repeated to 64 KiB", [[`_auth=${ESC}${" ".repeat(250)}`, 256]], 2000],
+    ]) {
+      const took = timed(spec, how);
+      check(`${how}: ${name}: under ${limit} ms`, typeof took === "number" && took < limit, took);
+    }
+  }
+  // A key inside a title or a device string, repeated: each key steps over all that stands behind it, and finds no
+  // value there. A key inside what an earlier key has stepped over is passed over. (`mask-linear.mjs` generates more.)
+  for (const [box, open, close] of [["a title", `${ESC}]`, "\u0007"], ["an 8-bit title", "\u009d", "\u009c"], ["a device string", `${ESC}P`, `${ESC}\\`]]) {
+    for (const [name, key] of [["_auth=", "_auth="], ["?token=", "?token="], ["_auth= split by U+0001", "_au\u0001th="], ["?token= split by a ZWSP", "?to\u200bken="]]) {
+      const unit = `${open}${key}${close}`;
+      const took = timed([[unit, Math.ceil(65_536 / unit.length)]], "scrubLines");
+      check(`scrubLines: ${name} in ${box}, 64 KiB: under 2 s`, typeof took === "number" && took < 2000, took);
+    }
+  }
+  // And the spans stay as few as the keys: one walk for each key, each listing every code behind it, took gigabytes.
+  // Counted, not measured: 8 KiB of the shape, where the square is a few hundred thousand.
+  for (const [open, close] of [[`${ESC}]`, "\u0007"], ["\u009d", "\u009c"], [`${ESC}P`, `${ESC}\\`]]) {
+    for (const key of ["_auth=", "?token=", "_au\u0001th=", "?to\u200bken="]) {
+      for (const unit of [`${open}${key}${close}`, key]) {
+        const units = Math.ceil(8192 / unit.length);
+        const spans = mask.secrets(unit.repeat(units)).length;
+        check(`spans grow with the keys, not their square: ${JSON.stringify(unit)}`, spans <= 3 * units, { units, spans });
+      }
+    }
+  }
+  // Through every function that looks for a key: short gaps, where each character more doubles a pattern that
+  // backtracks (the limit is far below what that takes and far above what a walk takes), and long ones.
+  for (const how of ["maskCredentials", "scrubLines", "maskCutStripped"]) {
+    for (const [name, unit, times] of [["U+009B", "\u009b", 28], ["U+009D", "\u009d", 22], ["U+009B U+009D", "\u009b\u009d", 12]]) {
+      for (const [count, limit] of [[times, 250], [65_536, 3000]]) {
+        const took = timed([["x_", 1], [unit, count], ["!", 1]], how);
+        check(`${how}: x_, ${count} times ${name}: under ${limit} ms`, typeof took === "number" && took < limit, took);
+      }
+    }
+  }
+  const UNITS = [
+    ["U+009D", "\u009d"], ["U+009B", "\u009b"], ["ESC", ESC], ["ESC ]", `${ESC}]`], ["ESC [", `${ESC}[`], ["U+0001", "\u0001"],
+    ["U+009D U+009B", "\u009d\u009b"], ["all of them", `\u009d\u009b${ESC}${ESC}]${ESC}[\u0001`],
+  ];
+  const texts = [["65536 times _ and U+009D", [["_\u009d", 65_536], ["x", 1]]], ["65536 _ in front of 65536 U+009D", [["_", 65_536], ["\u009d", 65_536], ["x", 1]]]];
+  for (const [name, unit] of UNITS) {
+    for (const times of [30, 65_536]) {
+      texts.push([`_, ${times} times ${name}`, [["_", 1], [unit, times], ["x", 1]]]);
+      texts.push([`_auth, ${times} times ${name} between its letters`, [["_a", 1], [unit, times], ["u", 1], [unit, times], ["t", 1], [unit, times], ["h=x", 1]]]);
+    }
+  }
+  for (const [label, spec] of texts) {
+    const took = timed(spec, "maskCredentials");
+    check(`a key behind a gap, ${label}: under 3 s`, typeof took === "number" && took < 3000, took);
   }
 }
 

@@ -184,4 +184,17 @@ await row("S11 a second registered repository", async () => {
   checkRefused("S11", w, before, await w.confirm(s), REVIEW_FIRST);
 });
 
+// A commit's subject is a worker's text, and what a failed look says can quote one: neither shows a credential.
+await row("S12 a late commit whose subject holds a credential", async () => {
+  const { w, s } = await landed("solo");
+  write(s.worktreePath, "d.txt", "d1\n");
+  commit(s.worktreePath, "chore(test): set _authToken=PLUM77 for https://bot:PLUM78@h.invalid/x");
+  const reviewed = await w.review(s);
+  const warning = reviewed.warning ?? "";
+  check("S12: the subject is named, without its credentials", /LANDED BEFORE: 1 commit\(s\)/.test(warning) && warning.includes("chore(test): set _authToken=***") && !/PLUM/.test(warning), warning);
+  w.svc.landingRecord = () => { throw new Error("cannot read https://bot:PLUM77@h.invalid/x"); };
+  const failed = await w.review(s);
+  check("S12: a failed look says why, without the credential", /could not check what came since the landing \(.*cannot read https:\/\/\*\*\*/.test(failed.warning ?? "") && !/PLUM/.test(failed.warning ?? ""), failed.warning);
+});
+
 process.exit(F.finish());

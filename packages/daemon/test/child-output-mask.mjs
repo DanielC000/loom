@@ -87,7 +87,9 @@ for (const [given, shown] of [
 ]) check(`masked: ${JSON.stringify(given)}`, maskCredentials(given) === shown, maskCredentials(given));
 
 // --- 2c: a line a bounded capture cut ---
-check("growCutStart keeps the line the cut falls in", growCutStart("", "one\ntwo\rthree") === "three" && growCutStart("ab", "cd") === "abcd");
+check("growCutStart keeps the line the cut falls in, its returns with it", growCutStart("", "one\ntwo\rthree") === "two\rthree" && growCutStart("ab", "cd") === "abcd");
+check("growCutStart starts a line too long to keep behind its last return", growCutStart("", `${"z".repeat(5000)}\rab`) === "ab" && growCutStart(null, "z\rab") === "ab" && growCutStart("", "z".repeat(5000) + "\r") === "");
+check("growCutStart finds the last return in what it kept before", growCutStart(`${"a".repeat(4000)}\r${"b".repeat(50)}`, "c".repeat(100)) === "b".repeat(50) + "c".repeat(100));
 check("growCutStart gives up on a long start, until the next line", growCutStart("", "z".repeat(5000)) === null && growCutStart(null, "z") === null && growCutStart(null, "z\nab") === "ab");
 check("maskCut judges the fragment with its start", maskCut("https://", "bob:S3CRET@r.invalid/x\nnext") === "https://***@r.invalid/x\nnext", maskCut("https://", "bob:S3CRET@r.invalid/x\nnext"));
 check("maskCut judges a key cut from its value", !maskCut("_authToken=", "S3CRET rest").includes("S3CRET"));

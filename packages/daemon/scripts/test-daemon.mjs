@@ -1016,8 +1016,8 @@ const TEST_TIMEOUT_OVERRIDES = {
   "merge-late-commit-review-batch": 450_000,
   // card cb762c4b: many real-git landings, four at a time; solo 133s once, one host
   "canonical-landing-steering": 330_000,
-  // card b992a91a: generated text, 1 MiB to 16 MiB linearity runs and real gate steps; 59s once, one host
-  "mask-rows": 150_000,
+  // card 9a7fe016: many real-git landings and notices; one file at a time 122-174s, one busy host
+  "shown-text": 400_000,
   // same card as canonical-landing-steering; solo once, one host: 62s, 60s, 77s (held files and repeated landings)
   "canonical-landing-half-written": 160_000,
   "canonical-landing-open-op": 150_000,

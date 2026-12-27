@@ -24,7 +24,7 @@ import type { Db, FirstPromptRow, IdleNudgePolicy, PendingGateOpVerdictKind, Pen
 import { latestEventSeqMapKey, workerEventPresenceKey, CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX } from "../db.js";
 import type { PtyHost, EngineHookEventInfo, QueuedMessage, LandedMode, EnqueueDeliveryReason, EnqueueResult, QueuedMessageKind } from "../pty/host.js";
 import type { PasteLengthLossCandidate } from "../orchestration/paste-tripwire.js";
-import { modeAfterCyclesFromAcceptEdits, cyclesToReachFromAcceptEdits, HUMAN_COMPOSER_SENDER_ID, reapProcessesRootedInWorktree, CONTROL_CHAR_RE, disallowedToolsForRole, GIVE_UP_HOLD_MS, giveUpHoldExtraMs, withinKickoffConfirmWindow, kickoffConfirmWindowMs, SUBMIT_MAX_ATTEMPTS, GIVE_UP_REQUEUE_LIMIT, framePossibleDuplicate, stripPossibleDuplicateFrame, workerIdleNudgePrefixes, redactedExcerpt, PROMPT_MISMATCH_NOTICE_TAG, PROMPT_MISMATCH_UNRESOLVED_NOTICE_TAG, PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG, READY_FALLBACK_ABSOLUTE_CEILING_MS, CODEX_BOOT_READY_TIMEOUT_MS } from "../pty/host.js";
+import { modeAfterCyclesFromAcceptEdits, cyclesToReachFromAcceptEdits, HUMAN_COMPOSER_SENDER_ID, reapProcessesRootedInWorktree, disallowedToolsForRole, GIVE_UP_HOLD_MS, giveUpHoldExtraMs, withinKickoffConfirmWindow, kickoffConfirmWindowMs, SUBMIT_MAX_ATTEMPTS, GIVE_UP_REQUEUE_LIMIT, framePossibleDuplicate, stripPossibleDuplicateFrame, workerIdleNudgePrefixes, redactedExcerpt, PROMPT_MISMATCH_NOTICE_TAG, PROMPT_MISMATCH_UNRESOLVED_NOTICE_TAG, PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG, READY_FALLBACK_ABSOLUTE_CEILING_MS, CODEX_BOOT_READY_TIMEOUT_MS } from "../pty/host.js";
 import { removeClaudeConfigEntryForWorktree } from "../pty/claude-config.js";
 import { describeSpawnFailure, type SpawnFailureInfo } from "../pty/spawn-failure.js";
 import { MODAL_RESOLVE_STEPS } from "../pty/modal-hold-text.js";
@@ -92,7 +92,8 @@ import {
   type MemoryScope,
 } from "./project-memory-recall.js";
 import { resolveCurrentPlanBlock, resolveCurrentPlan, sliceByCodePoints, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
-import { maskCredentials, quoteLines } from "../security/mask-credentials.js";
+import { HOOK_OUTPUT_TAIL, shownHead, shownLine, shownOutput, shownOutputLine, shownRunner, shownTail } from "../git/shown-text.js";
+import { maskCredentials, quoteLines, scrub } from "../security/mask-credentials.js";
 import { showName } from "../git/reuse-look.js";
 import { NEWER_FILES_NAMED } from "../git/worktree-trash.js";
 import { answerChecklist, buildChecklistBlock, checklistGate, checklistNudgeTag, dedupeStub, matchTriggerChecklists, openFiringsForWorker, recentFiring, recordFiring } from "./trigger-checklist.js";
@@ -3599,7 +3600,7 @@ export class SessionService {
         goneBranchLedger: this.db.getGoneBranchLedgerFacts(projectId, key), workerTipLedger: this.db.getWorkerTipLedgerFacts(projectId, key),
       }, { tip });
     } catch (e) {
-      return { state: "unread", why: quoteUntrustedText(e instanceof Error ? e.message : String(e), 200), mainline: "main" };
+      return { state: "unread", why: quoteUntrustedText(shownLine(e instanceof Error ? e.message : String(e), 400), 200), mainline: "main" };
     }
   }
   /** @decision 1e7d6956 — TEST SEAM, same style as {@link preLandedLookupGitFactory}: threaded ONLY into
@@ -8172,7 +8173,7 @@ export class SessionService {
       };
     }
 
-    const runGateSeq = this.runGate ?? runGateSequential;
+    const runGateSeq = shownRunner(this.runGate ?? runGateSequential);
     // Card 720bb7ad DoD-3: deploy had NO correlating id at all before this card (unlike a worker
     // self-check or a merge, both threaded through PendingOpRegistry) — `deployDescriptor.opId` makes a
     // live deploy findable via `gate_status`/`gate_queue` like the other two gate types, and the SAME id
@@ -14881,9 +14882,9 @@ export class SessionService {
         const spent = outcome.error instanceof Error ? spentReviews.get(outcome.error) : undefined; // its message before the way out
         const rawError = spent ?? (outcome.error instanceof Error ? outcome.error.message : String(outcome.error));
         // A review refusal ends in its remedy and is bounded by a branch and a path, so it goes through whole; so does
-        // a tree that could not be restored, whose reason is Loom's own text.
+        // a tree that could not be restored, which ends in what not to do. Whole is uncut, never unmasked.
         const whole = outcome.error instanceof ReviewWorktreeRefusedError || outcome.error instanceof FullTreeNotRestoredError;
-        const shown = rawError.length > SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS && !whole ? `${rawError.slice(0, SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS)}…` : rawError;
+        const shown = shownHead(rawError, whole ? Number.POSITIVE_INFINITY : SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS);
         const lastError = spent === undefined ? shown : withReviewWayOut(shown); // the way out is never cut off
         // @decision 35564f3c — a killed, held, deleted or closed-card spawn is never offered for replay.
         // A tree that could not be restored says what a person does first: a replay beside that would contradict it.
@@ -25762,7 +25763,7 @@ export class SessionService {
     const since = await this.sinceLanding(worker.branch, repoPath, worker.repoKey ?? null, project.id, workerSessionId, reviewedTip);
     // A held branch whose landing is off main has said so above, and that no confirm lands it: say no more.
     const sinceWarning = heldOffMain ? undefined : since.state === "since"
-      ? `LANDED BEFORE: ${since.commits} commit(s) on this branch since its landing${since.subjects.length ? `, newest first: ${since.subjects.map((s) => quoteUntrustedText(neutraliseOneLineText(s), 80)).join(", ")}` : ""}${since.ownMerges.length ? `; ${since.ownMerges.length} merge(s) with changes of their own` : ""}. The diff above also holds what already landed.`
+      ? `LANDED BEFORE: ${since.commits} commit(s) on this branch since its landing${since.subjects.length ? `, newest first: ${since.subjects.map((s) => quoteUntrustedText(shownLine(s, 400), 80)).join(", ")}` : ""}${since.ownMerges.length ? `; ${since.ownMerges.length} merge(s) with changes of their own` : ""}. The diff above also holds what already landed.`
       : since.state === "untold" ? `LANDED BEFORE: Loom cannot tell where that earlier work is, or which commits came after it; the diff above may hold what already landed.${lateRange ? " lateRange is what a confirm lands." : ""}`
       : since.state === "unread" ? `LANDED BEFORE: Loom could not check what came since the landing (${since.why}).`
       : undefined;
@@ -27590,7 +27591,7 @@ export class SessionService {
               // The notice names the CHECK's own opId (its gate_status row + spill file are keyed by it, not by
               // this merge op's id) and, when one was spilled, its full-output file under Loom's gate-output dir.
               const checkRef = ` [landing-check op ${landingCheck.opId}${landingCheck.outputFile ? `, full output: ${landingCheck.outputFile}` : ""}]`;
-              const detailText = `${why}.${checkRef} The repo guard was never taken; nothing is held. This refusal is never cached.${landingCheck.outputTail ? ` Output: ${neutraliseOneLineText(landingCheck.outputTail)}` : ""}`;
+              const detailText = `${why}.${checkRef} The repo guard was never taken; nothing is held. This refusal is never cached.${landingCheck.outputTail ? ` Output: ${shownOutputLine(landingCheck.outputTail)}` : ""}`;
               const { suppressed, sha } = await rejectNotify("ungated_landing_check_failed", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
               evt("merge_rejected", { reason: "ungated_landing_check_failed", sha, landingCheckOnly: true, ungatedLandingCheckOpId: landingCheck.opId, ...(suppressed ? { suppressed: true } : {}) });
               return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, ungatedLandingCheckFailed: true, ungatedLandingCheckOpId: landingCheck.opId, ...(landingCheck.outputFile ? { outputFile: landingCheck.outputFile } : {}) };
@@ -27893,7 +27894,7 @@ export class SessionService {
 
       // @decision 975c774b — EVERY link (attempt 1, transient, single-file, resumed) spawns through this wrapper, which
       // stamps the worktree at settle and compares it to the stamp `captureGatedTip` took right before that spawn.
-      const runGateSeqRaw = this.runGate ?? runGateSequential;
+      const runGateSeqRaw = shownRunner(this.runGate ?? runGateSequential);
       const runGateSeq: typeof runGateSeqRaw = async (...args) => {
         const r = await runGateSeqRaw(...args);
         gateHasRun = true;
@@ -28613,7 +28614,7 @@ export class SessionService {
       // execution fell through this `if`, leaving the merge gate's PASS column with no observable output
       // at all. `undefined` for a REUSED result (`gateRan:false` — nothing actually spawned), mirroring
       // `gateStepsResult`'s own "nothing to report" discipline just above.
-      gateOutputTailForRecord = gateRan && gateResult.outputTail ? gateResult.outputTail.replace(CONTROL_CHAR_RE, "") : undefined;
+      gateOutputTailForRecord = gateRan && gateResult.outputTail ? shownOutput(gateResult.outputTail) : undefined;
       gateOutputFileForRecord = gateRan ? gateResult.outputFile : undefined;
       advisoryFullGatePassed = gateRan && gateResult.passed === true && !preLanded && !!gateBaseMainHead && effectiveGate === gate;
       // @decision e2b6f900 — capture this triple once here, read from either branch; it always describes
@@ -28651,20 +28652,16 @@ export class SessionService {
               : `gate timed out (possibly resource-starved under load) — ${retryOutcome}`)
             : "build gate failed";
         const phase = classifyGatePhase(gateResult.failedStep);
-        // INJECTION HYGIENE (CR e926d258 Minor, folded in on card bcba83a1): strip C0 control chars incl.
-        // ESC from the output tail + extracted failing-test line BEFORE they're embedded into the
-        // `[loom:merge-rejected]` pty text — this is the first flow that pipes RAW process bytes through
-        // enqueueStdin, and a colorized test runner's ANSI (or a tail that happened to literally contain
-        // the bracketed-paste terminator `\x1b[201~`) would otherwise inject noise — or, worse, break OUT
-        // of bracketed paste — into the MANAGER's TUI. Reuses pty/host.ts's own CONTROL_CHAR_RE rather than
-        // inventing a new regex. Sanitized once and reused for both the pty text and the sync gateDetail so
-        // the two never disagree.
-        const outputTail = gateResult.outputTail ? gateResult.outputTail.replace(CONTROL_CHAR_RE, "") : undefined;
+        // INJECTION HYGIENE (CR e926d258 Minor, folded in on card bcba83a1): terminal sequences and control
+        // characters leave the output tail + failing-test line BEFORE they reach the pty text, where an ESC or a
+        // bracketed-paste terminator `\x1b[201~` would act on the MANAGER's TUI. The tail keeps its lines and
+        // tabs; the failing-test line stays one line. Done once, for the pty text and the gateDetail alike.
+        const outputTail = gateResult.outputTail ? shownOutput(gateResult.outputTail) : undefined;
         // Card 55cba5c5: prefer the LIVE-scanned failingTest gate-runner.ts already extracted across the
         // FULL output stream (not subject to outputTail's own truncation) — extractFailingTest(outputTail)
         // is now only a fallback for a caller (a test double) whose result never populated it.
         const rawFailingTest = gateResult.failingTest ?? (outputTail ? extractFailingTest(outputTail) : undefined);
-        const failingTest = rawFailingTest ? rawFailingTest.replace(CONTROL_CHAR_RE, "") : undefined;
+        const failingTest = rawFailingTest ? scrub(rawFailingTest) : undefined;
         // Card 8fb09f4c: ONLY forward the runner's own count when `gateResult.failingTest` itself is what
         // supplied `failingTest` above — a `failingTest` recovered via the `extractFailingTest(outputTail)`
         // fallback has no corresponding tier-match count from the runner, so fabricating one (even `1`)
@@ -30390,7 +30387,7 @@ export class SessionService {
     // the ONE gate call site bypassing it, calling `runGateSequential` directly, which left the ~70 lines
     // of retry logic below (this card's own PRIMARY gap) structurally untestable with the existing
     // `{ runGate: fakeGate }` test-double fixture every other gate path's tests already use.
-    const runGateSeq = this.runGate ?? runGateSequential;
+    const runGateSeq = shownRunner(this.runGate ?? runGateSequential);
     // Card e8df2659: the human-only `orchestration.mergeGate:"off"` switch — there is no gate to share, so the
     // whole batch takes this same per-branch solo fallback, and each solo `confirmWorkerMerge` skips the gate
     // itself (`skipReason:"gate-disabled"`) under its own per-repo merge-admission guard (the inert-skip
@@ -31019,7 +31016,7 @@ export class SessionService {
             if (r.passed) batchCheckedTip = await this.checkMainlineMove({ projectId: finalProjectId, repoKey: batchRepoKey, repoPath: finalRepoPath, managerSessionId, workerSessionId: null, taskId: null });
             batchGateClosureDone = true;
             return {
-              passed: r.passed, emitCompareReduced: !!batchEmitCompare?.eligible, ...(reducedGateWarning ? { reducedGateWarning } : {}), reason: r.passed ? undefined : neutraliseOneLineText(r.outputTail ?? "batch gate failed"), detail: { steps: r.steps },
+              passed: r.passed, emitCompareReduced: !!batchEmitCompare?.eligible, ...(reducedGateWarning ? { reducedGateWarning } : {}), reason: r.passed ? undefined : shownOutputLine(r.outputTail ?? "batch gate failed"), detail: { steps: r.steps },
               // Card 67030bb9: threaded through `BatchGateResult` so `runBatchedMerge`'s caller (this batch's
               // OWN async-settle nudge, below) can render `formatWeakerPassWarning` with the batch's branch
               // count — see that call site for why this matters more here than on the solo path.
@@ -32632,7 +32629,7 @@ export class SessionService {
       gateType: "worker", projectId: args.projectId, sessionId: args.workerSessionId, taskId: args.taskId,
       branch: args.branch, worktreePath: args.worktreePath, repoPath: args.repoPath, opId, landingCheckOnly: true,
     };
-    const runGateSeq = this.runGate ?? runGateSequential;
+    const runGateSeq = shownRunner(this.runGate ?? runGateSequential);
     let durationMs = 0;
     // Card bd9a483b (CR round 3, ruling 5): settle the durable tombstone on ANY exit from here down —
     // a settle/cancel return below flips this first; an unexpected throw (never caught by either `catch`
@@ -33218,7 +33215,7 @@ export class SessionService {
     const orchestration = resolveConfig(project.config, this.db.getPlatformConfig()).orchestration;
     const gateCap = orchestration.maxConcurrentGates;
     const gateTimeoutMs = orchestration.gateCommandTimeoutMs;
-    const runGateSeq = this.runGate ?? runGateSequential;
+    const runGateSeq = shownRunner(this.runGate ?? runGateSequential);
 
     // Minted BEFORE admission (never after the run set is computed) — a durable breadcrumb that survives
     // a crash during the cut/build below, so reconcileUnsurfacedPendingGateOps/reconcileOrphanedGateOps
@@ -34159,7 +34156,7 @@ export class SessionService {
           // recovery ALSO could not prove it landed. That is still not proof it *didn't* — a manager acting
           // on "failed" here would be told a merge failed when it may well be sitting on main; "unknown" is
           // the only honest tag for a verdict this method could not determine either way.
-          : `[loom:merge-unknown] ${who(opId)} — merge confirm errored: ${outcome.error instanceof Error ? outcome.error.message : String(outcome.error)}; canonical repo / squash-phase state UNKNOWN — the error struck at an indeterminate point, possibly after the squash committed, and a git-log recheck for a landed squash also came back empty/inconclusive; check 'git --no-pager log <repo>' for a squash commit carrying a Loom-Worker-Branch trailer for this branch before assuming nothing landed. This is NOT a confirmed failure — do not re-dispatch or re-merge without checking first.`;
+          : `[loom:merge-unknown] ${who(opId)} — merge confirm errored: ${shownTail(outcome.error instanceof Error ? outcome.error.message : String(outcome.error), HOOK_OUTPUT_TAIL)}; canonical repo / squash-phase state UNKNOWN — the error struck at an indeterminate point, possibly after the squash committed, and a git-log recheck for a landed squash also came back empty/inconclusive; check 'git --no-pager log <repo>' for a squash commit carrying a Loom-Worker-Branch trailer for this branch before assuming nothing landed. This is NOT a confirmed failure — do not re-dispatch or re-merge without checking first.`;
         // Card 522cf573 DoD 3: correlate this settled op's OWN failure detail to its opId in the daemon's
         // rotating stdout log, independent of whether the pty push above landed or was suppressed — an
         // operator can grep `daemon-output.log` for `opId=<id>` to recover this after the fact.
@@ -34558,7 +34555,7 @@ export class SessionService {
     }
     const gateTimeoutMs = orchestration.gateCommandTimeoutMs;
     const gateCap = orchestration.maxConcurrentGates;
-    const runGateSeq = this.runGate ?? runGateSequential;
+    const runGateSeq = shownRunner(this.runGate ?? runGateSequential);
     // Card 0e742b2a: the project's `offload` compute host (human/Lead-enabled), if any. Undefined = byte-identical local path.
     const offloadHost = enabledHosts(this.db, worker.projectId, "offload")[0]?.host;
     const key = `gate:${workerSessionId}`;
@@ -34858,7 +34855,7 @@ export class SessionService {
             // verdict tombstone. `steps`/a sanitized `outputTail` are forwarded on the GREEN path too —
             // before this card a passing run retained NEITHER (gate-runner.ts's own green return didn't
             // even carry an outputTail), leaving nothing durable behind a bare "gate passed".
-            const passOutputTail = gateResult.outputTail ? gateResult.outputTail.replace(CONTROL_CHAR_RE, "") : undefined;
+            const passOutputTail = gateResult.outputTail ? shownOutput(gateResult.outputTail) : undefined;
             return {
               ran: true, passed: true, opId, validatedHead: startStamp.head, durationMs, ...headCurrency,
               ...(gateResult.where ? { where: gateResult.where } : {}),
@@ -34870,15 +34867,15 @@ export class SessionService {
           }
           const finalClass = classifyGateFailure(gateResult);
           const phase = classifyGatePhase(gateResult.failedStep);
-          // Same INJECTION HYGIENE as confirmWorkerMerge's own rejection path: strip C0 control chars before
-          // this raw process output is embedded into the `[loom:gate-failed]` pty text.
-          const outputTail = gateResult.outputTail ? gateResult.outputTail.replace(CONTROL_CHAR_RE, "") : undefined;
+          // Same INJECTION HYGIENE as confirmWorkerMerge's own rejection path, before this process output is
+          // embedded into the `[loom:gate-failed]` pty text.
+          const outputTail = gateResult.outputTail ? shownOutput(gateResult.outputTail) : undefined;
           // Card 55cba5c5: same LIVE-scanned-first preference as confirmWorkerMerge's own rejection path —
           // gateResult.failingTest (scanned across the FULL stream by gate-runner.ts, not just outputTail's
           // bounded tail) wins; extractFailingTest(outputTail) is only a fallback for a caller/test double
           // that never populated it.
           const rawFailingTest = gateResult.failingTest ?? (outputTail ? extractFailingTest(outputTail) : undefined);
-          const failingTest = rawFailingTest ? rawFailingTest.replace(CONTROL_CHAR_RE, "") : undefined;
+          const failingTest = rawFailingTest ? scrub(rawFailingTest) : undefined;
           // Card 8fb09f4c: see confirmWorkerMerge's own identical guard's doc — only the runner's OWN
           // `failingTest` (not the `extractFailingTest(outputTail)` fallback) has a matching tier-match
           // count to forward.
@@ -35056,7 +35053,7 @@ export class SessionService {
           ? (outcome.value.passed
             ? `[loom:gate-done] op ${opId} — gate passed${headSuffix}${passDurationNote}.${passStepsLine}${currencyNote}${proximityNote}`
             : `[loom:gate-failed] op ${opId} — ${outcome.value.reason ?? "gate did not pass"}${detailBits ? ` (${detailBits})` : ""}${headSuffix}${currencyNote}${gd?.stderrTail ? `\n--- gate output tail ---\n${neutraliseLoomFrames(gd.stderrTail)}` : ""}${deferredTriggerAppendix}`)
-          : `[loom:gate-failed] op ${opId} — gate errored: ${outcome.error instanceof Error ? outcome.error.message : String(outcome.error)}${deferredTriggerAppendix}`;
+          : `[loom:gate-failed] op ${opId} — gate errored: ${shownTail(outcome.error instanceof Error ? outcome.error.message : String(outcome.error), HOOK_OUTPUT_TAIL)}${deferredTriggerAppendix}`;
         // LINEAGE-RESOLVED (card 05c36bf4): re-resolve to whoever is CURRENTLY live in workerSessionId's
         // recycle lineage at settle time — a worker can worker_recycle mid-gate exactly like a manager can
         // recycle mid-merge. See resolveSettleNudgeTarget's doc for the incident this fixes. ATTRIBUTED

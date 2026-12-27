@@ -8,7 +8,7 @@ import type { SimpleGit } from "simple-git";
 import { PROJECTS_WORK_ROOT, WORKTREES_DIR } from "../paths.js";
 import { cutSparseReviewWorktree, restoreFullTree, type ReviewSparseInfo } from "./review-sparse.js";
 import { listRecutCopies, saveRecutCopy, type RecutCopies, type RecutCopyLimits, type RecutCopyPlace, type SavedRecutCopy } from "./recut-copy.js";
-import { finishRecutMarker, INTERRUPTED_FOR_WORKER, notedRefusal, indexLockBeside, interruptedForManager, readRecutMarker, recutFingerprint, removeRecutMarker, standingRecutMarker, writeRecutMarker, type StandingMarker } from "./recut-marker.js";
+import { finishRecutMarker, foreignNoteText, INTERRUPTED_FOR_WORKER, notedRefusal, indexLockBeside, interruptedForManager, readRecutMarker, recutFingerprint, removeRecutMarker, quotedPath, standingRecutMarker, writeRecutMarker, type StandingMarker } from "./recut-marker.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
 import { GitExitError, quoteUntrustedText,recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, readCanonicalBlobs, readCanonicalObjectSizes, type CheckCommondirTrustOpts } from "./bounded.js";
@@ -41,6 +41,7 @@ import { installEnv, planProvision, provisionEnv, type PackageManager } from "./
 import { isPassedToInstall } from "./provision-npm-env.js";
 import { scrub, scrubLines } from "./provision-mask.js";
 import { quoteLines } from "../security/mask-credentials.js";
+import { HOOK_OUTPUT_TAIL, shownHead, shownLine, shownTail } from "./shown-text.js";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
 import { inProgressOpName, inProgressOpRemedy, type GitOperation, type InProgressGitOp } from "./in-progress-op.js";
@@ -1829,7 +1830,7 @@ function noWriteTexts(b: ForwardBlock | undefined): { forWorker: string; forMana
   if (b?.cause !== "moved" && b?.cause !== "unmarked") return undefined;
   const { why, remedy } = describeForwardBlock(b);
   const said = `Loom did not reset this worktree because ${why}. ${remedy}`;
-  const at = b.cause === "unmarked" && b.at ? ` A manager: look at what stands at ${b.at} and move it away by hand, then start the card again.` : "";
+  const at = b.cause === "unmarked" && b.at ? ` A manager: look at what stands at ${quotedPath(b.at)} and move it away by hand, then start the card again.` : "";
   return { forWorker: said, forManager: `${said}${at}`, safeOnly: true };
 }
 
@@ -1859,7 +1860,7 @@ async function recutNotingStops(
   // Read before the re-cut too: its own note overwrites a foreign one.
   const raw = await readRecutMarker(worktreePath, branch);
   const foreignMarker = raw?.kind === "foreign"
-    ? `${raw.file} named another worktree or branch (${neutraliseOneLineText(raw.marker.worktree)}, ${neutraliseOneLineText(raw.marker.branch)}), so Loom did not follow it.`
+    ? foreignNoteText(raw.file, raw.marker)
     : undefined;
   // A note that stands over a lock, or cannot be read, allows no attempt: it could only fail, or replace the note.
   const before = await standingNoteIn(worktreePath, branch, deps);
@@ -1881,7 +1882,7 @@ async function recutNotingStops(
   if (found === undefined || found.kind === "foreign") return { ...result, ...foreign };
   // Its own success is what ends a note; one that would not go is told, not obeyed.
   if (result.recut) {
-    return { ...result, foreignMarker: `${foreignMarker ? `${foreignMarker} ` : ""}The re-cut succeeded, but its note at ${found.file} could not be removed: look at it and remove it by hand, or this worker's done is refused.` };
+    return { ...result, foreignMarker: `${foreignMarker ? `${foreignMarker} ` : ""}The re-cut succeeded, but its note at ${quotedPath(found.file)} could not be removed: look at it and remove it by hand, or this worker's done is refused.` };
   }
   // A folder or link at the note's name is why no note could be written: nothing was reset, and that is what to say.
   if (result.blocked?.cause === "unmarked" && found.kind === "unreadable" && found.notAFile) {
@@ -3697,7 +3698,8 @@ export async function lookBeforeRetry(
     }
     return found("new or changed since the merge or the first try");
   } catch (e) {
-    return unverified(e instanceof Error ? e.message.split("\n", 1)[0]!.slice(0, 200) : String(e));
+    // masked, then cut: a cut in front of the masking takes off the `@` or the key
+    return unverified(shownLine(e instanceof Error ? e.message : String(e), 200));
   }
 }
 
@@ -5813,15 +5815,43 @@ export async function detectCanonicalStagedDirt(repoPath: string, deps: BoundedG
 /** What every refusal says about content in the MAIN checkout that may be somebody's. */
 export const ASK_THE_OWNER = "It may be the owner's work, or what an interrupted landing left, and git cannot tell the two apart. Ask the owner what becomes of it, and do not touch those files yourself.";
 
+const GIT_ADVICE_START_RE = /Please (?:commit|move|stash|remove)/g;
+
 /**
- * Git's refusal text without its advice ("commit your changes or stash them", "move or remove them"), which on
- * the main checkout destroys or lands work, and with {@link ASK_THE_OWNER} instead. Other text is unchanged.
+ * Git's refusal text without its advice ("commit your changes or stash them", "move or remove them"), which on the
+ * main checkout destroys or lands work: from the white space in front of a "Please …" to the next full stop. The
+ * same text object when there is none.
  *
  * @decision cb762c4b — never pass git's "Please …" lines on from a landing: a manager acts on what it reads.
+ * @decision 9a7fe016 — never make this one pattern again: a worker chooses the text, and as one it was quadratic.
  */
-export function withoutGitAdvice(message: string): string {
-  const stripped = message.replace(/\s*Please (?:commit|move|stash|remove)[^.]*\./g, "");
-  return stripped === message ? message : `${stripped.trimEnd()} ${ASK_THE_OWNER}`;
+function stripGitAdvice(message: string): string {
+  let out = "";
+  let copied = 0;
+  for (const found of message.matchAll(GIT_ADVICE_START_RE)) {
+    if (found.index < copied) continue;
+    const end = message.indexOf(".", found.index + found[0].length);
+    if (end < 0) break;
+    let start = found.index;
+    while (start > copied && /\s/.test(message[start - 1]!)) start--;
+    out += message.slice(copied, start);
+    copied = end + 1;
+  }
+  return copied === 0 ? message : out + message.slice(copied);
+}
+
+/** The most of git's "would be overwritten" refusal that is shown: from its start, where it names the files. */
+const OVERWRITTEN_CAP = 4000;
+
+/**
+ * Git's refusal for a prompt: without its advice, masked, bounded and neutralised. Where there was advice,
+ * {@link ASK_THE_OWNER} stands behind it, or in front for a reason that a later notice cuts at its end. A committed
+ * path can make git say anything here.
+ */
+export function shownWithoutGitAdvice(message: string, askInFront = false): string {
+  const said = shownHead(message, OVERWRITTEN_CAP, (text) => stripGitAdvice(text).trimEnd());
+  if (stripGitAdvice(message) === message) return said;
+  return askInFront ? `${ASK_THE_OWNER} Git said: ${said}` : `${said} ${ASK_THE_OWNER}`;
 }
 
 /** The staged paths that `branch` changes too; `undefined` = could not be read, which is never "none". */
@@ -8509,6 +8539,8 @@ export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   "packages/daemon/test/restricted-tools-wiring-pin.mjs",
   // Card 96c8bd32: presence regexes over real src/index.ts TEXT for the first-prompt record's two wiring lines.
   "packages/daemon/test/first-prompt-wiring.mjs",
+  // Card 9a7fe016: makes a copy of the compiled dist/security/mask-credentials.js with two functions replaced by name.
+  "packages/daemon/test/mask-walks.mjs",
 ];
 
 /** @decision f862f9c5 — never fold this list into {@link CHANGED_TS_TEXT_SCANNER_REPO_PATHS} or its
@@ -10639,7 +10671,8 @@ export async function lookUpLandedSquash(
   });
   if (sha) return { state: "landed", sha };
   if (!failed) return { state: "not-landed" };
-  return { state: "unread", why: why ? `git said: ${quoteUntrustedText(why, 200)}` : "a commit that may be its landing could not be checked" };
+  // masked here, where it is made: every caller shows it, in a warning or a refusal
+  return { state: "unread", why: why ? `git said: ${quoteUntrustedText(shownLine(why, 400), 200)}` : "a commit that may be its landing could not be checked" };
 }
 
 /**
@@ -12356,7 +12389,7 @@ export async function mergeMainIntoWorktree(
   const preflightFailed = (e: unknown, what: string) => {
     if (e instanceof RepoQuarantinedError) return { ok: false as const, quarantined: true, reason: e.message };
     const d = describeGitFailure(e);
-    const transient = !d.refusal && (TIMEOUT_SHAPED_RE.test(d.text) || isTransientSpawnErrorCode(e));
+    const transient = !d.refusal && (TIMEOUT_SHAPED_RE.test(d.matchLine) || isTransientSpawnErrorCode(e));
     return { ok: false as const, reason: `${what}: ${canonicalFailureMessage(d, d.text)}`, ...(transient ? { transient: true } : {}), ...(d.refusal ? { canonicalTrustRefusal: true } : {}) };
   };
   const statusZ = () => wtRead(["status", "--porcelain", "-z", "--untracked-files=normal", "--ignore-submodules=none"]);
@@ -12560,7 +12593,7 @@ export async function mergeMainIntoWorktree(
       // @decision 8c3d6c04 — these are bare-`withTimeout` reads/a `commit-tree` write of a dangling object
       // (nothing lands: no ref moves, no working-tree mutation), so the SAME "nothing lands, retry is
       // always safe" reasoning as the main-tip resolve above applies to a timeout here too.
-      const transient = !d.refusal && (TIMEOUT_SHAPED_RE.test(d.text) || isTransientSpawnErrorCode(e));
+      const transient = !d.refusal && (TIMEOUT_SHAPED_RE.test(d.matchLine) || isTransientSpawnErrorCode(e));
       // @decision 57f9cdd9 — never the cacheable generic fallthrough for a structural refusal here either.
       return { ok: false, reason: canonicalFailureMessage(d, `late-range union of main into the worktree failed: ${d.text}`), ...(transient ? { transient: true } : {}), ...(d.refusal ? { canonicalTrustRefusal: true } : {}) };
     }
@@ -12593,10 +12626,10 @@ export async function mergeMainIntoWorktree(
         if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
         if (treeDeathUnconfirmed(e)) {
           raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("owed-landing fast-forward could not be confirmed dead after a kill"), deps.raisingOpId);
-          return { ok: false, quarantined: true, reason: `owed-landing fast-forward's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message}` };
+          return { ok: false, quarantined: true, reason: `owed-landing fast-forward's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)}` };
         }
         const d = describeGitFailure(e);
-        const isConfirmedKillTimeout = !d.refusal && TIMEOUT_SHAPED_RE.test(d.text);
+        const isConfirmedKillTimeout = !d.refusal && TIMEOUT_SHAPED_RE.test(d.matchLine);
         if (isConfirmedKillTimeout && (await verifyOwedLanded())) return { ok: true, merged: true, mainSha, ...(overwritten ? { overwritten } : {}) };
         const left = await leftBehind();
         // A trust refusal that also blocks the status read is reported as the refusal below.
@@ -12691,6 +12724,7 @@ export async function mergeMainIntoWorktree(
   for (let attempt = 1; ; attempt++) {
     let mergeThrew = false;
     let mergeErr = "";
+    let mergeLine = ""; // what a pattern reads; `mergeErr` is what is shown
     let mergeRefused = false;
     // @decision a8bc0404 (Code Review m6) — the WHOLE describeGitFailure() result, never per-field
     // copies (why mergePinMismatch had to be added by hand) — a future field reaches the site below free.
@@ -12707,17 +12741,18 @@ export async function mergeMainIntoWorktree(
       if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
       if (treeDeathUnconfirmed(e)) {
         raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("git merge main into worktree could not be confirmed dead after a kill"), deps.raisingOpId);
-        return { ok: false, quarantined: true, reason: `git merge main into worktree's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message}` };
+        return { ok: false, quarantined: true, reason: `git merge main into worktree's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)}` };
       }
       mergeThrew = true; // a conflict OR a real failure — the explicit checks below decide which
       const d = describeGitFailure(e); // surfaced in the reason: a canonicalGit refusal (unblankable merge driver) must not read as a bare "failed"
       mergeErr = d.text;
+      mergeLine = d.matchLine;
       mergeRefused = d.refusal;
       mergeDescribe = d;
       mergeErrObj = e;
     }
 
-    const isConfirmedKillTimeout = mergeThrew && !mergeRefused && TIMEOUT_SHAPED_RE.test(mergeErr);
+    const isConfirmedKillTimeout = mergeThrew && !mergeRefused && TIMEOUT_SHAPED_RE.test(mergeLine);
     if (isConfirmedKillTimeout && (await verifyUnionLanded())) {
       // @decision 7e5b23e7 — a kill during a slow `post-merge` hook can leave MERGE_HEAD/MERGE_MSG/
       // MERGE_MODE/AUTO_MERGE behind after a landed merge; clear with `--quit` ONLY when they provably
@@ -12794,7 +12829,7 @@ export async function mergeMainIntoWorktree(
       // Retried once: giving up here leaves this call's OWN conflicted merge behind, to be read as the worker's.
       if (head.state === "unreadable") head = await readHead();
       if (head.state === "unreadable") return refuseInProgress({ state: "unreadable", error: head.error });
-      const foreign = mergeThrew && !mergeRefused && FOREIGN_MERGE_STATE_RE.test(mergeErr);
+      const foreign = mergeThrew && !mergeRefused && FOREIGN_MERGE_STATE_RE.test(mergeLine);
       ours = !foreign && head.state === "present" && head.sha === mainSha;
       if (!ours && (conflicted || foreign || head.state === "present")) {
         const op = await checkInProgress();
@@ -13495,16 +13530,18 @@ function cleanupResidueFlags(cleanup: { residue: boolean; quarantined?: boolean;
   return cleanup.residue || cleanup.movedAside ? { residuePossible: true, ...moved } : {};
 }
 
-/** Diagnostic-only tail of a failed `git merge --squash`'s error text for the refusal `reason`: control chars stripped, whitespace collapsed, the canonical repo path replaced by `<repo>` (and `\` normalized so the match works on Windows), capped to the LAST {@link SQUASH_FAILURE_TAIL_MAX} chars. Never consulted for any decision — only appended to a reason string. */
+/** Diagnostic-only tail of a failed `git merge --squash`'s error text for the refusal `reason`: credentials masked, whitespace collapsed, the canonical repo path replaced by `<repo>` (and `\` normalized so the match works on Windows), capped to the LAST {@link SQUASH_FAILURE_TAIL_MAX} chars, then neutralised. Never consulted for any decision — only appended to a reason string. */
 const SQUASH_FAILURE_TAIL_MAX = 300;
 export function boundedSquashFailureTail(message: string | undefined, repoPath: string): string {
   if (!message) return "";
   const norm = (s: string) => s.replace(/\\/g, "/");
-  let t = norm(message).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ");
   const repo = norm(repoPath).replace(/\/+$/, "");
-  if (repo) t = t.split(repo).join("<repo>");
-  t = t.replace(/\s+/g, " ").trim();
-  return t.length > SQUASH_FAILURE_TAIL_MAX ? `…${t.slice(-SQUASH_FAILURE_TAIL_MAX)}` : t;
+  const tail = shownTail(message, SQUASH_FAILURE_TAIL_MAX, (text) => {
+    const said = norm(stripGitAdvice(text));
+    return (repo ? said.split(repo).join("<repo>") : said).replace(/\s+/g, " ").trim();
+  }, () => "…");
+  // Loom's own words, behind the bound.
+  return stripGitAdvice(message) === message ? tail : `${tail} ${ASK_THE_OWNER}`;
 }
 
 // `opId` (board card 5a7692a4): purely for attribution on the in-memory danger-window tracker (see
@@ -14048,7 +14085,7 @@ async function mergeBranchLocked(
         raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`git merge --squash could not be confirmed dead after a kill; ${writes}`), opId);
         return {
           ok: false,
-          reason: `git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: ${rawErrorMessage}; ${writes}`,
+          reason: `git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: ${shownTail(rawErrorMessage ?? "", HOOK_OUTPUT_TAIL)}; ${writes}`,
           quarantined: true,
         };
       }
@@ -14066,13 +14103,13 @@ async function mergeBranchLocked(
         return {
           ok: false,
           dirtyOverlap: true,
-          reason: `canonical repo has local content that would be overwritten by this merge (git refuses to clobber it): ${withoutGitAdvice(rawErrorMessage!)}${cleanup ? ` (${cleanup.message})` : ""}`,
+          reason: `canonical repo has local content that would be overwritten by this merge (git refuses to clobber it): ${shownWithoutGitAdvice(rawErrorMessage!)}${cleanup ? ` (${cleanup.message})` : ""}`,
           ...cleanupResidueFlags(cleanup),
         };
       }
       // The failing step + a bounded, redacted tail of git's own error, so a manager can tell a real
       // environment failure from a conflict (the bare text used to hide it). Reason text only.
-      const squashTail = boundedSquashFailureTail(rawErrorMessage === undefined ? undefined : withoutGitAdvice(rawErrorMessage), repoPath);
+      const squashTail = boundedSquashFailureTail(rawErrorMessage, repoPath);
       const squashHead = squashTail ? `git merge --squash failed: ${squashTail}` : "git merge --squash failed";
       return { ok: false, reason: cleanup ? `${squashHead} (${cleanup.message})` : squashHead, ...cleanupResidueFlags(cleanup) };
     }
@@ -14262,7 +14299,7 @@ async function mergeBranchLocked(
               "without creating a duplicate commit";
           return {
             ok: false,
-            reason: `squash commit's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message} — the commit may have already landed despite this failure (the real git child's own commit may have completed before or after the kill could be confirmed); canonical repo may need manual inspection, but once a human clears the quarantine, ${retryOutcome}; ${writes}`,
+            reason: `squash commit's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)} — the commit may have already landed despite this failure (the real git child's own commit may have completed before or after the kill could be confirmed); canonical repo may need manual inspection, but once a human clears the quarantine, ${retryOutcome}; ${writes}`,
             quarantined: true,
           };
         }
@@ -14296,12 +14333,13 @@ async function mergeBranchLocked(
               ok: false,
               headMovedUnverified: true,
               divertedSha: headAfterFailure,
-              reason: `squash commit failed (${(e as Error).message}), but HEAD moved to ${headAfterFailure} afterwards in a way this merge cannot verify as its own (expected parent ${preCommitHead}, tree ${stagedTree ?? "(not captured)"}) — canonical repo needs manual inspection`,
+              reason: `squash commit failed (${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)}), but HEAD moved to ${headAfterFailure} afterwards in a way this merge cannot verify as its own (expected parent ${preCommitHead}, tree ${stagedTree ?? "(not captured)"}) — canonical repo needs manual inspection`,
             };
           }
         }
         const cleanup = await cleanUp("commit-failure cleanup", true);
-        return { ok: false, reason: cleanup ? `squash commit failed: ${(e as Error).message} (${cleanup.message})` : `squash commit failed: ${(e as Error).message}`, ...cleanupResidueFlags(cleanup) };
+        const said = shownTail((e as Error).message, HOOK_OUTPUT_TAIL); // what a hook printed
+        return { ok: false, reason: cleanup ? `squash commit failed: ${said} (${cleanup.message})` : `squash commit failed: ${said}`, ...cleanupResidueFlags(cleanup) };
       }
       // Re-read HEAD after a successful commit. NOT "unconditionally reached from both branches": a failure
       // now returns straight out of the catch above, having already re-verified truthfully via its own HEAD

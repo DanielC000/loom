@@ -1426,7 +1426,9 @@ export function identifyRetriableTestFiles(
 function isTimeoutKillEntry(retriedFile: string, outputTail: string | undefined): boolean {
   if (!outputTail) return false;
   const escaped = retriedFile.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp(`(?:^|\\n)\\s*-\\s+${escaped}\\s+\\(exit timeout\\b`);
+  // The harness writes its entry with two blanks, behind its `FAILURES:` line; what a test prints stands deeper. A
+  // test can still forge one behind a return, which a shown tail has as a line break: wording only.
+  const re = new RegExp(`(?:^|\\n)  - ${escaped}\\s+\\(exit timeout\\b`);
   return re.test(outputTail);
 }
 

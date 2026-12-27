@@ -2,7 +2,7 @@ import type { SimpleGit } from "simple-git";
 import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, quoteUntrustedText } from "./bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError } from "./repo-lock.js";
-import { lookUpLandedSquash,canonicalOpenOperation, stagedCanonicalDirtRefusalMessage, withoutGitAdvice,mergeTreeVerdict, changedPathSetDigest,parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
+import { lookUpLandedSquash,canonicalOpenOperation, stagedCanonicalDirtRefusalMessage, shownWithoutGitAdvice,mergeTreeVerdict, changedPathSetDigest,parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit } from "../vault/versioner.js";
@@ -1686,7 +1686,7 @@ export async function fastForwardCanonicalMain(
               }
             }
           }
-          return { ok: false, mayHaveLanded: headReadFailed, ...(quarantinedByCleanup ? { quarantined: true } : {}), ...(residuePossible ? { residuePossible: true } : {}), reason: `fast-forward failed: ${withoutGitAdvice((e as Error).message)}${undone ? ` (${undone})` : ""}` };
+          return { ok: false, mayHaveLanded: headReadFailed, ...(quarantinedByCleanup ? { quarantined: true } : {}), ...(residuePossible ? { residuePossible: true } : {}), reason: `fast-forward failed: ${shownWithoutGitAdvice((e as Error).message, true)}${undone ? ` (${undone})` : ""}` };
         }
         return await verifyLanded();
       } finally {

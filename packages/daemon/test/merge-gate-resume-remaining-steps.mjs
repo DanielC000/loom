@@ -117,15 +117,13 @@ try {
         // A real runGateSequential short-circuit: step 2 of 3 fails, step 3 never spawns — `steps` has
         // only TWO entries, exactly the specimen's own measured shape (op `900277f1`: steps.length < the
         // configured gate's own step count). outputTail carries a real `(exit timeout` marker for
-        // 'flaky-mid', at the START of the string (no leading newline — `gateOutputTailForRecord` strips
-        // control chars incl. `\n` via CONTROL_CHAR_RE before storage, and isTimeoutKillEntry's own regex
-        // anchors on `^` or a literal `\n`, so a leading `\n` here would be stripped and never match either
-        // anchor) — Code Review finding [4]: this is what proves mergeResumedGateResult preserves ATTEMPT
+        // 'flaky-mid', written as the harness writes it (two blanks, behind its `FAILURES:` line) — Code Review
+        // finding [4]: this is what proves mergeResumedGateResult preserves ATTEMPT
         // 1's own tail (not the resumed step's, which never mentions flaky-mid at all) for the
         // retryWarning's own isTimeoutKillEntry classification.
         return {
           passed: false, failedStep: "node packages/daemon/test/flaky-mid.mjs", failedStatus: 1, failedSignal: null, failedTimedOut: false,
-          outputTail: "- flaky-mid (exit timeout (120000ms)):", failingTest: "FAIL  flaky-mid", failingTestCount: 1, failTierTest: "FAIL  flaky-mid", failTierTestCount: 1, failTierAll: ["FAIL  flaky-mid"],
+          outputTail: "FAILURES:\n  - flaky-mid (exit timeout (120000ms)):", failingTest: "FAIL  flaky-mid", failingTestCount: 1, failTierTest: "FAIL  flaky-mid", failTierTestCount: 1, failTierAll: ["FAIL  flaky-mid"],
           steps: [{ step: "pnpm build", durationMs: 10, status: 0 }, { step: "node packages/daemon/test/flaky-mid.mjs", durationMs: 20, status: 1 }],
         };
       }

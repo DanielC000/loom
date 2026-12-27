@@ -26,6 +26,9 @@ import {
   canonicalFailureMessage,
 } from "./bounded.js";
 import { scrubLastWritten, scrubLines } from "../security/mask-credentials.js";
+import { VANISHING_CHARS } from "../security/invisible.js";
+import { neutraliseOneLineText } from "../sessions/neutralise-frames.js";
+import { isWithheld, maskableEnds } from "./shown-text.js";
 import { enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 
 // The WRITE side of the project git view — sibling to reader.ts (which stays read-only introspection).
@@ -220,7 +223,8 @@ export function stripClaudeSessionTrailer(message: string): { message: string; s
  *
  * @decision e06fa256 — trim, then compare: two `\s*` side by side in one pattern block the daemon on a hook's blanks. */
 function reasonPart(parts: string[]): string {
-  const said = parts.map((part) => part.trim());
+  // A part of characters that are removed later says nothing either.
+  const said = parts.map((part) => part.replace(VANISHING_CHARS, "").trim());
   const reason = said.findIndex((part) => /^(?:remote:\s*)?(?:error|fatal):/i.test(part));
   return parts[reason >= 0 ? reason : said.findLastIndex((part) => part !== "" && part !== "remote:")] ?? "";
 }
@@ -232,7 +236,19 @@ function reasonPart(parts: string[]): string {
 export function gitError(e: unknown): string {
   const msg = (e as Error)?.message ?? String(e);
   // @decision e06fa256 — a hook's or a remote's text reaches this line: keep its words, mask only credentials.
-  return scrubLastWritten(msg, reasonPart).split("\n").map((l) => l.trim()).filter(Boolean)[0] ?? "git operation failed";
+  // The first line that still says something once neutralised: one of invisible characters only is no reason.
+  // @decision 9a7fe016 — a planted hook chooses how long this is, and masking runs on the daemon's thread: bound it.
+  const masked = maskableEnds(msg, /\r(?!\n)/g);
+  const leftOut = masked === msg ? "" : ` (git printed ${msg.length} characters; Loom read only the start and the end)`;
+  // The note that a line was withheld says the length itself: a line git printed is read in front of it.
+  let note = "";
+  for (const line of scrubLastWritten(masked, reasonPart).split("\n")) {
+    const said = neutraliseOneLineText(line).trim();
+    if (!said) continue;
+    if (leftOut && isWithheld(said)) note ||= said;
+    else return `${said}${leftOut}`;
+  }
+  return note || "git operation failed";
 }
 
 /** A write's failure text: a work-tree refusal carries its remedy (card 2bc8a1e5), anything else is {@link gitError}. */

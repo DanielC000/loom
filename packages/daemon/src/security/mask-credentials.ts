@@ -4,19 +4,19 @@
  * {@link QUERY_KEYS} parameters. NOT recognised: a bare token, an `NPM_TOKEN=`-style variable (ordinary scripts
  * and docs print the name), a `Bearer` header, `--password x`, a JSON key, a `key: value` form, a quoted value
  * holding a space, a scp or proxy form without `//`, a JSON-escaped `https:\/\/`, a percent-encoded URL,
- * userinfo holding a space, a line break, `/`, `?` or `#` (or a quote directly before `,`, `}` or `]`), a key
- * cut from its value, and, in gate output, a colour code inside a key or a URL.
+ * userinfo holding a space, a line break, `/`, `?` or `#` (or a quote directly before `,`, `}` or `]`), and a key
+ * cut from its value.
  *
  * @decision e06fa256 — text with no credential must come back byte-identical: gate output is data.
  * @decision e06fa256 — the Rust port shares these rules: change one only with `test/fixtures/mask-rows.json`.
  */
 
+import { CODE_BODIES, COMPLETE_CODES, DESIGNATIONS, INVISIBLE_CHARS, TERMINAL_CODES, TERMINAL_SEQUENCES as SEQUENCES, UNSEEN_AT, VANISHING_CHARS } from "./invisible.js";
+
 /** Controls, line separators and bidirectional overrides: each can forge or disguise what a line says. */
 const CONTROLS = /[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
 /** {@link CONTROLS} but the tab, the line feed and the carriage return, for text that is several lines. */
 const CONTROLS_BUT_RETURNS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
-/** A whole CSI or OSC terminal sequence, 7-bit or 8-bit. Neither runs past the end of its line. */
-const SEQUENCES = /(?:\u001b\[|\u009b)[ -?]*[@-~]?|(?:\u001b\]|\u009d)[^\n\u0007\u001b\u009c]*(?:\u001b\\?|[\u0007\u009c])?/g;
 /** White space, as `\s` but for the byte-order mark, which a value or a userinfo may hold. */
 const SPACE = "\\t\\n\\v\\f\\r \\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
 /** Put before an `_auth` that is a key while the text still holds what stripping removes, and taken out after the
@@ -26,9 +26,9 @@ const MARK = "\uffff";
 /** The codes that may stand in front of a value, or in front of the return that cuts a userinfo: a CSI (`ESC [` or
  *  U+009B, parameters, a final character), an `ESC (` designation, SO and SI (`tput sgr0` writes these). No OSC: its
  *  payload has no bound, and a repeated key would rescan it. */
-const CODE = /(?:\u001b\[|\u009b)[0-?]*[@-~]|\u001b[()*+][0-~]|[\u000e\u000f]/y;
+export const CODE = /(?:\u001b\[|\u009b)[0-?]*[@-~]|\u001b[()*+][0-~]|[\u000e\u000f]/y;
 /** {@link CODE}, or a {@link CODE_MARKS} character that stands for one. */
-const SKIPPED = new RegExp(`${CODE.source}|[\\ufdd0-\\ufdef\\ufffe]`, "y");
+export const SKIPPED = new RegExp(`${CODE.source}|[\\ufdd0-\\ufdef\\ufffe]`, "y");
 /** Noncharacters, one of which stands for a code that stripping takes out ({@link codeRuns}). The first that the
  *  text does not hold is used, so no character of the text's own is ever taken out with it. */
 const CODE_MARKS = ["\ufffe", ...Array.from({ length: 32 }, (_, i) => String.fromCharCode(0xfdd0 + i))];
@@ -62,7 +62,9 @@ const AUTHORITY_END = new RegExp(`[${SPACE}/?#]|["'](?=[,}\\]])`);
 /** Userinfo that is no credential: none at all (`//@ts-ignore`), and ssh's plain `git` user. */
 const READABLE_USERINFO = new Set(["", "git"]);
 
-type Span = [start: number, end: number];
+/** A credential's place, and where the key or the `//` that says it is one stands. A span without that is what a code
+ *  holds. */
+type Span = [start: number, end: number, key?: number];
 
 /** Does the terminal code that ends at `end` close with its letter? A real CSI (`ESC [` or U+009B), or a colour
  *  code written without its ESC (`[31m`). The walk back crosses parameter characters only, never a letter or a
@@ -177,24 +179,126 @@ function userinfo(text: string): Span[] {
     const end = part.search(AUTHORITY_END);
     const sign = part.slice(0, end < 0 ? part.length : end).lastIndexOf("@");
     const cut = end < 0 ? null : cutUserinfo(text, at, part.slice(0, end), sign >= 0);
-    if (cut) found.push(...cut);
-    else if (sign >= 0 && !READABLE_USERINFO.has(part.slice(0, sign))) found.push([at, at + sign]);
+    if (cut) found.push(...cut.map(([start, end]): Span => [start, end, at - 2]));
+    else if (sign >= 0 && !READABLE_USERINFO.has(part.slice(0, sign))) found.push([at, at + sign, at - 2]);
     at += part.length;
   }
   return found;
 }
 
-/** Where the value that may follow the `=` ending at `at` starts: past blanks and quotes, each with the codes in
- *  front of it. Codes directly before the value are the value's start. Without `blanks` a blank counts only behind a
- *  code, which no source text has. Walked by hand: one repeating pattern overflows the stack on a long run. */
-function valueStart(text: string, at: number, blanks: boolean): number {
-  for (let coded = false;;) {
-    const next = pastCodes(text, at);
-    coded ||= next > at;
+/** A CSI with more parameters than this is no colour code: a mask of the value behind it does not cover it. */
+const PARAMETERS = 16;
+/** Parameters as a program writes them: at most {@link PARAMETERS} characters, no number of them over three digits.
+ *  Anything else behind a key may be the value, and is masked inside its code. */
+const ORDINARY_PARAMETERS = /^(?!.{17})[<=>?]?\d{0,3}(?:[;:]\d{0,3})*[ !"#$']?$/;
+
+/** White space, at which a value is empty. */
+const AT_SPACE = new RegExp(`[${SPACE}]`);
+/** What would end a value. */
+const IN_A_CODE = new RegExp(`[${SPACE}"']`);
+
+/** What a code of {@link UNSEEN_AT} holds, by its groups: a title's text, a device string's body, or parameters that
+ *  are not {@link ORDINARY_PARAMETERS}; "" for every other. */
+function heldBy(params?: string, title?: string, body?: string): string {
+  return params === undefined ? title ?? body ?? "" : ORDINARY_PARAMETERS.test(params) ? "" : params;
+}
+
+/** What a walk of {@link valueStart} came to: where it stopped, and the last place it set the value's start to. */
+type Walk = { end: number; from: number };
+
+/** What the walks over ONE text share: what some of them came to, by places they stood at (twice the place, and one
+ *  more where it passed a blank there), what the codes they went through hold, and the places of {@link IN_A_CODE}. */
+type Walks = { seen: Map<number, Walk>; hidden: Span[]; held: Set<number>; stops?: number[] };
+
+const walksOver = (): Walks => ({ seen: new Map(), hidden: [], held: new Set() });
+
+/** A walk is remembered at every this many of the places where another can come to it, so one that joins goes at most
+ *  that far again, and a long text leaves few entries: a `Map` has a limit, which 16 MiB of places went over. */
+const JOIN_EVERY = 16;
+
+/** Is there what would end a value from `from` up to `end`? Asked by places, for the whole text once: the walks that
+ *  join would each read the same stretch again. */
+function endsWithin(text: string, from: number, end: number, walks: Walks): boolean {
+  if (from >= end) return false;
+  walks.stops ??= Array.from(text.matchAll(new RegExp(IN_A_CODE, "g")), (found) => found.index);
+  return (walks.stops[upTo(walks.stops, end - 1) - 1] ?? -1) >= from;
+}
+
+/** Where the value that may follow the `=` ending at `at` starts: past blanks and quotes, each with what shows
+ *  nothing in front of it. That is the value's start where something visible follows it, but for a code that was not
+ *  ended, a title, a DCS-like string or a long CSI: there the value starts behind the introducer or the whole of it,
+ *  so that a step which takes the sequence out takes the mask along. What such a code holds, and a CSI's parameters
+ *  that are not {@link ORDINARY_PARAMETERS}, are put into `walks.hidden`: a step that takes single characters out shows
+ *  them. Without `blanks` a blank counts only behind a code, which no source text has. Walked by hand: one repeating
+ *  pattern overflows the stack on a long run.
+ *
+ *  What is left of a walk depends only on where it stands and on whether it passes a blank there, so a walk that comes
+ *  to where another stood takes the rest from it: the same end, and the same start where that one set it further on.
+ *  The answer is that of walking the whole way. A walk comes into a run of blanks and quotes only at its start (an `=`
+ *  or a code stands in front), so nothing is asked or remembered inside one.
+ *
+ * @decision 9a7fe016 — what shows nothing is no value: masked, its `***` stands for one, and the real value behind a
+ * blank or a line break is shown.
+ * @decision 9a7fe016 — never pass a key over on the argument that its walk would end where another did: join the walks,
+ * or a worker who chooses the text either shows a value or makes the cost the square of it. */
+function valueStart(text: string, at: number, blanks: boolean, walks: Walks): number {
+  let from = at;
+  let next = at;
+  const stood: number[] = [];
+  let places = 0;
+  for (let coded = false, inRun = false;;) {
+    if (!inRun) {
+      const state = next * 2 + (blanks || coded ? 1 : 0);
+      const joined = walks.seen.get(state);
+      if (joined) {
+        if (joined.from > next) from = joined.from;
+        next = joined.end;
+        break;
+      }
+      if (++places % JOIN_EVERY === 0) stood.push(state);
+    }
+    inRun = false;
+    UNSEEN_AT.lastIndex = next;
+    const code = UNSEEN_AT.exec(text);
+    if (code) {
+      const { csi, params, final, osc, title, end, str, body, stop } = code.groups!;
+      const intro = csi ?? osc ?? str;
+      // what stripping and the runner's own marks stand for, as {@link SKIPPED} has it
+      coded ||= csi ? final !== undefined : after(SKIPPED, text, next) >= 0;
+      if (intro && (csi ? final : end ?? stop) === undefined) {
+        next += intro.length;
+        from = next;
+        continue;
+      }
+      const inner = heldBy(params, title, body);
+      // once for each code: what it holds is decided by where it stands
+      if (inner && !walks.held.has(next)) {
+        walks.held.add(next);
+        walks.hidden.push([next + intro!.length, next + intro!.length + inner.length]);
+      }
+      next += code[0].length;
+      if (osc || str || (csi && inner.length > PARAMETERS)) from = next;
+      continue;
+    }
+    const mark = after(SKIPPED, text, next);
+    if (mark >= 0) {
+      coded = true;
+      next = mark;
+      continue;
+    }
     const found = text[next];
-    if (!(found === '"' || found === "'" || ((found === " " || found === "\t") && (blanks || coded)))) return at;
-    at = next + 1;
+    if (found === '"' || found === "'" || ((found === " " || found === "\t") && (blanks || coded))) {
+      from = next += 1;
+      inRun = true;
+      continue;
+    }
+    break;
   }
+  const walk = { end: next, from };
+  for (const state of stood) walks.seen.set(state, walk);
+  const found = text[next];
+  // A stepped code may hold a blank or a quote (a CSI's intermediate): the value's end would be found there.
+  return found === undefined || AT_SPACE.test(found) || endsWithin(text, from, next, walks) ? next : from;
 }
 
 /** The runs of codes between an `=` and a blank or quote, as `[from, to]`. Stripping would take out what says that a
@@ -213,7 +317,13 @@ function codeRuns(text: string): Span[] {
     if (sequence && sequence.index <= at) continue;
     const end = pastCodes(text, at + 1, CODE);
     // nor a run that holds an `@`, a code's final character: the gate's own stripping keeps it, as a userinfo's sign
-    if (end > at + 1 && /[ \t"']/.test(text[end] ?? "") && !text.slice(at + 1, end).includes("@")) runs.push([at + 1, end]);
+    // In front of a line break only a run with an `ESC (`: stripping takes its ESC alone and leaves a `(B` that reads
+    // as a value, with the real one behind the break.
+    const run = text.slice(at + 1, end);
+    if (run && !run.includes("@") && (/[ \t"']/.test(text[end] ?? "") || (/[\r\n]/.test(text[end] ?? "") && /\u001b[()*+]/.test(run)))) runs.push([at + 1, end]);
+    // A walk never starts inside a run that was walked: a designation may end in `=`, and a chain of them would be
+    // walked from each.
+    at = Math.max(at, end - 1);
   }
   return runs;
 }
@@ -238,24 +348,24 @@ function codes(text: string): { mark: string; runs: Span[] } {
 }
 
 /** Where the value behind `key` (sticky, ending in the `=`) starts when it matches at `at`, or -1. */
-function valueOf(key: RegExp, text: string, at: number, blanks: boolean): number {
+function valueOf(key: RegExp, text: string, at: number, blanks: boolean, walks: Walks): number {
   const sign = after(key, text, at);
-  return sign < 0 ? -1 : valueStart(text, sign, blanks);
+  return sign < 0 ? -1 : valueStart(text, sign, blanks, walks);
 }
 
 /** Where the value of the assignment key that starts at `at` begins, or -1. */
-function assigned(text: string, at: number): number {
+function assigned(text: string, at: number, walks: Walks): number {
   ASSIGNMENT.lastIndex = at;
   const key = ASSIGNMENT.exec(text);
-  return !key || (key[1]!.toLowerCase() === "_auth" && inAWord(text, at)) ? -1 : valueStart(text, ASSIGNMENT.lastIndex, true);
+  return !key || (key[1]!.toLowerCase() === "_auth" && inAWord(text, at)) ? -1 : valueStart(text, ASSIGNMENT.lastIndex, true, walks);
 }
 
-/** Where the value of the parameter whose separator stands at `at` begins, or -1. */
-function queried(text: string, at: number): number {
-  if (text[at] === ";") return valueOf(AFTER_SEMICOLON, text, at + 1, false);
-  if (text[at] === "#") return valueOf(AFTER_HASH, text, at + 1, false);
+/** Where the value of the parameter whose separator stands at `at` begins, or -1. Behind a `;` or a `#` no blank
+ *  stands around the `=`, so that walk stops at a plain blank. */
+function queried(text: string, at: number, walks: Walks): number {
+  if (text[at] === ";" || text[at] === "#") return valueOf(text[at] === ";" ? AFTER_SEMICOLON : AFTER_HASH, text, at + 1, false, walks);
   const amp = text.startsWith("&amp;", at);
-  const value = valueOf(AFTER_URL_SEPARATOR, text, at + (amp ? 5 : 1), true);
+  const value = valueOf(AFTER_URL_SEPARATOR, text, at + (amp ? 5 : 1), true, walks);
   // code such as `a&sig==b`: after a plain `&`, a second `=` directly behind the first and no third one
   const compares = text[at] === "&" && !amp && value >= 0 && text[value - 1] === "=" && text[value] === "=" && text[value + 1] !== "=";
   return compares ? -1 : value;
@@ -289,18 +399,97 @@ function values(text: string, starts: RegExp, find: (text: string, at: number) =
     if (start < 0 || start < copied) continue;
     const end = endOfValue(text, start, ends, held);
     if (end > start) {
-      found.push([start, end]);
+      found.push([start, end, index]);
       copied = end;
     }
   }
   return found;
 }
 
-/** Where the credentials of `text` are. */
-function secrets(text: string): Span[] {
+/** Where the credentials of `text` are, as it stands. */
+function secretsAsWritten(text: string): Span[] {
   const held = userinfo(text);
-  return [held, values(text, /_/g, assigned, ASSIGNED_END, held), values(text, /[?&;#]/g, queried, QUERIED_END, held)].flat();
+  const walks = walksOver();
+  const assignments = values(text, /_/g, (t, at) => assigned(t, at, walks), ASSIGNED_END, held);
+  const queries = values(text, /[?&;#]/g, (t, at) => queried(t, at, walks), QUERIED_END, held);
+  return [held, assignments, queries, walks.hidden].flat();
 }
+
+/** Is there anything in a text that a view takes out? Not global, so `test` keeps no place. */
+const HOLDS_VANISHING = new RegExp(VANISHING_CHARS.source, "u");
+
+/** What a view takes out as a terminal reads it, in three readings: without the sequences, which leaves what follows
+ *  a lone ESC to be part of a key; without every whole code; and without the complete codes, which leaves what a
+ *  title without an end holds. Each finds what the others cannot. */
+const READINGS = [SEQUENCES, TERMINAL_CODES, COMPLETE_CODES].map((codes) => [codes, DESIGNATIONS, VANISHING_CHARS]);
+/** Is there anything only the second reading takes out, and a title for the third to read otherwise? */
+const HOLDS_MORE_CODES = /\u001b|[\u0090\u0098\u009e\u009f]/;
+const HOLDS_TITLE = /\u001b\]|\u009d/;
+const readings = (text: string): RegExp[][] => READINGS.slice(0, HOLDS_TITLE.test(text) ? 3 : HOLDS_MORE_CODES.test(text) ? 2 : 1);
+
+/** The controls that stand alone: none is white space, ends or starts a code, or ends a title. Taken out, they leave
+ *  every code whole, so a key split by one is read while what a title behind it holds is still in its title. */
+const LONE_CONTROLS = /[\u0000-\u0006\u0008\u000e-\u001a\u001c-\u001f\u0080-\u008f\u0091-\u0097\u0099\u009a]/g;
+const HOLDS_LONE = new RegExp(LONE_CONTROLS.source);
+/** The views that keep the codes: without what nobody sees, and without the lone controls too. */
+const invisibly = (text: string): RegExp[][] => HOLDS_LONE.test(text) ? [[INVISIBLE_CHARS], [INVISIBLE_CHARS, LONE_CONTROLS]] : [[INVISIBLE_CHARS]];
+
+/** Where the credentials of `text` are. Beside the text itself it looks at it without the characters nobody sees
+ *  and, unless the caller has stripped it, without what a terminal reads as well. A control character is never taken
+ *  out ALONE: the rest of its sequence would then read as part of a value or a port, and text with no credential
+ *  would change.
+ *
+ * @decision 9a7fe016 — what a later step removes hides no credential: look through all of it, and mask the ORIGINAL
+ * text, never the view.
+ * @decision 9a7fe016 — never take sequences out of a view of stripped text: what a strip left of one, or a code's
+ * mark, then reads as another, and hiding depends on the mark. Exported for the row that counts the spans. */
+export function secrets(text: string, stripped = false): Span[] {
+  const written = secretsAsWritten(text);
+  if (!HOLDS_VANISHING.test(text)) return written;
+  const keys = new Set(keyStarts(text));
+  const views = stripped ? [[INVISIBLE_CHARS]] : [...invisibly(text), ...readings(text)];
+  // as written only: a view is not looked through again, or one that keeps an ESC would never end
+  const found = views.flatMap((strips) => secretsStripped(text, keys, strips, secretsAsWritten));
+  return written.concat(outsideCodes(text, found), stripped ? [] : inBodies(text));
+}
+
+/** The credentials a title or a device string holds whose key only reads once what nobody sees and the controls are
+ *  gone from it: each such body is judged by itself, or no view that takes the code out whole would look at it. */
+function inBodies(text: string): Span[] {
+  return [...text.matchAll(CODE_BODIES)].flatMap((code) => {
+    const body = code[1]!;
+    // every credential a body can hold has a `=` or an `@`
+    if (!/[=@]/.test(body) || !HOLDS_VANISHING.test(body)) return [];
+    const from = code.index + code[0].length - body.length;
+    return secretsStripped(body, new Set(keyStarts(body)), [VANISHING_CHARS], secretsAsWritten)
+      .map(([start, end]): Span => [from + start, from + end]);
+  });
+}
+
+/** `spans`, but one that lies wholly inside a complete code with its key in front of that code is what the code holds,
+ *  or nothing: a view that took only the ESC out reads the rest of the code as a value.
+ *
+ * @decision 9a7fe016 — never drop a find whose key stands in the code with it, and never drop what the code holds: a
+ * key split by what only a view reads through is found by nothing else. */
+function outsideCodes(text: string, spans: Span[]): Span[] {
+  const codes = [...text.matchAll(COMPLETE_CODES)];
+  if (!codes.length) return spans;
+  const starts = codes.map((code) => code.index);
+  return spans.flatMap((span): Span[] => {
+    const [start, end, key] = span;
+    const code = codes[upTo(starts, start) - 1];
+    if (!code || end > code.index + code[0].length || key === undefined || key >= code.index) return [span];
+    // What the code holds is read by the pattern that found it: a second one can end earlier and leave the rest.
+    const { params, title, body } = code.groups!;
+    const inner = heldBy(params, title, body);
+    // behind the introducer, of two characters from ESC and of one in 8 bits
+    const from = code.index + (code[0][0] === "\u001b" ? 2 : 1);
+    return inner ? [[from, from + inner.length]] : [];
+  });
+}
+
+/** {@link maskCredentials} for a text the caller has stripped. */
+const maskStripped = (text: string): string => masked(text, secrets(text, true));
 
 /** `text` with the union of `spans` masked. */
 function masked(text: string, spans: Span[]): string {
@@ -321,9 +510,78 @@ export function maskCredentials(text: string): string {
   return masked(text, secrets(text));
 }
 
-/** Where an `_auth` that is a key starts, as the text stands. */
+/** A text with some of its characters taken out or marks put in, and where each of its places stands in the text it
+ *  was made from. */
+type View = { text: string; place: (at: number) => number };
+
+/** How many of the ascending `places` are at most `at`. */
+function upTo(places: number[], at: number): number {
+  let low = 0;
+  let high = places.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (places[middle]! <= at) low = middle + 1;
+    else high = middle;
+  }
+  return low;
+}
+
+/** `view` without what `strip` matches. It copies the slices between and remembers only where something went, so the
+ *  cost does not grow with one entry for each character. */
+function without(view: View, strip: RegExp): View {
+  const { text, place } = view;
+  const parts: string[] = [];
+  const cuts: number[] = [];
+  const gone = [0];
+  let copied = 0;
+  let length = 0;
+  for (const found of text.matchAll(strip)) {
+    parts.push(text.slice(copied, found.index));
+    length += found.index - copied;
+    copied = found.index + found[0].length;
+    cuts.push(length);
+    gone.push(gone[gone.length - 1]! + found[0].length);
+  }
+  if (!cuts.length) return view;
+  parts.push(text.slice(copied));
+  return { text: parts.join(""), place: (at) => place(at + gone[upTo(cuts, at)]!) };
+}
+
+/** `text` without what `strips` match, one after the other. */
+const viewOf = (text: string, strips: RegExp[]): View => strips.reduce(without, { text, place: (at: number) => at });
+
+/** `view` with a {@link MARK} before each `_` that stands at one of `keys` in the text. */
+function withKeyMarks(view: View, keys: Set<number>): View {
+  const { text, place } = view;
+  const marks: number[] = [];
+  let out = "";
+  let copied = 0;
+  for (let at = text.indexOf("_"); at >= 0; at = text.indexOf("_", at + 1)) {
+    if (!keys.has(place(at))) continue;
+    out += text.slice(copied, at);
+    marks.push(out.length);
+    out += MARK;
+    copied = at;
+  }
+  if (!marks.length) return view;
+  return { text: out + text.slice(copied), place: (at) => place(at - upTo(marks, at - 1)) };
+}
+
+/** Where an `_auth` that is a key starts: in the text, and in what each remover leaves of it, with its place in the
+ *  text. There it is judged whether it ends a word.
+ *
+ * @decision 9a7fe016 — never look for a key with a pattern that skips between its letters: a worker chooses the text,
+ * and such a pattern held the daemon for minutes. Look for plain `_auth` in views. */
 function keyStarts(text: string): number[] {
-  return Array.from(text.matchAll(/_(?=auth)/gi), (key) => key.index).filter((at) => !inAWord(text, at));
+  const found = new Set<number>();
+  for (const strips of HOLDS_VANISHING.test(text) ? [[], [VANISHING_CHARS], ...readings(text)] : [[]]) {
+    const view = viewOf(text, strips);
+    for (const key of view.text.matchAll(/_auth/gi)) {
+      const at = view.place(key.index);
+      if (!inAWord(text, at)) found.add(at);
+    }
+  }
+  return [...found].sort((a, b) => a - b);
 }
 
 /** `text`, which begins at `from` of the text `keys` were found in, with a {@link MARK} before each of them.
@@ -333,59 +591,65 @@ function marked(text: string, keys: number[], from = 0): string {
   return [0, ...cuts].map((at, i) => text.slice(at, cuts[i]).replaceAll(MARK, "")).join(MARK);
 }
 
-/** Mark, strip, mask, unmark: stripping can join a word to an `_auth` behind it, which then no longer reads as a
- *  key. The mark only adds keys. A text's own MARK leaves only with them, and may have split a key or a URL until
- *  then: mask once more.
+/** `text` without its codes and `controls`, masked: for every text that is shown or stored. It is judged twice, as
+ *  written and as it then stands, and both finds are masked in what stands: a code can hold a character of a key or
+ *  of a `//`, and taking it out can make one. A find that was nothing but code leaves no `***`. `joins` matches the
+ *  single breaks a caller goes on to make blanks, or to pick a part behind: both are judged with those as blanks too,
+ *  while a key that a code holds is still there to be found.
  *
+ * @decision 9a7fe016 — never mask only what is left of a text, nor only what was written: map both finds onto what
+ * stands, and take out whole codes only, so that no later step meets a part of one.
  * @decision e06fa256 — never mask the values BEFORE stripping instead: that can cut a sequence or a `//` in two
  * and SHOW what follows. */
-function strippedThenMasked(input: string, strip: (marked: string) => string): string {
-  const { mark, runs } = codes(input);
-  const text = withCodeMarks(input, runs, mark);
-  let prepared = "";
-  let copied = 0;
-  for (const at of keyStarts(text)) {
-    prepared += text.slice(copied, at) + MARK;
-    copied = at;
-  }
-  const shown = maskCredentials(maskCredentials(strip(prepared + text.slice(copied))).replaceAll(MARK, ""));
-  return runs.length ? shown.replaceAll(mark, "") : shown;
+function cleanedAndMasked(input: string, controls: RegExp, joins?: RegExp): string {
+  // Stripping can join a word to an `_auth` behind it, which then no longer reads as a key: a mark keeps it one.
+  const view = withKeyMarks(viewOf(input, [new RegExp(MARK, "g"), TERMINAL_CODES, controls]), new Set(keyStarts(input)));
+  /** How much of the view lies in front of the place `at` of the text. */
+  const inView = (at: number): number => {
+    let low = 0;
+    let high = view.text.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (view.place(middle) < at) low = middle + 1;
+      else high = middle;
+    }
+    return low;
+  };
+  /** As it stands and, where asked and there is one, with a blank for each break of `joins`. Both are of one length,
+   *  so the places are the same. */
+  const judged = (text: string, find: (text: string) => Span[]): Span[] => {
+    const joined = joins ? text.replace(joins, " ") : text;
+    return joined === text ? find(text) : find(text).concat(find(joined));
+  };
+  const written = judged(input, secrets).map(([start, end]): Span => [inView(start), inView(end)]);
+  const spans = written.filter(([start, end]) => end > start).concat(judged(view.text, (t) => secrets(t, true)));
+  // A text's own MARK leaves with the marks, and may have split a key or a URL until then: mask once more.
+  return maskStripped(masked(view.text, spans).replaceAll(MARK, ""));
 }
 
 /** One line, such as a file name: no control character, no credential. */
 export function scrub(text: string): string {
-  return strippedThenMasked(text, (t) => t.replace(SEQUENCES, "").replace(CONTROLS, ""));
+  return cleanedAndMasked(text, CONTROLS);
 }
 
-/** A child's output or an error text: its lines are kept. Sequences and controls go BEFORE the masking, since a
- *  colour code inside a key or a URL would hide it.
+/** {@link scrubLines} with the returns left as they are, for a caller that has still to take a line out of the text. */
+export function scrubKeepingReturns(text: string, joins?: RegExp): string {
+  return cleanedAndMasked(text, CONTROLS_BUT_RETURNS, joins);
+}
+
+/** A child's output or an error text: its lines are kept. Codes and controls go, since a colour code inside a key or
+ *  a URL would hide it.
  *
  * @decision e06fa256 — turn returns into line feeds only AFTER the masking: a userinfo cut by one is judged by it. */
 export function scrubLines(text: string): string {
-  return strippedThenMasked(text, (t) => t.replace(SEQUENCES, "").replace(CONTROLS_BUT_RETURNS, "")).replace(/\r\n?/g, "\n");
+  return scrubKeepingReturns(text).replace(/\r\n?/g, "\n");
 }
 
 /** Where the credentials of `name` are that show once `strips` are taken out of it, as places in `name` itself. */
-function secretsStripped(name: string, keys: Set<number>, strips: RegExp[]): Span[] {
-  let left = Array.from({ length: name.length }, (_, at) => at);
-  let view = name;
-  for (const strip of [new RegExp(MARK, "g"), ...strips]) {
-    const gone = new Uint8Array(view.length);
-    for (const found of view.matchAll(strip)) gone.fill(1, found.index, found.index + found[0].length);
-    left = left.filter((_, at) => !gone[at]);
-    view = left.map((at) => name[at]).join("");
-  }
-  let text = "";
-  const place: number[] = [];
-  for (const at of left) {
-    if (keys.has(at)) {
-      text += MARK;
-      place.push(at);
-    }
-    text += name[at];
-    place.push(at);
-  }
-  return secrets(text).map(([start, end]): Span => [place[start]!, place[end - 1]! + 1]);
+function secretsStripped(name: string, keys: Set<number>, strips: RegExp[], find = secrets): Span[] {
+  const view = withKeyMarks(viewOf(name, [new RegExp(MARK, "g"), ...strips]), keys);
+  return find(view.text).filter(([start, end]) => end > start)
+    .map(([start, end, key]): Span => [view.place(start), view.place(end - 1) + 1, key === undefined ? undefined : view.place(key)]);
 }
 
 /** A repository's own name for something, to be quoted back so that a person can find it: as written, control
@@ -405,8 +669,7 @@ const lastWritten = (parts: string[]): string => parts.findLast((part) => part.t
 /** {@link scrubLines} for a caller that picks ONE line: of a line that a program wrote over (`\r`, a progress
  *  line) only one part is kept, {@link lastWritten} unless the caller picks another. */
 export function scrubLastWritten(text: string, pick: (parts: string[]) => string = lastWritten): string {
-  const shown = strippedThenMasked(text, (t) => t.replace(SEQUENCES, "").replace(CONTROLS_BUT_RETURNS, ""));
-  return shown.split("\n").map((line) => pick(line.split("\r"))).join("\n");
+  return cleanedAndMasked(text, CONTROLS_BUT_RETURNS, /\r(?!\n)/g).split("\n").map((line) => pick(line.split("\r"))).join("\n");
 }
 
 /** A bounded capture that evicted its start has cut its first line, which may have lost the `scheme://` or the key
@@ -421,13 +684,23 @@ export function dropCutLine(text: string, evicted: boolean): string {
 const CUT_START_CAP = 4096;
 
 /** A bounded capture dropped `dropped` off its front: what it has now dropped of the line the cut falls in, or
- *  null when that is too long to keep. Pass the previous result back in, starting from `""`. */
+ *  null when that is too long to keep. Pass the previous result back in, starting from `""`.
+ *
+ *  The line starts behind a line FEED: a title may hold a return, with the key in front of it. Only a line too long
+ *  to keep starts behind its last return, as a progress line writes itself over.
+ *
+ * @decision 9a7fe016 — never drop what stands in front of a lone return while it still fits: the cut behind it then
+ * showed what a title held. */
 export function growCutStart(start: string | null, dropped: string): string | null {
-  const at = Math.max(dropped.lastIndexOf("\n"), dropped.lastIndexOf("\r"));
-  const before = at < 0 ? start : "";
-  if (before === null) return null;
-  const grown = before + dropped.slice(at + 1);
-  return grown.length > CUT_START_CAP ? null : grown;
+  const feed = dropped.lastIndexOf("\n");
+  const before = feed < 0 ? start : "";
+  const grown = (before ?? "") + dropped.slice(feed + 1);
+  if (before !== null && grown.length <= CUT_START_CAP) return grown;
+  // the last return may stand in what was kept before, not in what was just dropped
+  const back = grown.lastIndexOf("\r");
+  if (back < 0) return null;
+  const rest = grown.slice(back + 1);
+  return rest.length > CUT_START_CAP ? null : rest;
 }
 
 const BLANKS = /[ \t]*/y;
@@ -445,13 +718,16 @@ function withoutLostStart(kept: string): string {
   const from = after(BLANKS, kept, 0);
   if (after(WORD, kept, from) < 0) return kept;
   let to = after(WORD_TO_SIGN, kept, from);
+  // joined, so that an `=` inside a code a walk went through does not walk the rest of it again
+  const walks = walksOver();
   if (to > from && (CODE_TAIL.test(kept.slice(from, to)) || pastCodes(kept, from) === to)) {
-    const value = valueStart(kept, to, true);
+    // what `valueStart` would set aside to be masked lies in front of the value, which is left out whole here
+    const value = valueStart(kept, to, true, walks);
     if (value > to) to = after(WORD_TO_SIGN, kept, value);
   }
   // stops at an `=`: the next key's, whose value the next turn takes
   for (let sign = after(SIGN, kept, to); sign >= 0; sign = after(SIGN, kept, to)) {
-    to = after(WORD_TO_SIGN, kept, valueStart(kept, sign, true));
+    to = after(WORD_TO_SIGN, kept, valueStart(kept, sign, true, walks));
   }
   return `${kept.slice(0, from)}***${kept.slice(to)}`;
 }
@@ -462,13 +738,17 @@ function withoutLostStart(kept: string): string {
  *
  * @decision e06fa256 — never mask a cut fragment on its own: it may have lost the `scheme://` or the key. */
 export function maskCut(start: string | null, kept: string): string {
-  if (start === null) return maskCredentials(withoutLostStart(kept));
-  if (!start) return maskCredentials(kept);
+  return maskCutWith(maskCredentials, start, kept);
+}
+
+function maskCutWith(mask: (text: string) => string, start: string | null, kept: string): string {
+  if (start === null) return mask(withoutLostStart(kept));
+  if (!start) return mask(kept);
   const end = kept.search(LINE_BREAK);
   const first = end < 0 ? kept : kept.slice(0, end);
   const line = start + first;
-  const masked = maskCredentials(line);
-  return (masked === line || !first ? first : masked) + maskCredentials(kept.slice(first.length));
+  const masked = mask(line);
+  return (masked === line || !first ? first : masked) + mask(kept.slice(first.length));
 }
 
 /** {@link maskCut} for a caller that strips a line itself: the `_auth` keys are marked in the joined line as it
@@ -482,7 +762,7 @@ export function maskCutStripped(start: string | null, kept: string, strip: (line
   const rest = withCodeMarks(kept, runs, mark, start?.length ?? 0);
   const keys = keyStarts((head ?? "") + rest);
   const cut = head === null ? null : strip(marked(head, keys));
-  const shown = maskCut(cut, strip(marked(rest, keys, head?.length ?? 0))).replaceAll(MARK, "");
+  const shown = maskCutWith(maskStripped, cut, strip(marked(rest, keys, head?.length ?? 0))).replaceAll(MARK, "");
   return runs.length ? shown.replaceAll(mark, "") : shown;
 }
 
