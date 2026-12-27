@@ -20,6 +20,8 @@ const GATE = { gateCommand: "node -e 0" };
 async function held() {
   const s = await setup();
   const tip = head(s.wt);
+  // Main moves first, so the landed commit never has the branch tip's sha (in the same second it otherwise would).
+  commit(s.repo, "before-landing.txt", "x\n", "main moved");
   git(s.repo, `cherry-pick ${tip}`);
   const landedSha = head(s.repo);
   commit(s.wt, "late.txt", "LATE\n", "late");
@@ -41,12 +43,25 @@ for (const [label, configure] of CONFIGS) {
   check(`(union: ${label}) ok, and HEAD holds main's change and the late commit`,
     r.ok === true && git(s.wt, "show HEAD:b.txt") === "MAIN-b" && git(s.wt, "show HEAD:late.txt") === "LATE" && read(s.wt, "b.txt") === "MAIN-b\n");
 }
-// End to end: the confirm of a held branch never takes main's change back off main.
-for (const [label, configure] of CONFIGS) {
+/** A held branch with its worker and manager, as a confirm sees it. */
+async function heldWorker(configure) {
   const { s, tip, landedSha } = await held();
-  configure(s);
+  configure?.(s);
   const ids = register(s, GATE);
   seedHeldBranch(db, { managerSessionId: ids.mgr, workerSessionId: ids.worker, taskId: s.task, branch: s.branch, assembledTip: tip, liveTip: tip, landedSha });
+  return { s, ids };
+}
+{
+  const { s, ids } = await heldWorker();
+  const r = await confirm(sessions, ids);
+  check("(confirm: no review) the late commit is refused and stays off main",
+    r.merged === false && /after its landing that no review covers/.test(r.reason ?? "") && read(s.repo, "late.txt") === null, r);
+}
+// End to end: the confirm of a held branch never takes main's change back off main.
+for (const [label, configure] of CONFIGS) {
+  const { s, ids } = await heldWorker(configure);
+  // What a branch got since its landing needs a review before a confirm lands it (card 5a432ac6).
+  await sessions.reviewWorkerMerge(ids.mgr, ids.worker);
   const r = await confirm(sessions, ids);
   check(`(confirm: ${label}) main keeps its own change`, read(s.repo, "b.txt") === "MAIN-b\n");
   // `pull.twohead=ours` still stops the confirm's squash, which card cb762c4b owns.

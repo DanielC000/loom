@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { treeDeathUnconfirmed } from "./bounded.js";
+import { askOnceMore, treeDeathUnconfirmed } from "./bounded.js";
 import { hiddenIndexEntries, type RawGit } from "./forward-preflight.js";
 import { bytesId, fileVersions, isVersion, linkId } from "./own-version.js";
 import { RepoQuarantinedError } from "./repo-lock.js";
@@ -62,6 +62,8 @@ export const STAGED_RESIDUE_ADVICE = "run `git diff --cached` in the canonical c
 export interface UndoContext {
   /** git in the repository's top folder. */
   read: RawGit;
+  /** The same, rejecting every exit other than 0: for the reads that decide what is taken back. */
+  strict: RawGit;
   /** The repository's top folder. */
   root: string;
   /** A kill-confirmed write at the top folder, with the owner's hooks off through `config`. */
@@ -176,9 +178,13 @@ function onlyRemoved(root: string, folder: string, seen: Map<string, Seen>, entr
   });
 }
 
-/** Note, just before a landing writes, how every path it would write looks. `from` is HEAD. */
-export async function noteBeforeLanding(raw: RawGit, root: string, from: string, to: string, stagedBefore: ReadonlySet<string> = new Set()): Promise<LandingNote> {
-  const fields = (await raw(["diff", "--raw", "--no-color", "--no-renames", "--no-abbrev", "-z", "--ignore-submodules=none", "--end-of-options", from, to])).split("\0");
+/**
+ * Note, just before a landing writes, how every path it would write looks. `from` is HEAD.
+ *
+ * @decision ba4a3a35 — what is written and the owner's marks are read through `strict`: no answer, no landing.
+ */
+export async function noteBeforeLanding(raw: RawGit, root: string, from: string, to: string, stagedBefore: ReadonlySet<string>, strict: RawGit): Promise<LandingNote> {
+  const fields = (await strict(["diff", "--raw", "--no-color", "--no-renames", "--no-abbrev", "-z", "--ignore-submodules=none", "--end-of-options", from, to])).split("\0");
   const entries: Entry[] = [];
   let unreadableName = false;
   for (let i = 0; i + 1 < fields.length; i += 2) {
@@ -187,6 +193,7 @@ export async function noteBeforeLanding(raw: RawGit, root: string, from: string,
     entries.push({ path: fields[i + 1]!, oldMode: oldMode!, newMode: newMode!, oldId: oldId!, newId: newId! });
   }
   const byPath = new Map(entries.map((e) => [e.path, e]));
+  // Silence here reads "modes count", which only leaves more in place.
   const modeCounts = process.platform !== "win32" && (await raw(["config", "--type=bool", "--default=true", "--get", "core.filemode"])).trim() !== "false";
   const seen = await look(raw, root, entries);
   const before = new Map<string, Noted>();
@@ -204,7 +211,7 @@ export async function noteBeforeLanding(raw: RawGit, root: string, from: string,
     before.set(e.path, { ...s, clean: (clean || gone) && !stagedBefore.has(e.path), ...(gone ? { gone } : {}) });
   }
   const noFolder = new Set(entries.flatMap((e) => above(e.path)).filter((dir) => { const st = lstat(path.join(root, dir)); return st === "absent" || (st !== "unknown" && !st.isDirectory()); }));
-  const marked = (await hiddenIndexEntries(raw)).skipWorktree;
+  const marked = (await hiddenIndexEntries(strict)).skipWorktree;
   const skipWorktree = new Set(entries.map((e) => e.path).filter((p) => marked.has(p)));
   return { entries, before, noFolder, stagedBefore: new Set(stagedBefore), skipWorktree, unreadableName, modeCounts };
 }
@@ -219,8 +226,11 @@ const stagedNow = async (raw: RawGit): Promise<Set<string>> =>
   new Set((await raw(["diff", "--cached", "--name-only", "--no-renames", "--ignore-submodules=none", "-z", "--end-of-options", "HEAD"])).split("\0").filter(Boolean));
 
 /** A folder of this cleanup's own under the common git dir; throws when either level is not a real folder. */
-async function newUndoFolder(raw: RawGit, root: string): Promise<{ dir: string; shown: string }> {
-  const common = path.resolve(root, (await raw(["rev-parse", "--git-common-dir"])).trim());
+async function newUndoFolder(strict: RawGit, root: string): Promise<{ dir: string; shown: string }> {
+  const answer = (await strict(["rev-parse", "--git-common-dir"])).trim();
+  const common = path.resolve(root, answer);
+  // @decision ba4a3a35 — an empty answer resolves to the checkout itself: nothing is moved into the owner's tree.
+  if (answer === "" || common === path.resolve(root)) throw new Error("git gave no answer to where its folder is");
   const holder = path.join(common, FOLDER);
   const real = (folder: string) => { const st = lstat(folder); if (typeof st === "string" || !st.isDirectory()) throw new Error(`${path.basename(folder)} in the git folder is not a plain folder`); };
   if (lstat(holder) === "absent") fs.mkdirSync(holder);
@@ -237,7 +247,12 @@ async function newUndoFolder(raw: RawGit, root: string): Promise<{ dir: string; 
  */
 export async function takeBackLanding(ctx: UndoContext, note: LandingNote, afterSquash: boolean): Promise<UndoResult> {
   const { read: raw, root } = ctx;
-  const staged = await stagedNow(raw);
+  // Before the first move, so a list that cannot be read may throw.
+  const staged = await stagedNow(ctx.strict);
+  // @decision ba4a3a35 — after the first write no unread list throws out of here: ask once more, finish what can be
+  // finished, say what could not be told, and always return `stopped` and the moved files.
+  const stagedLater = (): Promise<Set<string> | undefined> => askOnceMore(() => stagedNow(ctx.strict)).catch(() => undefined);
+  let untold: string | undefined;
   const planned = new Set(note.entries.map((e) => e.path));
   const foreign = [...staged].filter((p) => !planned.has(p) && !note.stagedBefore.has(p));
   if (foreign.length > 0) {
@@ -283,7 +298,7 @@ export async function takeBackLanding(ctx: UndoContext, note: LandingNote, after
       const s = await lookAgain(raw, root, note.entries, e, now.get(e.path)!);
       if ((s.kind !== "file" && s.kind !== "link") || unchanged(was, s) || e.oldMode === GITLINK || e.newMode === GITLINK) continue;
       if (!afterSquash && !landed(e, s)) continue;
-      try { undo ??= await newUndoFolder(raw, root); }
+      try { undo ??= await newUndoFolder(ctx.strict, root); }
       catch (error) { dropHooksFolder(); return nothingTaken("folder to move the files into", error); }
       shown = undo.shown;
       const name = String(++number).padStart(4, "0");
@@ -331,11 +346,15 @@ export async function takeBackLanding(ctx: UndoContext, note: LandingNote, after
           catch (error) { stopped = error; if (fatal(error)) break; }
         }
       }
-      if (opened === undefined && !fatal(stopped)) {
-        // Only from an index that is HEAD's again, or the landed content would be written back.
-        const still = await stagedNow(raw);
+      // Only from an index that is HEAD's again, or the landed content would be written back. Unread, it is taken to
+      // be HEAD's only where no write failed.
+      const still = opened === undefined && !fatal(stopped) ? await stagedLater() : undefined;
+      if (opened === undefined && !fatal(stopped) && still === undefined) {
+        untold = stopped === undefined ? "what is still staged could not be read; the files were put back from the index" : "what is still staged could not be read, so no file was put back";
+      }
+      if (opened === undefined && !fatal(stopped) && (still !== undefined || stopped === undefined)) {
         // Nothing is put where nothing was: an excluded or deleted file stays absent.
-        const restore = wanted.filter((e) => e.oldMode !== ABSENT && !note.before.get(e.path)!.gone && !still.has(e.path) && !stuck.includes(e.path)
+        const restore = wanted.filter((e) => e.oldMode !== ABSENT && !note.before.get(e.path)!.gone && !still?.has(e.path) && !stuck.includes(e.path)
           && ["absent", "below-file"].includes(kindAt(root, e.path, note.entries))).map((e) => e.path);
         for (const group of chunks(restore)) {
           // Without `-f` git refuses over a file that appeared meanwhile, and runs no hook. The disk says
@@ -353,16 +372,18 @@ export async function takeBackLanding(ctx: UndoContext, note: LandingNote, after
   }
 
   const after = await look(raw, root, note.entries);
-  const stillStaged = await stagedNow(raw);
+  const stillStaged = await stagedLater();
   const left = note.entries.filter((e) => {
     const was = note.before.get(e.path)!;
     const now = after.get(e.path)!;
     // A clean file that holds HEAD's version again is put back, whatever its line endings were before.
     const differs = !unchanged(was, now) && !(was.clean && holds(now, e.oldMode, e.oldId, note.modeCounts));
-    return differs || (stillStaged.has(e.path) && !note.stagedBefore.has(e.path));
+    return differs || (stillStaged ? stillStaged.has(e.path) && !note.stagedBefore.has(e.path) : wanted.includes(e));
   }).map((e) => e.path);
 
   const said: string[] = [];
+  if (untold !== undefined) said.push(untold);
+  if (stillStaged === undefined) said.push("what is staged afterwards could not be read, so every path taken back counts as left");
   if (opened !== undefined) said.push(`the index was not put back and nothing was restored: ${opened}`);
   if (moved.length > 0) {
     said.push(`${moved.length} file(s) were moved aside, not deleted, into ${shown} in the repository's git folder (list.txt there names them); a program that still has one open writes on into the moved copy`);

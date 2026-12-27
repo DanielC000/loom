@@ -146,7 +146,8 @@ try {
     // sample showed this nudge ARRIVE LATE at up to 1.7x a bare 30_000ms budget under real contention.
     await waitUntil(() => nudges.some((n) => n.target === P.mgrId && /\[loom:merge-batch-unverified\]/.test(n.text)), { timeoutMs: ambientScaledBudget(30_000, 3), intervalMs: 50, label: "merge-batch-unverified settle nudge" });
     const nudge = nudges.find((n) => n.target === P.mgrId && /\[loom:merge-batch-unverified\]/.test(n.text)).text;
-    check("(B) the nudge carries the pre-existing git-log/ALREADY_MERGED guidance", /check git log on the mainline branch/.test(nudge) && /ALREADY_MERGED/.test(nudge));
+    const mainline = git(repo, "rev-parse", "--abbrev-ref", "HEAD").toString().trim(); // `git init`'s default name varies
+    check("(B) the nudge carries the pre-existing git-log/ALREADY_MERGED guidance", new RegExp(`check \`git log ${mainline}\` for [0-9a-f]{40} \\(a revert may stand on top of it\\)`).test(nudge) && /ALREADY_MERGED/.test(nudge));
     check("(B) (DoD item 4) the nudge ALSO carries the NEW checkout-confirmation guidance", /confirm canonical is checked out on the mainline branch before any worker_merge_confirm/.test(nudge));
     check("(B) the nudge states NOTHING further was started", /NOTHING further was started/.test(nudge));
 

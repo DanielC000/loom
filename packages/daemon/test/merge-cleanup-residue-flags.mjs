@@ -85,10 +85,12 @@ const faulty = (fault) => (repoPath, blockTimeoutMs) => ({
 const TELLS_TO_CLEAR = /clear (it|that residue)( first)?\b/i;
 /** The `reset` the cleanup runs to put the index back fails, ordinarily. */
 const resetFails = (args) => { if (args[0] === "reset") throw new Error("simulated ordinary reset failure"); };
-/** The staged probe after the squash (its second occurrence) fails. */
+/** The entry check's and the post-squash probe's exact read; the list read between them asks with other arguments. */
+const isStagedProbe = (argv) => argv.join(" ") === "diff --cached --name-only";
+/** The staged probe after the squash (the second occurrence of those arguments) fails. */
 const stagedProbeFails = () => {
   let seen = 0;
-  return (args) => { if (args[0] === "diff" && args.includes("--cached") && args.includes("--name-only") && ++seen >= 2) throw new Error("simulated staged-diff probe failure"); };
+  return (args) => { if (isStagedProbe(args) && ++seen >= 2) throw new Error("simulated staged-diff probe failure"); };
 };
 const commitFails = (args) => { if (args[0] === "commit" && args[1] === "-F") throw new Error("simulated ordinary commit failure"); };
 /** A branch that adds one file, over a main checkout with an unstaged edit of the owner's. */
@@ -120,7 +122,7 @@ try {
     const factory = (repoPath, blockTimeoutMs) => ({
       raw: async (args) => {
         const argv = Array.isArray(args) ? args : [args];
-        if (argv[0] === "diff" && argv.includes("--cached") && argv.includes("--name-only")) {
+        if (isStagedProbe(argv)) {
           seen++;
           if (seen >= 2) throw new Error("simulated staged-diff probe failure");
         }

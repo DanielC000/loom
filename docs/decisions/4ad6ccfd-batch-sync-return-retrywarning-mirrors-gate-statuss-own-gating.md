@@ -28,7 +28,10 @@ fast-forward did afterward.
 
 - Do not pass `result.landed.length` to the `gatePassed:true` branch's `formatWeakerPassWarning` call —
   that branch means the retry-assisted gate DID pass but the fast-forward/HEAD-read afterward did not, so
-  asserting "ALL N land" there is false; pass `undefined` to omit the batch clause instead.
+  asserting "ALL N land" there is false; pass `undefined` to omit the batch clause instead. Narrowed by card
+  ba4a3a35: a later failure does not always mean nothing landed. Where main may have moved (`unverified` or
+  `mayHaveLanded`), pass the count with the formatter's "landed unknown" argument, which says it is not known
+  whether the batch landed. A missing value is never read as "landed" or as "not landed".
 - Do not gate this return's `retryWarning` on `retriedFile` truthy alone — require `retryPassed` to be a
   strict boolean too, mirroring `gate_status`'s own dispatch.
 

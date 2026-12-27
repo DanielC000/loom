@@ -852,6 +852,9 @@ function describeSoloRetained(branch: string, landedTip: string | undefined, liv
     ? `${what} — FINALIZED; only the branch ref was kept because it moved. The worktree is gone, so worker_merge_confirm cannot land it: cherry-pick its late commit(s) onto a follow-up card's worker (the branch stays HELD until then).`
     : `${what} — NOT finalized: branch and worktree kept, no task move. Review it with worker_merge, then land it with worker_merge_confirm.`;
 }
+/** What a text says before it advises any confirm while a quarantine stands. */
+const quarantinedOnce = "no confirm works while the repository is quarantined (a person clears it, unless the kill is confirmed late and it clears by itself); after that, and once";
+
 export type MergeBatchResult = {
   ok: boolean;
   /** @decision c85f842d — keep `opId` OPTIONAL, unlike the solo path's — this method has real early
@@ -881,7 +884,8 @@ export type MergeBatchResult = {
    *  worker is no longer this manager's lineage, or the confirm threw before admission). Absent only on the
    *  pre-batch early returns, where no fallback is attempted. */
   /** `heldByLandedCheck` (card 9b8e00bd): not started because main no longer holds what the branch landed, or that could not be checked. */
-  fallback: { workerSessionId: string; reason: string; started?: boolean; heldByLandedCheck?: boolean }[];
+  /** `mainUnread`: held because whether main still holds the branch's landed work could not be read. */
+  fallback: { workerSessionId: string; reason: string; started?: boolean; heldByLandedCheck?: boolean; mainUnread?: boolean }[];
   reason?: string;
   /** @decision 13571c71 — the batch was cancelled while queued: no gate ran, no verdict, NOTHING was started (no per-candidate fallback,
    *  unlike a red). `fallback` then lists each candidate as `started:false`. Absent on every other outcome. */
@@ -916,6 +920,14 @@ export type MergeBatchResult = {
   /** @decision cb762c4b — the refused fast-forward left something in the canonical checkout not as it was:
    *  no per-branch fallback; classified `"batch-residue"`, `NEVER_CACHED_OUTCOMES`. */
   residuePossible?: boolean;
+  /** The refused fast-forward may have moved main all the same: every notice says so, never "nothing landed". */
+  mayHaveLanded?: boolean;
+  /** With it or with `unverified`: the look the settle notice advises (the mainline by name, the commit, each
+   *  branch's `Loom-Worker-Branch` trailer and its files). */
+  lookFor?: string;
+  /** Set with `branchDiverted` when the checkout is on the expected branch and only HEAD is not the target
+   *  (further on or back). */
+  mainlineMovedPast?: boolean;
   /** Card 0e742b2a: set when the batch took the per-branch fallback because the merge gate is switched OFF and the project has compute-host legs: none ran. */
   hostLegsSkipped?: string;
   /** Card 0e742b2a: the batch refused because the project has a REQUIRED compute-host leg. That depends on config, not on any branch, so it
@@ -4276,6 +4288,9 @@ export class SessionService {
    * NOT prefix-resolved; a genuine retry replays the identical taskId string) / `merge:${workerSessionId}`.
    */
   private readonly pendingOps = new PendingOpRegistry();
+  /** The batch ops minted over each RESOLVED worker set, oldest first, with every candidate's tip at the mint. It names an
+   *  op, never copies its verdict; process-local. Read by {@link replayOrRefuseQuarantinedBatch}. */
+  private readonly batchOpsBySet = new Map<string, { opId: string; key: string; tips: Map<string, BatchTip> }[]>();
   /** @decision 8882e2ca — one-shot escalation timers (Code Review f3fa9002, Major 1): fires
    *  `notifyManagerOfIdleWorker` exactly when a kickoff's plausible-confirm window ends, for both
    *  tasked and taskless workers. See `armKickoffConfirmRecheck`/`clearKickoffConfirmRecheckTimer`. */
@@ -8576,15 +8591,12 @@ export class SessionService {
      *  gate where the landing is CONFIRMED not to have happened as claimed: a fast-forward forfeit
      *  (canonical main advanced mid-gate) or a confirmed branch divert (canonical checked out somewhere
      *  other than mainline) — see `MergeBatchResult.retryWarning`'s own three-case doc for the identical
-     *  enumeration. `retryWarning` below omits its "ALL N land" batch clause — WITHOUT touching
-     *  `batchBranchCount` itself — exactly when this reads `false`.
-     *  `undefined` carries a THIRD, distinct meaning here (card b801bad0 fix round 4), alongside the usual
-     *  "non-batch row"/"predates this field" ones: a batch "pass" whose fast-forward genuinely landed but
-     *  whose POST-landing re-read failed, so the landing could not be VERIFIED either way (`result.unverified`,
-     *  git/batch-merge.ts) — set here at line ~17664 as `result.unverified ? undefined : result.ok`. Never
-     *  read this `undefined` as "nothing to report" on a batch pass row; check `reason`/the durable
-     *  `batch_merge_ff_unverified` event instead. On a non-batch row, a "fail"/"cancelled"/"error" verdict
-     *  kind, or a row that predates this field, `undefined` means only that. */
+     *  enumeration. `retryWarning` below words its batch clause by all three answers.
+     *  `undefined` carries a THIRD, distinct meaning here, alongside the usual "non-batch row"/"predates this
+     *  field" ones: a batch "pass" for which it could not be told whether the batch landed (`unverified` or
+     *  `mayHaveLanded`, git/batch-merge.ts). Never read it as "landed" or as "not landed"; check `reason`/the
+     *  durable `batch_merge_ff_unverified` event instead. On a non-batch row, a "fail"/"cancelled"/"error"
+     *  verdict kind, or a row that predates this field, `undefined` means only that. */
     batchLanded?: boolean;
     /** Card a0d1165c, sibling of `retriedFile`/`retryPassed`/`retryWarning` immediately above — the SAME
      *  durable exposure for the OTHER retry that can produce a `passed:true` settled merge, the
@@ -8783,7 +8795,8 @@ export class SessionService {
           // a rescued single-file retry can still fail a LATER step, leaving retryPassed:true beside "fail"
           ...(payload?.retriedFile && typeof payload?.retryPassed === "boolean"
             ? { retryWarning: t.record.verdict === "pass"
-              ? formatWeakerPassWarning(payload.retriedFile, payload?.outputTail, batchRenderCount)
+              // @decision ba4a3a35 — a missing `batchLanded` is "not known", never "landed".
+              ? formatWeakerPassWarning(payload.retriedFile, payload?.outputTail, batchRenderCount, payload?.batchLanded === undefined)
               : payload.retryPassed
                 ? formatRetryRescuedButGateRejectedWarning(payload.retriedFile, payload?.batchBranchCount)
                 : formatRetryAlsoFailedWarning(payload.retriedFile, payload?.outputTail, payload?.batchBranchCount) }
@@ -26494,7 +26507,7 @@ export class SessionService {
       const detailText = `LANDING NOT CHECKED: Loom could not tell whether '${branch}' is already landed on main (${why}). This confirm landed nothing, and it says nothing against the branch. Run worker_merge_confirm again to look again. If it keeps happening, ask the owner; do not land, revert or delete anything by hand to get past it.`;
       const { suppressed, sha } = await rejectNotify("landing_unread", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
       evt("merge_rejected", { reason: "landing_unread", sha, ...(suppressed ? { suppressed: true } : {}) });
-      return { merged: false, reason: "could not tell whether this branch is already landed; nothing was landed", detailText, notified: !suppressed, opId: thisOpId, landingUnread: true, ...extra };
+      return { merged: false, reason: "could not tell whether this branch is already landed; this confirm landed nothing", detailText, notified: !suppressed, opId: thisOpId, landingUnread: true, ...extra };
     };
 
     // @decision 9b8e00bd — before the union-merge writes to the branch: later commits must not put back what main no longer
@@ -27855,7 +27868,9 @@ export class SessionService {
               // chain failure (transient included) is the correct, conservative behavior here.
               const chain = await verifyReviewedTipChain(repoPath, landingCheckPreHead!, heldStamp.head, { timeoutMs: this.gitOpMs }, this.extraUnionBasesForOwedBase(owedBase));
               if (!chain.ok) {
-                const why = `the worktree changed with a new commit while the ungated landing check was running (or while it queued/waited for the repo guard) — ${chain.reason} — its verdict no longer covers the tree that would be squashed; nothing was squashed; re-run worker_merge_confirm to re-check against the current tree`;
+                const why = chain.unanswered
+                  ? `the worktree's HEAD moved while the ungated landing check was running, and the new commit could not be checked: ${chain.reason}; nothing was squashed; run worker_merge_confirm again`
+                  : `the worktree changed with a new commit while the ungated landing check was running (or while it queued/waited for the repo guard) — ${chain.reason} — its verdict no longer covers the tree that would be squashed; nothing was squashed; re-run worker_merge_confirm to re-check against the current tree`;
                 const detailText = `${why}. This refusal is never cached.`;
                 const { suppressed, sha } = await rejectNotify("ungated_landing_check_stale", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
                 evt("merge_rejected", { reason: "ungated_landing_check_stale", sha, landingCheckOnly: true, ungatedLandingCheckOpId: landingCheckOpId, ...(suppressed ? { suppressed: true } : {}) });
@@ -29767,6 +29782,7 @@ export class SessionService {
     if (since && since.state !== "none") return this.verdictSinceLanding(since, { branch, repoPath, repoKey, projectId: projectId!, workerSessionId, live, last });
     if (!last || !Object.prototype.hasOwnProperty.call(last.detail ?? {}, "tip")) return { state: "never-reviewed", tip: live };
     const recorded = typeof last.detail?.tip === "string" && last.detail.tip ? last.detail.tip : null;
+    let unanswered = false;
     let why = recorded === null ? "the reviewed tip could not be read at review time" : live === null ? (tipGitFailure ? `the branch tip could not be read — git failed while reading it: ${tipGitFailure}` : "the branch tip could not be read") : "";
     if (recorded !== null && live !== null) {
       // Card 13fc5227 / bd9a483b (round 4): a held branch's union of main is built over its owed base (see
@@ -29778,10 +29794,14 @@ export class SessionService {
       const chain = await verifyReviewedTipChain(repoPath, recorded, live, { timeoutMs: this.gitOpMs }, this.extraUnionBasesForOwedBase(owed.kind === "range" ? owed.base : undefined));
       if (chain.ok) return { state: "unmoved", tip: live };
       why = chain.reason;
+      unanswered = chain.unanswered === true;
     }
     const short = (x: string | null) => (x ? x.slice(0, 8) : "unreadable");
-    const text = `${branch} advanced after your last worker_merge review (reviewed ${short(recorded)}, now ${short(live)}: ${why}) — the new content could not be verified as the reviewed work plus Loom's own union-merge of main, so it was NOT merged; ` +
-      `re-review with worker_merge, then re-run. (Loom's own union-merge of main does not count; a worker that was never reviewed is not refused.)`;
+    // @decision ba4a3a35 — never tell a manager the branch moved on when git never said so.
+    const text = unanswered
+      ? `Loom could not check ${branch} against your last worker_merge review (reviewed ${short(recorded)}, now ${short(live)}: ${why}), so it was NOT merged. This says nothing about the branch: run the confirm again.`
+      : `${branch} advanced after your last worker_merge review (reviewed ${short(recorded)}, now ${short(live)}: ${why}) — the new content could not be verified as the reviewed work plus Loom's own union-merge of main, so it was NOT merged; ` +
+        `re-review with worker_merge, then re-run. (Loom's own union-merge of main does not count; a worker that was never reviewed is not refused.)`;
     return { state: "moved", reviewed: recorded, live, text, why, tip: live };
   }
   /**
@@ -29821,6 +29841,8 @@ export class SessionService {
     if (recorded !== null && a.live !== null) {
       const chain = await verifyReviewedTipChain(a.repoPath, recorded, a.live, { timeoutMs: this.gitOpMs }, this.extraUnionBasesForOwedBase(owed.kind === "range" ? owed.base : undefined));
       if (chain.ok) return { state: "unmoved", tip: a.live, since: true };
+      // @decision ba4a3a35 — no answer is not "no review covers them": say neither that one does nor that none does.
+      if (chain.unanswered) return refuse(`Loom could not check whether a review covers the new commits of ${a.branch} (${chain.reason}); not landed. Run worker_merge_confirm again.`, "git gave no answer to the review check");
     }
     const what = since.state === "untold" ? "landed before, and Loom cannot tell where that work is, or that nothing was committed since"
       : since.commits ? `has ${since.commits} commit${since.commits === 1 ? "" : "s"} after its landing that no review covers`
@@ -30167,6 +30189,12 @@ export class SessionService {
     if (!repoPath || !projectId) return { settled: true, ok: true, value: { ok: false, landed: [], fallback: [], reason: "could not resolve a shared repo for this batch" } };
     const finalRepoPath = repoPath;
     const finalProjectId = projectId;
+    // The same ids, whatever the doors would make of them now: each once, in any order.
+    const members = resolved.filter((c, i) => resolved.findIndex((o) => o.workerSessionId === c.workerSessionId) === i);
+    const setKey = buildBatchDedupeKey(this.db, managerSessionId, members);
+    // @decision ba4a3a35 — asked FIRST under a quarantine: never move this behind a door, whose answer a quarantine changes.
+    const standing = assertRepoNotQuarantined(finalRepoPath);
+    if (!standing.ok) return this.replayOrRefuseQuarantinedBatch(setKey, finalRepoPath, members, standing.reason);
     // @decision 356538ef (card 7ebb4acf, item 12) — checked at the TOP, before createWorktree or the
     // advisory merge-base read below: no gate, no fallback, classified canonicalRepoShallow (never cached).
     const batchShallowReason = await detectShallowCanonicalRepo(finalRepoPath, this.gitOpMs ?? 15_000);
@@ -30246,12 +30274,14 @@ export class SessionService {
     }
     // @decision 9b8e00bd — asked at the door, never inside assembly: a candidate held here reaches no solo confirm on any path.
     const landingHeld = new Map<string, string>();
+    const heldUnread = new Set<string>(); // held because the check could not be read, not because main lacks the work
     for (const cand of resolved) {
       if (retainedOutstanding.has(cand.workerSessionId) || reviewMoved.has(cand.workerSessionId) || policyBlocked.has(cand.workerSessionId)) continue;
       const kept = await this.landingKept(finalRepoPath, cand.branch, "HEAD", finalProjectId, cand.repoKey ?? "primary");
       if (kept.state === "kept") continue;
+      if (kept.state === "unread") heldUnread.add(cand.workerSessionId);
       const text = kept.state === "gone" ? landingGoneText(kept, !!resolveRepoByKey(project, cand.repoKey).gateCommand)
-        : `Loom could not check whether ${kept.mainline} still holds what this branch landed before (${kept.why}); not landed. A later call asks again.`;
+        : `Loom could not check whether ${kept.mainline} still holds what this branch landed before (${kept.why}); this call did not land it. A later call asks again.`;
       console.warn(`[merge-batch] ${cand.branch} held back: ${text}`);
       landingHeld.set(cand.workerSessionId, text);
     }
@@ -30330,6 +30360,13 @@ export class SessionService {
       // Card b801bad0 — `noStart` also accepts a STRING, an outcome-specific tail (branchDiverted's/unverified's own manager guidance) in place of the generic "batch cancelled" wording every no-start outcome used to carry regardless of which one applied.
       const tail = noStart ? ` (${typeof noStart === "string" ? noStart : "batch cancelled — not started"})` : "";
       const out: MergeBatchResult["fallback"] = [];
+      // A notice cuts a reason at 220 characters: the wait stands in front only of a text that names a confirm, so that
+      // it never pushes a cherry-pick command past the cut. The notice's own count says who clears.
+      const withWait = (text: string) => {
+        if (assertRepoNotQuarantined(finalRepoPath).ok) return text;
+        const wait = "Quarantined: no confirm until cleared.";
+        return text.includes("worker_merge_confirm") ? `${wait} ${text}` : `${text} ${wait}`;
+      };
       const heldReason = (h: { branch: string; assembledTip: string | null; liveTip: string | null; phase: BranchAdvancedDuringGate["phase"]; gitUnverified: boolean; tipUnverifiable: boolean; solo?: boolean; offMain?: string }) =>
         // @decision f2b4d684 (round 7, item 3) — a transient cause (either source) must never get the
         // generic "never gated" text below, and must always carry the manual-remedy fallback.
@@ -30353,12 +30390,12 @@ export class SessionService {
         if (held) { out.push({ workerSessionId: f.workerSessionId, reason: heldReason(held) + tail, started: false }); unit?.release(); continue; }
         // Card bbccf470: a review-moved candidate is skipped EXACTLY like a held one — never solo-confirmed from ANY caller path (the `< 2`, gate-off and no-gate returns included).
         const movedText = reviewMoved.get(f.workerSessionId);
-        if (movedText) { out.push({ workerSessionId: f.workerSessionId, reason: movedText + tail, started: false }); unit?.release(); continue; }
+        if (movedText) { out.push({ workerSessionId: f.workerSessionId, reason: withWait(movedText) + tail, started: false }); unit?.release(); continue; }
         // Card 9623e943: a policy-blocked candidate is skipped EXACTLY like a review-moved one — never solo-confirmed from ANY caller path.
         const policyText = policyBlocked.get(f.workerSessionId);
         if (policyText) { out.push({ workerSessionId: f.workerSessionId, reason: policyText + tail, started: false }); unit?.release(); continue; }
         const goneText = landingHeld.get(f.workerSessionId);
-        if (goneText) { out.push({ workerSessionId: f.workerSessionId, reason: goneText + tail, started: false, heldByLandedCheck: true }); unit?.release(); continue; }
+        if (goneText) { out.push({ workerSessionId: f.workerSessionId, reason: withWait(goneText) + tail, started: false, heldByLandedCheck: true, ...(heldUnread.has(f.workerSessionId) ? { mainUnread: true } : {}) }); unit?.release(); continue; }
         if (noStart) { out.push({ workerSessionId: f.workerSessionId, reason: f.reason + tail, started: false }); unit?.release(); continue; }
         const owner = this.resolveLineageOwnerForWorker(managerSessionId, f.workerSessionId);
         if (!owner) {
@@ -30399,13 +30436,13 @@ export class SessionService {
         if (!out.some((o) => o.workerSessionId === id)) out.push({ workerSessionId: id, reason: heldReason(held) + tail, started: false });
       }
       for (const [id, text] of reviewMoved) {
-        if (!out.some((o) => o.workerSessionId === id)) out.push({ workerSessionId: id, reason: text + tail, started: false });
+        if (!out.some((o) => o.workerSessionId === id)) out.push({ workerSessionId: id, reason: withWait(text) + tail, started: false });
       }
       for (const [id, text] of policyBlocked) {
         if (!out.some((o) => o.workerSessionId === id)) out.push({ workerSessionId: id, reason: text + tail, started: false });
       }
       for (const [id, text] of landingHeld) {
-        if (!out.some((o) => o.workerSessionId === id)) out.push({ workerSessionId: id, reason: text + tail, started: false, heldByLandedCheck: true });
+        if (!out.some((o) => o.workerSessionId === id)) out.push({ workerSessionId: id, reason: withWait(text) + tail, started: false, heldByLandedCheck: true, ...(heldUnread.has(id) ? { mainUnread: true } : {}) });
       }
       return out;
     };
@@ -30644,7 +30681,7 @@ export class SessionService {
         const expectedBaseBranch = (watermarkRead.state === "ok" ? watermarkRead.watermark.branch : undefined) ?? baseMainHead?.branch;
         if (expectedBaseBranch === undefined) {
           // eslint-disable-next-line no-console
-          console.warn(`[merge-batch] no mainline branch available to pin for ${finalRepoPath} (repoKey ${batchRepoKey}) — canonical HEAD is detached/unreadable; this batch's fast-forward runs WITHOUT a branch-divert check (the sha-only forfeit check still applies)`);
+          console.warn(`[merge-batch] no mainline branch available to pin for ${finalRepoPath} (repoKey ${batchRepoKey}) — canonical HEAD is detached/unreadable; this batch's fast-forward runs WITHOUT a branch check beforehand (the sha-only forfeit check still applies)`);
         }
         // @decision 62c4953a — PRE-GATE index-lock check: the batch path used to check only at the
         // POST-gate ff-only stage, burning a whole worktree cut + gate run on an already-present lock.
@@ -30696,6 +30733,7 @@ export class SessionService {
         //  the runGate closure has returned (a throw before that never reached the fast-forward) and once `runBatchedMerge` has returned (`ok` = landed).
         let batchGateClosureDone = false;
         let batchFastForwarded: boolean | undefined;
+        let batchFfUnverifiedRecorded = false; // `batch_merge_ff_unverified` is written once per op
         let batchCheckedTip: string | null = null; // card 59d2577a: the tip the mainline-move check verified just before the ff
         try {
           // Card 6cc803b2 — phase instrumentation: wall time of cutting the dedicated batch worktree, the
@@ -31110,7 +31148,8 @@ export class SessionService {
             // @decision 0d372516 (round 2) — see `batchAssemblyAborted`'s own declaration above and `onSettle` below.
             if (result.assemblyAborted) batchAssemblyAborted = result.assemblyAborted;
             batchTrustRefusedAtAssembly = result.assemblyTrustRefusal;
-            batchFastForwarded = result.ok;
+            // @decision ba4a3a35 — unknown, not "did not land", where main may have moved.
+            batchFastForwarded = !result.ok && result.mayHaveLanded ? undefined : result.ok;
             // @decision 2a6a292a round 20 (card aa7677fa) — record UNCONDITIONALLY (independent of
             // batchCheckedTip, which can be null): `base` is `baseMainSha` directly, never a first-parent
             // read — the ff's own contract already guarantees HEAD === baseMainSha before it ran.
@@ -31164,12 +31203,26 @@ export class SessionService {
           // regardless (Code Review finding [4]: that field is genuinely WANTED, unmodified, on a rejection
           // — never a harmless-no-op argument to lean on for widening this guard later).
 
-          // Card b801bad0 (fix round 3) — `unverified` is the ONE `!result.ok` outcome where `false` would be
-          // a false claim: the `--ff-only` did not throw (the landing most likely DID happen), only the
-          // post-ff re-read failed — mirrors `postGateThrow`'s own `landedKnown === undefined` ("can't tell").
+          // Card b801bad0 (fix round 3) — `false` would be a false claim wherever main may have moved: an
+          // `unverified` or `mayHaveLanded` refusal mirrors `postGateThrow`'s own `landedKnown === undefined`.
           if (batchGateVerdict?.kind === "pass" && batchGateVerdict.payload) {
-            batchGateVerdict.payload.batchLanded = result.unverified ? undefined : result.ok;
+            batchGateVerdict.payload.batchLanded = !result.ok && (result.unverified || result.mayHaveLanded) ? undefined : result.ok;
           }
+          // A quarantine stands until a person clears it: say so, as the solo exit does, before anything advises a confirm.
+          // It may have cleared itself (a kill confirmed late): the words hang on whether it stands NOW.
+          const quarantine = result.quarantined ? assertRepoNotQuarantined(finalRepoPath) : undefined;
+          const standing = quarantine && !quarantine.ok ? quarantine.reason : undefined;
+          // A refusal BY a standing quarantine already is its text.
+          if (standing && !result.reason?.includes(standing)) result.reason = `${result.reason ?? "the canonical repo is quarantined"} ${standing}`;
+          const once = standing ? quarantinedOnce : "once";
+          // The branch the fast-forward compared: its own reading where the service had none to pass.
+          const expectedNow = result.mainline ?? expectedBaseBranch;
+          // The mainline by name and the commit to find: `git log -1` shows whatever stands checked out or on top.
+          // The name can come from the worker-writable `.git`: only a plain one goes into a command someone runs.
+          const loggable = expectedNow !== undefined && unsafeBranchNameReason(expectedNow) === null ? expectedNow : "<the mainline branch>";
+          const lookFor = `\`git log ${loggable}\` for ${result.batchHeadSha ?? "the batch's commits"} (a revert may stand on top of it), for each branch's \`Loom-Worker-Branch\` trailer and for its files (a rewritten commit may carry neither of the first two; if a confirm then answers that there is nothing to merge although the files are there, copy nothing over, the card is closed by hand)`;
+          // @decision ba4a3a35 — never tell a manager nothing landed when that is not known.
+          const maybeLandedTail = `the branches may be on ${expectedNow ?? "the mainline"}: look with ${lookFor} and with \`git diff --cached\` in the main checkout first; ${once} they are confirmed there, worker_merge_confirm finalizes each via ALREADY_MERGED. The main checkout may not be as it was: tell the owner, and do not touch it yourself`;
 
           // @decision bc2240d7 — record every candidate drop durably + in the log, keyed by this batch's opId,
           //  even when the batch never gates; never let a batch-level reason stand in for a candidate's own.
@@ -31185,6 +31238,33 @@ export class SessionService {
             } catch { /* audit-only — never fail the batch over a failed event write */ }
           }
           const ownDropReason = new Map(result.dropped.map((d) => [d.workerSessionId, d.reason]));
+          // @decision ba4a3a35 — only a candidate that WAS in the fast-forward may be on main; the rest keep their own reason.
+          const maybeLandedList = (text: string) => {
+            const forwarded = new Set(result.landed.map((l) => l.workerSessionId));
+            return [
+              ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: forwarded.has(c.workerSessionId) ? `${result.reason} — ${text}` : ownDropReason.get(c.workerSessionId) ?? "not part of this batch's fast-forward" })),
+              ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
+              ...strandedFallback,
+              ...spawnConflictFallback,
+              ...lateSpawnConflictFallback,
+            ];
+          };
+          // The durable record of every fast-forward that may have moved main: what `gate_status` points at.
+          if (!result.ok && (result.unverified || result.mayHaveLanded)) {
+            // A failed write never replaces the answer: it would lose the quarantine and the "do not touch".
+            try {
+              evtBatch("batch_merge_ff_unverified", {
+                repoPath: finalRepoPath, expectedBranch: expectedNow ?? null, targetSha: result.batchHeadSha ?? null,
+                baseMainSha, reason: result.reason, fastForwardMs: result.fastForwardMs,
+              });
+              batchFfUnverifiedRecorded = true;
+            } catch (e) { console.warn(`[merge-batch] appendEvent(batch_merge_ff_unverified) failed (non-fatal): ${e instanceof Error ? e.message : String(e)}`); }
+          }
+          // @decision ba4a3a35 — a retried gate whose landing is not known says so on the direct answer of EVERY such exit.
+          const gateDetail = result.gateDetail;
+          const unknownRetry = result.gatePassed && (result.unverified || result.mayHaveLanded) && gateDetail?.retriedFile && typeof gateDetail.retryPassed === "boolean"
+            ? { retriedFile: gateDetail.retriedFile, retryPassed: gateDetail.retryPassed, retryWarning: formatWeakerPassWarning(gateDetail.retriedFile, gateDetail.outputTail, result.landed.length, true) }
+            : {};
           // Card 6f13746c: a genuine batch gate FAILURE feeds the interval state ONCE (no branch tip — `candidates: K`).
           if (result.gateFailed && !batchRedRecorded) await this.recordMergeGateFailure(finalProjectId, { repoPath: finalRepoPath, repoKey: batchRepoKey, opId, periodic: batchDecision.cadence !== "every", candidates: liveChosenAtMint.length });
 
@@ -31234,27 +31314,30 @@ export class SessionService {
             // gate slots on a foregone conclusion. Every candidate is reported through `runFallback`'s
             // no-start mode, same shape as `cancelled` above; the batch worktree itself is left for a human
             // (the outer `finally`'s removal check reads `batchQuarantined`, not this local `result`).
-            const notStarted = await runFallback([
-              ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "the canonical repo is quarantined" })),
-              ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
-              ...strandedFallback,
-              ...spawnConflictFallback,
-              ...lateSpawnConflictFallback,
-            ], opId, undefined, true);
-            return { ok: false, opId, landed: [], fallback: notStarted, quarantined: true, reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
+            const notStarted = result.mayHaveLanded
+              ? await runFallback(maybeLandedList(maybeLandedTail), opId, undefined, "no per-branch landing was started")
+              : await runFallback([
+                ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "the canonical repo is quarantined" })),
+                ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
+                ...strandedFallback,
+                ...spawnConflictFallback,
+                ...lateSpawnConflictFallback,
+              ], opId, undefined, true);
+            return { ok: false, opId, landed: [], fallback: notStarted, quarantined: true, ...unknownRetry, ...(result.mayHaveLanded ? { mayHaveLanded: true, lookFor } : {}), reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
           }
           if (result.residuePossible) {
             // @decision cb762c4b — never start a solo landing into a checkout a refused fast-forward left changed:
             // it would land beside files the owner has to look at first.
-            const tail = "nothing was landed and no per-branch landing was started: the main checkout may not be as it was; the reason above names the files and any folder they were moved into. Tell the owner, and do not touch them yourself";
-            const notStarted = await runFallback([
-              ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "the fast-forward left the main checkout changed" })),
-              ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
-              ...strandedFallback,
-              ...spawnConflictFallback,
-              ...lateSpawnConflictFallback,
-            ], opId, undefined, tail);
-            return { ok: false, opId, landed: [], fallback: notStarted, residuePossible: true, ...(result.quarantined ? { quarantined: true } : {}), reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
+            const notStarted = result.mayHaveLanded
+              ? await runFallback(maybeLandedList(maybeLandedTail), opId, undefined, "no per-branch landing was started")
+              : await runFallback([
+                ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "the fast-forward left the main checkout changed" })),
+                ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
+                ...strandedFallback,
+                ...spawnConflictFallback,
+                ...lateSpawnConflictFallback,
+              ], opId, undefined, "nothing was landed and no per-branch landing was started: the main checkout may not be as it was; the reason above names the files and any folder they were moved into. Tell the owner, and do not touch them yourself");
+            return { ok: false, opId, landed: [], fallback: notStarted, residuePossible: true, ...unknownRetry, ...(result.mayHaveLanded ? { mayHaveLanded: true, lookFor } : {}), reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
           }
           if (result.operationOpen) {
             // @decision cb762c4b — a per-candidate fallback would hit the SAME refusal: start nothing.
@@ -31328,20 +31411,21 @@ export class SessionService {
             // never got it. Treated exactly like `quarantined`/`cancelled` above: report every candidate as
             // not landed, start nothing, surface it loudly via a durable event.
             evtBatch("batch_merge_branch_diverted", {
-              repoPath: finalRepoPath, expectedBranch: expectedBaseBranch ?? null, observedBranch: result.observedBranch ?? null,
+              repoPath: finalRepoPath, expectedBranch: expectedNow ?? null, observedBranch: result.observedBranch ?? null,
               baseMainSha, reason: result.reason, fastForwardMs: result.fastForwardMs,
             });
             // Card b801bad0 (fix round 3) — the dedicated manager guidance for this outcome, naming the
             // actual observed/expected branch rather than the generic "batch cancelled" wording.
-            // Card b801bad0 (fix round 4) — `observedBranch === expectedBaseBranch` is the ONE shape
-            // `verifyLanded`'s POST-ff sha re-read can produce (git/batch-merge.ts ~828): the checkout is
-            // genuinely on the right branch, only the sha mismatches — i.e. something else advanced
-            // mainline past this batch's own fast-forward target. "restore the checkout" is actively wrong
-            // guidance there (there is nothing to restore); every OTHER divert shape (the pre-ff pin, or
-            // verifyLanded's branch-mismatch case) really is a stray checkout to restore.
-            const divertTail = result.observedBranch !== undefined && result.observedBranch === expectedBaseBranch
-              ? `mainline moved past the batch's own fast-forward target (canonical is on the expected branch "${expectedBaseBranch}", but not at the expected sha) — the landing could not be confirmed; check git log on ${expectedBaseBranch} BEFORE any worker_merge_confirm`
-              : `canonical checkout is on "${result.observedBranch ?? "(detached)"}", expected "${expectedBaseBranch ?? "?"}": restore it BEFORE any worker_merge_confirm; a solo confirm now would land off mainline`;
+            // Card b801bad0 (fix round 4) — `observedBranch === expectedNow` is the ONE shape
+            // `verifyLanded`'s POST-ff sha re-read can produce (git/batch-merge.ts): the checkout is
+            // genuinely on the right branch, only the sha mismatches. Something moved the mainline, on or
+            // back (which, nothing here asks), so the text says only that it is not at the batch's commit.
+            // "restore the checkout" is actively wrong guidance there; every OTHER divert shape (the pre-ff
+            // pin, or verifyLanded's branch-mismatch case) really is a stray checkout to restore.
+            const movedPast = result.observedBranch !== undefined && result.observedBranch === expectedNow;
+            const divertTail = movedPast
+              ? `mainline is not at the batch's commit (canonical is on the expected branch "${expectedNow}") — the landing could not be confirmed; check git log on ${expectedNow} BEFORE any worker_merge_confirm`
+              : `canonical checkout is on "${result.observedBranch ?? "(detached)"}", expected "${expectedNow ?? "?"}": restore it BEFORE any worker_merge_confirm; a solo confirm now would land off mainline`;
             const notStarted = await runFallback([
               ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "the canonical mainline checkout diverted to an unexpected branch" })),
               ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
@@ -31349,7 +31433,7 @@ export class SessionService {
               ...spawnConflictFallback,
               ...lateSpawnConflictFallback,
             ], opId, undefined, divertTail);
-            return { ok: false, opId, landed: [], fallback: notStarted, branchDiverted: true, reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
+            return { ok: false, opId, landed: [], fallback: notStarted, branchDiverted: true, ...unknownRetry, ...(movedPast ? { mainlineMovedPast: true } : {}), ...(result.mayHaveLanded ? { mayHaveLanded: true, lookFor } : {}), reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
           }
           if (result.unverified) {
             // MINOR 2 fix (Code Review): a failed POST-ff RE-READ is NOT a confirmed divert — the
@@ -31360,24 +31444,14 @@ export class SessionService {
             // `git log` rather than treating it as a confirmed security-relevant divert. The next landing's
             // own `checkMainlineMove` self-corrects regardless of whether this landed (it reads main's live
             // tip directly, not this result) — see mainline-watch-ff-unverified.mjs.
-            evtBatch("batch_merge_ff_unverified", {
-              repoPath: finalRepoPath, expectedBranch: expectedBaseBranch ?? null, targetSha: result.batchHeadSha ?? null,
-              baseMainSha, reason: result.reason, fastForwardMs: result.fastForwardMs,
-            });
             // Card b801bad0 (fix round 3) — the dedicated manager guidance for this outcome: the landing
             // most likely happened, so the next step is CONFIRMING it, not restoring anything.
             // Card b801bad0 (fix round 4) — also name the checkout check: an unverified post-ff re-read
             // means canonical's OWN branch is unconfirmed too, not just the landing — a solo
             // worker_merge_confirm on a checkout that quietly diverted meanwhile would land off mainline.
-            const unverifiedTail = `the batch MAY have landed: check git log on ${expectedBaseBranch ?? "mainline"}; once confirmed, worker_merge_confirm finalizes each via ALREADY_MERGED — and confirm canonical is checked out on ${expectedBaseBranch ?? "mainline"} before any worker_merge_confirm`;
-            const notStarted = await runFallback([
-              ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "the batch fast-forward's landed result could not be verified" })),
-              ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
-              ...strandedFallback,
-              ...spawnConflictFallback,
-              ...lateSpawnConflictFallback,
-            ], opId, undefined, unverifiedTail);
-            return { ok: false, opId, landed: [], fallback: notStarted, unverified: true, reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
+            const unverifiedTail = `the batch MAY have landed: check ${lookFor}; once confirmed, worker_merge_confirm finalizes each via ALREADY_MERGED — and confirm canonical is checked out on ${expectedNow ?? "mainline"} before any worker_merge_confirm`;
+            const notStarted = await runFallback(maybeLandedList(unverifiedTail), opId, undefined, "no per-branch landing was started");
+            return { ok: false, opId, landed: [], fallback: notStarted, unverified: true, lookFor, ...unknownRetry, reason: result.reason, phaseTimings: { worktreeCutMs, assemblyMs: result.assemblyMs, fastForwardMs: result.fastForwardMs } };
           }
           if (result.canonicalTrustRefusal) {
             // @decision 57f9cdd9 — same no-fallback posture as `quarantined`/`indexLockPresent` just
@@ -31407,8 +31481,8 @@ export class SessionService {
               // confirmWorkerMerge's own identical rejection-path observability.
               ...(result.gateDetail?.retriedFile ? { retriedFile: result.gateDetail.retriedFile, retryPassed: result.gateDetail.retryPassed } : {}),
               // @decision 4ad6ccfd — this sync return renders its own retryWarning, gated like
-              //  gate_status's own dispatch; the gatePassed:true branch passes undefined, never
-              //  landed.length, since a later fast-forward/HEAD-read failure means nothing landed.
+              //  gate_status's own dispatch; the gatePassed:true branch HERE passes undefined, never
+              //  landed.length: every exit that may have landed returned above with `unknownRetry`.
               //
               // @decision 7ad12202 — dispatch on result.gatePassed FIRST, never retryPassed alone: a
               //  rescued single-file retry can still fail a later resumed step, so retryPassed:true can
@@ -31426,6 +31500,7 @@ export class SessionService {
               //  formatRetryRescuedButGateRejectedWarning (the retry passed, the resume then broke).
               ...(result.gateDetail?.retriedFile && typeof result.gateDetail?.retryPassed === "boolean" ? {
                 retryWarning: result.gatePassed
+                  // Here it did not land: every "may have" exit returned above with `unknownRetry`.
                   ? formatWeakerPassWarning(result.gateDetail.retriedFile, result.gateDetail.outputTail, undefined)
                   : result.gateDetail.retryPassed
                     ? formatRetryRescuedButGateRejectedWarning(result.gateDetail.retriedFile, result.landed.length)
@@ -31581,6 +31656,11 @@ export class SessionService {
             if (landedKnown !== undefined && batchGateVerdict?.kind === "pass" && batchGateVerdict.payload && batchGateVerdict.payload.batchLanded === undefined) batchGateVerdict.payload.batchLanded = landedKnown;
             const why = `a merge_batch step threw AFTER the batch gate passed (${msg}); ${ff}; no FURTHER candidate was started by this handler — run worker_merge_confirm per remaining candidate by hand (ALREADY_MERGED finalizes one that already landed; a candidate already finalized needs nothing)`;
             console.warn(`[merge-batch] op ${opId} ${why}`);
+            // @decision ba4a3a35 — unknown here too: `gate_status` points at this event.
+            if (landedKnown === undefined && !batchFfUnverifiedRecorded) {
+              try { evtBatch("batch_merge_ff_unverified", { repoPath: finalRepoPath, expectedBranch: expectedBaseBranch ?? null, targetSha: null, baseMainSha, reason: why }); }
+              catch (e) { console.warn(`[merge-batch] appendEvent(batch_merge_ff_unverified) failed (non-fatal): ${e instanceof Error ? e.message : String(e)}`); }
+            }
             const fallback = await runFallback([
               ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: why })),
               ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
@@ -31613,9 +31693,21 @@ export class SessionService {
           releaseBatchWorktreePathClaim?.();
         }
     };
+    // @decision ba4a3a35 — these tips only compare: never pin one, assembly picks only what a review check read.
+    // @decision ba4a3a35 — a pinned branch is never read a second time: the tip remembered is the one picked.
+    const tipsAtMint = await this.readBatchTips(finalRepoPath, members.filter((c) => !verifiedTip.has(c.workerSessionId)));
+    for (const c of members) {
+      const pinned = verifiedTip.get(c.workerSessionId);
+      if (pinned) tipsAtMint.set(c.branch, { sha: pinned });
+    }
+    // @decision ba4a3a35 — asked again with NOTHING awaited before the attach: a latch raised behind the first look
+    // would get a cached verdict replayed, or a run minted. The call holds no claim or reservation here.
+    const raisedSince = assertRepoNotQuarantined(finalRepoPath);
+    if (!raisedSince.ok) return this.replayOrRefuseQuarantinedBatch(setKey, finalRepoPath, members, raisedSince.reason);
     return this.pendingOps.attach<MergeBatchResult>(
       batchKey, "merge", managerSessionId, this.syncAttachBudgetMs,
-      (opId) => runBatchBody(opId).then((r) => (batchRedForced ? { ...r, ...batchRedForced } : r)).finally(async () => {
+      // Recorded only when this runs, which is the mint: a call that joins or replays records nothing.
+      (opId) => (this.rememberBatchOp(setKey, { opId, key: batchKey, tips: tipsAtMint }), runBatchBody(opId)).then((r) => (batchRedForced ? { ...r, ...batchRedForced } : r)).finally(async () => {
         // Card bba7a8ec: awaited BEFORE this run settles, so the settle callback below enqueues in the same span.
         // Runs FIRST (before the task claim is released below) so a spawn/recycle cannot cut the worktree
         // during the read window; `readStampSuffix` never throws, so the claim release below cannot leak.
@@ -31653,13 +31745,18 @@ export class SessionService {
         // Card bc2240d7: each candidate's OWN fallback reason, bounded (first N + "+K more", each reason
         // clipped) so a K-candidate batch can't flood the nudge. Empty string when there is nothing to list.
         // @decision 2c16447b — never claim routing that didn't happen: count only `started` fallbacks as routed.
+        // Asked again for the notice: a quarantine that has cleared itself meanwhile has nothing left to wait for.
+        const stillQuarantined = (v: MergeBatchResult) => !!v.quarantined && !assertRepoNotQuarantined(finalRepoPath).ok;
         const fallbackSummary = (v: MergeBatchResult) => {
-          const held = v.fallback.filter((f) => f.heldByLandedCheck).length;
+          const held = v.fallback.filter((f) => f.heldByLandedCheck && !f.mainUnread).length;
+          const unread = v.fallback.filter((f) => f.mainUnread).length;
           const notStarted = v.fallback.filter((f) => f.started === false && !f.heldByLandedCheck).length;
-          const started = v.fallback.length - notStarted - held;
+          const started = v.fallback.length - notStarted - held - unread;
+          const wait = stillQuarantined(v) ? ", only after the quarantine is gone (a person clears it, or a late confirmation of the kill does)" : "";
           return `${started} candidate(s) routed to an individual worker_merge_confirm instead (each already notified separately)` +
-            (notStarted > 0 ? `; ${notStarted} candidate(s) NOT started — re-run worker_merge_confirm on them by hand (see per-candidate reasons)` : "") +
-            (held > 0 ? `; ${held} candidate(s) held back over work they landed before (see per-candidate reasons)` : "") + ".";
+            (notStarted > 0 ? `; ${notStarted} candidate(s) NOT started — re-run worker_merge_confirm on them by hand (see per-candidate reasons)${wait}` : "") +
+            (held > 0 ? `; ${held} candidate(s) held back over work they landed before (see per-candidate reasons)${wait}` : "") +
+            (unread > 0 ? `; ${unread} candidate(s) held back because main could not be asked about them (see per-candidate reasons)${wait}` : "") + ".";
         };
         const fallbackList = (v: MergeBatchResult) => {
           const MAX_LISTED = 4, MAX_REASON = 220;
@@ -31709,12 +31806,18 @@ export class SessionService {
           // "landed nothing" tail below: a per-candidate re-fire would re-attempt against candidates that
           // were never the problem.
           ? `[loom:merge-batch-head-moved] merge_batch [op ${opId}] refused: ${outcome.value.reason ?? "the batch worktree's HEAD moved unexpectedly"}. This worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with. NOTHING was started, and the batch worktree itself (and its own reflog) is already gone — not retained for inspection, removed like any other refusal; this op's own durable batch_merge_head_moved event is what survives: ${fallbackSummary(outcome.value)}${fallbackList(outcome.value)}`
+          : outcome.value.mainlineMovedPast
+          // The checkout is on the right branch: nothing to restore, only something to look at.
+          ? `[loom:merge-batch-diverted] merge_batch [op ${opId}]: ${outcome.value.reason ?? "mainline is not at the batch's commit"}. Mainline is not at the batch's commit and the canonical checkout is on the expected branch, so the landing could not be confirmed: check git log on the mainline BEFORE any worker_merge_confirm.${outcome.value.lookFor ? ` Look first with ${outcome.value.lookFor}.` : ""} NOTHING was started: ${fallbackSummary(outcome.value)}${fallbackList(outcome.value)}`
           : outcome.value.branchDiverted
-          ? `[loom:merge-batch-diverted] merge_batch [op ${opId}] refused: ${outcome.value.reason ?? "canonical checkout diverted to an unexpected branch"}. Restore the canonical checkout to the expected mainline branch BEFORE any worker_merge_confirm — a solo confirm now would land off mainline. NOTHING was started: ${fallbackSummary(outcome.value)}${fallbackList(outcome.value)}`
+          ? `[loom:merge-batch-diverted] merge_batch [op ${opId}] refused: ${outcome.value.reason ?? "canonical checkout diverted to an unexpected branch"}. Restore the canonical checkout to the expected mainline branch BEFORE any worker_merge_confirm — a solo confirm now would land off mainline.${outcome.value.lookFor ? ` Look first with ${outcome.value.lookFor}.` : ""} NOTHING was started: ${fallbackSummary(outcome.value)}${fallbackList(outcome.value)}`
           : outcome.value.unverified
           // Card b801bad0 (fix round 4) — also name the checkout check, mirroring the runFallback tail
           // above: an unverified post-ff re-read leaves canonical's OWN branch unconfirmed too.
-          ? `[loom:merge-batch-unverified] merge_batch [op ${opId}]: ${outcome.value.reason ?? "the batch fast-forward's landed result could not be verified"}. The batch MAY have landed: check git log on the mainline branch; once confirmed, worker_merge_confirm finalizes each candidate via ALREADY_MERGED — and confirm canonical is checked out on the mainline branch before any worker_merge_confirm. NOTHING further was started: ${fallbackSummary(outcome.value)}${fallbackList(outcome.value)}`
+          ? `[loom:merge-batch-unverified] merge_batch [op ${opId}]: ${outcome.value.reason ?? "the batch fast-forward's landed result could not be verified"}. The batch MAY have landed: check ${outcome.value.lookFor ?? "git log on the mainline branch"}; once confirmed, worker_merge_confirm finalizes each candidate via ALREADY_MERGED — and confirm canonical is checked out on the mainline branch before any worker_merge_confirm. NOTHING further was started: ${fallbackSummary(outcome.value)}${fallbackList(outcome.value)}`
+          // @decision ba4a3a35 — never the "landed nothing" wording below where main may have moved.
+          : outcome.value.mayHaveLanded
+          ? `[loom:merge-batch-unverified] merge_batch [op ${opId}]: ${outcome.value.reason ?? "the batch fast-forward failed"}. The batch MAY have landed: look with ${outcome.value.lookFor ?? "`git log` on the mainline branch"} and with \`git diff --cached\` in the main checkout; ${stillQuarantined(outcome.value) ? quarantinedOnce : "once"} confirmed, worker_merge_confirm finalizes each candidate via ALREADY_MERGED. NOTHING further was started: ${fallbackSummary(outcome.value)}${fallbackList(outcome.value)}`
           // @decision 57f9cdd9 — dedicated wording, never the generic "landed nothing" tail below: this is
           // a canonical-git TRUST refusal, not an ordinary merge failure — a rebase of any candidate branch
           // will not fix it, and re-firing merge_batch after the canonical repo is repaired is safe.
@@ -31783,6 +31886,7 @@ export class SessionService {
         identityOptional: batchAlreadyFinished,
         // @decision 6f5a5505 — a same-args re-call gets THIS op's verdict while the latch it raised still stands.
         quarantineRaiser: { repoPath: finalRepoPath },
+        replayByOpId: { repoPath: finalRepoPath },
         // CANCELLED-VETO CLASSIFICATION (card cf803152 finding [2]; card 13571c71): a cancelled batch is a normal resolved value carrying
         // the explicit `cancelled` field (set at the `GateCancelledError` catch above) — never a sniff of `reason` text.
         // Card b801bad0 (fix round 3) — `branchDiverted`/`unverified` are classified distinctly from an
@@ -31852,6 +31956,69 @@ export class SessionService {
       // loosened, THAT test goes red, not this exemption silently becoming false.
       { exempt: true, reason: "proved by merge-batch-foreign-candidate-refused-before-attach.mjs — see docs/decisions/94725dcb-*.md" },
     );
+  }
+
+  /** Each branch's tip, read through a handle that fails on every exit other than 0: silence is `"unread"`, not `"missing"`. */
+  private async readBatchTips(repoPath: string, candidates: { branch: string }[]): Promise<Map<string, BatchTip>> {
+    const tips = new Map<string, BatchTip>();
+    for (const { branch } of candidates) {
+      const read = await resolveBranchTipChecked(repoPath, branch, { timeoutMs: this.gitOpMs, gitFactory: (p, ms) => canonicalGit(p, ms, undefined, undefined, undefined, undefined, undefined, true) });
+      tips.set(branch, read.ok ? { sha: read.sha } : read.kind === "missing" ? "missing" : "unread");
+    }
+    return tips;
+  }
+
+  /** At a mint: keeps of the set's older ops only those still running or with a raise in the standing latch. */
+  private rememberBatchOp(setKey: string, minted: { opId: string; key: string; tips: Map<string, BatchTip> }): void {
+    const kept = (this.batchOpsBySet.get(setKey) ?? []).filter((op) => {
+      const found = this.pendingOps.joinOnly(op.key, op.opId, 0);
+      if (found?.state === "running" || (found?.state === "settled" && found.raisedStanding)) return true;
+      this.pendingOps.forget(op.opId);
+      return false;
+    });
+    this.batchOpsBySet.set(setKey, [...kept, minted]);
+  }
+
+  /**
+   * `merge_batch` while the repository is quarantined: the answer of the op over this same resolved set that raised the
+   * latch now standing (while no candidate's tip has moved), else the newest one still running, else a refusal of the
+   * whole call. Nothing is started on any path.
+   *
+   * @decision ba4a3a35 — no other settled verdict is served (a later landing can have made it false), and never reach
+   * `pendingOps.attach` from here: it mints, and a fresh run over a quarantine starts work.
+   */
+  private async replayOrRefuseQuarantinedBatch(setKey: string, repoPath: string, resolved: { workerSessionId: string; branch: string }[], why: string): Promise<AttachResult<MergeBatchResult>> {
+    const look = () => [...(this.batchOpsBySet.get(setKey) ?? [])].reverse() // newest first
+      .map((op) => ({ op, found: this.pendingOps.joinOnly<MergeBatchResult>(op.key, op.opId, this.syncAttachBudgetMs) }));
+    let found = look();
+    let now: Map<string, BatchTip> | undefined;
+    if (found.some((x) => x.found?.state === "settled" && x.found.raisedStanding)) {
+      now = await this.readBatchTips(repoPath, resolved);
+      found = look(); // nothing awaits between this look and the answer
+    }
+    // A branch the op landed itself and that is gone has not moved; a tip that could not be read has.
+    const stands = (then: Map<string, BatchTip>, value: MergeBatchResult) => !!now && resolved.every(({ branch }) => {
+      const a = then.get(branch), b = now.get(branch);
+      if (!a || !b || a === "unread" || b === "unread") return false;
+      if (b === "missing") return a === "missing" || value.landed.some((l) => l.branch === branch);
+      return a !== "missing" && a.sha === b.sha;
+    });
+    for (const { op, found: f } of found) {
+      if (f?.state === "settled" && f.raisedStanding && stands(op.tips, f.value)) {
+        // Another landing can have committed just before this raise, and then been refused its finalize under the latch.
+        const value = f.value.mayHaveLanded ? f.value : { ...f.value, reason: `${f.value.reason ?? "the canonical repo is quarantined"} One of these branches may have landed by another way before this block: look at main before you re-run or re-dispatch anything.` };
+        return { settled: true, ok: true, value, cacheHit: { identity: f.identity, quarantineRaiser: true } };
+      }
+    }
+    for (const { found: f } of found) if (f?.state === "running") return f.join();
+    const newest = found[0];
+    const lookFor = newest?.found?.state === "settled" ? newest.found.value.lookFor : undefined;
+    const earlier = newest ? " An earlier merge_batch over these branches ended without an answer that can be shown here." : "";
+    return { settled: true, ok: true, value: {
+      ok: false, landed: [], quarantined: true, ...(lookFor ? { lookFor } : {}),
+      reason: `${why}${earlier} Look at main before you re-run or re-dispatch anything. Confirm a card whose work is already on main only after the quarantine is gone, not before.`,
+      fallback: resolved.map((c) => ({ workerSessionId: c.workerSessionId, reason: "the repository is quarantined: the batch was refused whole and nothing was started for this branch", started: false })),
+    } };
   }
 
   /**
@@ -33652,6 +33819,8 @@ export class SessionService {
             if (!base) continue;
             const chain = await verifyReviewedTipChain(repo.path, base, tip, { timeoutMs: this.gitOpMs }, this.extraUnionBasesForOwedBase(owed.kind === "range" ? owed.base : undefined));
             if (chain.ok) return { met: true };
+            // Thrown, so the requirement reads "unreadable" with git's silence as its reason, never "not reviewed".
+            if (chain.unanswered) throw new Error(chain.reason);
           }
         }
         const last = reviews.map((r) => normalizeReviewBaseSha(r.reviewBaseSha)).filter((s): s is string => s !== null).pop();
@@ -38907,6 +39076,9 @@ export function filterRetainedWorktreesByProject(
   const entries = result.entries.filter((e) => e.projectId === projectId);
   return { count: entries.length, entries };
 }
+
+/** A branch tip as a quarantined `merge_batch` re-call compares it. */
+type BatchTip = { sha: string } | "missing" | "unread";
 
 /**
  * @decision f944d4e4 — this dedupe/attach key was extracted to its own unit-testable function

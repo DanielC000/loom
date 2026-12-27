@@ -9,15 +9,26 @@ import { commitAll } from "./_git-commit.mjs";
 import { registerForCleanup } from "./_tmp-fixture.mjs";
 
 // The swap: a matching git call runs a node that exits `code` instead, silent unless `say` is set. With `times`,
-// only the first so many matching calls die; a list of codes gives each call its own.
-let dying = null; // { match(args), code, hits, say?, times? }
+// only the first so many matching calls die; a list of codes (or of `print`s) gives each call its own.
+// `runs`: the real command does its work first, and only its report is lost. `code: null`: the call ends as one a
+// signal ended does (no exit code), which Windows cannot produce by itself.
+let dying = null; // { match(args), code, hits, say?, print?, times?, runs? }
 const realSpawn = cp.spawn;
 cp.spawn = (cmd, args, opts) => {
   if (dying && Array.isArray(args) && dying.match(args.map(String))) {
     dying.hits++;
     if (dying.hits <= (dying.times ?? Infinity)) {
-      const say = dying.say ? `process.stderr.write(${JSON.stringify(dying.say)});` : "";
-      return realSpawn(process.execPath, ["-e", `${say}process.exitCode=${Array.isArray(dying.code) ? dying.code[dying.hits - 1] : dying.code}`], opts);
+      const own = (v) => (Array.isArray(v) ? v[dying.hits - 1] : v);
+      const print = own(dying.print);
+      const code = own(dying.code);
+      const say = (dying.say ? `process.stderr.write(${JSON.stringify(dying.say)});` : "") + (print ? `process.stdout.write(${JSON.stringify(print)});` : "");
+      if (dying.runs) execFileSync(cmd, args, { cwd: opts.cwd, env: opts.env, stdio: "ignore" });
+      const child = realSpawn(process.execPath, ["-e", `${say}process.exitCode=${code ?? 0}`], opts);
+      if (code === null) {
+        const emit = child.emit.bind(child);
+        child.emit = (event, ...rest) => (event === "exit" || event === "close" ? emit(event, null, "SIGKILL") : emit(event, ...rest));
+      }
+      return child;
     }
   }
   return realSpawn(cmd, args, opts);

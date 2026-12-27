@@ -78,6 +78,8 @@ async function adminRootFromGit(repoPath: string, ms: number, gitFactory: GitFac
 /** Every index entry of the folder, and those git keeps off disk (`S`, or `s` when also assumed unchanged). */
 async function listIndex(git: ReturnType<typeof gitIn>, ms: number): Promise<{ total: number; skipped: string[] }> {
   const records = (await git(["ls-files", "-v", "-z"], "git ls-files (skip marks)", ms)).split("\0").filter(Boolean);
+  // @decision ba4a3a35 — no record is no answer, never "no file is left out": a sparse folder's marker stays.
+  if (records.length === 0) throw new SilentGit("git listed no file");
   return { total: records.length, skipped: records.filter((r) => r.startsWith("S ") || r.startsWith("s ")).map((r) => r.slice(2)) };
 }
 

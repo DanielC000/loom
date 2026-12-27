@@ -6,11 +6,13 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 import fs from "node:fs";
 import { useOwnLoomHome } from "./_tmp-fixture.mjs";
 import { requireHermeticEnv } from "./_guard.mjs";
+import { whileDying } from "./_landing-silent-git.mjs";
 
 useOwnLoomHome("lcrb-");
 requireHermeticEnv();
 const F = await import("./_landed-work-fixture.mjs");
-const { check, row, sh, onMain, mainTip, landed, later, keep, world, batchWithOther, db } = F;
+const { enterMergeQuarantine } = await import("../dist/git/merge-quarantine.js");
+const { check, row, sh, write, onMain, mainTip, landed, later, keep, world, batchWithOther, db } = F;
 
 const done = (s) => db.updateTask(s.taskId, { columnKey: "done" });
 
@@ -86,6 +88,45 @@ await row("B6 a branch tip the review check did not read is not assembled", asyn
   const r = await w.batch([s, partner, third]);
   check("B6: it was not assembled", !(r.landed ?? []).some((l) => l.workerSessionId === s.id), r);
   check("B6: the others landed", onMain(w, "partner.txt") === "p" && onMain(w, "third.txt") === "t", r);
+  check("B6: it is refused with the reason that no tip was read", (r.fallback ?? []).some((f) => f.workerSessionId === s.id && /the review check read no tip/.test(f.reason)), r.fallback);
+});
+
+await row("B7 never reviewed: one with its folder and one without land in a batch", async () => {
+  const w = await world();
+  const s = await w.worker("subject", F.SUBJECT);
+  const gone = await w.worker("gone", { "gone.txt": "g\n" });
+  sh(w.repo, "worktree", "remove", "--force", gone.worktreePath);
+  const r = await w.batch([s, gone]);
+  check("B7: both landed by the batch", [s, gone].every((x) => (r.landed ?? []).some((l) => l.workerSessionId === x.id)), r);
+  check("B7: both are on main", onMain(w, "a.txt") === "a1" && onMain(w, "gone.txt") === "g", r);
+});
+
+await row("B8 the review chain is not answered", async () => {
+  const { w, s } = await landed("batch");
+  later(s);
+  await w.review(s);
+  write(s.worktreePath, "d.txt", "d1\n");
+  F.commit(s.worktreePath, "feat(test): after the review");
+  const before = mainTip(w);
+  const died = await whileDying({ match: (a) => a.includes("rev-list") && a.includes("--count"), code: 1 }, () => w.confirm(s));
+  check("B8: a call died", died.hits > 0, died.hits);
+  check("B8: not merged, main did not move", died.r.merged === false && mainTip(w) === before, died.r);
+  check("B8: says it could not check whether a review covers them", /could not check whether a review covers the new commits/.test(died.r.reason ?? ""), died.r);
+  check("B8: claims neither that no review covers them nor that none is needed", !/no review covers|not needed|reviews first/.test(died.r.reason ?? ""), died.r);
+});
+
+await row("B9 a quarantine raised between the doors: the review refusal says to wait first", async () => {
+  const { w, s } = await landed("batch");
+  later(s);
+  const real = w.svc.reviewedTipVerdict.bind(w.svc);
+  w.svc.reviewedTipVerdict = async (...a) => {
+    const verdict = await real(...a);
+    if (a[0] === s.branch) enterMergeQuarantine(w.repo, "(test)", "test: raised between the doors");
+    return verdict;
+  };
+  const out = await batchWithOther(w, s);
+  check("B9: the late commit is not on main", onMain(w, "c.txt") === "-", out.r);
+  check("B9: the wait stands in front of the text", /^Quarantined: no confirm until cleared\. .*worker_merge_confirm/.test(out.entry?.reason ?? ""), out.r);
 });
 
 await row("H1 a held branch is reviewed first, then lands its late range", async () => {

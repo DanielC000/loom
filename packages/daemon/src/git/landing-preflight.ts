@@ -8,7 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { formatPaths, hiddenIndexEntries, type RawGit } from "./forward-preflight.js";
+import { assertNothingDiffers, formatPaths, hiddenIndexEntries, type RawGit } from "./forward-preflight.js";
 import { fileVersions, isVersion, linkId } from "./own-version.js";
 
 interface Entry { path: string; oldMode: string; newMode: string; oldId: string; newId: string }
@@ -59,6 +59,7 @@ export async function findOwnerBlocks(raw: RawGit, root: string, from: string, t
     const [oldMode, newMode, oldId, newId] = fields[i]!.replace(/^:/, "").split(" ");
     entries.push({ path: fields[i + 1]!, oldMode: oldMode!, newMode: newMode!, oldId: oldId!, newId: newId! });
   }
+  if (entries.length === 0) await assertNothingDiffers(raw, from, to);
   const byPath = new Map(entries.map((e) => [e.path, e]));
   const removed = new Set(entries.filter((e) => e.newMode === ABSENT).map((e) => e.path));
   const { assumeUnchanged, skipWorktree } = await hiddenIndexEntries(raw);

@@ -1443,13 +1443,15 @@ function isTimeoutKillEntry(retriedFile: string, outputTail: string | undefined)
  * must call this one formatter); never add a `passed` boolean here — use the sibling
  * formatRetryAlsoFailedWarning instead.
  */
-export function formatWeakerPassWarning(retriedFile: string, outputTail?: string, batchBranchCount?: number): string {
+export function formatWeakerPassWarning(retriedFile: string, outputTail?: string, batchBranchCount?: number, landedUnknown = false): string {
   const names = retriedFile.split(",");
   const single = names.length === 1;
   const allTimeoutKills = names.every((n) => isTimeoutKillEntry(n, outputTail));
-  const batchClause = batchBranchCount !== undefined
-    ? ` This retry was for a BATCH of ${batchBranchCount} branch(es) — ALL ${batchBranchCount} land on the strength of this ONE retry, not just the retried file(s).`
-    : "";
+  const batchClause = batchBranchCount === undefined
+    ? ""
+    : ` This retry was for a BATCH of ${batchBranchCount} branch(es)` + (landedUnknown
+      ? `: it is not known whether the batch landed; if it did, all ${batchBranchCount} rest on this ONE retry, not just the retried file(s).`
+      : ` — ALL ${batchBranchCount} land on the strength of this ONE retry, not just the retried file(s).`);
   if (allTimeoutKills) {
     const killedClause = single ? `killed '${names[0]}'` : `killed ${names.length} files (${names.join(", ")})`;
     const retryClause = single ? "retrying it in isolation once" : "retrying all of them together in ONE isolated retry";

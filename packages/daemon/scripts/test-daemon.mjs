@@ -1005,6 +1005,10 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  // card ba4a3a35: one real-git landing per death; 2055s alone on a loaded host, over 25 min beside one other lane
+  "git-unanswered-landing-refuses": 6_000_000,
+  // card ba4a3a35: the default choice of listings, 183s once, shared host; the whole sweep is run by hand
+  "git-unanswered-landing-sweep": 420_000,
   // card 9b8e00bd: many real landings, one after another; solo, one loaded host, max of the runs: 242s, 518s, 472s, 237s
   "merge-landed-work-gone-batch": 560_000,
   "merge-landed-work-gone-records": 1_140_000,

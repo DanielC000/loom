@@ -124,7 +124,7 @@ function makeFakeGit({ mergeError, conflicted = false }) {
       if (a[0] === "config") throw new Error("fake: no identity configured");
       // `includes`, not `a[0] ===`: computeWorktreeGateStamp's own status read is prefixed with
       // `-c core.quotePath=false`, unlike verifyWorktreeCleanAt's bare `status --porcelain ...`.
-      if (a.includes("status")) return "";
+      if (a.includes("status")) return a.includes("--branch") ? "## main\0" : "";
       if (a[0] === "ls-files") return conflicted ? "f.txt\n" : "";
       if (a.includes("merge") && a.includes("--no-edit")) { if (mergeError) throw mergeError; return ""; }
       if (a.includes("merge") && a.includes("--abort")) return "";
@@ -203,7 +203,7 @@ function makeLandedFakeGit(mergeHeadSequence) {
         if (outcome.state === "unreadable") throw new Error("fake: MERGE_HEAD read failed");
         return outcome.state === "present" ? `${outcome.sha}\n` : "";
       }
-      if (a.includes("status")) return "";
+      if (a.includes("status")) return a.includes("--branch") ? "## main\0" : "";
       if (a[0] === "config") throw new Error("fake: no identity configured");
       if (a.includes("merge") && a.includes("--no-edit")) throw new Error("git merge main into worktree exceeded 50ms (hung git child?)");
       if (a.includes("merge") && a.includes("--quit")) return "";
@@ -254,7 +254,7 @@ async function runLanded(tag, mergeHeadSequence) {
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision");
       if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
       if (a[0] === "config") throw new Error("fake: no identity configured");
-      if (a.includes("status")) return " M f.txt\0"; // real-shaped porcelain -z: one modified, tracked file
+      if (a.includes("status")) return `${a.includes("--branch") ? "## main\0" : ""} M f.txt\0`; // real-shaped porcelain -z: one modified, tracked file
       if (a[0] === "ls-files") return ""; // not a content conflict — git refused before ever touching the index
       if (a.includes("merge") && a.includes("--no-edit")) throw new Error("error: Your local changes to the following files would be overwritten by merge:\n\tf.txt\nPlease commit your changes or stash them before you merge.");
       if (a.includes("merge") && a.includes("--abort")) return "";
@@ -283,7 +283,7 @@ async function runLanded(tag, mergeHeadSequence) {
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision");
       if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
       if (a[0] === "config") throw new Error("fake: no identity configured");
-      if (a.includes("status")) return ""; // CLEAN this time — the only thing that differs from the scenario above
+      if (a.includes("status")) return a.includes("--branch") ? "## main\0" : ""; // CLEAN this time — the only thing that differs from the scenario above
       if (a[0] === "ls-files") return "";
       if (a.includes("merge") && a.includes("--no-edit")) throw new Error("error: Your local changes to the following files would be overwritten by merge:\n\tf.txt\nPlease commit your changes or stash them before you merge.");
       if (a.includes("merge") && a.includes("--abort")) return "";

@@ -748,8 +748,11 @@ export class GitOutputTooLargeError extends GitError {
 /** A call of a strict instance ({@link canonicalGit}'s `strictExit`) that did not exit 0. `silent` = it printed
  *  nothing at all. */
 export class GitExitError extends GitError {
-  constructor(readonly exitCode: number | null | undefined, readonly silent: boolean, said: string) {
+  /** Nothing on stderr, whatever stands on stdout. */
+  readonly wordless: boolean;
+  constructor(readonly exitCode: number | null | undefined, readonly silent: boolean, said: string, readonly stdoutLines = 0) {
     super(undefined, said || `git ended with exit ${exitCode ?? "(none)"} and no error text`);
+    this.wordless = !said;
     this.name = "GitExitError";
   }
 }
@@ -826,7 +829,7 @@ function boundSimpleGitOutput(repoPath: string, strictExit = false): {
       if (bytes > limitBytes) return new GitOutputTooLargeError("(unknown)", limitBytes, bytes);
       // simple-git calls a run failed only if the exit is not 0 AND stderr has text.
       // An `Error`'s own `toString` would put "Error: " in front of git's words.
-      if (strictExit && result.exitCode !== 0) return new GitExitError(result.exitCode, bytes === 0, error instanceof Error ? error.message : error?.toString() ?? "");
+      if (strictExit && result.exitCode !== 0) return new GitExitError(result.exitCode, bytes === 0, error instanceof Error ? error.message : error?.toString() ?? "", Buffer.concat(result.stdOut).toString().split("\n").filter(Boolean).length);
       return error;
     },
     outputHandler(_command, stdout, stderr, args) {
@@ -940,8 +943,8 @@ function invokeTreeDeathSettledSafely(onTreeDeathSettled: ((confirmed: boolean) 
 
 /** A git that ran and exited non-zero, carrying its exit code: for the commands where the code is an ANSWER
  *  (`merge-tree`'s 1 = conflict). simple-git raises only when stderr has text, and drops the code. */
-function gitExitError(detail: string, code: number | null, stdout: string): Error {
-  return Object.assign(new Error(detail), { gitExitCode: code, gitStdout: stdout });
+function gitExitError(detail: string, code: number | null, stdout: string, stderr: string): Error {
+  return Object.assign(new Error(detail), { gitExitCode: code, gitStdout: stdout, gitSilent: !stderr.trim() && !stdout.trim(), gitWordless: !stderr.trim() });
 }
 
 /** The exit of an error from {@link killableCanonicalRaw}, or `undefined` for any other failure. */
@@ -1000,7 +1003,7 @@ function rawViaDirectSpawn(
         signal.removeEventListener("abort", onAbort);
         if (code === 0) { resolve(stdout); return; }
         const detail = [stderr.trim(), stdout.trim()].filter(Boolean).join("\n") || `git ${rawArgs.join(" ")} exited with code ${code}`;
-        reject(gitExitError(detail, code, stdout));
+        reject(gitExitError(detail, code, stdout, stderr));
         return;
       }
       settled = true;
@@ -1142,7 +1145,7 @@ function rawViaWinJobLauncher(
         // nit — this comment used to cite the retired 214/215 codes); see this function's own doc.
         if (code === 0) { resolve(stdout); return; }
         const detail = [stderr.trim(), stdout.trim()].filter(Boolean).join("\n") || `git ${rawArgs.join(" ")} exited with code ${code}`;
-        reject(gitExitError(detail, code, stdout));
+        reject(gitExitError(detail, code, stdout, stderr));
         return;
       }
       void (async () => {
@@ -1779,6 +1782,55 @@ export class CanonicalGitRefusal extends Error {
 }
 
 /**
+ * A read that a decision hangs on came back without its answer: the git died, or was cut off. Nothing was decided from
+ * it and asking again is right, so {@link describeGitFailure} does NOT report it as a trust refusal. It stays a
+ * {@link CanonicalGitRefusal} so that every catch that fails closed on one does so here too.
+ *
+ * @decision ba4a3a35 — never turn an unanswered read into "nothing there", "unmoved" or "nothing owed".
+ */
+export class GitUnansweredError extends CanonicalGitRefusal {
+  // The way on stands before the rest: a batch notice cuts a candidate's reason off (sessions/service.ts).
+  constructor(question: string) { super(`git gave no answer to ${question}, so nothing was decided — run it again; if it keeps happening, tell the Platform Lead or the owner`); this.name = "GitUnansweredError"; }
+}
+
+/** `raw` over a handle that rejects every exit other than 0 ({@link canonicalGit}'s `strictExit`), with a silent one
+ *  worded as no answer. */
+export function unansweredOnSilence(raw: (args: string[]) => Promise<string>): (args: string[]) => Promise<string> {
+  return async (args) => {
+    try {
+      return await raw(args);
+    } catch (e) {
+      // @decision ba4a3a35 — no words on stderr is no answer, also with part of one on stdout. `merge-tree`'s exit 1
+      // is a conflict only when more than the tree line came.
+      const cut = e instanceof GitExitError && e.wordless && !(args.includes("merge-tree") && e.exitCode === 1 && e.stdoutLines > 1);
+      if (cut || isSilentGitExit(e)) throw new GitUnansweredError(`git ${args.find((a, i) => !a.startsWith("-") && args[i - 1] !== "-C" && args[i - 1] !== "-c") ?? args[0]}`);
+      throw e;
+    }
+  };
+}
+
+/**
+ * A read that failed is asked once more, on the landing path. Unanswered is such a failure; a timeout or a refusal
+ * is not: the hung child still runs, and the lock would be held twice as long.
+ *
+ * @decision 027bad41 — never repeat a timeout or a refusal. `GitUnansweredError` is a refusal by class only.
+ */
+export async function askOnceMore<T>(read: () => Promise<T>): Promise<T> {
+  try {
+    return await read();
+  } catch (e) {
+    if (e instanceof WithTimeoutExpiry || (e instanceof CanonicalGitRefusal && !(e instanceof GitUnansweredError))) throw e;
+    return await read();
+  }
+}
+
+/** A git that exited other than 0 and printed nothing, from either kind of runner. */
+export function isSilentGitExit(e: unknown): boolean {
+  if (e instanceof GitExitError) return e.silent;
+  return (e as { gitSilent?: unknown } | null | undefined)?.gitSilent === true;
+}
+
+/**
  * The DISTINCT subclass of {@link CanonicalGitRefusal} thrown for a working-tree name-listing diff (card b7878266). It is a CALLER BUG
  * (a programming error in the argv), never a trust/redirect/merge-driver refusal — so a handler that swallows or relabels a
  * {@link CanonicalGitRefusal} (a `return []`, "no-match", `canonicalTrustRefusal`) must rethrow this one instead of hiding it.
@@ -2111,7 +2163,7 @@ export function describeGitFailure(e: unknown): { text: string; matchLine: strin
     matchLine,
     // A CanonicalGitWorkingTreeListingRefusal is a caller bug, not a trust/merge-driver refusal: reporting `refusal:true` would let every `.refusal`-gated
     // site relabel it `canonicalTrustRefusal`. Its own message (which names the rule) still reaches `text`.
-    refusal: e instanceof CanonicalGitRefusal && !(e instanceof CanonicalGitWorkingTreeListingRefusal),
+    refusal: e instanceof CanonicalGitRefusal && !(e instanceof CanonicalGitWorkingTreeListingRefusal) && !(e instanceof GitUnansweredError),
     commondirRedirect: e instanceof CanonicalGitCommondirRefusal,
     boundRepoIsWorktree: e instanceof CanonicalGitBoundWorktreeRefusal,
     unpinned: e instanceof CanonicalGitUnpinnedRefusal,
@@ -2823,7 +2875,7 @@ const keyIsUnsafe = (k: string): boolean => k.includes(REPLACEMENT_CHAR) || /[\x
  * blanking `-c` key into one map entry, so the blank would hide the live driver — this check must not depend on the enumeration having refused first).
  */
 export async function assertNoLiveMergeDrivers(git: Pick<SimpleGit, "raw">, prefix: readonly string[], args: readonly string[]): Promise<void> {
-  const out = await git.raw([...prefix, ...gitGlobalArgs(args), "config", "-z", "--list"]);
+  const out = await listWholeConfig(git, [...prefix, ...gitGlobalArgs(args)]);
   const effective = new Map<string, string | null>();
   for (const rec of out.split("\0")) {
     if (rec === "") continue;
@@ -2837,11 +2889,32 @@ export async function assertNoLiveMergeDrivers(git: Pick<SimpleGit, "raw">, pref
   }
 }
 
+// Random per process, so that no planted config key can stand where a listing was cut off and pass for the end.
+const LISTING_END_KEY = `loom.listingend${crypto.randomBytes(8).toString("hex")}`;
+
+/**
+ * `config -z --list` with proof that it is whole: git lists command-line config last, so a key given as the last `-c`
+ * must end the listing. An empty or cut-off listing would read as "no merge driver" and let a planted one run.
+ *
+ * @decision ba4a3a35 — both listings go through here; never weaken the check to "not empty".
+ */
+async function listWholeConfig(git: Pick<SimpleGit, "raw">, globals: readonly string[]): Promise<string> {
+  let out: string;
+  try {
+    out = await git.raw([...globals, "-c", `${LISTING_END_KEY}=1`, "config", "-z", "--list"]);
+  } catch (e) {
+    if (isSilentGitExit(e)) throw new GitUnansweredError("the merge-driver listing");
+    throw e;
+  }
+  if (!out.endsWith(`${LISTING_END_KEY}\n1\0`)) throw new GitUnansweredError("the merge-driver listing");
+  return out;
+}
+
 /** Names `<x>` of every `merge.<x>.driver` visible from the call's cwd/globals (includes + worktree config honoured). */
 async function configuredMergeDriverNames(git: Pick<SimpleGit, "raw">, globals: readonly string[]): Promise<string[]> {
   // LIST every entry and filter IN JS — never `--get-regexp`: on glibc in a UTF-8 locale git's regex `.` does NOT match an invalid byte, so a regex read
   // returned NOTHING for a raw-0xE9 driver name and the driver ran (a Windows git matches in every locale, so only POSIX could see it). A real error throws (fail closed).
-  const out = await git.raw([...globals, "config", "-z", "--list"]);
+  const out = await listWholeConfig(git, globals);
   const names = new Set<string>();
   for (const rec of out.split("\0")) {
     const key = rec.split("\n", 1)[0]!;

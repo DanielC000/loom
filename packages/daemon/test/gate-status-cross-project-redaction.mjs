@@ -207,7 +207,7 @@ try {
     payload: {
       retriedFile: "projectA/flaky-file.test.mjs",
       retryPassed: true,
-      outputTail: "- projectA/flaky-file.test.mjs (exit timeout after 30000ms)",
+      outputTail: "  - projectA/flaky-file.test.mjs (exit timeout after 30000ms)",
     },
   });
   const sameProjectRetry = await callGateStatusAs(serverA, retryOpId);

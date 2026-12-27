@@ -120,7 +120,8 @@ both("rerere.enabled with a recorded resolution", async (mode, label) => {
 });
 both("a branch name with = in it", async (mode, label) => {
   const { main } = makeRepo();
-  const real = async (args) => g(main, ...args);
+  // `g` trims; a setting read needs the output as git wrote it.
+  const real = async (args) => `${g(main, ...args)}\n`;
   g(main, "config", "branch.a=b.mergeoptions", "-s ours");
   const set = await emptiedMergeOptions(real, "a=b");
   const unset = await emptiedMergeOptions(real, "c=d");

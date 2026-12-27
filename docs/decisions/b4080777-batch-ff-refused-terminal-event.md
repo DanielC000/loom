@@ -32,36 +32,42 @@ misleading. A per-event skip-flag on `merge_rejected` was rejected as broader-bl
 runs. `batchHeadSha !== undefined` would have worked as a proxy today too, but was rejected: inferring a
 load-bearing fact from another field's happenstance presence is what `quarantined`/`branchDiverted` avoid.
 
-## `mayHaveLanded` — three shapes deliberately excluded; the ff may have landed
+## `mayHaveLanded` — the fast-forward may have landed
 
 Per `1ac74580`'s own residual note, `unverified` means the `--ff-only` call did not throw (the landing
 most likely DID happen), only the post-ff re-read failed — writing `merge_landing_aborted` there would be
-a false claim. Confirmed (by reading, not by name) that `attributeStaleGenerationOwnLanding` (card
-`e5458ccd`) already covers it: a trailer-based content-match scan of mainline for a `Loom-Worker-Branch`
-trailer, which `landBranchCommitsIndividually` stamps on every batch candidate commit.
+a false claim. `attributeStaleGenerationOwnLanding` (card `e5458ccd`) covers it: a trailer-based
+content-match scan of mainline for a `Loom-Worker-Branch` trailer, which `landBranchCommitsIndividually`
+stamps on every batch candidate commit.
 
-Round 2 (Code Review) found TWO MORE shapes sharing this property: an ff-level `quarantined` from
-`treeDeathUnconfirmed` (its own `reason` already says main may be at `targetSha` if the merge landed
-before the kill), and a POST-ff `branchDiverted` whose `post.sha !== targetSha` — the `--ff-only` call
-itself succeeded (no throw), so our content WAS placed on main; the mismatch means something else
-advanced main further before the re-read, not that our landing never happened. A third, narrower gap: the
-generic ff-failure path's own post-failure HEAD re-read can itself fail, leaving no way to tell — only
-THAT sub-case gets the flag; a re-read that succeeded and simply disagrees with `targetSha` does not.
+`FastForwardResult`/`RunBatchedMergeResult` carry an explicit `mayHaveLanded?: boolean` for every way out
+where it cannot be told that NONE of the batch is on the mainline: an unconfirmed kill, an unread HEAD, a
+checkout on another branch, a HEAD that is neither the base nor the target, and every exit after a call that
+ended with 0 but could not be confirmed. `mergeBatchTracked`'s centralized abort write gates on
+`result.mayHaveLanded`, never the narrower `result.unverified` alone.
 
-`FastForwardResult`/`RunBatchedMergeResult` both carry an explicit `mayHaveLanded?: boolean`, set at
-exactly these three sites plus `unverified`. The branch-mismatch `branchDiverted` sub-case
-(`post.branch !== expectedBaseBranch`, `post.sha === targetSha`) is UNCHANGED — that content landed, but
-never onto the real mainline ref, so attribution would never find it there anyway. `mergeBatchTracked`'s
-centralized abort write gates on `result.mayHaveLanded`, never the narrower `result.unverified` alone.
+The expected branch is the caller's `expectedBaseBranch`, else the branch read at the start of the
+fast-forward; it is handed back as `mainline`. With neither (a detached start) the commit alone decides:
+exactly the base reads as not landed. All of this applies only after the fast-forward call has run and
+failed. A forfeit and every refusal before the call stay "not landed". Of those, the forfeit and the plain
+failures start the solo landings; the typed refusals (another branch checked out, an open git operation, an
+index lock, a trust refusal, a standing quarantine) start nothing.
 
 ## Do not
 
 - Do not write `merge_rejected` for a refused batch fast-forward — see above.
 - Do not write `merge_landing_aborted` for a `mayHaveLanded:true` outcome (`unverified`, an ff-level
   unconfirmed-kill `quarantined`, or a post-ff sha-mismatched `branchDiverted`) — the ff may have landed.
-- Do not set `mayHaveLanded` on a generic ff-failure whose post-failure HEAD re-read SUCCEEDED and simply
-  disagrees with `targetSha`, or on the branch-mismatch-but-sha-matches `branchDiverted` sub-case — both
-  are confirmed non-landings (the latter landed, but never onto the real mainline ref).
+- After a failed fast-forward, say "not landed" ONLY for a HEAD that was read, stands on the expected
+  branch and is exactly the base (card ba4a3a35). Do not look at what another HEAD holds: a hook may have
+  rewritten the batch and the base with it. It IS `mayHaveLanded`.
+- Do not set `mayHaveLanded` on a checkout that already stood on another branch BEFORE the fast-forward
+  (the pre-ff pin): that is a confirmed non-landing.
+- After a FAILED fast-forward, a checkout found on another branch than the expected one, or unread, is `mayHaveLanded` whatever HEAD reads, the base included (card ba4a3a35): nothing is cleaned there and nothing is started.
+- A fast-forward that ended with 0 with HEAD at the target on ANOTHER branch IS `mayHaveLanded` (card
+  ba4a3a35, narrowing this record): a post-merge hook that creates and checks out a branch there leaves the
+  mainline at the target, so which branch moved is unknown. It stays `branchDiverted`: nothing is started,
+  and its notice and per-candidate text still say to restore the checkout before any confirm.
 - Do not infer "did `onBeforeFastForward` fire" from `batchHeadSha`'s presence — use the explicit
   `RunBatchedMergeResult.landingStarted` field.
 - Do not stamp a `branch` field on `merge_landing_aborted`'s `detail` — same rule as `merge_landing_started`.

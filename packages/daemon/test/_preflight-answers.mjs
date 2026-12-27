@@ -2,7 +2,8 @@
 // `branch`, nothing in the way, and a merge that lands on `main`. `undefined` = not one of those reads.
 export function preflightAnswer(a, { main, branch = "main", head = "c".repeat(40), status }) {
   // A mock that simulates a dirty tree answers `status` itself and passes none here.
-  if (status !== undefined && a[0] === "status") return status;
+  // Asked with `--branch`, git always prints its branch line first; the union refuses a status without it.
+  if (status !== undefined && a[0] === "status") return a.includes("--branch") ? `## ${branch}\0${status}` : status;
   if (a[0] === "symbolic-ref") return `refs/heads/${branch}\n`;
   if (a[0] === "version") return "git version 2.47.0\n";
   if (a[0] === "rev-parse" && a[1] === "--verify" && a[2] === "HEAD") return `${head}\n`;
@@ -12,5 +13,7 @@ export function preflightAnswer(a, { main, branch = "main", head = "c".repeat(40
   if (a[0] === "merge-tree") return `${"1".repeat(40)}\n`;
   if (a[0] === "diff" && (a[1] === "--raw" || a[1] === "--cached")) return "";
   if (a[0] === "rev-list" && a[1] === "--parents") return `${main}\n`;
+  // An empty diff is checked against the two trees, which real git always prints.
+  if (a[0] === "rev-parse" && a.at(-1).endsWith("^{tree}")) return `${"2".repeat(40)}\n`;
   return undefined;
 }

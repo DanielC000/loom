@@ -1,5 +1,5 @@
 import type { SimpleGit } from "simple-git";
-import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, quoteUntrustedText } from "./bounded.js";
+import { GitUnansweredError, askOnceMore, unansweredOnSilence,withTimeout,canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, quoteUntrustedText } from "./bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError } from "./repo-lock.js";
 import { lookUpLandedSquash,canonicalOpenOperation, stagedCanonicalDirtRefusalMessage, shownWithoutGitAdvice,mergeTreeVerdict, changedPathSetDigest,parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
@@ -63,9 +63,9 @@ export interface BatchGitDeps {
    *  point) was resolved, passed through to {@link fastForwardCanonicalMain} so it can refuse a fast-forward
    *  that would land on a DIFFERENT branch (e.g. a `GitWriter.createBranch()` checkout that diverted the
    *  canonical checkout while this batch's gate was running — the sha-only forfeit check can't see this,
-   *  since a fresh `checkout -b` moves to a branch pointing at the SAME commit). Optional: a caller that
-   *  passes none keeps today's behavior (sha-only verification), mirroring `mergeBranchLocked`'s own
-   *  optional `expectedBranchTip`. */
+   *  since a fresh `checkout -b` moves to a branch pointing at the SAME commit). Optional: with none, the
+   *  check BEFORE the fast-forward is the sha alone, and the checks after it expect the branch read at its
+   *  start (a detached start names none). */
   expectedBaseBranch?: string;
   /** @decision 2267e8fa — TEST SEAM ONLY, a DIFFERENT seam than `gitFactory` above (that one's 2-arg
    *  shape has no `env` to assert on) — overrides the identity probe's own git construction. Production
@@ -116,6 +116,14 @@ function boundedMergeGit(repoPath: string, deps: BatchGitDeps): { git: Pick<Simp
   const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
   const git = deps.gitFactory ? deps.gitFactory(repoPath, timeoutMs) : canonicalGit(repoPath, timeoutMs, localNonInteractiveEnv(), undefined, undefined, deps.trustedMainRoot);
   return { git, timeoutMs };
+}
+
+/** {@link boundedMergeGit} on the batch worktree, but every exit other than 0 rejects. An injected factory stands in
+ *  as it is. */
+function strictBatchRaw(repoPath: string, batchWorktreePath: string, timeoutMs: number, deps: BatchGitDeps): (args: string[]) => Promise<string> {
+  const git = deps.gitFactory?.(batchWorktreePath, timeoutMs)
+    ?? canonicalGit(batchWorktreePath, timeoutMs, localNonInteractiveEnv(), undefined, undefined, defaultTrustedMainRoot(repoPath), undefined, true);
+  return unansweredOnSilence((args) => withTimeout(git.raw(args), timeoutMs, "git (batch land, strict read)"));
 }
 
 const DIRTY_STATUS_MAX_ENTRIES = 10;
@@ -354,13 +362,16 @@ export async function landedTreeDivergesFromExpected(
     // resolved tree ids, but an option-shaped value would otherwise be re-entered into diff's own option
     // parser; a single marker protects both trailing positionals.
     out = await withTimeout(
-      git.raw(["diff", "--name-only", "--end-of-options", expectedTree, landedTree]),
+      git.raw(["diff", "--name-only", "--ignore-submodules=none", "--end-of-options", expectedTree, landedTree]),
       timeoutMs, "git diff --name-only (batch land, content-check)",
     );
   } catch (e) {
     return { error: describeGitFailure(e) };
   }
-  return { paths: [...new Set(out.split("\n").map((s) => s.trim()).filter(Boolean))] };
+  const paths = [...new Set(out.split("\n").map((s) => s.trim()).filter(Boolean))];
+  // @decision ba4a3a35 — the trees differ here, so an empty list is no answer and never a match.
+  if (paths.length === 0) return { error: describeGitFailure(new GitUnansweredError("what differs from the reviewed content")) };
+  return { paths };
 }
 
 // @decision 697be64a — the commit-message-via-temp-file helpers this card introduced moved to
@@ -587,7 +598,14 @@ async function landBranchCommitsIndividually(
     return { ok: false, reason: `${branch}: ${mergeShas.length} merge commits in its own range (more than ${MAX_MERGE_COMMITS_CHECKED} checked) — rebase onto main` };
   }
   for (const m of mergeShas) {
-    const why = await mergeCommitBlocksLinearization(git, m, batchHeadBefore, timeoutMs);
+    let why: string | undefined;
+    try {
+      why = await mergeCommitBlocksLinearization(git, m, batchHeadBefore, timeoutMs, strictBatchRaw(repoPath, batchWorktreePath, timeoutMs, deps));
+    } catch (e) {
+      // @decision ba4a3a35 — nothing was picked yet; the candidate is not landed on an unanswered check.
+      if (!(e instanceof GitUnansweredError)) throw e;
+      return { ok: false, reason: `${branch}: merge commit ${m.slice(0, 7)} could not be checked: ${e.message}` };
+    }
     if (why) return { ok: false, reason: `${branch}: merge commit ${m.slice(0, 7)} ${why} — rebase onto main` };
   }
   if (mergeShas.length > 0) {
@@ -1056,7 +1074,8 @@ async function landBranchCommitsIndividually(
     let amendMessageFile: { dir: string; file: string } | undefined;
     try {
       // `currentHead` was just verified (above) to be this commit's own real sha — no need to re-query.
-      const digest = await changedPathSetDigest(git, batchHeadBefore, currentHead, timeoutMs);
+      // @decision ba4a3a35 — stamped into main's history, so the read proves it answered, as the solo path's does.
+      const digest = await changedPathSetDigest({ raw: strictBatchRaw(repoPath, batchWorktreePath, timeoutMs, deps) } as unknown as Pick<SimpleGit, "raw">, batchHeadBefore, currentHead, timeoutMs);
       computedPathSetDigest = digest;
       const amendedMessage = `${finalMessage.replace(/\s+$/, "")}\nLoom-Worker-Base: ${batchHeadBefore}\nLoom-Worker-PathSet: ${digest}\n`;
       // @decision 75199847 — same -F switch as the plain commit above; a write failure here is treated
@@ -1428,7 +1447,8 @@ export interface FastForwardResult {
   /** Card b801bad0 — true iff refused because the canonical checkout is not on the expected mainline
    *  branch, either BEFORE the fast-forward (a checkout diverted the repo while this batch's gate was
    *  running) or AFTER it (the `--ff-only` landed, but not on the branch this batch believes it advanced) —
-   *  only set when the caller passed `expectedBaseBranch` (see {@link BatchGitDeps}). Distinct from
+   *  before the fast-forward it needs the caller's `expectedBaseBranch` (see {@link BatchGitDeps}); after it,
+   *  the branch read at the start stands in where the caller passed none. Distinct from
    *  `forfeited`: the sha-forfeit check alone cannot see a same-commit branch divert. */
   branchDiverted?: boolean;
   /** Card b801bad0 (fix round, Code Review MINOR 2) — true iff the POST-ff RE-READ itself could not be
@@ -1445,19 +1465,11 @@ export interface FastForwardResult {
    *  `unverified`, since that outcome is specifically the case where this could not be read. Lets the
    *  caller's durable event/typed field name both sides of the divert without re-parsing `reason` text. */
   observedBranch?: string | null;
-  /** Card b4080777 (Round 2) — true iff this refusal CANNOT rule out that
-   *  canonical main actually advanced to (or past) `targetSha` before the refusal was detected: set on
-   *  `unverified` (the `--ff-only` call itself never threw), on `quarantined` from an unconfirmed kill
-   *  (the reason text already says main may already be at `targetSha`), on a POST-ff `branchDiverted`
-   *  whose `observedSha` differs from `targetSha` (the `--ff-only` succeeded before something ELSE moved
-   *  main further), and on the generic ff-failure path whose own post-failure HEAD re-read ALSO failed
-   *  (so there's no way to tell whether the merge landed before throwing). Distinct from every OTHER
-   *  `quarantined`/`branchDiverted`/generic-failure shape, where the refusal is confirmed to have
-   *  mutated nothing. The caller must NOT write a terminal "this landing was aborted" event for a
-   *  `mayHaveLanded:true` outcome — doing so would block the trailer-based content-match attribution
-   *  that's the only safe way to resolve it later, for the exact reason `unverified` was already excluded
-   *  (see docs/decisions/b4080777-batch-ff-refused-terminal-event.md). */
+  /** @decision b4080777 — true iff it cannot be told that NONE of the batch is on the mainline. Never write a
+   *  "landing aborted" event for it: that blocks the content-match attribution that resolves it later. */
   mayHaveLanded?: boolean;
+  /** The expected branch: `expectedBaseBranch`, else the one read at the start. Absent after a detached start. */
+  mainline?: string;
   /** @decision cb762c4b — a fast-forward that failed and left something not as it was: a path left behind or
    *  never looked at, or a moved file that is not the landing's version (`reason` says which). */
   residuePossible?: boolean;
@@ -1494,8 +1506,10 @@ export async function fastForwardCanonicalMain(
   // git/worktrees.ts).
   // @decision 6e6b342d — pause/resume now live INSIDE the lock callback (taken at admission, resumed in
   // this callback's own `finally`), never before `withCanonicalIndexLock` is admitted.
+  /** The branch the checkout was expected on, handed back so that every text names the one that was compared. */
+  let mainline: string | undefined;
   try {
-    return await withCanonicalIndexLock(repoPath, async () => {
+    const result = await withCanonicalIndexLock(repoPath, async (): Promise<FastForwardResult> => {
       const pauseToken = pauseVaultAutoCommit(repoPath);
       try {
         // @decision cb762c4b — FIRST: an operation the owner has open there refuses the whole fast-forward.
@@ -1528,7 +1542,7 @@ export async function fastForwardCanonicalMain(
         }
         // Pin the checked-out BRANCH too, not just the sha: a same-commit checkout divert (e.g.
         // GitWriter.createBranch()) defeats the sha-only forfeit check above. Optional: a caller passing no
-        // `expectedBaseBranch` keeps today's sha-only behavior.
+        // `expectedBaseBranch` gets the sha check only HERE; after the fast-forward `mainline` below is expected.
         if (deps.expectedBaseBranch !== undefined && entry.branch !== deps.expectedBaseBranch) {
           return {
             ok: false, branchDiverted: true, observedBranch: entry.branch,
@@ -1544,10 +1558,15 @@ export async function fastForwardCanonicalMain(
           };
         }
         if (targetSha === expectedBaseSha) return { ok: true }; // nothing landed on top — no-op fast-forward
+        // @decision b4080777 — the branch to find again afterwards: the caller's, else the one read just now
+        // (a detached start names none).
+        mainline = deps.expectedBaseBranch ?? entry.branch ?? undefined;
         const read = (args: string[]) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (canonical, batch fast-forward)`);
         // `--no-renames`: a staged rename would otherwise list only its new name.
         // `-z`: without it git quotes a name like `ä.txt`, which then matches no path it is compared with.
-        const stagedNow = async () => (await read(["diff", "--cached", "--name-only", "--no-renames", "-z", "--end-of-options", "HEAD"])).split("\0").filter(Boolean);
+        const stagedNow = async (raw: (args: string[]) => Promise<string> = read) => (await raw(["diff", "--cached", "--name-only", "--no-renames", "-z", "--end-of-options", "HEAD"])).split("\0").filter(Boolean);
+        // @decision ba4a3a35 — every read that says what a landing may overwrite or take back proves it answered.
+        const strict = (args: string[]) => strictBatchRaw(repoPath, repoPath, timeoutMs, deps)(args);
         let strategy: MergeStrategy;
         let mergeOptionArgs: string[];
         /** The owner's own staged files: a fast-forward keeps them, so only NEW ones count afterwards. */
@@ -1555,6 +1574,7 @@ export async function fastForwardCanonicalMain(
         /** The repository's top folder, and a git that reads paths from there. */
         const root = defaultTrustedMainRoot(repoPath);
         const readAtRoot = (args: string[]) => read(["-C", root, ...args]);
+        const strictAtRoot = (args: string[]) => strict(["-C", root, ...args]);
         let note: LandingNote;
         try {
           strategy = mergeStrategy(await mergeSupport(read, !deps.gitFactory));
@@ -1562,8 +1582,8 @@ export async function fastForwardCanonicalMain(
           const blanked = await emptiedMergeOptions(read, current);
           if (!blanked.ok) return { ok: false, mayHaveLanded: false, reason: `${blanked.reason}; nothing was changed` };
           mergeOptionArgs = blanked.args;
-          stagedBefore = new Set(await stagedNow());
-          const blocks = await findOwnerBlocks(readAtRoot, root, expectedBaseSha, targetSha, stagedBefore);
+          stagedBefore = new Set(await stagedNow(strict));
+          const blocks = await findOwnerBlocks(strictAtRoot, root, expectedBaseSha, targetSha, stagedBefore);
           if (blocks.length > 0) {
             // A staged path may be what a crashed landing of Loom's own left: the solo refusal's words, never "the owner has".
             const staged = blocks.filter((b) => b.kind === "staged").map((b) => b.path);
@@ -1574,7 +1594,7 @@ export async function fastForwardCanonicalMain(
             ].join(" ");
             return { ok: false, mayHaveLanded: false, reason };
           }
-          note =await noteBeforeLanding(readAtRoot, root, expectedBaseSha, targetSha, stagedBefore);
+          note = await noteBeforeLanding(readAtRoot, root, expectedBaseSha, targetSha, stagedBefore, strictAtRoot);
         } catch (e) {
           const failure = describeGitFailure(e);
           return { ok: false, mayHaveLanded: false, ...(failure.refusal ? { canonicalTrustRefusal: true } : {}), reason: `could not read the canonical checkout before the fast-forward, so nothing was changed: ${canonicalFailureMessage(failure, failure.text)}` };
@@ -1587,8 +1607,8 @@ export async function fastForwardCanonicalMain(
           if (confirmed && raisedToken) clearMergeQuarantineByToken(repoPath, raisedToken);
         };
         // @decision b801bad0 — verify the LANDED RESULT after an apparently-successful ff-only (ONE spawn,
-        // same helper as above); refuse on a mismatch rather than report ok:true. Only the branch comparison
-        // needs `expectedBaseBranch`.
+        // same helper as above); refuse on a mismatch rather than report ok:true. The branch comparison needs
+        // `mainline` (none after a detached start).
         // @decision cb762c4b — ALWAYS check where the fast-forward ended and what it left staged: an option or
         // hook can make it write something else and still exit 0. Nothing is reset here: say what is there.
         const verifyLanded = async (): Promise<FastForwardResult> => {
@@ -1600,7 +1620,8 @@ export async function fastForwardCanonicalMain(
           if (!post) return { ok: false, unverified: true, mayHaveLanded: true, reason: "fast-forward appeared to succeed but canonical HEAD (and checked-out branch) could not be re-read to verify — the landing likely happened but could not be confirmed" };
           let staged: string[];
           try {
-            staged = (await stagedNow()).filter((p) => !stagedBefore.has(p));
+            // @decision ba4a3a35 — strict: a dead list would call a checkout a hook staged into "clean".
+            staged = (await stagedNow(strict)).filter((p) => !stagedBefore.has(p));
           } catch (e) {
             return { ok: false, unverified: true, mayHaveLanded: true, reason: `fast-forward appeared to succeed but what it left staged in the canonical checkout could not be read: ${(e as Error).message}` };
           }
@@ -1611,9 +1632,11 @@ export async function fastForwardCanonicalMain(
             // before this re-read, not that our own landing never happened.
             return { ok: false, branchDiverted: true, observedBranch: post.branch, mayHaveLanded: true, reason: `fast-forward appeared to succeed but canonical HEAD reads ${post.sha}, not the expected ${targetSha} — refusing to report success; ${stagedText}` };
           }
-          if (deps.expectedBaseBranch !== undefined && post.branch !== deps.expectedBaseBranch) {
+          if (mainline !== undefined && post.branch !== mainline) {
             // Card ba663984 — same two-remedy wording as the pre-ff refusal above.
-            return { ok: false, branchDiverted: true, observedBranch: post.branch, reason: `fast-forward landed on "${post.branch ?? "(detached)"}", not the expected mainline branch "${deps.expectedBaseBranch}" — refusing to report success. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, restore the canonical checkout to "${deps.expectedBaseBranch}" (with \`git -c submodule.recurse=false\`) before any worker_merge_confirm; if "${post.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline via POST /api/projects/:id/mainline-watermark/reset (loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo) first.` };
+            // @decision b4080777 — `mayHaveLanded`: HEAD is at the target, so only WHICH branch moved is unknown (a hook
+            // that branches there after the fast-forward leaves the mainline at the target).
+            return { ok: false, branchDiverted: true, observedBranch: post.branch, mayHaveLanded: true, reason: `fast-forward landed on "${post.branch ?? "(detached)"}", not the expected mainline branch "${mainline}" — refusing to report success. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, restore the canonical checkout to "${mainline}" (with \`git -c submodule.recurse=false\`) before any worker_merge_confirm; if "${post.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline via POST /api/projects/:id/mainline-watermark/reset (loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo) first.${staged.length > 0 ? ` In that checkout ${stagedText}.` : ""}` };
           }
           if (staged.length > 0) return { ok: false, unverified: true, mayHaveLanded: true, reason: `fast-forward moved canonical main to ${targetSha} but left the checkout not clean: ${stagedText}` };
           return { ok: true };
@@ -1647,26 +1670,54 @@ export async function fastForwardCanonicalMain(
           // reporting a false failure (mirrors mergeBranchLocked's own post-commit-failure HEAD re-read).
           let headAfterFailure: string | undefined;
           let headReadFailed = false;
-          try {
-            headAfterFailure = (await withTimeout(git.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (canonical, post-ff-failure verify)")).trim();
-          } catch { headReadFailed = true; } // unknown — fall through to the ordinary failure below
+          // @decision ba4a3a35 — this decides whether anything is taken back: an object id and, where a mainline
+          // branch is known, the checked-out branch, or "could not be read".
+          const headNow = async (): Promise<{ sha: string; branch?: string | null }> => {
+            const what = "git rev-parse HEAD (canonical, post-ff-failure verify)";
+            if (mainline !== undefined) {
+              // @decision 027bad41 — a timeout or a refusal comes through as itself, so it is never asked again.
+              let raw: { error: unknown } | undefined;
+              const both = await readHeadShaAndBranch(git, timeoutMs, what, (error) => { raw = { error }; });
+              if (raw) throw raw.error;
+              if (!both) throw new GitUnansweredError("where the canonical checkout stands");
+              return both;
+            }
+            const sha = (await withTimeout(git.raw(["rev-parse", "HEAD"]), timeoutMs, what)).trim();
+            if (!/^[0-9a-f]{40,64}$/.test(sha)) throw new GitUnansweredError("where the canonical checkout stands");
+            return { sha };
+          };
+          const at = await askOnceMore(headNow).catch(() => undefined);
+          headAfterFailure = at?.sha;
+          headReadFailed = at === undefined; // unknown — fall through to the ordinary failure below
           if (headAfterFailure === targetSha) return await verifyLanded();
-          // @decision b4080777 — `mayHaveLanded:true` ONLY when the re-read itself failed (`headReadFailed`):
-          // a successful re-read that simply disagrees with `targetSha` IS a confirmed non-landing; a failed
-          // re-read proves nothing either way, the same typing gap `unverified` exists to cover.
+          // @decision b4080777 — on another branch HEAD says nothing about the mainline: not known, nothing cleaned.
+          const elsewhere = at !== undefined && mainline !== undefined && at.branch !== mainline;
+          // @decision b4080777 — "not landed" ONLY for a HEAD that was read, on the expected branch, exactly at the base.
+          //
           // A fast-forward that stops part-way leaves files written with HEAD unmoved: take them back, with the
           // one cleanup (git/landing-undo.ts).
           let undone = "";
           let quarantinedByCleanup = false;
           let residuePossible = false;
-          if (headAfterFailure === expectedBaseSha) {
+          let mayHaveLanded = headReadFailed;
+          if (headReadFailed) { undone = "whether the fast-forward moved main could not be read, so nothing was cleaned there"; residuePossible = true; }
+          else if (elsewhere) {
+            mayHaveLanded = residuePossible = true;
+            undone = `the main checkout is checked out on "${at?.branch ?? "(detached)"}", not the expected mainline branch "${mainline}", so whether the batch is on the mainline is not known and nothing was cleaned there; the owner has to put the checkout back on "${mainline}" before any worker_merge_confirm`;
+          }
+          else if (headAfterFailure !== expectedBaseSha) {
+            // No look at what HEAD holds: a hook or the owner may have rewritten the batch, and the base with it.
+            mayHaveLanded = residuePossible = true;
+            undone = "main is not where the fast-forward started, so whether the batch is there is not known; nothing was cleaned there";
+          }
+          if (headAfterFailure === expectedBaseSha && !elsewhere) {
             const open = await canonicalOpenOperation(repoPath, { timeoutMs: deps.timeoutMs, gitFactory: deps.gitFactory });
             if (open) { undone = `not cleaned: ${open.reason}`; residuePossible = true; }
             else {
               try {
                 const write = (args: string[], config: string[]) => killableCanonicalRaw(root, args, Math.max(timeoutMs, GIT_OP_TIMEOUT_MS), `git ${args[0]} (canonical, landing cleanup)`, deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, config);
                 const openOperation = async () => (await canonicalOpenOperation(repoPath, { timeoutMs: deps.timeoutMs, gitFactory: deps.gitFactory }))?.reason;
-                const result = await takeBackLanding({ read: readAtRoot, root, write, names: formatPaths, openOperation }, note, false);
+                const result = await takeBackLanding({ read: readAtRoot, strict: strictAtRoot, root, write, names: formatPaths, openOperation }, note, false);
                 undone = result.movedAside ? `${result.said}; ${result.movedAside}` : result.said;
                 residuePossible = result.left.length > 0 || result.stopped !== undefined || note.unreadableName || !!result.movedAside;
                 if (result.stopped !== undefined) {
@@ -1686,7 +1737,7 @@ export async function fastForwardCanonicalMain(
               }
             }
           }
-          return { ok: false, mayHaveLanded: headReadFailed, ...(quarantinedByCleanup ? { quarantined: true } : {}), ...(residuePossible ? { residuePossible: true } : {}), reason: `fast-forward failed: ${shownWithoutGitAdvice((e as Error).message, true)}${undone ? ` (${undone})` : ""}` };
+          return { ok: false, mayHaveLanded, ...(quarantinedByCleanup ? { quarantined: true } : {}), ...(residuePossible ? { residuePossible: true } : {}), reason: `fast-forward failed: ${shownWithoutGitAdvice((e as Error).message, true)}${undone ? ` (${undone})` : ""}` };
         }
         return await verifyLanded();
       } finally {
@@ -1694,6 +1745,7 @@ export async function fastForwardCanonicalMain(
       }
     // @decision 62c4953a (round 2 scope) — opts in: the ff-only writes the canonical index.
     }, { checkIndexLock: true });
+    return mainline === undefined ? result : { ...result, mainline };
   } catch (e) {
     if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
     // @decision 62c4953a — same posture as the quarantine branch above: nothing ran, never a fallback case.
@@ -1767,6 +1819,8 @@ export interface RunBatchedMergeResult {
    *  actually found checked out on when `branchDiverted` fired. Absent on `unverified` (that outcome is
    *  specifically the case where this could not be read). */
   observedBranch?: string | null;
+  /** Mirrors {@link FastForwardResult.mainline}. */
+  mainline?: string;
   /** TYPED (card 0d372516 round 2) — `"rollback-unverified"` iff this is the `rollbackUnverified` early
    *  return just below (card 0d372516's own rollback-verification check). Assembly stopped because a
    *  candidate's own failed rollback left the batch worktree unverified. NEVER inferred from `reason`
@@ -2005,6 +2059,7 @@ export async function runBatchedMerge(
       ...(ff.branchDiverted ? { branchDiverted: true } : {}),
       ...(ff.unverified ? { unverified: true } : {}), ...(ff.observedBranch !== undefined ? { observedBranch: ff.observedBranch } : {}),
       ...(ff.mayHaveLanded ? { mayHaveLanded: true } : {}), ...(ff.residuePossible ? { residuePossible: true } : {}),
+      ...(ff.mainline !== undefined ? { mainline: ff.mainline } : {}),
     };
   }
   return { ok: true, landed, dropped, baseMainSha, batchHeadSha: assembledTipSha, assemblyMs, fastForwardMs, gatePassed: true, gateDetail: gate, landingStarted: true };

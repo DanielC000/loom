@@ -9,6 +9,10 @@ Found by the rust-port judge against the TS reference daemon. `merge_batch` and 
 - Read in `attach()` before the fresh mint (so before any quarantine refusal): same key, same defined `verdictIdentity`, owner check passes, and the SAME latch is still in force (`entry.opId === record.opId`). Otherwise the record is dropped and the call mints fresh. A fresh mint under the key also drops it.
 - Both paths opt in through ONE option, `attach(..., { quarantineRaiser: { repoPath } })`; there is no per-path copy.
 
+## `merge_batch` looks before its doors
+
+A `merge_batch` call made while the repository is quarantined never gets this far: it gets the verdict of the raiser over the same worker set (raise token, unmoved tips), joins one still running, or is refused whole (record `ba4a3a35`). `attach()`'s replay above still serves `worker_merge_confirm`; a batch looks a second time directly before the attach, so its own call no longer reaches that replay.
+
 ## Limits (named, not closed)
 
 - Process-local: a daemon restart drops the record; boot re-entry of the quarantine itself is unchanged.

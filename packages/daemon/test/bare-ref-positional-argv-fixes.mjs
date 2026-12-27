@@ -333,11 +333,12 @@ try {
 
     const handle = simpleGit(repo);
     const exploited = await mergeCommitBlocksLinearization(handle, mergeSha, "--independent", 15000);
+    // The hold for mainRef is the `^` it is written behind: `^--independent` can only be read as a ref, with or
+    // without `--end-of-options` in front of the parent's sha.
     check("(1) FIX: mergeCommitBlocksLinearization(mergeSha, mainRef=\"--independent\") reports the " +
-      "merge as BLOCKING linearization (a reason string, not undefined) — FAILS pre-fix: the collapse " +
-      "trick silently computes onMain=true and this returns undefined instead, wrongly letting the " +
-      "merge commit's parent be treated as reachable from a \"main\" that was never actually checked",
-      typeof exploited === "string" && /not reachable from main/.test(exploited));
+      "merge as BLOCKING linearization: git reads it as a ref it does not know, and says so — never as a " +
+      "flag that leaves the parent counted as on main",
+      exploited === `merges ${other.slice(0, 7)}, which could not be checked against main (fatal: bad revision '^--independent')`);
 
     const legit = await mergeCommitBlocksLinearization(handle, mergeSha, "master", 15000);
     check("(1) POSITIVE CONTROL: mergeCommitBlocksLinearization(mergeSha, mainRef=\"master\") correctly " +
@@ -497,10 +498,11 @@ try {
 
     let maliciousRejected = false, maliciousMsg = "";
     try { await computeOwedLanding(raw, base, tip, "--all", 15000); } catch (e) { maliciousRejected = true; maliciousMsg = e.message; }
-    check("(7) FIX: computeOwedLanding(base, tip, main=\"--all\") REJECTS (fails loud) instead of " +
-      "silently treating \"--all\" as the real flag and computing a wrong owed-commit set — the exact " +
-      "real-function proof of the 0m mechanism above",
-      maliciousRejected && /revision|option|argument/i.test(maliciousMsg));
+    // The hold here is the object-id check ahead of every git call: nothing but a full sha reaches the argv, so
+    // no input can show `--end-of-options` at work behind it (removing the marker alone leaves this row green).
+    check("(7) FIX: computeOwedLanding(base, tip, main=\"--all\") REJECTS at its object-id check instead of " +
+      "treating \"--all\" as a flag and computing a wrong owed-commit set",
+      maliciousRejected && maliciousMsg.startsWith("git gave no answer to which commits the late range runs between, "));
   }
 } finally {
   // mkdtempManaged's own exit hooks are the real backstop; this just lets a solo run print success/failure

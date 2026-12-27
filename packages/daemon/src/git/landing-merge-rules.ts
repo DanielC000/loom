@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, killableCanonicalRaw, treeDeathUnconfirmed } from "./bounded.js";
+import { CanonicalGitRefusal, GitUnansweredError, CanonicalGitWorkingTreeListingRefusal, killableCanonicalRaw, treeDeathUnconfirmed } from "./bounded.js";
 import { formatPaths, type RawGit } from "./forward-preflight.js";
 import { RepoQuarantinedError } from "./repo-lock.js";
 import { nonInteractiveEnv } from "./writer.js";
@@ -51,7 +51,8 @@ export async function inMainCheckout<T>(call: () => T | Promise<T>): Promise<T> 
   try { return await call(); }
   catch (e) {
     // The listing refusal is a caller bug, not a fact about the repository.
-    if (e instanceof CanonicalGitRefusal && !(e instanceof CanonicalGitWorkingTreeListingRefusal)) refusedThere.add(e);
+    // Nor is a git that gave no answer: it says nothing about the checkout.
+    if (e instanceof CanonicalGitRefusal && !(e instanceof CanonicalGitWorkingTreeListingRefusal) && !(e instanceof GitUnansweredError)) refusedThere.add(e);
     throw e;
   }
 }
@@ -78,7 +79,7 @@ async function committedRulesPreview(input: MergeRulesInput): Promise<Preview | 
     } catch (e) {
       // @decision cb762c4b — a refusal raised here is about Loom's own repository: keep refusing the landing, but
       // never in the words of one about the owner's `.git`. A caller bug keeps its own class.
-      if (!(e instanceof CanonicalGitRefusal) || e instanceof CanonicalGitWorkingTreeListingRefusal) throw e;
+      if (!(e instanceof CanonicalGitRefusal) || e instanceof CanonicalGitWorkingTreeListingRefusal || e instanceof GitUnansweredError) throw e;
       throw new CanonicalGitRefusal(`git's safety check refused Loom's own throwaway repository for the second merge preview, not the main checkout; nothing was landed. Detail: ${e.message.replace(/\s+/g, " ").slice(0, 200)}`);
     }
   } catch (e) {

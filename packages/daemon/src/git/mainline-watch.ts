@@ -1,5 +1,5 @@
 import type { SimpleGit } from "simple-git";
-import { canonicalGit, localReadGitEnv } from "./bounded.js";
+import { canonicalGit, localReadGitEnv, WithTimeoutExpiry } from "./bounded.js";
 import { parseLoomTrailerBlock } from "./worktrees.js";
 
 /**
@@ -204,7 +204,8 @@ export function classifyMainlineMove(watermarkSha: string, f: MainlineFacts): Ma
   return out("alert", evidence, [...new Set(suspect)].slice(0, 10), raw.slice(0, 5));
 }
 
-const withTimeout = <T>(p: Promise<T>, ms: number, what: string, onTimeout: () => Error = () => new Error(`${what} timed out after ${ms}ms`)): Promise<T> => {
+// @decision 027bad41 — a timeout carries the class from where it begins: a plain Error here is asked again.
+const withTimeout = <T>(p: Promise<T>, ms: number, what: string, onTimeout: () => Error = () => new WithTimeoutExpiry(`${what} timed out after ${ms}ms`)): Promise<T> => {
   let t: NodeJS.Timeout;
   return Promise.race([p, new Promise<T>((_, rej) => { t = setTimeout(() => rej(onTimeout()), ms); })]).finally(() => clearTimeout(t));
 };

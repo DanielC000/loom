@@ -2431,6 +2431,7 @@ export type OrchestrationEventKind =
   // this is NOT a confirmed divert — the landing most likely happened, it just could not be verified. Filed
   // under the confirming MANAGER; `detail` carries { opId, repoPath, expectedBranch, targetSha, baseMainSha,
   // reason, fastForwardMs, branches }. Like `batch_merge_branch_diverted`, no per-candidate fallback runs.
+  // Also filed for every other refused fast-forward that may have moved main (`mayHaveLanded`), beside its own event.
   | "batch_merge_ff_unverified"
   // One candidate DROPPED from a merge_batch (conflict, non-linearizable merge commit, empty diff, ...) —
   // filed per drop, even when the batch never reaches its gate. `detail` carries { opId, branch, reason,

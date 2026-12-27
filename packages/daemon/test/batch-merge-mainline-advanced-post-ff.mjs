@@ -4,7 +4,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // `observedBranch === expectedBaseBranch` — canonical is genuinely checked out on the right branch, only
 // the sha is wrong, because something ELSE advanced mainline past this batch's own fast-forward target in
 // the narrow window between the `--ff-only` landing and the post-ff re-read. Round 4's divertTail fix
-// (sessions/service.ts) words THIS shape as "mainline moved past the batch's own fast-forward target ...
+// (sessions/service.ts) words THIS shape as "mainline is not at the batch's commit ...
 // the landing could not be confirmed", never the sibling "restore it" wording — there is nothing to
 // restore when the checkout is already on the right branch.
 //
@@ -115,9 +115,9 @@ try {
   check("(3) canonical mainline genuinely advanced (to the EXTERNAL commit, never the batch's own landing)", git(P.repo, "rev-parse", MAINREF) === externalAdvanceSha);
   check("(3) neither candidate branch carries a squash/cherry-pick commit (no fallback landed anything)", git(P.repo, "log", "-1", "--format=%s", w1.branch) === "feat(x): change a" && git(P.repo, "log", "-1", "--format=%s", w2.branch) === "feat(x): change b");
 
-  // Card b801bad0 (fix round 4) DoD item 3 — THE actual wording check: "mainline moved past", NEVER
-  // "restore it" (there is nothing to restore — the checkout is already on the right branch).
-  check("(4) the divertTail wording is the NEW \"mainline moved past\" guidance, not \"restore it\"", value.fallback.every((f) => /mainline moved past the batch.s own fast-forward target/i.test(f.reason)));
+  // Card b801bad0 (fix round 4) DoD item 3 — THE actual wording check: "mainline is not at the batch's
+  // commit", NEVER "restore it" (there is nothing to restore — the checkout is already on the right branch).
+  check("(4) the divertTail wording is the \"mainline is not at the batch's commit\" guidance, not \"restore it\"", value.fallback.every((f) => /mainline is not at the batch.s commit/.test(f.reason)));
   check("(4) the divertTail wording does NOT use the stray-checkout \"restore it\" phrasing here", value.fallback.every((f) => !/restore it BEFORE any worker_merge_confirm/.test(f.reason)));
   check("(4) the wording still tells the manager to check git log before any worker_merge_confirm", value.fallback.every((f) => /check git log on .*BEFORE any worker_merge_confirm/i.test(f.reason)));
 
@@ -130,6 +130,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — a batch fast-forward's POST-ff sha-mismatch (mainline advanced past the batch's own target, same branch) is worded as \"mainline moved past\", never the stray-checkout \"restore it\" guidance."
+  ? "\n✅ ALL PASS — a batch fast-forward's POST-ff sha-mismatch (mainline advanced past the batch's own target, same branch) is worded as \"mainline is not at the batch's commit\", never the stray-checkout \"restore it\" guidance."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

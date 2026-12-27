@@ -100,7 +100,8 @@ function makeTransientUnionMergeFactory(state) {
       if (a[0] === "config") throw new Error("fake: no identity configured");
       // `includes`, not `a[0] ===`: computeWorktreeGateStamp's own status read is prefixed with
       // `-c core.quotePath=false`, unlike verifyWorktreeCleanAt's bare `status --porcelain ...`.
-      if (a.includes("status")) return "";
+      // Asked with `--branch`, git always prints its branch line first.
+      if (a.includes("status")) return a.includes("--branch") ? "## main\0" : "";
       if (a[0] === "ls-files") return ""; // never conflicted
       if (a.includes("merge") && a.includes("--no-edit")) {
         state.mergeAttempts++;
@@ -165,7 +166,7 @@ function makeDirtyWorktreeFactory() {
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision");
       if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
       if (a[0] === "config") throw new Error("fake: no identity configured");
-      if (a.includes("status")) return " M feature.txt\0";
+      if (a.includes("status")) return `${a.includes("--branch") ? "## main\0" : ""} M feature.txt\0`;
       if (a[0] === "ls-files") return "";
       if (a.includes("diff")) return "";
       if (a.includes("merge") && a.includes("--no-edit")) throw new Error("error: Your local changes to the following files would be overwritten by merge:\n\tfeature.txt\nPlease commit your changes or stash them before you merge.");

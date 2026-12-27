@@ -358,6 +358,9 @@ export class PendingOpRegistry {
    *  holding this exact opId can always recover its own op's raw outcome. Self-evicts after
    *  {@link SETTLE_BY_OPID_RETENTION_MS}. */
   private readonly settledByOpId = new Map<string, { ok: true; value: unknown } | { ok: false; error: unknown }>();
+  /** Settled values of ops minted with `opts.replayByOpId`, for {@link joinOnly}; process-local, one per op until
+   *  {@link forget}. A thrown op has none. */
+  private readonly replayable = new Map<string, { repoPath: string; value: unknown; identity: string | undefined }>();
 
   /** Card 89539537 — write-once-per-opId, unconditional (see `settledByOpId`'s own doc for why this is
    *  deliberately NOT identity-guarded the way the `retained`/`untilSupersededVerdicts` writes just below
@@ -737,6 +740,8 @@ export class PendingOpRegistry {
       /** @decision 6f5a5505 — opts this key into the quarantine-raiser verdict replay (see
        *  {@link PendingOpRegistry.quarantineRaiserVerdicts}); `repoPath` is the canonical repo the op mutates. */
       quarantineRaiser?: { repoPath: string };
+      /** Keeps this op's settled value readable by its opId through {@link PendingOpRegistry.joinOnly}. */
+      replayByOpId?: { repoPath: string };
     } | undefined,
     owner: OwnerCheck,
   ): Promise<AttachResult<T>> {
@@ -924,6 +929,7 @@ export class PendingOpRegistry {
             // used to be.
             if (opts?.retainVerdictUntilSuperseded && !NEVER_CACHED_OUTCOMES.has(fresh.outcome ?? "")) this.untilSupersededVerdicts.set(key, { rawOutcome: { ok: true, value }, identity: settledIdentity });
             if (opts?.quarantineRaiser && fresh.outcome === "quarantined") this.recordQuarantineRaiser(key, fresh.opId, opts.quarantineRaiser.repoPath, settledIdentity, value);
+            if (opts?.replayByOpId) this.replayable.set(fresh.opId, { repoPath: opts.replayByOpId.repoPath, value, identity: settledIdentity });
             // @decision 396d6602 — never let a throwing onSettle reject this settle chain or skip the
             // delivery below: the verdict above is already final, log it loudly and move on.
             try {
@@ -975,11 +981,38 @@ export class PendingOpRegistry {
       );
       e = fresh;
     }
+    return this.awaitEntry(e, waitMs, opts?.onSurfacedPending);
+  }
+
+  /**
+   * The running or settled op `opId` under `key`, and NOTHING else: never adds an entry, never runs anything.
+   * `raisedStanding` = a raise of this op is in the quarantine that stands now (by raise token).
+   *
+   * @decision ba4a3a35 — a look with nothing there must leave the registry as it was; never fall through to `attach`.
+   */
+  joinOnly<T>(key: string, opId: string, waitMs: number):
+    | { state: "running"; join: () => Promise<AttachResult<T>> }
+    | { state: "settled"; value: T; identity: string | undefined; raisedStanding: boolean }
+    | undefined {
+    const e = this.entries.get(key) as Entry<T> | undefined;
+    if (e && e.opId === opId && e.state === "running") return { state: "running", join: () => this.awaitEntry(e, waitMs, undefined) };
+    const rec = this.replayable.get(opId);
+    if (!rec) return undefined;
+    return { state: "settled", value: rec.value as T, identity: rec.identity, raisedStanding: quarantineHeldByOp(rec.repoPath, opId) };
+  }
+
+  /** Drops a settled op's kept value: {@link joinOnly} no longer finds it. */
+  forget(opId: string): void {
+    this.replayable.delete(opId);
+  }
+
+  /** The end of every call that found or made an entry: wait `waitMs`, then answer pending or settled. */
+  private async awaitEntry<T>(e: Entry<T>, waitMs: number, onSurfacedPending: ((op: PendingOpView, opId: string) => void) | undefined): Promise<AttachResult<T>> {
     if (e.state === "running") await Promise.race([e.settle, sleep(waitMs)]);
     if (e.state === "running") {
       e.surfacedPending = true;
       const view = projectView(e);
-      opts?.onSurfacedPending?.(view, e.opId);
+      onSurfacedPending?.(view, e.opId);
       // `e.freshMint` is read off the ENTRY (not the local `freshMint` computed above), so a caller who
       // merely attached to an already-running op — a poll, never having minted anything itself this call —
       // still sees the SAME reason the entry-creating call recorded. See the class doc + `Entry.freshMint`.

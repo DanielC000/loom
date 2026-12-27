@@ -11,7 +11,7 @@ import { listRecutCopies, saveRecutCopy, type RecutCopies, type RecutCopyLimits,
 import { finishRecutMarker, foreignNoteText, INTERRUPTED_FOR_WORKER, notedRefusal, indexLockBeside, interruptedForManager, readRecutMarker, recutFingerprint, removeRecutMarker, quotedPath, standingRecutMarker, writeRecutMarker, type StandingMarker } from "./recut-marker.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { GitExitError, quoteUntrustedText,recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, readCanonicalBlobs, readCanonicalObjectSizes, type CheckCommondirTrustOpts } from "./bounded.js";
+import { GitExitError, GitUnansweredError, isSilentGitExit, askOnceMore,unansweredOnSilence,quoteUntrustedText,recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, readCanonicalBlobs, readCanonicalObjectSizes, type CheckCommondirTrustOpts } from "./bounded.js";
 import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile, readGitPointerFileSync } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
@@ -1839,7 +1839,8 @@ export async function standingNoteIn(worktreePath: string, branch: string, deps:
   let found: StandingMarker | undefined;
   try {
     const { git, timeoutMs } = boundedGit(worktreePath, deps);
-    found = await standingRecutMarker(worktreePath, branch, (args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (recut note)`));
+    // @decision ba4a3a35 — strict: a silent `status` read as "clean" removes the note.
+    found = await standingRecutMarker(worktreePath, branch, strictRaw(worktreePath, deps.timeoutMs ?? GIT_OP_TIMEOUT_MS, deps, deps.trustedMainRoot));
   } catch {
     // No git handle (the folder is gone, or refused): what the note itself says still counts.
     found = await readRecutMarker(worktreePath, branch);
@@ -4762,6 +4763,13 @@ export function findNestedWorktreeLikeChild(dirPath: string): string | null {
   }
   return null;
 }
+/** `status --porcelain -z --branch` apart, or undefined when its branch line is missing: nothing was answered. */
+function splitBranchStatus(raw: string): { header: string; porcelainZ: string } | undefined {
+  if (!raw.startsWith("## ")) return undefined;
+  const header = raw.slice(0, raw.indexOf("\0") + 1);
+  return { header, porcelainZ: raw.slice(header.length) };
+}
+
 /** `headOff`: HEAD is off its branch (whether anything holds its commit is {@link headReached}'s question). */
 export type WorktreeUncommittedState = { state: "clean"; headOff?: true } | { state: "dirty"; files: string[]; headOff?: true } | { state: "unknown"; reason: string };
 /** @decision b4cc7114 — `repoPath` (the real trusted main) is REQUIRED so the dirty-check below can
@@ -4783,9 +4791,9 @@ export async function readWorktreeUncommittedState(repoPath: string, worktreePat
     // The branch line says, in the same call, whether HEAD is off its branch.
     // @decision 5e7ad920 — never read a missing branch line as clean: simple-git reports a git that was killed or
     // failed with no output as a success with "".
-    if (!raw.startsWith("## ")) return { state: "unknown", reason: "git status gave no branch line" };
-    const header = raw.slice(0, raw.indexOf("\0") + 1);
-    const porcelainZ = raw.slice(header.length);
+    const read = splitBranchStatus(raw);
+    if (!read) return { state: "unknown", reason: "git status gave no branch line" };
+    const { header, porcelainZ } = read;
     const offBranch = header.startsWith("## HEAD (no branch)") ? { headOff: true as const } : {};
     // Untracked `node_modules/` is the worktree's own provisioned dependency install (createWorktree's dep-provisioning), regenerable and never a
     // worker's product — in a repo whose .gitignore lacks it, counting it would retain EVERY worktree. A TRACKED change under node_modules still counts.
@@ -7329,7 +7337,8 @@ export async function isInertMergeDiff(
   // @decision 35cfcbe0 — `ref` is the branch SHA the caller pins its squash to (never the branch NAME, which can move between classification and pin: a T1→T2→T1 ABA).
   // An unreadable tip (undefined) fails closed to "not provably inert" — the real gate.
   if (!ref) return false;
-  const { git, timeoutMs } = boundedGit(repoPath, deps);
+  // @decision ba4a3a35 — strict: a list cut off after the docs files reads as docs-only and skips the gate.
+  const { git, timeoutMs } = landedLookupGit(repoPath, deps);
   let paths: string[];
   try {
     paths = await changedPathsBetween(git, baseSha, ref, timeoutMs);
@@ -9400,7 +9409,8 @@ export async function computeEmitCompareGate(
   // @decision 56c10535 — `ref` is the branch SHA the caller already resolved (mirrors
   // isInertMergeDiff's own contract), never a bare branch NAME; an unreadable tip fails closed here.
   if (!ref) return notApplicableHere("branch tip unreadable", "git-operation-failed");
-  const { git, timeoutMs } = boundedGit(worktreePath, deps);
+  // @decision ba4a3a35 — strict: a cut-off list runs a smaller gate. Any failure here is the full gate.
+  const { git, timeoutMs } = landedLookupGit(worktreePath, deps);
 
   let entries: string[];
   try {
@@ -12273,11 +12283,21 @@ export async function mergeTreeVerdict(
     out = await killableCanonicalRaw(cwd, args, timeoutMs, label, opts.gitFactory, opts.env ?? nonInteractiveEnv(), undefined, opts.repoPath, undefined, opts.trustedMainRoot ?? defaultTrustedMainRoot(opts.repoPath));
   } catch (e) {
     const exit = gitExitOf(e);
+    // @decision ba4a3a35 — ask for silence BEFORE the exit code, and no code (a signal ended it) is no answer
+    // whatever was printed: a conflict always prints its tree, else this becomes a cached verdict about the branch.
+    //
+    // A real conflict lists its entries after the tree, so exit 1 with the tree line alone was cut off; any other
+    // exit without a word on stderr is no answer either, whatever stands on stdout. Only a git that ran and ended
+    // carries these fields.
+    const signalled = (e as { gitExitCode?: unknown }).gitExitCode === null;
+    const cut = exit?.code === 1 ? treeLines(exit.stdout).filter(Boolean).length <= 1 : (e as { gitWordless?: boolean }).gitWordless === true;
+    if (signalled || isSilentGitExit(e) || cut) throw new GitUnansweredError("a merge preview");
     if (!exit) throw e; // a kill, quarantine or refusal keeps its own identity
     if (exit.code !== 1 || !isTree(treeLines(exit.stdout)[0]!)) throw new Error(`git merge-tree exited ${exit.code}: ${(e as Error).message.replace(/\s+/g, " ")}`);
     out = exit.stdout;
     conflict = true;
   }
+  if (out.trim() === "") throw new GitUnansweredError("a merge preview"); // exit 0 with nothing: the lenient handle
   const lines = treeLines(out);
   if (!isTree(lines[0]!)) throw new Error(`git merge-tree printed no tree: ${out.trim().replace(/\s+/g, " ") || "(nothing)"}`);
   // The conflicted entries follow the tree, up to the first empty line: `<mode> <oid> <stage>\t<path>`.
@@ -12329,6 +12349,8 @@ export async function mergeMainIntoWorktree(
   let mainSha: string;
   try {
     mainSha = (await withTimeout(repoGit.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (main)")).trim();
+    // @decision ba4a3a35 — an empty id goes on into the next call, whose loud error is then cached as a verdict.
+    if (!isObjectId(mainSha)) throw new GitUnansweredError("where main stands");
   } catch (e) {
     // This read can carry a CanonicalGitRefusal (e.g. a commondir redirect) — route through
     // canonicalFailureMessage so its human guidance survives, not just the bare `.message`.
@@ -12339,7 +12361,7 @@ export async function mergeMainIntoWorktree(
     // @decision 2968815c — gated on `!mainTipFailure.refusal`, same as this function's own siblings
     // below (the owed-landing commit-tree/fast-forward catches) — a structural CanonicalGitRefusal is
     // never "transient", regardless of what its message text happens to contain.
-    const transient = !mainTipFailure.refusal && (TIMEOUT_SHAPED_RE.test((e as Error)?.message ?? "") || isTransientSpawnErrorCode(e));
+    const transient = !mainTipFailure.refusal && (unansweredTransient(e).transient || TIMEOUT_SHAPED_RE.test((e as Error)?.message ?? "") || isTransientSpawnErrorCode(e));
     // @decision 57f9cdd9 — a bare refusal here must never classify as the cacheable "rejected" fallback.
     return { ok: false, reason: `failed to resolve main tip: ${canonicalFailureMessage(mainTipFailure, mainTipFailure.text)}`, ...(transient ? { transient: true } : {}), ...(mainTipFailure.refusal ? { canonicalTrustRefusal: true } : {}) };
   }
@@ -12389,10 +12411,19 @@ export async function mergeMainIntoWorktree(
   const preflightFailed = (e: unknown, what: string) => {
     if (e instanceof RepoQuarantinedError) return { ok: false as const, quarantined: true, reason: e.message };
     const d = describeGitFailure(e);
-    const transient = !d.refusal && (TIMEOUT_SHAPED_RE.test(d.matchLine) || isTransientSpawnErrorCode(e));
+    const transient = !d.refusal && (unansweredTransient(e).transient || TIMEOUT_SHAPED_RE.test(d.matchLine) || isTransientSpawnErrorCode(e));
     return { ok: false as const, reason: `${what}: ${canonicalFailureMessage(d, d.text)}`, ...(transient ? { transient: true } : {}), ...(d.refusal ? { canonicalTrustRefusal: true } : {}) };
   };
-  const statusZ = () => wtRead(["status", "--porcelain", "-z", "--untracked-files=normal", "--ignore-submodules=none"]);
+  // @decision ba4a3a35 — strict, and proven by its branch line: a git that printed nothing is never "clean". Never
+  // make `wtRead` itself strict: a quiet exit is a real answer to some of its questions.
+  // Built inside each call: the constructor throws for a folder that is gone, and that must reach a caller's catch.
+  const wtStrict = (args: string[]) => strictRaw(worktreePath, timeoutMs, deps, resolvedTrustedMainRoot)(args);
+  const provenStatus = async (flags: string[]): Promise<string> => {
+    const read = splitBranchStatus(await wtStrict(["status", "--porcelain", "-z", ...flags, "--branch"]));
+    if (!read) throw new GitUnansweredError("the worktree's status");
+    return read.porcelainZ;
+  };
+  const statusZ = () => provenStatus(["--untracked-files=normal", "--ignore-submodules=none"]);
   const adviceFor = async (paths: readonly string[]) => dirtyRemedy(await classifyPaths(worktreePath, paths, mainSha, wtRead, deps));
   const mergePreview = (flags: string[]) => mergeTreeVerdict(
     worktreePath, ["merge-tree", "--write-tree", ...flags, preHead, mainSha], timeoutMs, "git merge-tree (worktree preflight)",
@@ -12411,6 +12442,7 @@ export async function mergeMainIntoWorktree(
   let atRisk: Awaited<ReturnType<typeof findAtTracked>> = [];
   try {
     preHead = (await wtRead(["rev-parse", "--verify", "HEAD"])).trim();
+    if (!isObjectId(preHead)) throw new GitUnansweredError("where the worktree stands");
     // A detached HEAD is a quiet exit 1, which resolves empty. A FAILED read is never "another branch".
     headRef = (await wtRead(["symbolic-ref", "-q", "HEAD"])).trim();
     if (!headRef.startsWith("refs/heads/") || headRef.includes("=") || (branch !== undefined && headRef !== `refs/heads/${branch}`)) {
@@ -12431,7 +12463,7 @@ export async function mergeMainIntoWorktree(
     }
     const dirty = uncommittedWorkFiles(preStatus).filter((p) => !insideSubmodules.has(p));
     if (dirty.length > 0) return blockedBy({ cause: "uncommitted", paths: dirty, advice: await adviceFor(dirty) });
-    hidden = await hiddenIndexEntries(wtRead);
+    hidden = await hiddenIndexEntries(strictRaw(worktreePath, timeoutMs, deps, resolvedTrustedMainRoot));
     ignored = await ignoredInLoomPlaces(wtRead);
     if (hidden.assumeUnchanged.length > 0) {
       // The disk first, as for the re-cut: a folder or a link there is never answered with the mark's "restore".
@@ -12476,17 +12508,18 @@ export async function mergeMainIntoWorktree(
     }
     return undefined;
   };
-  const checkTree = async (tree: string) => checkChanges(await plannedChanges(wtRead, preHead, tree), true);
+  // The reads these checks hang on: a dead one is never "writes nothing".
+  const checkTree = async (tree: string) => checkChanges(await plannedChanges(wtStrict, preHead, tree), true);
   /** Without a preview (git < 2.38): every path main changed since the merge base, as this branch holds it. */
   let mainPaths: Set<string> | undefined;
   const checkMainPaths = async () => {
     const bases = (await wtRead(["merge-base", "--all", "--end-of-options", preHead, mainSha])).split(/\s+/).filter(Boolean);
     if (bases.length === 0) throw new Error("this branch and main have no common commit");
     mainPaths = new Set();
-    for (const base of bases) for (const c of await plannedChanges(wtRead, base, mainSha)) mainPaths.add(c.path);
+    for (const base of bases) for (const c of await plannedChanges(wtStrict, base, mainSha)) mainPaths.add(c.path);
     const paths = mainPaths;
     // Never overwriting: without the merged tree, what an overwrite would cost cannot be named for certain.
-    return checkChanges((await plannedChanges(wtRead, preHead, mainSha)).filter((c) => paths.has(c.path)), false);
+    return checkChanges((await plannedChanges(wtStrict, preHead, mainSha)).filter((c) => paths.has(c.path)), false);
   };
   /** New changes after a merge that failed: the worktree was clean, so the merge (or its hooks) left them. */
   // A status that cannot be read is reported, never taken as "nothing left behind".
@@ -12529,7 +12562,7 @@ export async function mergeMainIntoWorktree(
     const identityProbeFailure = describeGitFailure(e);
     // @decision 57f9cdd9 — same reasoning as the main-tip read above: never let a bare refusal here fall
     // through to the cacheable "rejected" classification.
-    return { ok: false, reason: `identity-fallback probe: ${canonicalFailureMessage(identityProbeFailure, identityProbeFailure.text)}`, ...(identityProbeFailure.refusal ? { canonicalTrustRefusal: true } : {}) };
+    return { ok: false, reason: `identity-fallback probe: ${canonicalFailureMessage(identityProbeFailure, identityProbeFailure.text)}`, ...(identityProbeFailure.refusal ? { canonicalTrustRefusal: true } : {}), ...unansweredTransient(e) };
   }
 
   // @decision 7e5b23e7 — every mutating call below pins `quarantineRepoPath` to the CANONICAL `repoPath`,
@@ -12558,7 +12591,7 @@ export async function mergeMainIntoWorktree(
     try {
       const wtRaw = (args: string[]) => withTimeout(wtGit.raw(args), timeoutMs, `git ${args[0]} (owed landing)`);
       tip = (await wtRaw(["rev-parse", "--verify", "HEAD"])).trim();
-      landing = await computeOwedLanding(wtRaw, owedBase, tip, mainSha, timeoutMs, 0, owedCommitTreeRaw(worktreePath, timeoutMs, deps, resolvedTrustedMainRoot, wtRaw));
+      landing = await computeOwedLanding(wtRaw, owedBase, tip, mainSha, timeoutMs, 0, owedCommitTreeRaw(worktreePath, timeoutMs, deps, resolvedTrustedMainRoot, wtRaw), strictRaw(worktreePath, timeoutMs, deps, resolvedTrustedMainRoot));
       if (!landing.ok) return { ok: false, ...(landing.kind === "conflict" ? { conflict: true } : {}), reason: describeOwedFailure(landing) };
       // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
       const tipTree = (await wtRaw(["rev-parse", "--verify", "--end-of-options", `${tip}^{tree}`])).trim();
@@ -12588,12 +12621,13 @@ export async function mergeMainIntoWorktree(
         commitTreeGit.raw(["commit-tree", landing.tree, "-p", tip, "-p", mainSha, "-m", `Merge main into branch (owed commits over ${owedBase.slice(0, 8)})`]),
         timeoutMs, "git commit-tree (owed landing)",
       )).trim();
+      if (!isObjectId(commit)) throw new GitUnansweredError("the union commit of the owed work");
     } catch (e) {
       const d = describeGitFailure(e);
       // @decision 8c3d6c04 — these are bare-`withTimeout` reads/a `commit-tree` write of a dangling object
       // (nothing lands: no ref moves, no working-tree mutation), so the SAME "nothing lands, retry is
       // always safe" reasoning as the main-tip resolve above applies to a timeout here too.
-      const transient = !d.refusal && (TIMEOUT_SHAPED_RE.test(d.matchLine) || isTransientSpawnErrorCode(e));
+      const transient = !d.refusal && (unansweredTransient(e).transient || TIMEOUT_SHAPED_RE.test(d.matchLine) || isTransientSpawnErrorCode(e));
       // @decision 57f9cdd9 — never the cacheable generic fallthrough for a structural refusal here either.
       return { ok: false, reason: canonicalFailureMessage(d, `late-range union of main into the worktree failed: ${d.text}`), ...(transient ? { transient: true } : {}), ...(d.refusal ? { canonicalTrustRefusal: true } : {}) };
     }
@@ -12608,7 +12642,7 @@ export async function mergeMainIntoWorktree(
     const verifyOwedCleanAt = async (expectedHead: string): Promise<boolean> => {
       try {
         const head = (await withTimeout(wtGit.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (owed landing, clean-check)")).trim();
-        const dirty = (await withTimeout(wtGit.raw(["status", "--porcelain", "--untracked-files=no"]), timeoutMs, "git status (owed landing, clean-check)")).trim();
+        const dirty = await provenStatus(["--untracked-files=no"]);
         return head === expectedHead && dirty === "";
       } catch { return false; }
     };
@@ -12647,7 +12681,7 @@ export async function mergeMainIntoWorktree(
         // @decision 8c3d6c04 — a confirmed-kill timeout here (even one that already exhausted the one
         // internal retry above) still describes momentary host/process conditions, not the branch's or
         // main's content; same for a transient spawn-error code. Never set alongside a refusal.
-        const transient = isConfirmedKillTimeout || (!d.refusal && isTransientSpawnErrorCode(e));
+        const transient = unansweredTransient(e).transient || isConfirmedKillTimeout || (!d.refusal && isTransientSpawnErrorCode(e));
         // @decision 57f9cdd9 — never the cacheable generic fallthrough for a structural refusal here either.
         return { ok: false, reason: canonicalFailureMessage(d, `late-range union of main into the worktree failed: ${d.text}`), ...(transient ? { transient: true } : {}), ...(d.refusal ? { canonicalTrustRefusal: true } : {}) };
       }
@@ -12678,7 +12712,7 @@ export async function mergeMainIntoWorktree(
     if (mergeHeadPresent) return false;
     try {
       const head = (await withTimeout(wtGit.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (post-abort clean-check)")).trim();
-      const dirty = (await withTimeout(wtGit.raw(["status", "--porcelain", "--untracked-files=no"]), timeoutMs, "git status (post-abort clean-check)")).trim();
+      const dirty = await provenStatus(["--untracked-files=no"]);
       return head === expectedHead && dirty === "";
     } catch { return false; }
   };
@@ -12715,7 +12749,8 @@ export async function mergeMainIntoWorktree(
     try {
       // With no preview, "brought by the merge" = a path main changed.
       const against = mainPaths ? preHead : (await mergePreview([])).tree;
-      const added = (await wtRead(["diff", "--cached", "--name-only", "--no-renames", "--diff-filter=A", "-z", "--end-of-options", against]))
+      // @decision ba4a3a35 — strict: silence read as "nothing added" lets `merge --abort` delete what a hook staged.
+      const added = (await wtStrict(["diff", "--cached", "--name-only", "--no-renames", "--diff-filter=A", "-z", "--end-of-options", against]))
         .split("\0").filter((p) => p !== "" && !mainPaths?.has(p));
       return { added: uncommittedWorkFiles(added.map((p) => `?? ${p}\0`).join("")) };
     } catch (e) { return { unread: (e as Error).message }; }
@@ -12743,6 +12778,8 @@ export async function mergeMainIntoWorktree(
         raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("git merge main into worktree could not be confirmed dead after a kill"), deps.raisingOpId);
         return { ok: false, quarantined: true, reason: `git merge main into worktree's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)}` };
       }
+      // Refused before `git merge` started: nothing to inspect or abort, and nothing to remember.
+      if (e instanceof GitUnansweredError) return { ok: false, ...unansweredTransient(e), reason: `git merge main into worktree was not run: ${e.message}` };
       mergeThrew = true; // a conflict OR a real failure — the explicit checks below decide which
       const d = describeGitFailure(e); // surfaced in the reason: a canonicalGit refusal (unblankable merge driver) must not read as a bare "failed"
       mergeErr = d.text;
@@ -12965,47 +13002,75 @@ export function owedCommitTreeRaw(
 export async function computeOwedLanding(
   raw: (args: string[]) => Promise<string>, base: string, tip: string, main: string, timeoutMs: number, depth = 0,
   commitRaw?: (args: string[]) => Promise<string>,
+  /** For the reads whose answer may be cut off and still look whole ({@link strictRaw}). */
+  strict?: (args: string[]) => Promise<string>,
 ): Promise<OwedLanding> {
   const oid = /^[0-9a-f]{40,64}$/;
   const lines = (text: string) => text.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  // @decision ba4a3a35 — every read below proves it answered: an empty one read as "nothing owed" landed main's own tree
+  // and dropped the late commits.
+  if (![base, tip, main].every((x) => oid.test(x))) throw new GitUnansweredError("which commits the late range runs between");
+  const treeOf = async (commit: string) => {
+    const tree = (await raw(["rev-parse", "--verify", "--end-of-options", `${commit}^{tree}`])).trim();
+    if (!oid.test(tree)) throw new GitUnansweredError("a commit's tree");
+    return tree;
+  };
+  /** A list that may honestly be empty: its length is asked first, in a form that must print. */
+  const rangeList = async (...flags: string[]) => {
+    // Written out in both calls: `bare-ref-positional-argv-guard` cannot see a marker inside a spread.
+    const count = (await raw(["rev-list", "--count", ...flags, `${base}..${tip}`, "--not", "--end-of-options", main])).trim();
+    const listed = lines(await raw(["rev-list", ...flags, `${base}..${tip}`, "--not", "--end-of-options", main]));
+    if (!/^\d+$/.test(count) || listed.length !== Number(count)) throw new GitUnansweredError("which commits are still owed");
+    return listed;
+  };
   const identity = commitRaw ? [] : ["-c", `user.name=${FALLBACK_GIT_IDENTITY.name}`, "-c", `user.email=${FALLBACK_GIT_IDENTITY.email}`];
   // @decision 868e0135 — `--end-of-options` before `sha`: MEASURED, `git log -1 --format=%s --all` (option-shaped) would otherwise silently read some OTHER commit's subject instead of erroring.
   const subjectOf = async (sha: string) => (await raw(["log", "-1", "--format=%s", "--end-of-options", sha])).trim();
   // @decision 4b559feb — `--end-of-options` right after `--not`, before `main`: `--not` must stay BEFORE
   // the marker (MEASURED: any earlier placement swallows `--not` itself, flipping the range's sign too).
   // The range needs no marker of its own — see the decision record for why.
-  const merges = lines(await raw(["rev-list", "--merges", `${base}..${tip}`, "--not", "--end-of-options", main]));
+  const merges = await rangeList("--merges");
   if (merges.length > MAX_MERGE_COMMITS_CHECKED) return { ok: false, kind: "merge", commit: merges[0]!, subject: await subjectOf(merges[0]!), why: `is one of ${merges.length} merge commits in the range (more than ${MAX_MERGE_COMMITS_CHECKED} are checked)` };
   for (const m of merges) {
-    const why = await mergeCommitBlocksLinearization({ raw: raw as unknown as SimpleGit["raw"] }, m, main, timeoutMs);
+    const why = await mergeCommitBlocksLinearization({ raw: raw as unknown as SimpleGit["raw"] }, m, main, timeoutMs, strict);
     if (!why) continue;
     // Loom's own union commit (parents [previous tip, main-at-the-time], tree = that tip plus main plus the owed commits) legitimately differs from a plain merge; accept exactly that shape.
     // @decision 4b559feb — `--end-of-options` before `m`: a sha read back from the `rev-list --merges` call above.
-    const parents = lines(await raw(["rev-list", "--parents", "-n", "1", "--end-of-options", m])).flatMap((l) => l.split(/\s+/)).slice(1);
+    const [self, ...parents] = lines(await raw(["rev-list", "--parents", "-n", "1", "--end-of-options", m])).flatMap((l) => l.split(/\s+/));
+    if (self !== m) throw new GitUnansweredError("a merge commit's parents");
     let ownUnion = false;
     if (parents.length === 2 && depth < 8) {
-      const inner = await computeOwedLanding(raw, base, parents[0]!, parents[1]!, timeoutMs, depth + 1, commitRaw);
+      const inner = await computeOwedLanding(raw, base, parents[0]!, parents[1]!, timeoutMs, depth + 1, commitRaw, strict);
       // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
-      ownUnion = inner.ok && inner.tree === (await raw(["rev-parse", "--verify", "--end-of-options", `${m}^{tree}`])).trim();
+      ownUnion = inner.ok && inner.tree === await treeOf(m);
     }
     if (!ownUnion) return { ok: false, kind: "merge", commit: m, subject: await subjectOf(m), why };
   }
   // @decision 4b559feb — `--end-of-options` right after `--not`, same placement/reason as the `merges` read above.
-  const owed = lines(await raw(["rev-list", "--reverse", "--topo-order", "--no-merges", `${base}..${tip}`, "--not", "--end-of-options", main]));
+  const owed = await rangeList("--reverse", "--topo-order", "--no-merges");
   // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
-  const mainTree = (await raw(["rev-parse", "--verify", "--end-of-options", `${main}^{tree}`])).trim();
+  const mainTree = await treeOf(main);
   let cur = main;
   let curTree = mainTree;
   const commits: { sha: string; subject: string; emptyOnMain: boolean }[] = [];
   for (const sha of owed) {
     const subject = await subjectOf(sha);
-    const out = lines(await raw([`--attr-source=${tip}`, "merge-tree", "--write-tree", `--merge-base=${sha}^`, cur, sha]));
+    let out: string[];
+    try {
+      // @decision ba4a3a35 — never through a lenient handle: a conflict cut off after its tree line reads as clean.
+      out = lines(await (strict ?? raw)([`--attr-source=${tip}`, "merge-tree", "--write-tree", `--merge-base=${sha}^`, cur, sha]));
+    } catch (e) {
+      if (!(e instanceof GitExitError) || e.exitCode !== 1) throw e;
+      return { ok: false, kind: "conflict", commit: sha, subject };
+    }
+    if (out.length === 0) throw new GitUnansweredError("the merge of an owed commit");
     if (out.length !== 1 || !oid.test(out[0]!)) return { ok: false, kind: "conflict", commit: sha, subject };
     const empty = out[0] === curTree;
     commits.push({ sha, subject, emptyOnMain: empty });
     if (empty) continue;
     curTree = out[0]!;
     cur = (await (commitRaw ?? raw)([...identity, "commit-tree", curTree, "-p", cur, "-m", `owed ${sha.slice(0, 8)}`])).trim();
+    if (!oid.test(cur)) throw new GitUnansweredError("the commit made for an owed commit");
   }
   return { ok: true, tree: curTree, mainTree, commits };
 }
@@ -13028,17 +13093,20 @@ export async function diffOwedLanding(repoPath: string, tip: string, owedBase: s
     const { git, timeoutMs } = boundedGit(repoPath, deps);
     const raw = (args: string[]) => withTimeout(git.raw(args), timeoutMs, `git ${args.find((a) => !a.startsWith("-")) ?? args[0]} (owed landing)`);
     const main = (await raw(["rev-parse", "--verify", "HEAD"])).trim();
-    const landing = await computeOwedLanding(raw, owedBase, tip, main, timeoutMs, 0, owedCommitTreeRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot, raw));
+    const landing = await computeOwedLanding(raw, owedBase, tip, main, timeoutMs, 0, owedCommitTreeRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot, raw), strictRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot));
     if (!landing.ok) return { failure: landing };
     // @decision fdf09672 — `-z` + parseNumstatZ, never a hand-rolled line/regex parse of plain `--numstat`
     // text (which C-quotes a non-ASCII path and collapses a rename into unusable "old => new" text).
     // @decision 4b559feb — `--end-of-options` before the first tree-ish positional: both are computed
     // tree ids, but a single marker protects both trailing positionals, same class as 868e0135.
-    const files = parseNumstatZ(await raw(["diff", "--numstat", "-z", "--end-of-options", landing.mainTree, landing.tree]));
+    // `--ignore-submodules=none`: an `ignore = all` submodule would else leave the list empty for trees that differ.
+    const files = parseNumstatZ(await raw(["diff", "--numstat", "-z", "--ignore-submodules=none", "--end-of-options", landing.mainTree, landing.tree]));
+    if (files.length === 0 && landing.tree !== landing.mainTree) throw new GitUnansweredError("what the late range changes");
     const insertions = files.reduce((s, f) => s + f.insertions, 0);
     const deletions = files.reduce((s, f) => s + f.deletions, 0);
     return { filesChanged: files.length, insertions, deletions, files, commits: landing.commits, commitSubjects: landing.commits.map((c) => c.subject) };
-  } catch {
+  } catch (e) {
+    if (e instanceof GitUnansweredError) throw e; // its caller tells the manager, who can just ask again
     return undefined;
   }
 }
@@ -13049,20 +13117,27 @@ export async function verifyReviewedTipChain(
   mainRef = "HEAD",
   // @decision 1e7d6956 — `transient` (ok:false only) is ADDITIVE; a caller that only reads `.ok`/`.reason`
   // (both merge-confirm callers, deliberately) is unaffected — see this card's own decision record.
-): Promise<{ ok: true; hops: number } | { ok: false; reason: string; transient?: true }> {
+): Promise<{ ok: true; hops: number } | { ok: false; reason: string; transient?: true; unanswered?: true }> {
   const { git, timeoutMs } = boundedGit(repoPath, deps);
   // Replace refs are ignored on EVERY call by the shared `canonicalGit` factory (`core.useReplaceRefs=false`), not per call site.
   const raw = (args: string[], label: string) => withTimeout(git.raw(args), timeoutMs, label);
-  // `rev-list -n1 A ^B` prints a commit iff A is NOT reachable from B (a real git error throws, unlike `merge-base --is-ancestor`'s exit 1).
+  // A is reachable from B iff `rev-list --count --max-count=1 A ^B` prints 0 (a real git error throws, unlike `merge-base --is-ancestor`'s exit 1).
+  // @decision ba4a3a35 — ask in a form that must print: "no output means reachable" accepted an unreviewed commit
+  // from a git that had died.
   // @decision 4b559feb — `--end-of-options` before `a`: `^${from}` is already a qualified, exempt
   // template (literal "^" prefix); `a` is the one bare positional needing protection.
-  const reachable = async (a: string, from: string) => (await raw(["rev-list", "-n1", "--end-of-options", a, `^${from}`], "git rev-list (reviewed-tip reachability)")).trim() === "";
+  const reachable = async (a: string, from: string) => {
+    const count = (await raw(["rev-list", "--count", "--max-count=1", "--end-of-options", a, `^${from}`], "git rev-list (reviewed-tip reachability)")).trim();
+    if (count !== "0" && count !== "1") throw new GitUnansweredError("whether one commit reaches another");
+    return count === "0";
+  };
   const short = (x: string) => x.slice(0, 8);
   try {
     // @decision b8122303 — `live` may be a trailer-derived value (e.g. `Loom-Landed-Tip`) that is only
     // shape-validated at parse time; resolve it to its own exact object id here, at entry, before any
     // later call can be influenced by a same-named decoy ref. See resolveExactTrailerObjectId's own doc.
-    if ((await resolveExactTrailerObjectId(git, timeoutMs, live)) === null) {
+    // A strict handle here: a dead git and a missing commit both print nothing, and only the exit tells them apart.
+    if ((await resolveExactTrailerObjectId(landedLookupGit(repoPath, deps).git, timeoutMs, live)) === null) {
       return { ok: false, reason: `${short(live)} could not be resolved to its own exact, well-formed commit object id` };
     }
     let cur = live;
@@ -13070,12 +13145,15 @@ export async function verifyReviewedTipChain(
       if (cur === reviewed) return { ok: true, hops };
       if (await reachable(cur, mainRef) && await reachable(reviewed, cur)) return { ok: true, hops };
       // @decision 4b559feb — `--end-of-options` before `cur`: defense-in-depth, same class as 868e0135.
-      const parents = (await raw(["rev-list", "--parents", "-n1", "--end-of-options", cur], "git rev-list --parents (reviewed-tip walk)")).trim().split(/\s+/).slice(1);
+      const listed = await raw(["rev-list", "--parents", "-n1", "--end-of-options", cur], "git rev-list --parents (reviewed-tip walk)");
+      const [self, ...parents] = listed.trim().split(/\s+/);
+      if (self !== cur || !listed.endsWith("\n")) throw new GitUnansweredError("a commit's parents");
       if (parents.length !== 2) return { ok: false, reason: `${short(cur)} is not a merge of main (${parents.length} parent(s)) — a commit made after the review` };
       const [prev, m] = parents as [string, string];
       if (!(await reachable(m, mainRef))) return { ok: false, reason: `${short(cur)} merges ${short(m)}, which is not on main` };
       // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
       const tree = (await raw(["rev-parse", "--verify", "--end-of-options", `${cur}^{tree}`], "git rev-parse tree (reviewed-tip walk)")).trim();
+      if (!/^[0-9a-f]{40,64}$/.test(tree)) throw new GitUnansweredError("a commit's tree");
       // The daemon's union ran in the WORKTREE, so it used the BRANCH's attributes (e.g. `merge=union`); merge-tree here runs in canonical, so point it at `prev`'s tree.
       const mt = await mergeTreeVerdict(repoPath, [`--attr-source=${prev}`, "merge-tree", "--write-tree", prev, m], timeoutMs, "git merge-tree (reviewed-tip walk)",
         { repoPath, gitFactory: deps.gitFactory, trustedMainRoot: deps.trustedMainRoot });
@@ -13084,7 +13162,7 @@ export async function verifyReviewedTipChain(
       // makes of `prev` and `m` for the caller's owed base — a merge of main adds nothing else, and a non-merge commit never reaches this point (it fails the two-parent check above).
       for (const base of unionOk ? [] : extraUnionBases) {
         const walkRaw = (args: string[]) => raw(args, `git ${args.find((a) => !a.startsWith("-")) ?? args[0]} (owed landing walk)`);
-        const landing = await computeOwedLanding(walkRaw, base, prev, m, timeoutMs, 0, owedCommitTreeRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot, walkRaw));
+        const landing = await computeOwedLanding(walkRaw, base, prev, m, timeoutMs, 0, owedCommitTreeRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot, walkRaw), strictRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot));
         if (landing.ok && landing.tree === tree) { unionOk = true; break; }
       }
       if (!unionOk) return { ok: false, reason: `${short(cur)} could not be verified as a clean union of ${short(prev)} and ${short(m)} (conflicted, or not what merging main would produce)` };
@@ -13096,6 +13174,9 @@ export async function verifyReviewedTipChain(
     // checks below, stays definitive (no `transient`) — see this card's own decision record for why.
     const reason = `could not verify (${(e as Error).message.split("\n")[0]})`;
     if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never a "could not verify" verdict — b7878266
+    // @decision ba4a3a35 — a git that said nothing is worded as such, never as a verdict about the branch.
+    if (e instanceof GitUnansweredError) return { ok: false, reason, transient: true, unanswered: true };
+    if (isSilentGitExit(e)) return { ok: false, reason: `could not verify (${new GitUnansweredError("a step of the check").message})`, transient: true, unanswered: true };
     if (e instanceof CanonicalGitRefusal) return { ok: false, reason };
     if (isWithTimeoutExpiry(e) || isSpawnLevelFailure(e)) return { ok: false, reason, transient: true };
     return { ok: false, reason };
@@ -13507,14 +13588,34 @@ export async function verifyCommitParentAndTree(
   }
 }
 
+/** What a result says about an unanswered read: it is momentary, so it is never cached. Every catch that can meet one
+ *  asks this.
+ *
+ *  @decision ba4a3a35 — a result without it is cached until a tip moves, so "run it again" repeats the old answer. */
+function unansweredTransient(e: unknown): { transient?: true } {
+  return e instanceof GitUnansweredError ? { transient: true } : {};
+}
+
+const isObjectId = (text: string): boolean => /^[0-9a-f]{40,64}$/.test(text);
+
+/** A canonical handle that rejects every exit other than 0, also with part of an answer printed. An injected
+ *  factory stands in as it is, so a test through one proves nothing about strictness. */
+function strictRaw(cwd: string, timeoutMs: number, deps: BoundedGitDeps, trustedMainRoot: string | undefined): (args: string[]) => Promise<string> {
+  const git = deps.gitFactory?.(cwd, timeoutMs)
+    ?? canonicalGit(cwd, timeoutMs, undefined, undefined, undefined, trustedMainRoot, trustedMainRoot === undefined ? BOUNDED_GIT_ADVISORY_READ : undefined, true);
+  return unansweredOnSilence((args) => withTimeout(git.raw(args), timeoutMs, `git ${args.find((a) => !a.startsWith("-")) ?? args[0]} (strict read)`));
+}
+
 // @decision c395b4fb — the ONE shared classifier for mergeBranchLocked's pre/post-squash canonicalGit
 // call sites. Call FIRST in each catch, before that catch's own existing classification; null means `e`
 // is some other kind of error, so the caller falls through to its own handling unchanged. EXCEPTION: it THROWS (never returns)
 // a CanonicalGitWorkingTreeListingRefusal — a caller bug, not a trust refusal — so every call site (incl. the ones fed a stored
 // error object, `preHeadRawError`/`ancestry.probeErrorObject`) can propagate it out of its enclosing function.
-function trustRefusalResult(e: unknown): { ok: false; canonicalTrustRefusal: true; reason: string } | null {
+function trustRefusalResult(e: unknown): { ok: false; canonicalTrustRefusal?: true; transient?: true; reason: string } | null {
   if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never a trust refusal — b7878266
   if (!(e instanceof CanonicalGitRefusal)) return null;
+  // @decision ba4a3a35 — never a trust refusal and never cached: git gave no answer, so asking again is right.
+  if (e instanceof GitUnansweredError) return { ok: false, ...unansweredTransient(e), reason: e.message };
   const detail = describeGitFailure(e);
   return { ok: false, canonicalTrustRefusal: true, reason: canonicalFailureMessage(detail, detail.text) };
 }
@@ -13725,8 +13826,10 @@ async function mergeBranchLocked(
   // corruption (outlives the process, invisible to the clear above) — refuse loudly on ANY staged tracked
   // state, scoped to the INDEX only; the cleanup's `reset --merge` keeps unstaged edits.
   let stagedAtEntry: string;
+  // @decision ba4a3a35 — what says which of the owner's files may be overwritten or taken back proves it answered.
+  const strictRead = (args: string[]) => strictRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot ?? defaultTrustedMainRoot(repoPath))(args);
   try {
-    stagedAtEntry = (await withTimeout(git.raw(["diff", "--cached", "--name-only"]), timeoutMs, "git diff --cached (canonical, entry check)")).trim();
+    stagedAtEntry = (await strictRead(["diff", "--cached", "--name-only"])).trim();
   } catch (e) {
     const trustRefusal = trustRefusalResult(e);
     if (trustRefusal) return trustRefusal;
@@ -13785,9 +13888,14 @@ async function mergeBranchLocked(
     let result: Awaited<ReturnType<typeof takeBackLanding>>;
     try {
       const openOperation = async () => (await canonicalOpenOperation(repoPath, deps))?.reason;
-      result = await takeBackLanding({ read: readAtRoot, root, write: cleanupWrite, names: formatPaths, openOperation }, note, afterSquash);
+      result = await takeBackLanding({ read: readAtRoot, strict: strictAtRoot, root, write: cleanupWrite, names: formatPaths, openOperation }, note, afterSquash);
       // git's squash leaves its message behind, which the owner's next commit would offer.
-      if (result.left.length === 0 && result.stopped === undefined) removeSquashMessage((await readAtRoot(["rev-parse", "--git-path", "SQUASH_MSG"])).trim());
+      if (result.left.length === 0 && result.stopped === undefined) {
+        const where = () => strictAtRoot(["rev-parse", "--git-path", "SQUASH_MSG"]);
+        const message = await askOnceMore(where).catch(() => undefined);
+        if (message === undefined) result.said = [result.said, "where git keeps the squash message could not be read, so a SQUASH_MSG may be left in the git folder"].filter(Boolean).join("; ");
+        else removeSquashMessage(message.trim());
+      }
     } catch (e) {
       return { message: `the cleanup (${context}) could not finish, and any file it had already moved is in loom-undone in the repository's git folder: ${(e as Error).message}`, residue: true };
     }
@@ -13877,7 +13985,8 @@ async function mergeBranchLocked(
     return {
       ok: false,
       reason: `identity-fallback probe: ${canonicalFailureMessage(identityProbeFailure, identityProbeFailure.text)}`,
-      ...(e instanceof CanonicalGitRefusal ? { canonicalTrustRefusal: true } : {}),
+      ...unansweredTransient(e),
+      ...(e instanceof CanonicalGitRefusal && !(e instanceof GitUnansweredError) ? { canonicalTrustRefusal: true } : {}),
     };
   }
 
@@ -13897,7 +14006,10 @@ async function mergeBranchLocked(
     mergeOptionArgs = blanked.args;
     signatures = await signatureRule(read, current);
     const head = (await read(["rev-parse", "HEAD"])).trim();
+    if (!isObjectId(head)) throw new GitUnansweredError("where the canonical checkout stands");
     const headTree = (await read(["rev-parse", "--verify", "--end-of-options", `${head}^{tree}`])).trim();
+    // @decision ba4a3a35 — an empty tree differs from the preview's and reads as "reverted by a human, abandon".
+    if (!isObjectId(headTree)) throw new GitUnansweredError("the canonical checkout's tree");
     const landing = { repoPath, timeoutMs, gitFactory: deps.gitFactory };
     const verdict = support.preview
       ? await mergeTreeVerdict(repoPath, ["merge-tree", "--write-tree", head, squashTarget], timeoutMs,
@@ -13978,9 +14090,16 @@ async function mergeBranchLocked(
   /** The repository's top folder, and a git that reads paths from there (a project may be bound to a subfolder). */
   const root = defaultTrustedMainRoot(repoPath);
   const readAtRoot = (args: string[]) => withTimeout(git.raw(["-C", root, ...args]), timeoutMs, `git ${args[0]} (canonical, landing note)`);
+  const strictAtRoot = (args: string[]) => strictRead(["-C", root, ...args]);
+  let stagedBefore: Set<string>;
   // Nothing of the owner's may stand where the landing writes (git/landing-preflight.ts).
   try {
-    const blocks = await findOwnerBlocks(readAtRoot, root, preview.head, preview.tree);
+    // Read again here: the owner may have staged something since the entry check. Anything staged refuses, in the
+    // entry check's words, also on a path this landing does not write: the squash's tree would differ.
+    const staged = (await strictRead(["diff", "--cached", "--name-only", "--no-renames", "-z", "--end-of-options", "HEAD"])).split("\0").filter(Boolean);
+    if (staged.length > 0) return { ok: false, reason: stagedCanonicalDirtRefusalMessage(branch, formatPaths(staged), await stagedPathsOfBranch(repoPath, branch, deps)) };
+    stagedBefore = new Set();
+    const blocks = await findOwnerBlocks(strictAtRoot, root, preview.head, preview.tree, stagedBefore);
     if (blocks.length > 0) return { ok: false, ownerFilesInTheWay: true, reason: describeOwnerBlocks(blocks) };
   } catch (e) {
     const trustRefusal = trustRefusalResult(e);
@@ -13999,7 +14118,7 @@ async function mergeBranchLocked(
 
   let note: LandingNote;
   try {
-    note = await noteBeforeLanding(readAtRoot, root, preview.head, preview.tree);
+    note = await noteBeforeLanding(readAtRoot, root, preview.head, preview.tree, stagedBefore, strictAtRoot);
   } catch (e) {
     const trustRefusal = trustRefusalResult(e);
     if (trustRefusal) return trustRefusal;
@@ -14043,7 +14162,27 @@ async function mergeBranchLocked(
     // @decision 08c36dae — `squashRefusalDetail` is only ever set from `e instanceof CanonicalGitRefusal`
     // above (structural, never a message-text match) — `canonicalTrustRefusal` here carries the same
     // guarantee as the identity-probe site's own flag.
+    // @decision ba4a3a35 — refused before the squash ran, so no cleanup here either; but it is not a trust refusal.
+    if (rawErrorObject instanceof GitUnansweredError) return { ok: false, transient: true, reason: `nothing was landed: ${rawErrorObject.message}` };
     if (squashRefusalDetail !== undefined) return { ok: false, canonicalTrustRefusal: true, reason: canonicalFailureMessage(squashRefusalDetail, squashRefusalDetail.text) };
+    // These two stand above the unmerged probe: its failure cleans up, and after either of them nothing may be.
+    // @decision bde5d1fe — already quarantined at the squash re-check (never THIS attempt's own kill) —
+    // refuse directly; resetOrSkip would just refuse too, so skip the redundant call.
+    // @decision 8d8fa497 — set `quarantined:true` on this and the following branch too.
+    if (rawErrorObject instanceof RepoQuarantinedError) {
+      return { ok: false, reason: `git merge --squash refused — canonical repo is quarantined: ${rawErrorMessage}`, quarantined: true };
+    }
+    // @decision 24c0bdba — fail CLOSED + QUARANTINE on an unconfirmed tree-kill: resetOrSkip's own
+    // reset would race whatever might still be alive, never touch the repo further in that case.
+    if (rawError && treeDeathUnconfirmed(rawErrorObject)) {
+      const writes = landingWrites(note, formatPaths);
+      raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`git merge --squash could not be confirmed dead after a kill; ${writes}`), opId);
+      return {
+        ok: false,
+        reason: `git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: ${shownTail(rawErrorMessage ?? "", HOOK_OUTPUT_TAIL)}; ${writes}`,
+        quarantined: true,
+      };
+    }
     // Conflict? Unmerged index entries are the reliable signal. Under --squash there is no MERGE_HEAD, so
     // `git reset --merge HEAD` (NOT `merge --abort`) takes the squash back out. A throwing probe (card 9e77050f)
     // must run the same cleanup, or the squash stays staged.
@@ -14051,7 +14190,8 @@ async function mergeBranchLocked(
     try {
       conflicted = (await withTimeout(git.raw(["ls-files", "--unmerged"]), timeoutMs, "git ls-files --unmerged (canonical, post-squash)")).trim() !== "";
     } catch (e) {
-      const cleanup = await cleanUp("post-squash-probe-failure cleanup", true);
+      // @decision ba4a3a35 — "the squash finished" only when it reported no error: else the owner's files stay.
+      const cleanup = await cleanUp("post-squash-probe-failure cleanup", !rawError);
       return { ok: false, reason: `failed to inspect canonical index for conflicts after squash: ${(e as Error).message}${cleanup ? ` (${cleanup.message})` : ""}`, ...cleanupResidueFlags(cleanup) };
     }
     if (conflicted) {
@@ -14072,23 +14212,6 @@ async function mergeBranchLocked(
     // is the primary fix (no concurrent op can leave leftover stage here anymore); this is the backstop for
     // anything outside it.
     if (rawError) {
-      // @decision bde5d1fe — already quarantined at the squash re-check (never THIS attempt's own kill) —
-      // refuse directly; resetOrSkip would just refuse too, so skip the redundant call.
-      // @decision 8d8fa497 — set `quarantined:true` on this and the following branch too.
-      if (rawErrorObject instanceof RepoQuarantinedError) {
-        return { ok: false, reason: `git merge --squash refused — canonical repo is quarantined: ${rawErrorMessage}`, quarantined: true };
-      }
-      // @decision 24c0bdba — fail CLOSED + QUARANTINE on an unconfirmed tree-kill: resetOrSkip's own
-      // reset would race whatever might still be alive, never touch the repo further in that case.
-      if (treeDeathUnconfirmed(rawErrorObject)) {
-        const writes = landingWrites(note, formatPaths);
-        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`git merge --squash could not be confirmed dead after a kill; ${writes}`), opId);
-        return {
-          ok: false,
-          reason: `git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: ${shownTail(rawErrorMessage ?? "", HOOK_OUTPUT_TAIL)}; ${writes}`,
-          quarantined: true,
-        };
-      }
       // HEAD moved after the preview: the prepared commit is no fast-forward any more, and nothing was written.
       if (/Not possible to fast-forward|Diverging branches can't be fast-forwarded/.test(rawErrorMessage ?? "")) {
         return { ok: false, gateBaseInvalidated: true, reason: "canonical HEAD moved while this merge was being prepared — nothing was changed; re-confirm" };
@@ -14176,8 +14299,15 @@ async function mergeBranchLocked(
     // carries the SAME value, never a re-derived one.
     let stampedPathSetDigest: string | undefined;
     try {
-      preCommitHead = (await withTimeout(git.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (canonical, pathset base)")).trim();
-      stampedPathSetDigest = await stagedPathSetDigest(git, timeoutMs);
+      // @decision ba4a3a35 — both are stamped into main's history, so both reads prove they answered. Do not require
+      // a non-empty path list instead: a squash that only moves an `ignore = all` submodule lists nothing.
+      const baseRead = (await withTimeout(git.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (canonical, pathset base)")).trim();
+      if (!/^[0-9a-f]{40,64}$/.test(baseRead)) throw new GitUnansweredError("where the canonical checkout stands");
+      preCommitHead = baseRead;
+      // @decision ba4a3a35 — strict, but never through `killableCanonicalRaw`: that refuses on a quarantine, so the
+      // commit's own refusal, which names the staged residue, was never reached.
+      const proving = { raw: strictRead } as unknown as Pick<SimpleGit, "raw">;
+      stampedPathSetDigest = await stagedPathSetDigest(proving, timeoutMs);
       // Card 9a5d040c: the TEXT written for these two trailers is gated on `commitTrailers`; the capture
       // above (preCommitHead/stampedPathSetDigest) stays unconditional either way — it feeds the
       // parent+tree identity check below regardless of whether its values are ever written into `message`.
@@ -14185,7 +14315,15 @@ async function mergeBranchLocked(
         message = `${message.replace(/\s+$/, "")}\nLoom-Worker-Base: ${preCommitHead}\nLoom-Worker-PathSet: ${stampedPathSetDigest}\n`;
       }
       stagedTree = (await withTimeout(git.raw(["write-tree"]), timeoutMs, "git write-tree (canonical, pre-commit tree capture)")).trim();
+      if (!/^[0-9a-f]{40,64}$/.test(stagedTree)) throw new GitUnansweredError("what git staged");
     } catch (e) {
+      // @decision ba4a3a35 — never read silence here as a tree that differs from the preview. The landing is taken
+      // back by the ordinary cleanup, and the result says to run it again.
+      const unanswered = isSilentGitExit(e) ? new GitUnansweredError("what git staged") : e;
+      if (unanswered instanceof GitUnansweredError) {
+        const cleanup = await cleanUp("unanswered-read cleanup", true);
+        return { ok: false, transient: true, reason: cleanup ? `nothing was landed: ${unanswered.message} (${cleanup.message})` : `nothing was landed: ${unanswered.message}`, ...cleanupResidueFlags(cleanup) };
+      }
       // eslint-disable-next-line no-console
       console.warn(`[git] mergeBranchLocked: Loom-Worker-Base/PathSet/tree capture failed for ${branch} — commit lands ` +
         `without the trailers, and this landing will be treated as UNVERIFIED for ledger/trust purposes: ${(e as Error).message}`);
@@ -14313,8 +14451,20 @@ async function mergeBranchLocked(
           let headAfterFailure: string | undefined;
           let landedBase: string | undefined;
           let trailerAdvisory: "displaced" | "unreadable" | undefined;
+          const headNow = async () => {
+            const head = (await withTimeout(git.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (canonical, post-commit-failure verify)")).trim();
+            if (!isObjectId(head)) throw new GitUnansweredError("where the canonical checkout stands");
+            return head;
+          };
+          headAfterFailure = await askOnceMore(headNow).catch(() => undefined);
+          // @decision ba4a3a35 — unread, nothing is cleaned: the commit may have landed. Not "HEAD moved": nobody saw it.
+          if (headAfterFailure === undefined) {
+            return {
+              ok: false, residuePossible: true, transient: true,
+              reason: `squash commit failed (${shownTail((e as Error).message, HOOK_OUTPUT_TAIL)}), and where HEAD stands could not be read, so the commit may have landed and the landing may still stand staged in the canonical checkout; nothing was cleaned or changed there. Look with \`git log -1\` and \`git diff --cached\` there, and re-confirm.`,
+            };
+          }
           try {
-            headAfterFailure = (await withTimeout(git.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (canonical, post-commit-failure verify)")).trim();
             if (headAfterFailure !== preCommitHead) ({ landedBase, trailerAdvisory } = await verifyLandedAsOwnCommit(headAfterFailure));
           } catch { /* unknown — fall through to the ordinary failure/cleanup path below */ }
           if (headAfterFailure !== undefined && headAfterFailure !== preCommitHead) {
@@ -14339,7 +14489,7 @@ async function mergeBranchLocked(
         }
         const cleanup = await cleanUp("commit-failure cleanup", true);
         const said = shownTail((e as Error).message, HOOK_OUTPUT_TAIL); // what a hook printed
-        return { ok: false, reason: cleanup ? `squash commit failed: ${said} (${cleanup.message})` : `squash commit failed: ${said}`, ...cleanupResidueFlags(cleanup) };
+        return { ok: false, reason: cleanup ? `squash commit failed: ${said} (${cleanup.message})` : `squash commit failed: ${said}`, ...unansweredTransient(e), ...cleanupResidueFlags(cleanup) };
       }
       // Re-read HEAD after a successful commit. NOT "unconditionally reached from both branches": a failure
       // now returns straight out of the catch above, having already re-verified truthfully via its own HEAD
@@ -14358,7 +14508,10 @@ async function mergeBranchLocked(
         let readErr: unknown;
         for (let attempt = 0; attempt < 2 && sha === undefined; attempt++) {
           try {
-            sha = (await withTimeout(git.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (canonical, post-commit)")).trim();
+            const read = (await withTimeout(git.raw(["rev-parse", "HEAD"]), timeoutMs, "git rev-parse HEAD (canonical, post-commit)")).trim();
+            // @decision ba4a3a35 — never "merged" with an empty sha: no answer is a failed read, retried as one.
+            if (!isObjectId(read)) throw new Error("git gave no answer to where the checkout stands after the commit");
+            sha = read;
           } catch (e) {
             // @decision 027bad41 — a refusal is definitive (never retried anywhere in this file); a
             // timeout leaves the hung child running, so retrying would double the lock hold. Rethrow

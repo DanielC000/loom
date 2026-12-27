@@ -286,6 +286,27 @@ const failingGit = (w, error) => () => ({ raw: async () => { throw error; } });
   check("M3: beside 'change nothing' no step stands", done.ok === false && /change nothing/.test(done.why) && !/delete |and retry/.test(done.why), done.why);
 }
 
+// ── card ba4a3a35: a listing of tracked files that holds no file is no answer, and the marker stays ──────
+{
+  /** Real git, except that the `k`-th `ls-files -v` exits 0 with nothing. */
+  const silentListing = (w, k) => {
+    let listed = 0;
+    return () => ({ raw: async (args) => (args[0] === "ls-files" && args[1] === "-v" && ++listed === k ? "" : gitFactory(w.wt).raw(args)) });
+  };
+  const w = sparseWorld();
+  const unasked = await readNotOnDisk({ repoPath: w.repo, worktreePath: w.wt, refTimeoutMs: 30_000, gitFactory: silentListing(w, 1) });
+  check("silent listing, the warning: no answer, never 'nothing is left out'",
+    unasked?.state === "unknown" && unasked.kind === "no-answer" && /git listed no file/.test(unasked.why), JSON.stringify(unasked));
+  for (const [when, k] of [["before", 1], ["after", 2]]) {
+    const held = sparseWorld();
+    const done = await restoreFullTree({ ...sparseRestoreInput(held.repo, held.wt), gitFactory: silentListing(held, k) });
+    check(`silent listing ${when} the write: the restore is refused and the marker stays`,
+      done.ok === false && /git listed no file/.test(done.why) && fs.existsSync(marker(held)), JSON.stringify(done));
+    check(`silent listing ${when} the write, control: asked again with git alive, the folder is restored`,
+      (await restore(held)).ok === true && !fs.existsSync(marker(held)) && fs.existsSync(path.join(held.wt, "evidence/1.log")));
+  }
+}
+
 // ── review 10, by name: one damage and one failed read, and nothing turns into "ok" ──────────────────────
 {
   const asDirectory = () => {

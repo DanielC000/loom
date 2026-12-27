@@ -7,6 +7,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { GitUnansweredError } from "./bounded.js";
 import { DOCTRINE_REWRITTEN_PLACES } from "../pty/claude-doctrine.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
 import { bashNames, COPY_HOW, holdsUnseen, MAX_COPIED, MOVE_HOW, SHELL_NAME_FACT, showUnseen } from "./shell-name.js";
@@ -61,9 +62,22 @@ function parseRawDiff(out: string): PlannedChange[] {
 // submodule change, and what it overwrites, out of the list.
 const RAW_DIFF = ["diff", "--raw", "--no-color", "--no-renames", "--no-abbrev", "-z", "--ignore-submodules=none"];
 
+/**
+ * A diff that listed nothing must be between equal trees.
+ *
+ * @decision ba4a3a35 — an empty list between trees that differ is no answer, never "writes nothing".
+ */
+export async function assertNothingDiffers(raw: RawGit, from: string, to: string): Promise<void> {
+  const tree = async (rev: string) => (await raw(["rev-parse", "--verify", "--end-of-options", `${rev}^{tree}`])).trim();
+  const [a, b] = [await tree(from), await tree(to)];
+  if (!a || a !== b) throw new GitUnansweredError("what turning one tree into the other writes");
+}
+
 /** What turning tree `from` into tree `to` writes. */
 export async function plannedChanges(raw: RawGit, from: string, to: string): Promise<PlannedChange[]> {
-  return parseRawDiff(await raw([...RAW_DIFF, "--end-of-options", from, to]));
+  const changes = parseRawDiff(await raw([...RAW_DIFF, "--end-of-options", from, to]));
+  if (changes.length === 0) await assertNothingDiffers(raw, from, to);
+  return changes;
 }
 
 /** One `status --porcelain -z` entry, as far as {@link resetChanges} needs it. */

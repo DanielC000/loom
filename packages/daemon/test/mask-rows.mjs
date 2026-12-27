@@ -116,8 +116,15 @@ for (const [label, name, shown] of [
 ]) check(`maskName reads a name ${label}`, mask.maskName(name) === shown, mask.maskName(name));
 
 // --- 4: a merge driver's name is the repository's text ---
+// A listing counts as whole only when it ends with the marker it was asked with, as real git lists it.
+const listingEnd = (args) => `${args.find((a) => a.startsWith("loom.listingend")).replace(/=1$/, "")}\n1\0`;
+const listed = (name) => ({ raw: async (args) => `merge.${name}.driver\ntrue\0${listingEnd(args)}` });
+{
+  const message = await assertNoLiveMergeDrivers({ raw: async () => "merge.x.driver\ntrue\0" }, [], ["merge"]).then(() => "", (e) => e.message);
+  check("a listing without its end marker is no answer", message.includes("git gave no answer"), message);
+}
 for (const [label, name] of [["carries =", "https://bob:INVENTEDSECRET@r.invalid/x?a=b"], ["is still live", "https://bob:INVENTEDSECRET@r.invalid/x"]]) {
-  const git = { raw: async () => `merge.${name}.driver\ntrue\0` };
+  const git = listed(name);
   const message = await assertNoLiveMergeDrivers(git, [], ["merge"]).then(() => "", (e) => e.message);
   check(`refusal, a driver name that ${label}: masked and still named`, message.includes("merge.https://***@r.invalid/x") && !message.includes("INVENTEDSECRET"), message);
 }
@@ -133,7 +140,7 @@ for (const [label, name] of [["carries =", "https://bob:INVENTEDSECRET@r.invalid
 }
 
 // --- 4b: a driver name is shown as written, unless masking had something to hide in it ---
-const driverRefusal = async (name) => assertNoLiveMergeDrivers({ raw: async () => `merge.${name}.driver\ntrue\0` }, [], ["merge"]).then(() => "", (e) => e.message);
+const driverRefusal = async (name) => assertNoLiveMergeDrivers(listed(name), [], ["merge"]).then(() => "", (e) => e.message);
 for (const [label, name] of [["a control character", "a\u0001b"], ["a terminal title", "x\u001b]0;evil"], ["a noncharacter and a control", "a\uffffb\u0001"]]) {
   const message = await driverRefusal(name);
   check(`driver name with ${label}: shown as written`, message.includes(JSON.stringify(`merge.${name}.driver`)), message);
