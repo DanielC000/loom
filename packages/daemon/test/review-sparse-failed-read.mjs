@@ -443,7 +443,9 @@ for (const marked of [false, true]) {
 }
 
 // ── a repository on a mapped network drive: git writes the share's name, Loom spells the drive letter ──────
-{
+// Windows only: elsewhere `//server/share` is a plain path and one folder has no drive letter beside a share name.
+if (process.platform !== "win32") console.log("SKIP  mapped drive: a share and its drive letter exist on Windows only");
+else {
   const SHARE = "//loom-unc.invalid/share";
   /** `work` with the temp root standing for the share: its real path is the share's, and the share's paths read it. */
   async function mapped(work) {

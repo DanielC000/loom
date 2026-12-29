@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { finishAndExit } from "./_tmp-fixture.mjs";
-import { makeWorld, check, exitCode, reboot, got, row, reach, spawnWorker, typedOn, transcriptFile, LOST, UNCHECKED, TAG } from "./_first-prompt-silent.mjs";
+import { makeWorld, check, clockMoves, exitCode, reboot, got, row, reach, spawnWorker, typedOn, transcriptFile, LOST, UNCHECKED, TAG } from "./_first-prompt-silent.mjs";
 
 const { judgeFirstPrompt } = await import("../dist/sessions/first-prompt.js");
 
@@ -18,7 +18,10 @@ async function taken(tag, { other, record }) {
   const hook = (name, prompt) => w.host.deliverHook(s.id, { hook_event_name: name, session_id: eng, prompt });
   const kick = typedOn(w.host, s.id, "KICKSENTINEL")[0];
   const at = transcriptFile(s.worktreePath, eng);
-  const save = (content) => fs.appendFileSync(at, JSON.stringify({ type: "user", timestamp: new Date().toISOString(), message: { role: "user", content } }) + "\n");
+  const save = (content) => {
+    fs.appendFileSync(at, JSON.stringify({ type: "user", timestamp: new Date().toISOString(), message: { role: "user", content } }) + "\n");
+    clockMoves(); // a turn saved before a loss is strictly earlier than its filing
+  };
   if (other) {
     w.host.writeStdin(s.id, `${LINE}\r`);
     hook("UserPromptSubmit", NOTIFICATION); // takes the outstanding submit, so the line's own hook is nobody's credit

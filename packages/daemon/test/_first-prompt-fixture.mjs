@@ -26,6 +26,12 @@ export const UNCHECKED = "[loom:first-prompt-unchecked]";
 export const TAG = /\[loom:first-prompt-(lost|unchecked)\]/;
 export const CONTINUE = /Continue your assigned task|continue your assigned task|your context is intact|Continue where you left off|continue orchestrating|Resume orchestrating|continue your platform work/;
 
+/**
+ * Returns once the clock reads later than at the call. A turn counts as from before a loss, and a prompt as given
+ * before a restart, only when its stamp is strictly earlier: a quick host puts both into one millisecond.
+ */
+export const clockMoves = () => { const at = Date.now(); while (Date.now() === at); };
+
 export const transcriptFile = (cwd, eng) => path.join(os.homedir(), ".claude", "projects", encodeProjectDir(path.resolve(cwd)), `${eng}.jsonl`);
 /** `kind`: "absent", "header" (no user turn), "userturn", "command" (a slash command) or "unreadable". */
 export const transcript = (cwd, eng, kind) => {
@@ -38,6 +44,7 @@ export const transcript = (cwd, eng, kind) => {
   if (kind === "userturn") lines.push(turn(SENTINEL));
   if (kind === "command") lines.push(turn("<command-name>/clear</command-name>"));
   fs.writeFileSync(file, lines.map((l) => JSON.stringify(l)).join("\n") + "\n");
+  if (lines.length > 1) clockMoves();
 };
 
 export const typedOn = (host, id, needle) => writes.filter(([h, to, t]) => h === host && to === id && t.includes(needle)).map((x) => x[2]);
@@ -66,6 +73,7 @@ export async function settle(w) {
 /** Boot again, as a dead process leaves it, and wait until every deferred nudge has been handed over. */
 export async function reboot(w, opts) {
   const old = w.host;
+  clockMoves(); // what the boot before wrote or stamped is earlier than the new daemon
   const result = w.restart({ snapshot: true, ...opts, beforeResume: () => { old.live.clear(); opts.beforeResume?.(); } });
   await settle(w);
   return result;

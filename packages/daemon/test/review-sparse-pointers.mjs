@@ -412,7 +412,8 @@ for (const [what, text] of [["empty", ""], ["zero-filled", "\0".repeat(64)]]) {
 
   // Identity alone: one folder, its .git written anew by git itself.
   const mended = await cut();
-  fs.rmSync(mended.pointer);
+  // Moved away, not removed: ext4 gives a freed inode to the next new file, which would then pass for the recorded one.
+  fs.renameSync(mended.pointer, path.join(root, `recorded-${++n}`));
   spawnSync("git", ["-C", repo, "worktree", "repair", mended.wt], { stdio: "pipe" });
   const identity = await restore(mended);
   const identityTold = await ask(mended);
@@ -425,6 +426,8 @@ for (const [what, text] of [["empty", ""], ["zero-filled", "\0".repeat(64)]]) {
     const b = await cut();
     point(a.pointer, b.gitDir.replace(/\\/g, "/"));
     spawnSync("git", ["-C", repo, "worktree", "repair", a.wt], { stdio: "pipe" });
+    // `repair` walks the entries in directory order: where B's comes first, it also turns A's .git back to A's entry.
+    point(a.pointer, b.gitDir.replace(/\\/g, "/"));
     return { a, b };
   };
   const safe = (b) => fs.existsSync(path.join(b.gitDir, "loom-review-sparse")) && !fs.existsSync(path.join(b.wt, "evidence/1.log"));
@@ -1134,6 +1137,10 @@ for (const [what, text] of [["empty", ""], ["zero-filled", "\0\0\0\0"], ["cut of
       set("own", "not marked");
       registerWorktreeIdentityStore(store);
       recordWorktreeIdentity(at.wt, w.repo, "cut");
+      // The recorded file is moved away, not removed: ext4 gives a freed inode to the next new file, which would then
+      // pass for the recorded one.
+      const recorded = path.join(root, `recorded-${++n}`);
+      fs.renameSync(w.pointer, recorded);
       set(dot, marking);
       const known = await both(marking);
       if (!known.done.ok && /identity/.test(known.done.why) && !noRecipe(known.done.why)) recipes.push(`identity / .git ${dot} / ${marking}`);
