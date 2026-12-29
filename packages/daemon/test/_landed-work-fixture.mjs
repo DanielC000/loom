@@ -24,6 +24,15 @@ const now = new Date().toISOString();
 export const sh = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 export const write = (dir, f, c) => fs.writeFileSync(path.join(dir, f), c);
 export const commit = (dir, message) => { sh(dir, "add", "-A"); sh(dir, "commit", "-qm", message); return sh(dir, "rev-parse", "HEAD"); };
+// A worker's commit carries past dates of its own, in the order made: a landing that keeps no trailers would
+// otherwise rebuild the identical object whenever both fall into one second.
+let dated = Math.floor(Date.now() / 1000) - 3600;
+const workerCommit = (dir, message) => {
+  const env = { ...process.env, GIT_AUTHOR_DATE: `@${++dated} +0000`, GIT_COMMITTER_DATE: `@${++dated} +0000` };
+  sh(dir, "add", "-A");
+  execFileSync("git", ["commit", "-qm", message], { cwd: dir, env, stdio: ["ignore", "pipe", "pipe"] });
+  return sh(dir, "rev-parse", "HEAD");
+};
 /** The file as main holds it, or "-". */
 export const onMain = (w, f) => { try { return sh(w.repo, "show", `${w.mainline}:${f}`); } catch { return "-"; } };
 export const mainTip = (w) => sh(w.repo, "rev-parse", w.mainline);
@@ -138,7 +147,7 @@ export async function world({ trailersOff = false, mainline = "main", realGit = 
     const { worktreePath, branch } = await createWorktree(repo, P, taskId);
     registerForCleanup(worktreePath);
     for (const [f, c] of Object.entries(files)) write(worktreePath, f, c);
-    const tip = commit(worktreePath, `feat(test): ${label}`);
+    const tip = workerCommit(worktreePath, `feat(test): ${label}`);
     db.insertTask({ id: taskId, projectId: P, title: `feat(test): ${label}`, body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
     const id = `${P}-w-${label}`;
     db.insertSession({ id, projectId: P, agentId: `${P}-a`, engineSessionId: null, title: null, cwd: worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgr, taskId, worktreePath, branch, ...(repoKey ? { repoKey } : {}) });
@@ -176,7 +185,7 @@ export async function landed(how, opts) {
 
 export const revertWhole = (w, s) => sh(w.repo, "revert", "--no-edit", s.landedSha);
 export const revertPart = (w) => { sh(w.repo, "rm", "-q", "b.txt"); sh(w.repo, "commit", "-qm", "revert: take b back out by hand"); };
-export const later = (s) => { write(s.worktreePath, "c.txt", "c1\n"); return commit(s.worktreePath, "feat(test): later work"); };
+export const later = (s) => { write(s.worktreePath, "c.txt", "c1\n"); return workerCommit(s.worktreePath, "feat(test): later work"); };
 
 /** The command a reason prints for the new work, or undefined. */
 export const wayOut = (reason) => /`git (cherry-pick [^`]+)`/.exec(reason ?? "")?.[1];
