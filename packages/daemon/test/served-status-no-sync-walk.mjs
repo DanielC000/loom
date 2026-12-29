@@ -40,8 +40,13 @@ for (const name of ["readdirSync", "statSync", "lstatSync", "opendirSync"]) {
 let rootListings = 0; // asynchronous listings of the root itself = walks started
 const realReaddir = fs.promises.readdir;
 let failRootListing = false;
+let holdRootListing = null; // while set, a walk stays at its first listing
 fs.promises.readdir = function (p, ...rest) {
-  if (String(p) === SCRATCH_ROOT_DIR) { rootListings++; if (failRootListing) return Promise.reject(Object.assign(new Error("denied"), { code: "EACCES" })); }
+  if (String(p) === SCRATCH_ROOT_DIR) {
+    rootListings++;
+    if (failRootListing) return Promise.reject(Object.assign(new Error("denied"), { code: "EACCES" }));
+    if (holdRootListing) return holdRootListing.then(() => realReaddir.call(fs.promises, p, ...rest));
+  }
   return realReaddir.call(fs.promises, p, ...rest);
 };
 
@@ -62,9 +67,18 @@ reset();
 setMinUptime(0);
 syncReads.length = 0;
 rootListings = 0;
+// The walk is held until both calls have returned: a small tree is otherwise walked before the slower call reads the
+// cache, and either call may be the one that started it.
+let walkReleased = false;
+let releaseWalk;
+holdRootListing = new Promise((resolve) => { releaseWalk = () => { walkReleased = true; resolve(); }; });
+const fallback = setTimeout(() => releaseWalk(), 10_000); // reached only by a call that waits for the walk, which fails below
 const [first, second] = await Promise.all([buildServedStatusAsync(db), buildServedStatusAsync(db)]);
+clearTimeout(fallback);
 check(`(2) concurrent calls start exactly one walk (started ${rootListings})`, rootListings === 1);
-check("(2) the call that started it did not wait for it", first.scratchRootBytes === null);
+check("(2) the call that started it did not wait for it", !walkReleased && first.scratchRootBytes === null && second.scratchRootBytes === null);
+releaseWalk();
+holdRootListing = null;
 await waitUntil(() => largest.getCachedScratchLargestDirs().length === 3, { label: "the background walk to land" });
 check(`(2) the walk itself reads nothing synchronously under the scratch root (got ${syncReads.length})`, syncReads.length === 0);
 const after = await buildServedStatusAsync(db);
