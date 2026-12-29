@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync, execSync } from "node:child_process";
+import { simpleGit } from "simple-git";
 import { mkdtempManaged, finishAndExit, useOwnLoomHome } from "./_tmp-fixture.mjs";
 import { requireHermeticEnv } from "./_guard.mjs";
 
@@ -102,6 +103,28 @@ await block("(3) a linked worktree whose HEAD is lost", async () => {
   fs.writeFileSync(path.join(entry, "gitdir"), `${path.join(dir(), ".git")}\n`);
   fs.rmSync(path.join(entry, "HEAD"));
   check("(3) control: another worktree's entry gets no command to write into it", lostWorktreeHead(vault) === null);
+});
+
+// git 2.55 or later says other words for a gitfile whose git dir it refuses ("gitfile does not point to a valid
+// repository: <.git file>"; up to 2.54 "not a git repository: <dir>"). Injected, so it runs on any git.
+await block("(3n) a lost HEAD, in a newer git's words", async () => {
+  const newerGit = (dir) => Object.assign(simpleGit(dir), {
+    checkIsRepo: () => Promise.reject(new Error(`fatal: gitfile does not point to a valid repository: ${path.join(dir, ".git")}`)),
+  });
+  const newerCommit = async (vault) => { write(vault); said.length = 0; return commitVault(vault, "c", { deps: { gitFactory: newerGit } }); };
+  for (const [how, lose] of [["missing", (head) => fs.rmSync(head)], ["damaged", (head) => fs.writeFileSync(head, "junk\n")]]) {
+    const main = repo(dir());
+    const vault = path.join(base, `wt${n++}`);
+    git(main, "worktree", "add", "-q", "-b", "side", vault);
+    lose(path.join(main, ".git", "worktrees", path.basename(vault), "HEAD"));
+    const r = await newerCommit(vault);
+    check(`(3n) ${how}: refused`, r.committed === false && r.blockedReason === "untrusted-git");
+    const told = said.join("\n");
+    check(`(3n) ${how}: the warning carries the HEAD remedy`, /has no usable HEAD/.test(told) && /refs\/heads\/<branch>/.test(told));
+  }
+  const sound = repo(dir());
+  const r = await newerCommit(sound);
+  check("(3n) control: a sound repo git threw about gets no remedy and no commit", r.committed === false && !/has no usable HEAD/.test(said.join("\n")));
 });
 
 await block("(4) HEAD last stood on a commit no branch holds", async () => {
