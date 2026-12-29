@@ -41,7 +41,8 @@ const now = new Date().toISOString();
 const sfx = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 const noReap = async () => ({ killedPids: [] });
 const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-const BUDGET_MS = ambientScaledBudget(30_000, 3);
+// At least 300 s: longer than a merge call's own sync budget below, which a loaded host's landing needs.
+const BUDGET_MS = ambientScaledBudget(30_000, 10);
 const ADV_SHA = "a".repeat(40);
 const ADV_PATH = "packages/daemon/dist/foo.js";
 
@@ -94,7 +95,7 @@ function mkEnv(orch = {}) {
   const rec = { cuts: [], builds: 0, gateCmds: [] };
   const script = { fn: async () => PASS };
   const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), {
-    syncAttachBudgetMs: 60_000,
+    syncAttachBudgetMs: ambientScaledBudget(60_000, 4),
     runGate: async (gate, ...rest) => { rec.gateCmds.push(gate); return script.fn(rec.gateCmds.length, gate, ...rest); },
     reapWorktreeProcesses: noReap,
     distImporterCheckCreateWorktree: async (_r, _p, taskId, _o, repoKey, sha) => {

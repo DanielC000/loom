@@ -36,10 +36,14 @@ cp.spawn = (cmd, args, opts) => {
 syncBuiltinESMExports();
 
 let failures = 0;
+let passes = 0;
 export const check = (label, cond, got) => {
   console.log(`${cond ? "PASS" : "FAIL"}  ${label}${cond || got === undefined ? "" : `  got: ${JSON.stringify(got).slice(0, 600)}`}`);
-  if (!cond) failures++;
+  if (cond) passes++;
+  else failures++;
 };
+/** How many checks passed so far, for a file that pins the number of its rows. */
+export const passed = () => passes;
 export const GIT_ID = "-c user.email=ls@loom -c user.name=ls";
 export const git = (cwd, ...args) => execFileSync("git", [...GIT_ID.split(" "), ...args], { cwd, encoding: "utf8" }).trim();
 export const now = new Date().toISOString();

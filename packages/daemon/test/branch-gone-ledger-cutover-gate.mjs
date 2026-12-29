@@ -18,6 +18,7 @@ import { execFileSync } from "node:child_process";
 import { simpleGit } from "simple-git";
 import { commitAll } from "./_git-commit.mjs";
 import { registerForCleanup, useOwnLoomHome, mkdtempManaged } from "./_tmp-fixture.mjs";
+import { ambientScaledBudget } from "./_wait.mjs";
 process.env.LOOM_CODEX_BIN = path.join(os.tmpdir(), `loom-no-such-codex-bin-${process.pid}`);
 useOwnLoomHome("loom-gbl-home-");
 
@@ -49,7 +50,9 @@ function newProject(tag, repo) {
   const sfx = `${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   const projId = `gbl-proj-${sfx}`, agentId = `gbl-agent-${sfx}`, mgrId = `gbl-mgr-${sfx}`;
   const db = new Db();
-  const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, runGate: async () => ({ passed: true, steps: [] }), reapWorktreeProcesses: noReap });
+  // The rows read the settled result at once. On a loaded host one landing has taken over 60 s, so the call answers
+  // inside a wide, host-scaled budget (at least 240 s; it returns as soon as the landing settles).
+  const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { syncAttachBudgetMs: ambientScaledBudget(60_000, 4), runGate: async () => ({ passed: true, steps: [] }), reapWorktreeProcesses: noReap });
   db.insertProject({ id: projId, name: `GBL-${tag}`, repoPath: repo, vaultPath: repo, config: { orchestration: { gateCommand: "pnpm gate" } }, createdAt: now, archivedAt: null });
   db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "", position: 0 });
   db.insertSession({ id: mgrId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null });

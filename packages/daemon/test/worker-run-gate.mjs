@@ -537,14 +537,10 @@ try {
     check("(I) it carries phase (derived from the failing step's own command)", failEvent?.detail?.phase === "test");
     check("(I) it carries failedStep + exitCode + signal + timedOut (deploy-event parity)",
       failEvent?.detail?.failedStep === "pnpm test" && failEvent?.detail?.exitCode === 1 && failEvent?.detail?.signal === null && failEvent?.detail?.timedOut === false);
-    // CONTROL_CHAR_RE (pty/host.ts) strips the FULL C0 range (0x00-0x1F), which includes `\n` — same
-    // sanitizer confirmWorkerMerge's own rejection path uses, applied here BEFORE extractFailingTest runs
-    // (mirrors that call order exactly), so a multi-line tail collapses to one line before extraction —
-    // extractFailingTest's first pattern (FAIL/✗/✖/not ok) then matches that single collapsed line in
-    // full. Not a bug introduced here; asserting the ACTUAL (collapsed) shape rather than the naive
-    // per-line expectation.
-    check("(I) it carries failingTest, extracted from the (newline-collapsed) output tail",
-      failEvent?.detail?.failingTest === "FAIL some-test.mjsAssertionError: expected true");
+    // A gate's output keeps its line breaks (docs/decisions/9a7fe016), so extractFailingTest's first pattern
+    // (FAIL/✗/✖/not ok) matches the failing line alone, without the line after it.
+    check("(I) it carries failingTest, the failing line alone from the output tail",
+      failEvent?.detail?.failingTest === "FAIL some-test.mjs");
     check("(I) it carries the outputTail too", typeof failEvent?.detail?.outputTail === "string" && failEvent.detail.outputTail.includes("FAIL some-test.mjs"));
 
     // Card 78214063 DoD-3 (FAIL path): same opId-reachability + extended:false proof as (D)'s PASS case,

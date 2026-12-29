@@ -120,7 +120,9 @@ async function scenarioMergeInFlightPausesVault(tag) {
   makeWorktree(repo, branch, "file-a.txt", `branch-content-${tag}\n`, tag);
   installHangingHook(repo);
 
-  const versioner = new VaultVersioner(repo, 5000);
+  // A debounce no run reaches: the rows call commit() themselves, and on a loaded host the watcher's own timer
+  // would otherwise commit beside one of them.
+  const versioner = new VaultVersioner(repo, 3_600_000);
   await versioner.start();
 
   // Fire the merge — its own `git commit` (landing the squash) will hit the hanging hook and block for

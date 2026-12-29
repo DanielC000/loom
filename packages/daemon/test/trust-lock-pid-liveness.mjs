@@ -61,6 +61,8 @@ const savedCfg = process.env.CLAUDE_CONFIG_DIR;
 const savedLockMs = process.env.LOOM_TRUST_LOCK_MS;
 const savedHome = process.env.HOME;
 const savedUserProfile = process.env.USERPROFILE;
+const { watchRealClaudeJson } = await import("./_real-claude-json.mjs");
+const realWatch = watchRealClaudeJson(root); // BEFORE the redirect below, which os.homedir() follows
 process.env.HOME = fakeHome;
 process.env.USERPROFILE = fakeHome;
 const restoreEnv = () => {
@@ -68,9 +70,6 @@ const restoreEnv = () => {
     if (v === undefined) delete process.env[k]; else process.env[k] = v;
   }
 };
-
-const realJson = path.join(os.homedir(), ".claude.json");
-const realBefore = fs.existsSync(realJson) ? fs.readFileSync(realJson) : null;
 
 // A pid guaranteed to be DEAD right now: spawn a trivial child and wait for it to actually exit.
 function mintDeadPid() {
@@ -98,6 +97,7 @@ const run = (configDir, dir, startAt, env) =>
       env: { ...process.env, ...env },
       stdio: ["ignore", "inherit", "inherit"],
     });
+    realWatch.pids.add(child.pid);
     child.on("exit", (code) => resolve(code ?? -1));
   });
 
@@ -110,6 +110,7 @@ const runDelayed = (configDir, dir, delayMs, env) =>
       env: { ...process.env, ...env },
       stdio: ["ignore", "inherit", "inherit"],
     });
+    realWatch.pids.add(child.pid);
     child.on("exit", (code) => resolve(code ?? -1));
   });
 
@@ -307,13 +308,13 @@ try {
   await main();
 } finally {
   restoreEnv();
+  // BEFORE the cleanup, which takes the fake home with it.
+  check("nothing was written to $HOME (no .claude.json in the fake home)", !fs.readdirSync(fakeHome).some((n) => n.startsWith(".claude.json")));
   fs.rmSync(root, { recursive: true, force: true });
 }
 
-// === The whole test never mutated the real ~/.claude.json. ===
-const realAfter = fs.existsSync(realJson) ? fs.readFileSync(realJson) : null;
-check("real ~/.claude.json byte-identical before/after the whole test",
-  (realBefore === null && realAfter === null) || (!!realBefore && !!realAfter && realBefore.equals(realAfter)));
+// === The whole test wrote nothing to the real ~/.claude.json. ===
+await realWatch.assertUntouched(check);
 
 console.log(failures === 0
   ? "\nALL PASS — a confirmed-dead lock holder is recovered fast; a confirmed-alive one is never broken short of the hard ceiling backstop."

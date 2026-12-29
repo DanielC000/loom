@@ -94,7 +94,7 @@ Known rest: the `diff --cached` reads trust exit 0. A status scan of the owner's
 
 - Run it whole whenever a git call on the confirm or `merge_batch` path is added or changed.
 - The pinned number turns red on a new or removed driver-capable git call only: nothing else lists the config. A changed handling leaves it as it is.
-- **Pure reads** (`rev-parse`, `rev-list`, `merge-base`, `diff`, `diff-tree` and the like) are covered by their own rows in `git-unanswered-landing-refuses.mjs` and by review only, not by the number and not by the sweep, which kills listings alone.
+- **Pure reads** (`rev-parse`, `rev-list`, `merge-base`, `diff`, `diff-tree` and the like) are covered by their own rows (`_unanswered-landing-rows.mjs`, run by the `git-unanswered-landing-*.mjs` entry files) and by review only, not by the number and not by the sweep, which kills listings alone.
 
 ## Still open
 

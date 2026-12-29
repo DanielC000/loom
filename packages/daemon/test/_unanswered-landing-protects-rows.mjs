@@ -1,5 +1,5 @@
-// Rows of git-unanswered-landing-refuses.mjs for the reads that decide what a landing protects, notes or takes back.
-// Imports nothing from dist: the test file hands in what it imported after putting its own LOOM_HOME in force.
+// Rows of _unanswered-landing-rows.mjs for the reads that decide what a landing protects, notes or takes back.
+// Imports nothing from dist: that file hands in what it imported after putting its own LOOM_HOME in force.
 // @decision ba4a3a35 — every row asserts that the CONTENT is still there, not only that the call was refused.
 import fs from "node:fs";
 import os from "node:os";

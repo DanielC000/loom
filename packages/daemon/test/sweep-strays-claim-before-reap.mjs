@@ -92,6 +92,14 @@ function captureWarnings() {
 const dbs = [];
 const worktrees = [];
 
+/** run_gate first makes sure the worktree holds every tracked file, so its rows need a real repository and worktree. */
+async function gateWorktree(repo, projId, taskId) {
+  makeRepo(repo);
+  const made = await createWorktree(repo, projId, taskId);
+  worktrees.push(made.worktreePath);
+  return made;
+}
+
 try {
   // ============================================================================================
   // (A)/(B) sweepWorktreeStrays, via stopWorker
@@ -211,8 +219,7 @@ try {
   }
 
   // ============================================================================================
-  // (E)/(F) runWorkerGate's post-timeout sweep — synthetic worktree path (no real git needed: the
-  // breaker's HEAD read fails-safe to null, same shape gate-timeout-circuit-breaker.mjs's own (A) uses).
+  // (E)/(F) runWorkerGate's post-timeout sweep — a small real repository and worktree, the gate itself faked.
   // ============================================================================================
   {
     const sfx = `ef-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -227,8 +234,8 @@ try {
       db.insertProject({ id: projId, name: `SSCR-${label.toUpperCase()}`, repoPath: repo, vaultPath: repo, config: { orchestration: { gateCommand: "pnpm gate" } }, createdAt: now, archivedAt: null });
       db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "", position: 0 });
       db.insertSession({ id: mgrId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
-      const worktreePath = path.join(reposDir, "gate-worker-wt"); // no real git needed, mirrors gate-timeout-circuit-breaker.mjs's own (A)
-      db.insertSession({ id: workerId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId: null, worktreePath, branch: `loom/${label}-${sfx}` });
+      const { worktreePath, branch } = await gateWorktree(repo, projId, `sscr-${label}-task-${sfx}`);
+      db.insertSession({ id: workerId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId: null, worktreePath, branch });
       return { db, workerId, worktreePath };
     }
 
@@ -413,15 +420,15 @@ try {
   {
     const sfx = `l-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const db = new Db(); dbs.push(db);
-    const projId = `sscr-l-proj-${sfx}`, agentId = `sscr-l-agent-${sfx}`, mgrId = `sscr-l-mgr-${sfx}`, workerId = `sscr-l-wkr-${sfx}`;
+    const projId = `sscr-l-proj-${sfx}`, agentId = `sscr-l-agent-${sfx}`, mgrId = `sscr-l-mgr-${sfx}`, workerId = `sscr-l-wkr-${sfx}`, taskId = `sscr-l-task-${sfx}`;
     const reposDir = path.join(os.tmpdir(), `loom-sscr-l-repos-${sfx}`);
     registerForCleanup(reposDir);
     const repo = path.join(reposDir, "repo");
     db.insertProject({ id: projId, name: "SSCR-L", repoPath: repo, vaultPath: repo, config: { orchestration: { gateCommand: "pnpm gate" } }, createdAt: now, archivedAt: null });
     db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "", position: 0 });
     db.insertSession({ id: mgrId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
-    const worktreePath = path.join(reposDir, "gate-worker-wt"); // no real git needed, mirrors gate-timeout-circuit-breaker.mjs's own (A)
-    db.insertSession({ id: workerId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId: null, worktreePath, branch: `loom/l-${sfx}` });
+    const { worktreePath, branch } = await gateWorktree(repo, projId, taskId);
+    db.insertSession({ id: workerId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId: null, worktreePath, branch });
 
     let capturedAbortIfClaimed;
     const sessions = new SessionService(db, ptyStub(), new OrchestrationControl(), {

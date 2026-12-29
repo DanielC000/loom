@@ -42,6 +42,8 @@ fs.mkdirSync(fakeHome, { recursive: true });
 const savedCfg = process.env.CLAUDE_CONFIG_DIR;
 const savedHome = process.env.HOME;
 const savedUserProfile = process.env.USERPROFILE;
+const { watchRealClaudeJson } = await import("./_real-claude-json.mjs");
+const realWatch = watchRealClaudeJson(root); // BEFORE the redirect below, which os.homedir() follows
 process.env.HOME = fakeHome;
 process.env.USERPROFILE = fakeHome;
 const restoreEnv = () => {
@@ -50,8 +52,6 @@ const restoreEnv = () => {
   }
 };
 
-const realJson = path.join(os.homedir(), ".claude.json");
-const realBefore = fs.existsSync(realJson) ? fs.readFileSync(realJson) : null;
 
 try {
   // === (1) Transient EPERM clears within budget → withTrustLock RETRIES and acquires the lock;
@@ -112,13 +112,13 @@ try {
 } finally {
   __setOpenSyncForTest(); // belt-and-suspenders: never leave the real fs.openSync stubbed on a throw
   restoreEnv();
+  // BEFORE the cleanup, which takes the fake home with it.
+  check("nothing was written to $HOME (no .claude.json in the fake home)", !fs.readdirSync(fakeHome).some((n) => n.startsWith(".claude.json")));
   fs.rmSync(root, { recursive: true, force: true });
 }
 
-// === The whole test never mutated the real ~/.claude.json. ===
-const realAfter = fs.existsSync(realJson) ? fs.readFileSync(realJson) : null;
-check("real ~/.claude.json byte-identical before/after the whole test",
-  (realBefore === null && realAfter === null) || (!!realBefore && !!realAfter && realBefore.equals(realAfter)));
+// === The whole test wrote nothing to the real ~/.claude.json. ===
+await realWatch.assertUntouched(check);
 
 console.log(failures === 0
   ? "\nALL PASS — withTrustLock retries transient EPERM/EACCES/EBUSY bounded, then degrades to best-effort (never hangs, never abandons early)."

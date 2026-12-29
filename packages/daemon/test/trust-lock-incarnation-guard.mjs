@@ -40,6 +40,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { watchRealClaudeJson } from "./_real-claude-json.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -63,9 +64,8 @@ const savedCfg = process.env.CLAUDE_CONFIG_DIR;
 const savedLockMs = process.env.LOOM_TRUST_LOCK_MS;
 const savedHome = process.env.HOME;
 const savedUserProfile = process.env.USERPROFILE;
-// Resolved BEFORE HOME/USERPROFILE are redirected (os.homedir() reads them), or the check is vacuous.
-const realClaudeJson = path.join(os.homedir(), ".claude.json");
-const realBefore = fs.existsSync(realClaudeJson) ? fs.readFileSync(realClaudeJson) : null;
+// BEFORE HOME/USERPROFILE are redirected (os.homedir() reads them), or the check is vacuous.
+const realWatch = watchRealClaudeJson(root);
 process.env.HOME = fakeClaudeHome;
 process.env.USERPROFILE = fakeClaudeHome;
 const restoreEnv = () => {
@@ -315,9 +315,7 @@ try {
   fs.rmSync(root, { recursive: true, force: true });
 }
 
-const realAfter = fs.existsSync(realClaudeJson) ? fs.readFileSync(realClaudeJson) : null;
-check("real ~/.claude.json byte-identical before/after the whole test",
-  (realBefore === null && realAfter === null) || (!!realBefore && !!realAfter && realBefore.equals(realAfter)));
+await realWatch.assertUntouched(check);
 
 console.log(failures === 0
   ? "\nALL PASS — the dead-pid verdict requires the SAME lock incarnation (dev+ino+content), EPERM is never dead, a stuck incarnation only pays the full wait once per process, and the durable trust_lock_degraded event is wired end to end."

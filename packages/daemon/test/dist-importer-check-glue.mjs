@@ -433,7 +433,9 @@ function mkService(db, extra = {}) {
   // undefined (reading 'delivered')" — caught non-fatally by pushNudge's own try/catch, so no assertion
   // here depended on it, but it's the stub, not a product bug (see CI run 38234820974 / card 52cb9d19).
   const sessions = new SessionService(db, { stop() {}, isAlive() { return false; }, enqueueStdin() { return { delivered: true }; } }, new OrchestrationControl(), {
-    syncAttachBudgetMs: 60_000,
+    // A landing that outruns this answers pending, and its [loom:merge-done] nudge then comes first in spy.nudges,
+    // where the rows expect the advisory check's. A loaded host has taken over 60 s; at least 240 s here.
+    syncAttachBudgetMs: ambientScaledBudget(60_000, 4),
     runGate: async (gateCmd, cwd, timeoutMs, runStep, envOverride, allowExtend, cancelSignal, hooks, spillFile) => {
       // Card cee17efe (LEAD round-2 ruling 1): the real gate command now delivers its selection via
       // --only-file=<path> (a file inside the check's own worktree), never inline --only=<names> — see

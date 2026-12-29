@@ -66,10 +66,15 @@ process.exit(0);`;
     check("(2) none: a plain \"not applicable\", with nothing degraded", no.applicable === false && no.degradedReason === undefined, no);
     const odd = await has(repo, commit(tree([["blob", blob, "é.ts"]])), 30_000);
     check("(2) a .ts file with a non-ASCII name is found", odd.applicable === true, odd);
-    // "0.ts" sorts first, then 10^10 names: only a reader that stops answers within its time.
-    const first = await has(repo, commit(tree([["blob", blob, "0.ts"], ["tree", fan(5, 100), "z"]])), 8_000);
+    // "0.ts" sorts first, then 66 million names (54 GB of listing, over a minute to walk): only a reader that
+    // stops answers within its time. Keep the tree finite: on Windows a stopped ls-tree can walk on by itself.
+    const long = fan(4, 90);
+    const firstCommit = commit(tree([["blob", blob, "0.ts"], ["tree", long, "z"]]));
+    const cutCommit = commit(long);
+    console.log(`listed commits: ${firstCommit} ${cutCommit}`); // what a left-over ls-tree names on its command line
+    const first = await has(repo, firstCommit, 8_000);
     check("(2) it stops at the first hit", first.applicable === true && first.degradedReason === undefined, first);
-    const cut = await has(repo, commit(fan(5, 100)), 1_000);
+    const cut = await has(repo, cutCommit, 1_000);
     check("(2) a listing cut off by the time limit is not \"no such file\": it says why", cut.applicable === false && /exceeded/.test(cut.degradedReason ?? ""), cut);
     const bad = await has(repo, "0123456789012345678901234567890123456789", 30_000);
     check("(2) a failed ls-tree is not a hit, and says why", bad.applicable === false && /exited/.test(bad.degradedReason ?? ""), bad);

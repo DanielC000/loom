@@ -3,7 +3,8 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // the reviewed-tip walk, the merge-driver listings and the owed-landing reads, each through worker_merge_confirm
 // (and merge_batch), with one death per row. Real git on temp repos, no claude and no live daemon.
 //
-// Run: 1) build daemon (pnpm build), 2) node test/git-unanswered-landing-refuses.mjs (and -sweep.mjs)
+// Not a test of its own: the rows run through the git-unanswered-landing-*.mjs entry files, one PARTS entry each,
+// because together they take over half an hour. A new row group goes into exactly one entry of PARTS.
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -11,7 +12,7 @@ import { commitAll } from "./_git-commit.mjs";
 import { registerForCleanup, useOwnLoomHome } from "./_tmp-fixture.mjs";
 import { seedHeldBranch } from "./_held-branch-fixture.mjs";
 import { protectRows } from "./_unanswered-landing-protects-rows.mjs";
-import { check, finish, git, GIT_ID, has, makeRepo, now, PASS_GATE, ptyStub, whileDying, write } from "./_landing-silent-git.mjs";
+import { check, finish, git, GIT_ID, makeRepo, now, passed, PASS_GATE, ptyStub, whileDying, write } from "./_landing-silent-git.mjs";
 
 useOwnLoomHome("loom-unanswered-home-");
 
@@ -25,8 +26,6 @@ const NO_ANSWER = /git gave no answer/;
 const TRUST_WORDS = /canonicalTrustRefusal|TRUST refusal|trust refusal|safety check refused/i;
 const stub = { ...ptyStub, purgeQueuedWorkerReportNudgesOnMerge() {}, purgeQueuedWorkerIdleNudges() {} };
 const dbs = [];
-// The listing sweeps run from git-unanswered-landing-sweep.mjs, a file of their own for their own time limit.
-const only = new RegExp(process.env.ONLY || "^(?!sweep)");
 
 /** A project on a fresh repo with `names.length` workers, each on its own branch with one committed file. */
 async function fixture(tag, { gated = true, names = ["a"], files = () => [], prepare, gate, budget = 600_000, runGate } = {}) {
@@ -911,10 +910,45 @@ const { WithTimeoutExpiry } = await import("../dist/git/bounded.js");
 const { RepoQuarantinedError } = await import("../dist/git/repo-lock.js");
 Object.assign(rows, protectRows({ fixture, NO_ANSWER, mergeBranch, mergeMainIntoWorktree, standingNoteIn, writeRecutMarker, readRecutMarker, canonicalGit, activeMergeQuarantineFor, clearMergeQuarantineByToken, enterMergeQuarantine, fastForwardCanonicalMain, WithTimeoutExpiry, RepoQuarantinedError }));
 
-for (const [name, row] of Object.entries(rows)) {
-  if (!only.test(name)) continue;
-  try { await row(); } catch (e) { check(`${name}: ran to the end`, false, String(e?.stack ?? e)); }
+/**
+ * One entry file per key: the row groups it runs and the number of PASS lines they must print, so that a lost row
+ * turns its part red. The parts are cut to take about the same time. `sweep` is the listing sweep.
+ */
+const PARTS = {
+  refire: { pass: 57, groups: ["batchRefire"] },
+  answers: { pass: 72, groups: ["batchAnswers", "batchLooks", "signal", "cut", "submodule"] },
+  exits: { pass: 74, groups: ["batchExits", "cleanup", "batchStaged"] },
+  owed: { pass: 95, groups: ["owed", "linear", "looks", "reachBatch"] },
+  reads: {
+    pass: 177,
+    groups: ["signatures", "batchHead", "batchWords", "preview", "driver", "stamped", "walk", "batchHooked", "heads", "policy", "soloStaged", "reach", "union"],
+  },
+  sweep: { pass: 57, groups: ["sweep", "sweepBatch"] },
+};
+
+/** Runs the rows of one part and exits. ONLY=<regex> picks among that part's groups; the count is then not asked. */
+export async function runPart(part) {
+  const { pass, groups } = PARTS[part];
+  // Asked by every part: a row group in no part would otherwise run nowhere, with everything green.
+  const listed = Object.values(PARTS).flatMap((p) => p.groups);
+  const misplaced = [...new Set([...Object.keys(rows), ...listed])].filter((g) => !rows[g] || listed.filter((x) => x === g).length !== 1);
+  // Reported only when it fails, so that a part's PASS lines are its rows alone.
+  if (misplaced.length > 0) check("parts: every row group is in exactly one part, and every listed group exists", false, misplaced);
+  const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
+  const run = groups.filter((g) => !only || only.test(g));
+  if (run.length === 0) check(`${part}: ONLY picks a row group of this part`, false, process.env.ONLY);
+  const before = passed();
+  for (const name of run) {
+    try { await rows[name](); } catch (e) { check(`${name}: ran to the end`, false, String(e?.stack ?? e)); }
+  }
+  const count = passed() - before;
+  if (only) console.log(`\n${part}: ONLY=${process.env.ONLY} ran ${run.join(", ")}; NOT the whole part, ${count} rows passed, the count is not asked`);
+  else if (part === "sweep" && FULL_SWEEP) console.log(`\n${part}: ${count} rows passed in the whole sweep; the pinned number is the default choice's`);
+  else {
+    console.log(`\n${part}: ${count} of ${pass} pinned rows passed`);
+    if (count !== pass) check(`${part}: exactly ${pass} rows passed`, false, count);
+  }
+  for (const db of dbs) try { db.close(); } catch { /* ignore */ }
+  finish();
+  throw new Error("finish() did not exit");
 }
-for (const db of dbs) try { db.close(); } catch { /* ignore */ }
-finish();
-throw new Error("finish() did not exit"); // the exit-code mechanism exit-code-verdict-guard can see in this file

@@ -921,6 +921,11 @@ try {
       return { elapsed: performance.now() - t0, ok, err, value };
     };
     const boundedEnough = (elapsed) => elapsed >= tinyMs - TIMER_SLACK_MS && elapsed < tinyMs * 8 + 1500;
+    // (r3)-(r6) make several REAL git calls around the hang ((r4) over thirty, and its saving copy), so their time
+    // is mostly the host's. The cap is the simulated hang plus 10 s for that real work: still well under the 15 s
+    // production limit of one git call, so a row that had to wait that limit out stays red.
+    const REAL_WORK_MS = 10_000;
+    const boundedWithRealWork = (elapsed) => elapsed >= tinyMs - TIMER_SLACK_MS && elapsed < tinyMs + REAL_WORK_MS;
 
     // (r1) mainSha rev-parse HEAD — createWorktree's OWN first git call, hit on every path (fresh AND
     //      reuse). No local catch around it, so a timeout propagates straight up: createWorktree must
@@ -972,7 +977,7 @@ try {
         { gitFactory: delegatingHangFactoryFastHang(["rev-list"], tinyMs) }));
       check("(r3) recut ahead-check: createWorktree REJECTS despite a never-resolving git op (not an infinite hang)", res.ok === false);
       check("(r3) the reject came FROM the simulated hang, not an unrelated real-call timeout", res.err?.simulatedHangTimeout === true);
-      check(`(r3) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs}ms)`, boundedEnough(res.elapsed));
+      check(`(r3) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs + REAL_WORK_MS}ms)`, boundedWithRealWork(res.elapsed));
       check("(r3) the worktree's branch tip is UNCHANGED — the timeout never reached the destructive reset",
         git(seed.worktreePath, "rev-parse HEAD") === seed.mainSha);
       await removeWorktree(repo, seed.worktreePath);
@@ -996,7 +1001,7 @@ try {
         { gitFactory: delegatingHangFactoryFastHang(["read-tree"], tinyMs) }));
       check("(r4) recut read-tree: createWorktree REJECTS despite a never-resolving git op (not an infinite hang)", res.ok === false);
       check("(r4) the reject came FROM the simulated hang, not an unrelated real-call timeout", res.err?.simulatedHangTimeout === true);
-      check(`(r4) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs}ms)`, boundedEnough(res.elapsed));
+      check(`(r4) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs + REAL_WORK_MS}ms)`, boundedWithRealWork(res.elapsed));
       check("(r4) the worktree's branch tip is UNCHANGED after the reject", git(seed.worktreePath, "rev-parse HEAD") === seed.mainSha);
       await removeWorktree(repo, seed.worktreePath);
       await deleteBranch(repo, seed.branch);
@@ -1035,7 +1040,7 @@ try {
         { gitFactory: gitFactoryR5 }));
       check("(r5) detectReusedDirtyWorktree status: createWorktree RESOLVES despite a never-resolving git op (fails safe, not a hang)", res.ok === true);
       check("(r5) the status hang site was actually reached (not silently missed by an arg-shape mismatch)", hangSiteReachedR5 === true);
-      check(`(r5) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs}ms)`, boundedEnough(res.elapsed));
+      check(`(r5) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs + REAL_WORK_MS}ms)`, boundedWithRealWork(res.elapsed));
       check("(r5) reusedDirtyWorktree is absent (fail-safe degrade — a missed flag, never a spawn failure)",
         res.value?.reusedDirtyWorktree === undefined);
       await removeWorktree(repo, seed.worktreePath);
@@ -1081,7 +1086,7 @@ try {
         { gitFactory: gitFactoryR6 }));
       check("(r6) detectStaleBase merge-base/diff: createWorktree RESOLVES despite a never-resolving git op (fails safe, not a hang)", res.ok === true);
       check("(r6) the merge-base/diff hang site was actually reached (not short-circuited by an earlier fail-safe)", hangSiteReached === true);
-      check(`(r6) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs}ms)`, boundedEnough(res.elapsed));
+      check(`(r6) bounded — settled in ${Math.round(res.elapsed)}ms (cap ${tinyMs + REAL_WORK_MS}ms)`, boundedWithRealWork(res.elapsed));
       check("(r6) staleBase is absent (fail-safe degrade — purely advisory, never blocks/alters the spawn)",
         res.value?.staleBase === undefined);
       await removeWorktree(repo, seed.worktreePath);

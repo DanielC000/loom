@@ -42,6 +42,7 @@ import { execSync, execFileSync } from "node:child_process";
 import { registerForCleanup } from "./_tmp-fixture.mjs";
 import { commitAll } from "./_git-commit.mjs";
 import { awaitTrackedSettle } from "./_settle-tracked-monotonic.mjs";
+import { ambientScaledBudget } from "./_wait.mjs";
 
 process.env.LOOM_HOME = path.join(os.tmpdir(), `loom-cbsilw-be-home-${Date.now()}-${process.pid}`);
 fs.mkdirSync(process.env.LOOM_HOME, { recursive: true });
@@ -127,7 +128,8 @@ try {
     // comment for why that's unsafe for a fast, NEVER_CACHED outcome under a stubbed runGate).
     const batch = await awaitTrackedSettle(
       () => sessionsB.mergeBatchTracked(mgrId, [workerGoodId, workerGood2Id]),
-      { label: "(e) mergeBatchTracked", timeoutMs: 60_000, pendingOps: sessionsB.pendingOps },
+      // At least 240 s: a batch with a solo re-gate has taken over 60 s on a loaded host.
+      { label: "(e) mergeBatchTracked", timeoutMs: ambientScaledBudget(60_000, 4), pendingOps: sessionsB.pendingOps },
     );
     check("(e) the batch settled", batch.settled === true && batch.ok === true);
     check("(e) the batch gate DID run for real (advisory passed clean for both candidates)", batchGateCalls === 1);
@@ -193,7 +195,7 @@ try {
     // Card 426f9bdb: awaits the real settle (see scenario (e)'s own comment above for why no forced budget).
     const batch = await awaitTrackedSettle(
       () => sessions.mergeBatchTracked(mgrId, [workerGoodId, workerLegacyId]),
-      { label: "(i) mergeBatchTracked", timeoutMs: 60_000, pendingOps: sessions.pendingOps },
+      { label: "(i) mergeBatchTracked", timeoutMs: ambientScaledBudget(60_000, 4), pendingOps: sessions.pendingOps },
     );
     check("(i) the batch gate DID run for real", gateCalls === 1);
     check("(i) the batch settled", batch.settled === true && batch.ok === true);

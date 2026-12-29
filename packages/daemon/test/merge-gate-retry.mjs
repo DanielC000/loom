@@ -447,7 +447,8 @@ try {
     check("(E) rejected (genuine failure, real exit 1)", confirm.merged === false && confirm.reason === "build gate failed");
     check("(E) sync gateDetail.stderrTail carries no raw ESC byte", !(confirm.gateDetail?.stderrTail ?? "").includes("\x1b"));
     check("(E) sync gateDetail.stderrTail still carries the real assertion text", (confirm.gateDetail?.stderrTail ?? "").includes("AssertionError: expected 2 to equal 3"));
-    check("(E) sync gateDetail.stderrTail neutralizes the bracketed-paste terminator to inert text", (confirm.gateDetail?.stderrTail ?? "").includes("[201~echo pwned[201~"));
+    // A gate's output loses a whole escape sequence, not only its ESC (docs/decisions/9a7fe016).
+    check("(E) sync gateDetail.stderrTail takes the whole bracketed-paste terminator out", (confirm.gateDetail?.stderrTail ?? "").includes("equal 3echo pwned") && !(confirm.gateDetail?.stderrTail ?? "").includes("[201~"));
     const rejectMsgs = enqueued.filter((args) => args[0] === E.mgrId && typeof args[1] === "string" && args[1].includes("[loom:merge-rejected]"));
     check("(E) exactly ONE [loom:merge-rejected] signal fired", rejectMsgs.length === 1);
     check("(E) the pty text carries no raw ESC byte anywhere", !rejectMsgs[0][1].includes("\x1b"));

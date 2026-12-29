@@ -9,7 +9,7 @@ import { requireHermeticEnv } from "./_guard.mjs";
 import { createSeamHost } from "./_seam-host-fixture.mjs";
 import { commitAll } from "./_git-commit.mjs";
 import { CLEAN_STALENESS } from "./_deploy-staleness-fixture.mjs";
-import { waitUntil } from "./_wait.mjs";
+import { waitUntil, ambientScaledBudget } from "./_wait.mjs";
 
 useOwnLoomHome("pause-rs-");
 process.env.LOOM_MCP_READY_TIMEOUT_MS = "25";
@@ -43,7 +43,8 @@ export const check = (name, cond, detail) => {
 export const exitCode = () => (failures === 0 ? 0 : 1);
 /** Wait for a notice; a missing one is a failed check, not a crash of the run. */
 export const arrives = async (name, predicate) => {
-  try { await waitUntil(predicate, { label: name }); } catch { check(`${name} arrives`, false); }
+  // At least 20 s: a queued spawn has taken over 6 s to start on a loaded host. A passing wait returns at once.
+  try { await waitUntil(predicate, { label: name, timeoutMs: ambientScaledBudget(5_000, 4) }); } catch { check(`${name} arrives`, false); }
 };
 export const refusal = async (f) => {
   try { await f(); return ""; } catch (e) { return e.message || String(e); }

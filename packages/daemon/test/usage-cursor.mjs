@@ -95,7 +95,9 @@ try {
     w.session("fork", "e2"); w.add("e2", old, w.line("m2", 7)); await s.tick();
     eq("F a fork's copied history (older than its row) is not booked again", w.booked(), 107); }
 
-  { const w = world(), s = w.sampler(); w.session("s", "e1"); const t = Date.now();
+  // The line times lie in the PAST (after the row's creation): the sampler's bound is never later than the read, so
+  // with times still to come a quick read would count the line AT the last counted time.
+  { const w = world(), s = w.sampler(); w.session("s", "e1"); const t = Date.now() - 500;
     const at = (ms) => new Date(t + ms).toISOString();
     // One message written as two lines, the second later: both are copied.
     const hist = [w.line("m1", 100, at(1)), w.line("m2", 50, at(2)), w.line("m2", 50, at(3))];

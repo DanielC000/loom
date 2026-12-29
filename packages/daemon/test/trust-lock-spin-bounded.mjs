@@ -15,6 +15,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { watchRealClaudeJson } from "./_real-claude-json.mjs";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -25,10 +26,9 @@ process.env.LOOM_HOME = path.join(root, "loom-home");
 const fakeHome = path.join(root, "home");
 fs.mkdirSync(fakeHome, { recursive: true });
 const saved = Object.fromEntries(["CLAUDE_CONFIG_DIR", "LOOM_TRUST_LOCK_MS", "HOME", "USERPROFILE"].map((k) => [k, process.env[k]]));
-// Resolved BEFORE HOME/USERPROFILE point at the fake home (os.homedir() reads them), or the "real file
-// untouched" check below would be vacuous.
-const realClaudeJson = path.join(os.homedir(), ".claude.json");
-const realBefore = fs.existsSync(realClaudeJson) ? fs.readFileSync(realClaudeJson) : null;
+// BEFORE HOME/USERPROFILE point at the fake home (os.homedir() reads them), or the check at the end would
+// look at the fake one.
+const realWatch = watchRealClaudeJson(root);
 process.env.HOME = fakeHome;
 process.env.USERPROFILE = fakeHome;
 
@@ -144,8 +144,7 @@ try {
   reset();
   console.warn = realWarn;
   for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
-  const realAfter = fs.existsSync(realClaudeJson) ? fs.readFileSync(realClaudeJson) : null;
-  check("the real ~/.claude.json was not touched", (realBefore === null && realAfter === null) || (realBefore !== null && realAfter !== null && realBefore.equals(realAfter)));
+  await realWatch.assertUntouched(check);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* best-effort */ }
 }
 console.log(failures === 0 ? "\nALL PASS" : `\n${failures} FAILURE(S)`);

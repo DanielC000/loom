@@ -9,6 +9,7 @@ import { execFileSync } from "node:child_process";
 import { simpleGit } from "simple-git";
 import { mkdtempManaged, finishAndExit, useOwnLoomHome } from "./_tmp-fixture.mjs";
 import { requireHermeticEnv } from "./_guard.mjs";
+import { ambientScaledBudget } from "./_wait.mjs";
 
 useOwnLoomHome("loom-vrc-home-");
 requireHermeticEnv();
@@ -42,7 +43,9 @@ const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8",
 const commits = (d) => Number(git(d, "rev-list", "--all", "--count"));
 const committed = (d, f) => { try { return git(d, "cat-file", "-p", `HEAD:${f}`); } catch { return null; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const until = async (f, ms) => { const end = Date.now() + ms; while (Date.now() < end) { if (f()) return true; await sleep(50); } return false; };
+// Every use waits for something to ARRIVE, so a passing one returns at once: `ms` is the quiet-host figure, and the
+// budget is at least four times that (the watcher's commit has taken over 8 s on a loaded host).
+const until = async (f, ms) => { const end = Date.now() + ambientScaledBudget(ms, 4); while (Date.now() < end) { if (f()) return true; await sleep(50); } return false; };
 
 let n = 0;
 /** A vault with one commit, and the file a planted command would write. */

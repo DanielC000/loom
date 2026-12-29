@@ -16,6 +16,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ensureTrusted } from "../dist/pty/claude-config.js";
 import { ambientScaledBudget } from "./_wait.mjs";
+import { watchRealClaudeJson } from "./_real-claude-json.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const writer = path.join(here, "_trust-writer.mjs");
@@ -36,15 +37,12 @@ fs.mkdirSync(root, { recursive: true });
 // Hermetic from the user's REAL home for the whole test. ensureTrusted (and
 // discoverProjectMcpServerNames) resolve paths via os.homedir(), which on every platform honors
 // $USERPROFILE (Windows) / $HOME (POSIX) at call time. Point both at an isolated, empty fake-home so:
-//   (1) the "never touched the real config" guard below probes an ISOLATED file that no external
-//       process writes. The real ~/.claude.json is continuously rewritten by any live `claude` — and
-//       this is a self-hosting repo, so the daemon's manager + sibling workers ARE live `claude`
-//       processes during the suite. That ambient rewrite is what made the byte-compare flake "only
-//       under the full suite" (a longer/loaded run widens the window for an ambient write to land).
+//   (1) a regression that wrote to $HOME instead of the isolated CLAUDE_CONFIG_DIR lands in the fake
+//       home, where the check before the cleanup sees it.
 //   (2) discoverProjectMcpServerNames is deterministic — no ambient ~/.mcp.json — so what section (a)
 //       exercises no longer silently depends on the dev machine's home contents.
-// The guard keeps its protective value: a regression that wrote to $HOME instead of the isolated
-// CLAUDE_CONFIG_DIR would land in fake-home and still trip the byte-compare.
+// The real ~/.claude.json is continuously rewritten by any live `claude`, so it is never compared byte for
+// byte: _real-claude-json.mjs looks only for what a write of this run would leave there.
 const fakeHome = path.join(root, "fake-home");
 fs.mkdirSync(fakeHome, { recursive: true });
 
@@ -52,6 +50,7 @@ const savedCfg = process.env.CLAUDE_CONFIG_DIR;
 const savedLockMs = process.env.LOOM_TRUST_LOCK_MS;
 const savedHome = process.env.HOME;
 const savedUserProfile = process.env.USERPROFILE;
+const realWatch = watchRealClaudeJson(root); // BEFORE the redirect below, which os.homedir() follows
 process.env.HOME = fakeHome;
 process.env.USERPROFILE = fakeHome;
 const restoreEnv = () => {
@@ -60,15 +59,13 @@ const restoreEnv = () => {
   }
 };
 
-const realJson = path.join(os.homedir(), ".claude.json");
-const realBefore = fs.existsSync(realJson) ? fs.readFileSync(realJson) : null;
-
 const run = (configDir, dir, startAt, env) =>
   new Promise((resolve) => {
     const child = spawn(process.execPath, [writer, configDir, dir, String(startAt)], {
       env: { ...process.env, ...env },
       stdio: ["ignore", "inherit", "inherit"],
     });
+    realWatch.pids.add(child.pid);
     child.on("exit", (code) => resolve(code ?? -1));
   });
 
@@ -187,13 +184,13 @@ try {
   await main();
 } finally {
   restoreEnv();
+  // BEFORE the cleanup, which takes the fake home with it.
+  check("nothing was written to $HOME (no .claude.json in the fake home)", !fs.readdirSync(fakeHome).some((n) => n.startsWith(".claude.json")));
   fs.rmSync(root, { recursive: true, force: true });
 }
 
-// === The whole test never mutated the real ~/.claude.json. ===
-const realAfter = fs.existsSync(realJson) ? fs.readFileSync(realJson) : null;
-check("real ~/.claude.json byte-identical before/after the whole test",
-  (realBefore === null && realAfter === null) || (!!realBefore && !!realAfter && realBefore.equals(realAfter)));
+// === The whole test wrote nothing to the real ~/.claude.json. ===
+await realWatch.assertUntouched(check);
 
 console.log(failures === 0
   ? "\nALL PASS — ensureTrusted serializes concurrent writers (no clobber), stays bounded, and keeps a lock-free fast-path."

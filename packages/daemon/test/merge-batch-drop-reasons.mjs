@@ -21,7 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { registerForCleanup } from "./_tmp-fixture.mjs";
-import { waitUntil as sharedWaitUntil } from "./_wait.mjs";
+import { waitUntil as sharedWaitUntil, ambientScaledBudget } from "./_wait.mjs";
 import { commitAll } from "./_git-commit.mjs";
 
 let failures = 0;
@@ -159,7 +159,7 @@ try {
   const nBefore2 = nudges.length;
   const r3 = await svcAsync.mergeBatchTracked(mgrId, many.map((w) => w.workerId));
   if (r3.settled === false) {
-    await sharedWaitUntil(() => nudges.slice(nBefore2).some((n) => n.sessionId === mgrId && /\[loom:merge-batch-(done|failed)\]/.test(n.text)), { timeoutMs: 30_000, intervalMs: 50, label: "merge-batch settle nudge (bounded)" });
+    await sharedWaitUntil(() => nudges.slice(nBefore2).some((n) => n.sessionId === mgrId && /\[loom:merge-batch-(done|failed)\]/.test(n.text)), { timeoutMs: ambientScaledBudget(30_000, 2), intervalMs: 50, label: "merge-batch settle nudge (bounded)" });
     const t = nudges.slice(nBefore2).find((n) => n.sessionId === mgrId && /\[loom:merge-batch-(done|failed)\]/.test(n.text)).text;
     const listed = (t.match(/worker mbdr-pro/g) ?? []).length;
     check("(4) the per-candidate list is bounded: at most 4 listed, the rest summarised as '+K more'", listed <= 4 && /\+\d+ more/.test(t));

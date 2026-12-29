@@ -191,7 +191,9 @@ for (const [line, says] of [["script-shell=made-up-shell", KEY], ["  script-shel
   check("a stopped walk is passed on, not turned into an answer", stopped instanceof PlanStopped);
 }
 check("a logged name loses line separators and direction overrides",
-  scrub("a\u202eb\u2028c\u2029d\u2066e\u001bf") === "abcdef");
+  scrub("a\u202eb\u2028c\u2029d\u2066e") === "abcde");
+// An escape sequence goes whole, not only its ESC (docs/decisions/9a7fe016).
+check("a logged name loses a whole escape sequence and keeps the letters around it", scrub("e\u001b[31mf") === "ef");
 
 // --- one plain answer, or none ---
 for (const [printed, expected] of [

@@ -173,7 +173,9 @@ try {
   const shownKey = async (key) => /sets `(.*)`, which/s.exec((await refusal(".yarnrc", `"${key}" "x"\n`)) ?? "")?.[1];
   check("a refusal shows no URL credential", (await shownKey("//user:hunter2@registry.invalid/:yarn-path")) === "//***@registry.invalid/:yarn-path");
   check("a refusal shows no token value", (await shownKey("x_authToken=hunter2")) === "x_authToken=***");
-  check("a refusal strips control characters", (await shownKey("a\u0007b\u001bc")) === "abc");
+  check("a refusal strips control characters", (await shownKey("a\u0007b\u0001c")) === "abc");
+  // An escape sequence goes whole, not only its ESC (docs/decisions/9a7fe016).
+  check("a refusal strips a whole escape sequence and keeps the letters around it", (await shownKey("e\u001b[31mf")) === "ef");
   check("a refusal caps the key at 60 characters", (await shownKey("k".repeat(100))) === "k".repeat(60));
 
   fs.writeFileSync(path.join(dir, ".yarnrc"), "# comment\n".repeat(120_000));

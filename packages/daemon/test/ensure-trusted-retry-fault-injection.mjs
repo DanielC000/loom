@@ -47,6 +47,7 @@ let warnLines = [];
 const captureWarn = () => { warnLines = []; console.warn = (...args) => { warnLines.push(args.join(" ")); }; };
 const stopCapture = () => { console.warn = realWarn; };
 
+const { watchRealClaudeJson } = await import("./_real-claude-json.mjs");
 const root = path.join(os.tmpdir(), `loom-ensure-trusted-retry-fault-${Date.now()}-${process.pid}`);
 fs.mkdirSync(root, { recursive: true });
 
@@ -56,6 +57,7 @@ fs.mkdirSync(fakeHome, { recursive: true });
 const savedCfg = process.env.CLAUDE_CONFIG_DIR;
 const savedHome = process.env.HOME;
 const savedUserProfile = process.env.USERPROFILE;
+const realWatch = watchRealClaudeJson(root); // BEFORE the redirect below, which os.homedir() follows
 process.env.HOME = fakeHome;
 process.env.USERPROFILE = fakeHome;
 const restoreEnv = () => {
@@ -64,8 +66,6 @@ const restoreEnv = () => {
   }
 };
 
-const realJson = path.join(os.homedir(), ".claude.json");
-const realBefore = fs.existsSync(realJson) ? fs.readFileSync(realJson) : null;
 
 // One fully-exhausted whole-call attempt makes exactly this many rename calls (first try + every retry).
 const CALLS_PER_EXHAUSTED_ATTEMPT = transientFsRetryLimit() + 1;
@@ -219,13 +219,13 @@ try {
   stopCapture();
   __setRenameSyncForTest(); // belt-and-suspenders: never leave the real fs.renameSync stubbed on a throw
   restoreEnv();
+  // BEFORE the cleanup, which takes the fake home with it.
+  check("nothing was written to $HOME (no .claude.json in the fake home)", !fs.readdirSync(fakeHome).some((n) => n.startsWith(".claude.json")));
   fs.rmSync(root, { recursive: true, force: true });
 }
 
-// === The whole test never mutated the real ~/.claude.json. ===
-const realAfter = fs.existsSync(realJson) ? fs.readFileSync(realJson) : null;
-check("real ~/.claude.json byte-identical before/after the whole test",
-  (realBefore === null && realAfter === null) || (!!realBefore && !!realAfter && realBefore.equals(realAfter)));
+// === The whole test wrote nothing to the real ~/.claude.json. ===
+await realWatch.assertUntouched(check);
 
 console.log(failures === 0
   ? "\nALL PASS — ensureTrustedResilient retries a persistent transient EPERM/EACCES/EBUSY exactly once (jittered), never retries a non-transient error, never swallows a genuinely-persistent failure, and is byte-identical to ensureTrusted on the uncontended common path."

@@ -1005,32 +1005,85 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
-  // card ba4a3a35: one real-git landing per death; 2055s alone on a loaded host, over 25 min beside one other lane
-  "git-unanswered-landing-refuses": 6_000_000,
+  // Card 1d71737c, the rule for limits: max(120s, 4x the solo time), measured 2026-12-28: a file has taken up to 5.5
+  // times its solo time in a busy hour, and a false timeout costs a whole gate. Where an entry's own comment names a
+  // tighter sizing, this rule has replaced it. A file over 5 minutes alone has 3x: it averages a busy hour out.
+  "canonical-git-optional-locks": 192_000,
+  "canonical-git-worktree-identity-pin": 240_000, // over the rule (solo 22s): killed at 120s
+  "emit-compare-gate-assets": 152_000,
+  "pty-giveup-other-hook-classes": 424_000,
+  "batch-merge-hold-crash-window-edges": 228_000,
+  "merge-spawn-ownership-attach": 220_000,
+  "cut-base-sha-confirm-in-lock-wiring-batch": 300_000, // over the rule: its own settle deadline is 240s or more
+  "cut-base-sha-confirm-in-lock-wiring-batch-extra": 240_000, // the same
+  "worker-diff-limits": 300_000,
+  "project-checkout-branch-surface-gate": 264_000,
+  "merge-landing-aborted-batch-refusal": 252_000,
+  "merge-settle-nudge-stamp-before-settle": 188_000,
+  "merge-confirm-completion-nudge": 268_000,
+  "batch-merge-reduced-gate-only-file-failure": 252_000,
+  "first-prompt-silent-final": 184_000,
+  "pty-draft-hold-at-submit": 188_000,
+  "resume-card-states": 180_000,
+  "mask-linear": 256_000,
+  "git-toplevel-bypass": 172_000,
+  "git-worktree-redirect": 216_000,
+  "merge-cleanup-residue-flags": 172_000,
+  "batch-fallback-already-landed-lookup-fault-injection-absorbed": 204_000,
+  "batch-fallback-already-landed-lookup-fault-injection-timeout": 188_000,
+  "batch-fallback-already-landed-lookup-fault-injection-throw": 172_000,
+  "worker-spawn-cap-queue": 180_000,
+  "webhook-pause": 184_000,
+  "merge-gate-note-snapshot": 196_000,
+  "merge-prelanded-content-diverged-wiring": 180_000,
+  "merge-landing-aborted-batch-refusal-mayhavelanded": 276_000,
+  "merge-confirm-squash-landed-unread-recovered": 192_000,
+  "repo-entry-no-gate-by-design": 200_000,
+  "worktree-add-container-race": 228_000,
+  "mainline-watch-boot": 184_000,
+  "hosts-remote-run": 164_000,
+  "mask-linear-beside-2": 208_000,
+  "first-prompt-told": 216_000,
+  "mask-linear-beside-1": 180_000,
+  "mask-linear-queries": 180_000,
+  "project-checkout-branch-fixup-alert": 224_000,
+  "pty-giveup-other-hook-keeps-requeue": 216_000,
+  "merge-landing-started-emission": 212_000,
+  "project-checkout-branch-remote-shadow": 208_000,
+  "mask-time-throws": 172_000,
+  "pause-hold-rules": 196_000,
+  // card ba4a3a35: one real-git landing per death. Card 1d71737c cut the rows (2055s alone on a loaded host) into
+  // these five, measured at 486 to 586s in two lanes on a loaded host (the sweep 250s). The limits are wide on
+  // purpose: the gate runs three lanes beside other work, and a false timeout costs a whole gate.
+  "git-unanswered-landing-refire": 2_400_000,
+  "git-unanswered-landing-answers": 2_400_000,
+  "git-unanswered-landing-exits": 2_400_000,
+  "git-unanswered-landing-owed": 2_400_000,
+  "git-unanswered-landing-reads": 2_400_000,
   // card ba4a3a35: the default choice of listings, 183s once, shared host; the whole sweep is run by hand
-  "git-unanswered-landing-sweep": 420_000,
+  "git-unanswered-landing-sweep": 1_200_000,
   // card 9b8e00bd: many real landings, one after another; solo, one loaded host, max of the runs: 242s, 518s, 472s, 237s
-  "merge-landed-work-gone-batch": 560_000,
-  "merge-landed-work-gone-records": 1_140_000,
-  "merge-landed-work-gone-healthy": 960_000,
-  "merge-landed-work-gone-solo": 540_000,
+  "merge-landed-work-gone-batch": 1_137_000,
+  "merge-landed-work-gone-records": 2_793_000,
+  "merge-landed-work-gone-healthy": 1_953_000,
+  "merge-landed-work-gone-solo": 1_086_000,
   // card 5a432ac6: real landings one after another; solo once, one loaded host: 198s, 183s, 178s
   "merge-late-commit-review-solo": 450_000,
-  "merge-late-commit-review-records": 450_000,
-  "merge-late-commit-review-batch": 450_000,
+  "merge-late-commit-review-records": 1_024_000,
+  "merge-late-commit-review-batch": 1_038_000,
   // card cb762c4b: many real-git landings, four at a time; solo 133s once, one host
-  "canonical-landing-steering": 330_000,
+  "canonical-landing-steering": 704_000,
   // card 9a7fe016: many real-git landings and notices; one file at a time 122-174s, one busy host
   "shown-text": 400_000,
   // same card as canonical-landing-steering; solo once, one host: 62s, 60s, 77s (held files and repeated landings)
-  "canonical-landing-half-written": 160_000,
+  "canonical-landing-half-written": 228_000,
   "canonical-landing-open-op": 150_000,
   // card 053a87c3: some forty real-git worlds, one after another; solo 112s once, one host
-  "review-spawn-kept-worktree": 270_000,
+  "review-spawn-kept-worktree": 672_000,
   // card 7080d68c: longest run in 14 days 147s of 180s; about 3x that. Older sizing notes below.
   "canonical-landing-owner-files": 450_000,
   // same card; solo maxima, one host: cleanup 169s, in-the-way 93s, refusals-not-cached 107s, known-states 110s
-  "canonical-landing-cleanup": 380_000,
+  "canonical-landing-cleanup": 672_000,
   // card 7080d68c: longest run in 14 days 167s of 250s; about 3x that. Older sizing notes below.
   "canonical-landing-known-states": 500_000,
   // card 7080d68c: longest run in 14 days 166s of 220s; about 3x that. Older sizing notes below.
@@ -1047,17 +1100,17 @@ const TEST_TIMEOUT_OVERRIDES = {
   "transcript-unreadable-bad-folder-and-card": 300_000,
   // card 20ddf9da: the waiting-follows cases, a fresh fleet each. 68 s solo (timed, one win32 host at ~50-60% CPU,
   // 2026-12-24), 81 s in a one-lane run on the loaded host; ~2.6x the solo figure.
-  "transcript-unreadable-waiting-follows": 180_000,
+  "transcript-unreadable-waiting-follows": 360_000, // 120s in a busy gate, plus one wait that runs out with its grace window
   // card 20ddf9da: real-git worktree cuts (the file came with main). 86 s solo (timed, one win32 host at ~50-60% CPU,
   // 2026-12-24) and 118.6 s in a one-lane run on the loaded host, against the 120 s default; ~2.6x the solo figure.
   // card 7080d68c: longest run in 14 days 133s of 220s; about 3x that. Older sizing notes below.
   "worktree-reuse-follow-losses": 400_000,
   // card 717ac173: a fresh fleet per case with real-git worktree cuts. 55 s solo (timed, one loaded win32 host,
   // 2026-12-24); ~2.5x that.
-  "resume-holds": 140_000,
+  "resume-holds": 284_000,
   // card 717ac173: more such cases, among them two restarts with ten workers. 175 s solo (timed, one win32 host at
   // ~65% CPU, 2026-12-25, 130 rows); ~2.3x that.
-  "resume-holds-families": 400_000,
+  "resume-holds-families": 1_131_000,
   // card 96c8bd32: two-boot scenarios with real-git worktree cuts. Each measured solo, foreground, single lane,
   // n=1, 2026-12-24, one loaded win32 host; limits are ~2.4-2.5x that run.
   "first-prompt-lost-workers": 500_000, // 201s
@@ -1077,7 +1130,7 @@ const TEST_TIMEOUT_OVERRIDES = {
   // card 81ed9147: real git, three ways of committing per row. Solo maxima on one host, git 2.47/2.54/2.56.
   "vault-commit-routes": 900_000, // 373s
   "vault-commit-gc": 220_000, // 93s
-  "vault-commit-repo-config": 180_000, // 80s
+  "vault-commit-repo-config": 240_000, // 81s in a busy gate, plus the longest wait that runs out (60s at least)
   // card 6e50f704: many real-git worktrees each; measured solo once, one host: 162s, 94s, 87s, 76s, 69s
   // card 7080d68c: longest run in 14 days 263s of 400s; about 3x that. Older sizing notes below.
   "worktree-forward-confirm": 790_000,
@@ -1099,13 +1152,13 @@ const TEST_TIMEOUT_OVERRIDES = {
   "landed-folder-text": 240_000, // card 5b0ffa29: real-git landings; solo 84-118s (n=2), one loaded win32 host
   "landed-folder-refused": 480_000, // card 5a432ac6 added a refusal and a review to R7: 213s with one other lane beside it (n=1), one loaded win32 host; ~2.25x. Before: solo 144s (n=2, card 5b0ffa29)
   "worktree-leftover-giveup": 400_000, // card 5e7ad920: real-git landings; solo 148s (n=1), one loaded win32 host
-  "worktree-leftover-listed": 660_000, // card 5e7ad920: real-git landings; 147s, 291s, 303s, 316s, 317s (alone, card 5b0ffa29), one loaded win32 host
+  "worktree-leftover-listed": 1_260_000, // card 5e7ad920: real-git landings; 147s, 291s, 303s, 316s, 317s (alone, card 5b0ffa29), one loaded win32 host
   "worktree-leftover-look": 400_000, // card 5e7ad920: real-git landings; 172s with one sibling beside it (n=1), one loaded win32 host
   "worktree-leftover-tries": 400_000, // card 5e7ad920: real-git landings; 151s with one sibling beside it (n=1), one loaded win32 host
   "worktree-recut-copy-guards": 600_000, // some 55 real worktrees; solo up to 271s, one loaded win32 host
   "worktree-recut-interrupted-landing": 300_000, // real confirms, way outs and a batch; solo 90-128s (n=2), one loaded win32 host
   "worktree-recut-interrupted": 650_000, // real interrupted re-cuts and their way out; solo up to 294s, one loaded win32 host
-  "worktree-forward-held": 210_000,
+  "worktree-forward-held": 516_000,
   "worktree-forward-staged-advice": 250_000, // 11 real worktrees, each followed to the landing; solo 94s once, one host
   "worktree-forward-clean-only": 320_000, // solo 128s once; 161s of the former 180s under three lanes
   "worktree-forward-review": 240_000, // solo 96s once; killed at the 120s default under three lanes
@@ -1155,7 +1208,7 @@ const TEST_TIMEOUT_OVERRIDES = {
     // prior override, now past the 120s blanket ceiling. Measured solo, foreground, single lane: 121.6s
     // and 111.4s (n=2, 2026-10-26, one host). 300k gives ~2.47x the slower solo run (121.6s).
   "tolerant-loom-trailer-discovery": 280_000, // raised from 180_000 by card c0d0eac9 round 5: the file grew further (PARTS P/Q/R, each their own real createWorktree + squash landing); re-measured solo 111.97s and 78.8s (n=2, 2026-10-26, one host) — the 180k override had decayed to ~1.6x margin at the slower run, below this file's own re-raise convention. 280k gives ~2.5x the slower solo run (111.97s). History: card c0d0eac9 round 3 first added this override at 180_000 (solo 57.2s/68.9s then).
-  "solo-landed-tip-ledger-fast-path": 350_000, // card 5958c149: 7 scenarios (A-G), each a real createWorktree + confirmWorkerMergeTracked landing, scenarios E/F/G each doing TWO full confirms (GREEN then a mutated RED), G built TWICE (own repo per run). Raised from 275_000 after the fix-round CAS-pin-reader scenario (G) was added. Measured solo, foreground, single lane: 146s (n=1, 2026-10-27, one host). 350k gives ~2.4x the measured solo run.
+  "solo-landed-tip-ledger-fast-path": 852_000, // card 5958c149: 7 scenarios (A-G), each a real createWorktree + confirmWorkerMergeTracked landing, scenarios E/F/G each doing TWO full confirms (GREEN then a mutated RED), G built TWICE (own repo per run). Raised from 275_000 after the fix-round CAS-pin-reader scenario (G) was added. Measured solo, foreground, single lane: 146s (n=1, 2026-10-27, one host). 350k gives ~2.4x the measured solo run.
   "worktree-recycle-alias-protection": 380_000, // card 39ad0ee8: SIGTERM-killed at the 120s blanket ceiling in two consecutive full gates (ops d111d8b9, bf9711f8), no prior override. Measured 2026-10-06, one host, Battle.net running (the production profile this card measured): solo 91.8s (n=1), loaded 152.7-152.9s per copy with 3 copies at once (n=3 copies, 1 wave). 380k gives ~2.5x the loaded max (152.9s).
   "ungated-landing-check": 600_000, // raised from 280_000 (scenario 15 added; one solo run took 369s on 2026-12-22 under heavy fleet load, n=1 — the file's quiet-host solo is ~75s). Original sizing, card 39ad0ee8: SIGTERM-killed at the 120s blanket ceiling in two consecutive full gates (ops d111d8b9, bf9711f8), no prior override. Measured 2026-10-06, one host, Battle.net running (the production profile this card measured): solo 74.6s (n=1, matching the card's own bare-measurement of ~76s), loaded 111.5-112.5s per copy with 3 copies at once (n=3 copies, 1 wave). 280k gives ~2.5x the loaded max (112.5s).
   "merge-skill-liveness-warning": 190_000, // card 39ad0ee8: SIGTERM-killed at the 120s blanket ceiling in two consecutive full gates (ops d111d8b9, bf9711f8), no prior override. Measured 2026-10-06, one host, Battle.net running (the production profile this card measured): solo 47.5s (n=1), loaded 74.8-76.2s per copy with 3 copies at once (n=3 copies, 1 wave). 190k gives ~2.5x the loaded max (76.2s).
@@ -1191,9 +1244,9 @@ const TEST_TIMEOUT_OVERRIDES = {
   "merge-confirm-solo-finalize-tip-cas": 720_000, // card ce64eade (2026-10-26): 5 solo, foreground, single-lane runs, one host, host-quiet-check.mjs before each — 236.2s (load 86%, instrumented per-scenario sum), 262.8s (load 82%, instrumented sum), 268.5s (load 83%, exact), 288.3s (load 88%, exact), 266.8s (load 81%, exact); max 288.3s. The gate-timing instrument's own 362.2s row (2026-10-26T08:20Z) is an IN-SUITE/pooled spike, not solo — not used for sizing per the solo-max convention, cited here for context only. 720k is ~2.5x the 288.3s solo max.
   "merge-gate-off": 480_000, // card c188412a: 82.8s alone through the harness (unloaded), 151-187s per copy with 4 copies at once (n=16 bare runs, 2026-09-26) — ~11 real createWorktree/merge scenarios; killed at the 120s blanket ceiling in the merge gate. ~2.6x the loaded max (187s).
   "merge-gate-reuse-admission": 250_000, // card f16bfbcf: solo 50-64s (n=4), loaded 93s per copy with 3 copies at once (n=3 copies, 1 wave, 2026-09-26, one host) — 1x120s ceiling was only ~1.3x loaded; ~2.7x that loaded time.
-  "canonical-git-isolation": 475_000, /* raised from 300_000 by card 2403d1bc: per-file history (~/.loom/gate-timing/daemon-per-file-timing.ndjson), n=14 (2026-10-01->2026-10-02, one host), max pass 188,844ms, 0 fails — the 300k override had decayed to 1.59x margin at that max, below the 1.6x re-raise floor this card's own sweep uses. 475k restores ~2.52x margin at the observed max. */ // card 7a1181cb: solo 93-102s (card's report; 101.4s re-measured through the harness), loaded 114-115s per copy with 3 copies at once (n=3 copies, 1 wave, 2026-09-28, one host) — killed at the 120s blanket ceiling under gate load, which was only ~1.04x loaded; ~2.6x that loaded time. Real-git S11/S12 scenarios, no dominant scenario.
-  "merge-reviewed-tip-refusal": 440_000, /* raised from 240_000 by card 39ad0ee8: the file grew since 7a1181cb's own measurement (solo now 117.9s vs that card's 80.9s) and the 240k override itself was SIGTERM-killed in two consecutive full gates (ops d111d8b9, bf9711f8) — only ~1.36x margin over its own then-current loaded max. Re-measured 2026-10-06, one host, Battle.net running (the production profile this card measured): solo 117.9s (n=1), loaded 174.6-176.3s per copy with 3 copies at once (n=3 copies, 1 wave). 440k gives ~2.5x the loaded max (176.3s). */ // card 7a1181cb: solo 78-82s (card's report; 80.9s re-measured through the harness), loaded 92-94s per copy with 3 copies at once (n=3 copies, 1 wave, 2026-09-28, one host) — killed at the 120s blanket ceiling under gate load, which was only ~1.3x loaded; ~2.6x that loaded time.
-  "merge-repo-mutex": 300_000, // 15 trials x 2 concurrent real merges + a full content-integrity sweep
+  "canonical-git-isolation": 880_000, /* raised from 300_000 by card 2403d1bc: per-file history (~/.loom/gate-timing/daemon-per-file-timing.ndjson), n=14 (2026-10-01->2026-10-02, one host), max pass 188,844ms, 0 fails — the 300k override had decayed to 1.59x margin at that max, below the 1.6x re-raise floor this card's own sweep uses. 475k restores ~2.52x margin at the observed max. */ // card 7a1181cb: solo 93-102s (card's report; 101.4s re-measured through the harness), loaded 114-115s per copy with 3 copies at once (n=3 copies, 1 wave, 2026-09-28, one host) — killed at the 120s blanket ceiling under gate load, which was only ~1.04x loaded; ~2.6x that loaded time. Real-git S11/S12 scenarios, no dominant scenario.
+  "merge-reviewed-tip-refusal": 988_000, /* raised from 240_000 by card 39ad0ee8: the file grew since 7a1181cb's own measurement (solo now 117.9s vs that card's 80.9s) and the 240k override itself was SIGTERM-killed in two consecutive full gates (ops d111d8b9, bf9711f8) — only ~1.36x margin over its own then-current loaded max. Re-measured 2026-10-06, one host, Battle.net running (the production profile this card measured): solo 117.9s (n=1), loaded 174.6-176.3s per copy with 3 copies at once (n=3 copies, 1 wave). 440k gives ~2.5x the loaded max (176.3s). */ // card 7a1181cb: solo 78-82s (card's report; 80.9s re-measured through the harness), loaded 92-94s per copy with 3 copies at once (n=3 copies, 1 wave, 2026-09-28, one host) — killed at the 120s blanket ceiling under gate load, which was only ~1.3x loaded; ~2.6x that loaded time.
+  "merge-repo-mutex": 484_000, // 15 trials x 2 concurrent real merges + a full content-integrity sweep
   "merge-stranded-backstop": 300_000, // 2x createWorktree + reviewWorkerMerge/confirmWorkerMerge, all real git
   // card 7080d68c: longest run in 14 days 261s of 300s; about 3x that. Older sizing notes below.
   "gate-timeout-circuit-breaker": 790_000, // measured ~50-52s standalone (3 runs); ~6x headroom for 8 blocks x real union-merges/createWorktree/commits under concurrent gate contention
@@ -1237,7 +1290,7 @@ const TEST_TIMEOUT_OVERRIDES = {
   // card a295432b: no prior override (fell back to the 120s blanket ceiling; both were SIGTERM-killed there under a real gate — bb31b486.log). Both files SELF-SCALE internally (a measured CTRL baseline derives a dependent wait as a multiple of it — sdlr: windowMs=max(measured*4,1500); pastuck: a 3-boots x 6+-repos matrix whose per-repo git-call cost itself grows under contention), so their own wall-clock scales with host load MORE than an ordinary fixed-cost test the flat 2.5x-of-one-sample convention assumes. Measured 2026-10-16, one host: solo 67-68s each (n=1 each); loaded (3 self-overlapping copies at once, matching this gate's own LOOM_GATE_TEST_CONCURRENCY=3 pool, n=1 wave each) sdlr 118s, pastuck 100s — both 0 fails. Formula: max(240_000, round(loadedMaxMs * 3)) — 3x (not the flat 2.5x) for the extra headroom this compounding needs, floored at 240_000 per the SIGTERM-at-120s specimen.
   "merge-staged-dirt-lock-race": 360_000, // card a295432b: round(118_000 * 3) = 354_000, rounded up to 360_000 — see the shared formula comment above.
   "pass-a-stuck-worktree-no-replay": 300_000, // card a295432b: round(100_000 * 3) = 300_000 — see the shared formula comment above.
-  "batch-merge-hold-crash-window": 190_000, // card 2403d1bc: n=14-15 (ndjson is a live-growing, host-local corpus; recount drifted by one row between this sweep's two passes, same max both times), max 74,588ms, 0 fails (0.62x of the 120s ceiling, no prior override). ~2.5x that max (2.55x).
+  "batch-merge-hold-crash-window": 368_000, // card 2403d1bc: n=14-15 (ndjson is a live-growing, host-local corpus; recount drifted by one row between this sweep's two passes, same max both times), max 74,588ms, 0 fails (0.62x of the 120s ceiling, no prior override). ~2.5x that max (2.55x).
   "merge-gate-resume-remaining-steps": 190_000, // card 2403d1bc: n=13, max 74,210ms, 0 fails (0.62x of the 120s ceiling, no prior override). ~2.5x that max (2.56x).
   "merge-composer-integrity-warning": 185_000, // card 2403d1bc: n=13, max 72,692ms, 0 fails (0.61x of the 120s ceiling, no prior override). ~2.5x that max (2.54x).
   "merge-confirm-gate-tip-round-trip": 185_000, // card 2403d1bc: n=13, max 72,132ms, 0 fails (0.60x of the 120s ceiling, no prior override). ~2.5x that max (2.57x).
@@ -1265,11 +1318,11 @@ const TEST_TIMEOUT_OVERRIDES = {
   "batch-merge-merge-commits": 510_000, /* raised from 225_000 by card 926c178d: that override was itself SIGTERM-killed (op 1329dc26, 2026-10-23T00:14:15Z, exit at 225,236ms — ~236ms past its own ceiling), confirmed via the retained gate-output log (~/.loom/gate-output/1329dc26-*.log) and the real per-file history (~/.loom/gate-timing/daemon-per-file-timing.ndjson, last 3 days, n=7: 6 passes 70,158-203,562ms, max real pass 203,562ms, plus the 1 kill at 225,236ms). This worker's own solo re-measurement (no load, fresh LOOM_HOME, 2026-10-23): 49,226ms (LOOM_DEV/LOOM_SUPERVISED unset), 54,473ms (LOOM_DEV=1 LOOM_SUPERVISED=1) — both far below the real in-gate max pass, confirming solo alone understates real cost here. 510k gives ~2.51x the real max PASS (203,562ms), not a bare re-derivation off the thin, already-busted prior margin. */ // card ae141763 round 2 (superseded): standalone 89,900ms on a contended host, killed op 99396155, above the re-derived 0.60x cutoff. ~2.5x that (2.503x).
   "batch-post-gate-throw-outcome": 300_000, // card ae141763 round 2: OBSERVED KILL — SIGTERM'd at the 120s ceiling on this worker's own standalone re-measurement today; an immediate second re-run passed clean at 93,100ms. Sized at the observed-kill tier (matching gate-status/merge-gate-inert-diff/emit-compare-gate above), not the ~2.5x-of-pass convention, since the true cost on the killed run is unknown (censored at >=120,000ms).
   "batch-post-gate-throw-main-moved": 250_000, // card 0f884c1d: no prior override (blanket 120s ceiling), not previously measured. This worker's own solo measurement (n=2, foreground, single lane, one host, a host-quiet-check.mjs reading before each run): 109,833ms (load 83%) and 68,453ms (load 90%), max 109,833ms — already ~0.92x of the 120s ceiling, thin. 250k gives ~2.28x the max (109,833ms).
-  "dist-importer-check-glue": 830_000, // card d1dbf2fd: re-measured SOLO ONLY on current main (3-concurrent-copy measurement withheld this round per manager redirect — the host was genuinely, heavily contended: gate_queue showed TWO other projects' worker gates running concurrently at the time, cap fully occupied). n=3 (one extra run, after the first came back unexplained): 393,964ms (FAIL — exited via assertion failure, code 1, never a SIGTERM kill, but the ROOT CAUSE IS UNEXPLAINED: the run wasn't piped to a log file, so the failing assertion's own output is lost, and it was never reproduced in the next 2 runs), 330,267ms (PASS), 210,346ms (PASS) — contention visibly easing run-to-run (gate_queue's own cross-project entries were still running at the start of this measurement and had partly cleared by the end). Confirmed NOT fd6d497e's HARNESS_CONFIG_LOAD_TIMEOUT_MS raise: this file never calls computeEmitCompareGate at all, has zero TIMEOUT/hang/throwing-shaped scenarios, and its own (15) TIMEOUT scenario stubs `ctx.gate.distTimedOut = true` rather than waiting out any real ceiling. Per manager review: the FAILED run is not a trustworthy cost measurement (it may have been slow BECAUSE something was going wrong, under peak contention) — sized instead off the max PASSING run (330,267ms) ~2.5x (825,668, rounded up to 830_000) — up from 300_000. The 3-concurrent-copy multiple is unmeasured this round.
+  "dist-importer-check-glue": 1_158_000, // card d1dbf2fd: re-measured SOLO ONLY on current main (3-concurrent-copy measurement withheld this round per manager redirect — the host was genuinely, heavily contended: gate_queue showed TWO other projects' worker gates running concurrently at the time, cap fully occupied). n=3 (one extra run, after the first came back unexplained): 393,964ms (FAIL — exited via assertion failure, code 1, never a SIGTERM kill, but the ROOT CAUSE IS UNEXPLAINED: the run wasn't piped to a log file, so the failing assertion's own output is lost, and it was never reproduced in the next 2 runs), 330,267ms (PASS), 210,346ms (PASS) — contention visibly easing run-to-run (gate_queue's own cross-project entries were still running at the start of this measurement and had partly cleared by the end). Confirmed NOT fd6d497e's HARNESS_CONFIG_LOAD_TIMEOUT_MS raise: this file never calls computeEmitCompareGate at all, has zero TIMEOUT/hang/throwing-shaped scenarios, and its own (15) TIMEOUT scenario stubs `ctx.gate.distTimedOut = true` rather than waiting out any real ceiling. Per manager review: the FAILED run is not a trustworthy cost measurement (it may have been slow BECAUSE something was going wrong, under peak contention) — sized instead off the max PASSING run (330,267ms) ~2.5x (825,668, rounded up to 830_000) — up from 300_000. The 3-concurrent-copy multiple is unmeasured this round.
   "merge-spawn-task-in-flight": 650_000, // card deb7c294: this file's own "(5 setup) the batch gate genuinely started" wait was found timing out (FAIL, ok:false) at its old 15_000ms ceiling under real host load — not a logic race (the per-task claim this proves is set synchronously, before any await, well before the gate subprocess that writes the marker ever spawns) but a too-tight bound on a genuinely slower precondition; the wait's own ceiling was raised to 60_000ms separately (see that file's own comment). Sizing THIS file-level override off the same investigation: idle solo (this worker, post-fix) 82,438ms (0.687x of the 120s ceiling, already thin with no prior override); under a synthetic 10-process CPU-saturation load (16-core host, the same load that reproduced the flake) the whole file took 257,871ms (2.149x — already past the blanket ceiling). 650k gives ~2.52x margin at that loaded max.
   "cap-drain-hold-follows-manager-recycle": 180_000, // card 8f9a2a70: 21 scenarios, each cutting a real worktree; solo 73s at 12 scenarios and 56s at 21 (n=1 each, loaded host)
   // card 7080d68c: longest run in 14 days 126s of 170s; about 3x that. Older sizing notes below.
-  "dist-importer-supersede-coverage": 380_000, // card cdc262b5: real-git solo+batch merges (7 scenarios); solo-measured 66,000ms (n=1, 2026-11-06, this host, otherwise idle) ~2.5x
+  "dist-importer-supersede-coverage": 408_000, // card cdc262b5: real-git solo+batch merges (7 scenarios); solo-measured 66,000ms (n=1, 2026-11-06, this host, otherwise idle) ~2.5x
   // card 18e75915: the 15 files below were all re-classified from the 2026-10-16 red full gates
   // (ops cc595970/bb31b486/2fb582d6/fe1978b0/71c7f46a) as genuine FILE-ceiling kills (every observed
   // failure carries "exit timeout (killed (exited via signal SIGTERM after kill))", never an internal
@@ -1287,7 +1340,7 @@ const TEST_TIMEOUT_OVERRIDES = {
   "batch-merge-dirty-worktree-retained": 240_000, // card 18e75915: SIGTERMed at the 120s ceiling in gate 71c7f46a (2026-10-16 red full gate), no prior override. Measured 2026-10-16, one host: solo 33,120ms (n=1), loaded 40,394ms with 3 concurrent copies of this file (n=3 copies, 1 wave) — 2.5x the loaded max is only 100,985ms. Floor 240s: SIGTERMed at 120s in gate 71c7f46a.
   "batch-merge-diverted-not-cached": 240_000, // card 18e75915: SIGTERMed at the 120s ceiling in gate 71c7f46a (2026-10-16 red full gate), no prior override. Measured 2026-10-16, one host: solo 19,142ms (n=1), loaded 27,398ms with 3 concurrent copies of this file (n=3 copies, 1 wave) — 2.5x the loaded max is only 68,495ms. Floor 240s: SIGTERMed at 120s in gate 71c7f46a.
   "batch-merge-gate-resume-remaining-steps": 240_000, // card 18e75915: SIGTERMed at the 120s ceiling in gate 71c7f46a (2026-10-16 red full gate), no prior override. Measured 2026-10-16, one host: solo 22,183ms (n=1), loaded 44,094ms with 3 concurrent copies of this file (n=3 copies, 1 wave) — 2.5x the loaded max is only 110,235ms. Floor 240s: SIGTERMed at 120s in gate 71c7f46a.
-  "batch-merge-gate-retry-forfeit": 240_000, // card 18e75915: SIGTERMed at the 120s ceiling in gate 71c7f46a (2026-10-16 red full gate), no prior override. Measured 2026-10-16, one host: solo 37,859ms (n=1), loaded 56,897ms with 3 concurrent copies of this file (n=3 copies, 1 wave) — 2.5x the loaded max is only 142,243ms. Floor 240s: SIGTERMed at 120s in gate 71c7f46a.
+  "batch-merge-gate-retry-forfeit": 280_000, // card 18e75915: SIGTERMed at the 120s ceiling in gate 71c7f46a (2026-10-16 red full gate), no prior override. Measured 2026-10-16, one host: solo 37,859ms (n=1), loaded 56,897ms with 3 concurrent copies of this file (n=3 copies, 1 wave) — 2.5x the loaded max is only 142,243ms. Floor 240s: SIGTERMed at 120s in gate 71c7f46a.
   "solo-merge-watermark-branch-pin": 240_000, // card 18e75915: SIGTERMed at the 120s ceiling in gate cc595970 (2026-10-16 red full gate), no prior override. Measured 2026-10-16, one host: solo 36,094ms (n=1), loaded 52,340ms with 3 concurrent copies of this file (n=3 copies, 1 wave) — 2.5x the loaded max is only 130,850ms. Floor 240s: SIGTERMed at 120s in gate cc595970.
   "worktree-nested-repo-guard": 240_000, // card 18e75915: SIGTERMed at the 120s ceiling in gate 2fb582d6 (2026-10-16 red full gate), no prior override. Measured 2026-10-16, one host: solo 29,310ms (n=1), loaded 43,976ms with 3 concurrent copies of this file (n=3 copies, 1 wave) — 2.5x the loaded max is only 109,940ms. Floor 240s: SIGTERMed at 120s in gate 2fb582d6.
   "worktree-process-reap": 240_000, // card 18e75915: SIGTERMed at the 120s ceiling in gate 2fb582d6 (2026-10-16 red full gate), no prior override. Measured 2026-10-16, one host: solo 17,315ms (n=1), loaded 23,365ms with 3 concurrent copies of this file (n=3 copies, 1 wave) — 2.5x the loaded max is only 58,413ms. Floor 240s: SIGTERMed at 120s in gate 2fb582d6.
@@ -1338,7 +1391,7 @@ const TEST_TIMEOUT_OVERRIDES = {
   "stale-generation-landedtip-content-check": 1_320_000, // card c7dc99bf round 3: the file grew (3 new pipeline scenarios + an ADVANCE_SKIP_LAG real-git check) past round 2's own measurement — solo 119.3s then 132.7s (n=2, both PASS, 0 fails, 2026-10-26, one host), the SECOND run already past the 120,000ms blanket ceiling on its own. 330k gave ~2.49x the 132.7s max solo, matching this family's ~2.5x-of-max-solo convention (see the bullet immediately above for why a9119abf's thin-margin bar doesn't govern this real-git file family). ROUND 4: the file grew again (2 new scenarios + a producer-side repo + mutation/cap proofs) — solo 144.55s (n=1, PASS, 2026-10-26, same host); 330k still gave ~2.28x, left unchanged. ROUND 5: 5 new real-producer scenarios (SPECIAL_NAME_*) plus a per-candidate plausibility-net git call (merge-base + up to 2 ls-tree reads per stamped path) made the file genuinely slower, not just longer — solo 200.4s (n=1, PASS, 2026-10-26, same host), which 330k no longer covers at even 2x. RAISED to 460k (~2.30x), back within the family's 2-2.5x convention. ROUND 6: the per-candidate plausibility-net cost ITSELF was the fix (one full-tree `ls-tree -r` per side instead of per-path reads, run only after the content check attributes) — the file is net FASTER despite 4 new direct-proof blocks added (parse-robustness, bracket-precision, backslash-net x2) — solo 174s then 177s (n=2, both PASS, 0 fails, 2026-10-26, same host). LOWERED to 400k (~2.26x the 177s max), back within the family's 2-2.5x-of-max-solo convention rather than left at round 5's now-stale 460k. CARD 1cf79e64: the F4/F4b fix (recordedTipContentLanded rebuilt on fullTreeEntries) plus 4 new direct-proof blocks (F4/F4b real-git repro, a non-ASCII + case-variant path-key-exactness block, an empty-stamp fail-closed proof) grew the file again — solo 275s (n=1, PASS, 0 fails, 2026-10-26, same host), which 400k no longer covers at even 1.5x. RAISED to 650k (~2.36x), back within the family's 2-2.5x-of-max-solo convention. ROUND 2 (Code Review 1abba72c): 2 new PIPELINE-level scenarios + a UTF-8 decode-safety block (2 checks) grew the file again — solo 292s (n=1, PASS, 0 fails, 2026-10-26, same host); 650k still gives ~2.23x, within the 2-2.5x convention — left unchanged. CARD 1e7d6956: 6 new isolated-pair scenarios (DISCOVERY_DEFINITIVE/CHAIN_DEFINITIVE/DISCOVERY_SPAWN_FAIL_RETRIES/DISCOVERY_TIMEOUT_TRANSIENT, plus a flipped-and-extended former DISCOVERY_TIMEOUT_ESCALATES and a new CHAIN_TRANSIENT/DISCOVERY_BOUND_ATTEMPTS pair from this card's own first round) grew the file again — solo 313s (n=1, PASS, 0 fails, 2026-10-27, same host); 650k still gives ~2.08x, within the family's 2-2.5x convention — left unchanged.
   "batch-merge-head-moved": 285_000, // card 75e8a845: investigated a 50% fail-or-timeout rate (ndjson daemon-per-file-timing.ndjson, 14 runs over the last 2 days). Classified ALL 7 failures as plain 120,000ms SIGTERM-timeout kills, 0 real assertion failures — every retained gate-output FAILURES-block line quotes the LAST scenario that PASSED before the kill (e.g. "batch-merge-head-moved (exit timeout (killed (exited via signal SIGTERM after kill))): PASS (K3 landedtip) canonical main untouched"), never a FAIL assertion; ndjson failureDetail.messages is [] on every one. Not reproduced in 6 solo trials on main ebe018b4 (worktree cut from main, `pnpm build` clean, one at a time, foreground): 83,948-86,233ms across 3 runs with LOOM_DEV/LOOM_SUPERVISED unset, 71,434-75,504ms across 3 runs with LOOM_DEV=1 LOOM_SUPERVISED=1 — all 6 PASS, 0 fails. 285k gives ~2.51x the ndjson's own observed in-suite max PASS (113,613ms), sized off that contended-not-quiet number the same way as the sibling entry below (card 3aad1cb3), since quiet-host solo understates this real-git/worktree-heavy family's real cost under fleet contention.
   "batch-merge-head-moved-commit-identity": 400_000, // card 3aad1cb3: direct solo runs, 2026-10-25, one host, concurrency 2 with a real merge gate holding the other lane (gate_queue checked before each run): 145,000ms and 130,000ms (n=2, both 80/80 PASS, 0 fails) — both already past the 120,000ms blanket ceiling even before any gate-level contention. 400k gives ~2.76x the observed max (145,000ms), matching this family's ~2.5x-of-max-pass convention.
-  "merge-batch-drop-reasons": 250_000, // card 3667a908: dist-importer check 0cd325b2 (2026-10-25, after b4cc7114's ungated landing, main 0638b4f8) SIGTERM-killed this file at the 120,000ms blanket ceiling, no prior override — every printed assertion had passed. QA measured: solo on main, 37-52s across 6 runs (both LOOM_DEV/LOOM_SUPERVISED states), all pass; per-file history (~/.loom/gate-timing/daemon-per-file-timing.ndjson, read-only), all 12 entries: median ~74s, max clean 109.4s (0.912x of the ceiling), 1/12 killed at 120s. The test file itself has had no commits since 2026-09-24 while the src it exercises grew with no step-change — LOAD-ONLY margin compression, not a hang. 250k gives ~2.29x the max clean pass (109,400ms), inside the card's own instructed 2-2.5x band.
+  "merge-batch-drop-reasons": 360_000, // raised from 250k so that a settle wait that runs out (60s + its 120s grace window) is reported by name. Before that: card 3667a908:dist-importer check 0cd325b2 (2026-10-25, after b4cc7114's ungated landing, main 0638b4f8) SIGTERM-killed this file at the 120,000ms blanket ceiling, no prior override — every printed assertion had passed. QA measured: solo on main, 37-52s across 6 runs (both LOOM_DEV/LOOM_SUPERVISED states), all pass; per-file history (~/.loom/gate-timing/daemon-per-file-timing.ndjson, read-only), all 12 entries: median ~74s, max clean 109.4s (0.912x of the ceiling), 1/12 killed at 120s. The test file itself has had no commits since 2026-09-24 while the src it exercises grew with no step-change — LOAD-ONLY margin compression, not a hang. 250k gives ~2.29x the max clean pass (109,400ms), inside the card's own instructed 2-2.5x band.
   "branch-gone-ledger-cutover-gate": 600_000, // card 6cf10d10: cut this file's runtime by replacing REAL confirmWorkerMergeTracked/mergeBatchTracked landings used as pure setup scaffolding with a shared seedLedgerLanding helper (writes through the SAME Db.recordMainlineLandedCommit entry point the real writer's own chokepoint calls — service.ts's recordMainlineLedgerEntryIfRepoUnchanged, solo call site ~21386, batch call site ~23006 — proven equivalent by this file's own new EQUIVALENCE CHECK scenario) for 14 of the file's 25 scenarios, and replacing N individual `git commit-tree` spawns with ONE `git fast-import` call (this file's own pre-existing buildChainCapFixture/fastImportFillerChain pattern) for the 4 scenarios already seeding directly but spawn-heavy (DEPTH/M2-REGRESSION/SPAWN-COUNT/MANY-UNRELATED-ROWS — the card 2a0c57d6 premise that these drove "300 sequential real landings" was itself wrong: measured directly, none of the four ever called confirmWorkerMergeTracked at all). Exactly 4 scenarios (RECORDED, LAUNDER, MERGEIN-BATCH, the new EQUIVALENCE CHECK) are deliberately kept on real landings as wiring-integration anchors; round 2 (Code Review 18e5e030) added a real batch-row-shape pin to MERGEIN-BATCH itself (exactly one new row, branch "feat", base/tip/span all asserted) since the EQUIVALENCE CHECK only covers the solo shape. RED-proof: two gate-defeating mutations (classifyAgainstLedger forced to "recorded"; verifyGoneBranchLanding's goneBranchLedger forced undefined) each correctly reddened every negative-claim scenario (converted and real-landing alike) and none else; a third, CR5-shaped mutation (the row-prune filter replaced with an accept-all) reddened ONLY GENUINE INTERMEDIATE ABOVE CAP's own fix-check, re-confirming round 6's isolated prune-dependence finding under the new setup. Measured, one host, solo/foreground/single-lane: round 1 (2026-10-25, post-conversion, 3 runs) 152.9s / 174.7s / 183.9s; Code Review 18e5e030's own solo run (host load unmeasured) 245.0s; round 2 re-measurement (post round-2 fixes, 1 run) 202.4s. All 5 runs PASS, 0 fails. 600,000 gives ~2.45x the largest observed max (245,000ms, the Code Review's own run), inside a9119abf's 2-2.5x-of-max-solo band.
   // comment-anchor-lint is listed once, above, at the higher 300_000; a second entry here overrode it. Older note, card 0c474dda: solo re-runs on main, 2026-10-26, one host, foreground: 51,504ms / 64,077ms / 70,582ms (n=3, all PASS, 0 fails) — well under a9119abf's own 108,000ms (0.9x-of-ceiling) bar for adding an override on margin alone. Overridden anyway, on the owner's instruction, because that bar is ITSELF under revision (card ae60cd4e, open) on evidence from card 75e8a845 (see that entry above, "batch-merge-head-moved"): a file passing solo at 83,948-114,000ms range was SIGTERM-killed at the 120,000ms blanket ceiling in 7 of 14 in-suite runs — real contention under the 3-lane gate roughly doubling solo cost, zero real assertion failures. This file's own 51-71s solo range, at similar run-to-run variance, has no margin left once that same contention applies before a9119abf's bar would ever trip. 180k gives ~2.55x the observed solo max (70,582ms).
   // card 7080d68c: longest run in 14 days 214s of 310s; about 3x that. Older sizing notes below.

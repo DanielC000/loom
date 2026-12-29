@@ -909,7 +909,11 @@ if (family === "child") {
 const text = JSON.parse(spec).map(([unit, times]) => unit.repeat(times)).join("");
 const sgr = (line) => line.replace(/\\x1b\\[[0-9;]*[a-zA-Z]/g, "");
 const run = how === "maskCutStripped" ? () => mask.maskCutStripped("", text, sgr) : how === "maskCut" ? () => mask.maskCut("", text) : () => mask[how](text);
-const from = performance.now(); run(); process.stdout.write(String(Math.round(performance.now() - from)));`;
+const cpu = process.cpuUsage(); const from = performance.now(); run();
+const wall = performance.now() - from; const { user, system } = process.cpuUsage(cpu);
+process.stdout.write(String(Math.round(Math.min(wall, (user + system) / 1000))));`;
+  // The LOWER of wall and processor time is held to a limit: a full PC adds waiting to the first, the collector's
+  // threads add to the second, and a masker that walks the square of a text spends both.
   const timed = (spec, how) => {
     try {
       return Number(execFileSync(process.execPath, ["--input-type=module", "-e", CHILD, masker, JSON.stringify(spec), how], { timeout: 8000, encoding: "utf8" }));
