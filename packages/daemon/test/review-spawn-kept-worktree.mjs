@@ -118,7 +118,7 @@ function snapshot(w, card) {
   return {
     files: walk(wt).join("\n"),
     index,
-    refs: git(w.repo, "for-each-ref --format=%(refname):%(objectname)"),
+    refs: git(w.repo, 'for-each-ref "--format=%(refname):%(objectname)"'), // quoted: /bin/sh refuses a bare `(`
     worktrees: git(w.repo, "worktree list --porcelain"),
     siblings: fs.readdirSync(path.dirname(wt)).sort().join(","),
     copies: walk(path.join(`${process.env.LOOM_HOME}-projects`, w.proj)).join("\n"),
