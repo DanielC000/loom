@@ -4,6 +4,50 @@ All notable changes to Loom (the umbrella `loom` package) are recorded here. The
 
 ## [Unreleased]
 
+## [0.35.0] — 2026-12-29
+
+**A safety and reliability release. Some things that used to work are now refused or held; they are listed under Changed. If you use a Companion, update soon.** It stops a chat message from being taken as a shell command, makes merges and worker folders much less likely to lose work, lets a daemon-wide pause survive a restart, and hides more passwords and keys in what Loom shows. New: Remote Control per project and per agent. New tables and columns are added on first start. That start also narrows stored mail access to what each agent's profile allows, and may ask you about a Companion's tools.
+
+**Until you have updated:** don't send or forward a message that begins with an exclamation mark to a Companion, and switch off a Companion in a group whose members you don't fully trust.
+
+### Added
+- **Remote Control per project and per agent.** Set it to on, off or inherit, in Project Settings and in the agent's editor, which show where the value in force comes from. Inherit is the default and leaves your own Claude setting as it is. On sends the conversation and the repo diff to claude.ai, and is a request that Claude can still refuse. It applies to new and recycled Claude sessions. Agents can't change it.
+- **Leave files out of review folders.** You can name tracked files that a review worker's folder is cut without, to save disk space. The reviewer is told, and files the reviewed branch changes stay. Off by default. The first use turns on `extensions.worktreeConfig` in that repository's git config, for good.
+- **A copy before a reset.** When Loom re-cuts a worker's folder onto main, it first saves the edits this would discard and names the copy. If they are too large to save, it doesn't reset. The copies stay in the project's work folder until you delete them.
+- **Managers see how busy the computer is** (host load beside worker capacity and in the gate queue), can retry a failed worker start by its id, and can mark a message as "for information", which doesn't hold up a worker's done report.
+- **A failing periodic gate says, for a single merge, whether the fault was already seen on another branch**, came with this branch, or can't be told.
+
+### Changed
+- **"Restricted tools" takes away more.** Besides Bash, file writes, subagents and web access it now names the other known shells (PowerShell, Monitor, REPL) and the tools that publish, schedule, message other sessions or notify you. It also holds on API runs, plain starts, revived workers, and a Companion moved from Codex to Claude. A restricted agent may be able to do less than before: look at your restricted profiles. It isn't a sandbox: reading files and answering in chat stay, and a tool that a later Claude version adds isn't covered until Loom names it.
+- **Your choice of restricted tools for a Companion stays** when Loom restarts or refreshes it. Switching the restriction on in its profile replaces an "off" set on the Companion, and Loom tells you. A restricted profile that agents use can't be deleted: give them another one first, or switch the restriction off.
+- **A Companion may ask you a question after the update.** If it runs unrestricted although its profile says restricted, it stays as it is until you answer on its page.
+- **A daemon-wide pause holds until you lift it.** It now survives a restart, so restarting Loom no longer clears it: press Resume. While it stands, agents, schedules, triggers and wake-ups start no new worker; running workers go on. Workers that a restart found under the pause stay stopped after Resume until you or their manager resume them. Inbound webhooks are answered with 503 and not kept, and the webhook list counts them: send them again if your sender doesn't. A pause set for a single manager through the API also survives a restart, can only be lifted through the API, and doesn't hold back schedules or triggers.
+- **Kill all stops the workers first**, catches those still starting, and says what it could not do.
+- **A landed branch with new commits needs a review before they land.** Work that was reverted on main isn't quietly landed again; Loom then names the way on, usually a new card. A later change to the same lines can look like a revert and be held back too.
+- **A landed card's kept folder takes no new worker.** Start a follow-up card instead.
+- **Dependency installs in a worker's folder are kept inside it.** Loom doesn't run the install when a link or a known npm, pnpm or yarn setting would write elsewhere, and writes the reason to the daemon log; the worker then installs by itself. One unusual line in your own yarn settings can stop yarn installs in all worker folders. Install and build scripts no longer get Loom's own variables or the Anthropic, OpenAI, Claude and Codex ones. Registry tokens and proxies still pass.
+- **Loom may stop committing a vault whose own git config names a program.** A filter installed only in that repository, for example by `nbstripout --install`, is refused until you define it in your global git config. git-lfs and git-crypt keep working. The page shows "VAULT NOT COMMITTING" with the reason, and your files stay on disk.
+- **Very large changes are shown without their patch** in the review view: above 32 MB of changed files or 8 MB of patch you see the counts and the reason.
+- **Git versions.** Automatic vault commits need git 2.26 or later. With a git older than 2.38, new commits on a branch that already landed can't be landed; put them on a new card.
+- **Claude sessions no longer add a session link** to commits and pull requests. The co-author line was already off.
+
+### Fixed
+- **Security: text that Loom passes to a session is no longer taken as a shell command** when it begins with an exclamation mark. It arrives as plain text with a short note in front. What you type yourself into the message box of a session's page still works as a command.
+- **Security: more passwords and keys are hidden** in merge and gate notices, logs, error answers and the output of programs Loom runs. This isn't complete: look over a log before you share it.
+- **Security: workers and other Loom-driven Claude agents are refused the owner's local access key** in ordinary use. This isn't a full block, and managers, the Platform Lead and Codex sessions aren't covered. `loom open` is refused inside an agent session. Git settings and links in a repository have much less say over where Loom's own git, vault commits and skill delivery write.
+- **Merges are much less likely to lose work.** Loom merges main only into a clean worker folder, leaves a merge or rebase you have open alone, and prepares a landing beside your main checkout. It refuses to land over files you have changed or staged there, and refuses when git gives no answer instead of taking silence for "nothing there". Don't reset main while a merge is running.
+- **Worker folders with unsaved work are kept.** Loom looks for new or uncommitted work before it removes a folder, looks again before each retry, and tells the manager what it found. Files that git ignores, such as an `.env` you put there, still go with the folder after a landing: keep your own copy elsewhere.
+- **Sessions survive transcripts that are locked, damaged or very large**, and one that can't be read right now is waited for instead of being given up.
+- **Fewer lost and doubled messages.** A first message lost in a restart is reported in most cases, and a message put back in line is dropped or typed twice less often. In Claude sessions Loom waits while you have half-typed text in a terminal instead of writing onto it. A message may arrive a second time, marked as a possible repeat.
+- **Mail access follows the profile.** A new, rebound or older session never keeps more mail access than its agent's profile allows.
+- **Usage is no longer counted twice** when a session ends and is resumed. Earlier figures stay as they are and may be too high.
+- **The setup assistant isn't upgraded over your settings.** If you changed its profile or access, Loom leaves it as it is and puts a card on your board with the choice. If an earlier upgrade dropped "Restricted tools", you get a notice in most cases.
+- **Oversized git output fails one call instead of ending the daemon**, and the deploy status no longer freezes it for minutes.
+- **A Claude worker whose Loom tools fail to connect on resume is restarted once by itself**, with its conversation. After that its manager is told.
+- **Cargo test failures are recognised** in gate results, and many smaller fixes and tests are not listed one by one.
+
+**If you go back to 0.34.0**, it ignores a stored pause and your Companion choices, and usage booked there is counted twice after you update again.
+
 ## [0.34.0] — 2026-12-22
 
 **An agent-capabilities and hardening release.** Agents can now send mail from an account you choose and read Thunderbird folders you allow, managers get project playbooks that surface when a matching report arrives, workers can be parked between rounds, and SSH compute hosts can run your gate and named jobs. Underneath, it closes a long run of path, spoofing and secret-key edge cases, makes rate-limit and recycle recovery far more reliable, and fixes a Windows daemon crash. No breaking changes; every database change is an additive migration that runs on first boot.
