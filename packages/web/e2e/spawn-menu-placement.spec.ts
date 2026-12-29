@@ -168,7 +168,7 @@ test("a menu item still spawns with its own role override, and never reaches the
   expect(await isTopmostAtCentre(manager), "the 'Manager' item should be pointer-reachable").toBe(true);
   await manager.click();
   await expect(menu).toHaveCount(0);
-  expect(spawnBody, "the 'Manager' item must send role:manager, not the profile default").toEqual({ role: "manager" });
+  expect(spawnBody, "the 'Manager' item must send role:manager, not the profile default").toEqual({ role: "manager", origin: "ui" });
 });
 
 /**

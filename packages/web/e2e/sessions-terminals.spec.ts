@@ -204,13 +204,13 @@ test.describe("ShellTile (shells lane)", () => {
 
     // EXERCISE #1 — two-step Kill confirm: clicking Kill swaps the button for a "kill shell?" confirm cluster
     // (Confirm + Cancel), and Cancel reverts it — an observable before/after WITHOUT killing the shell.
-    await expect(page.getByRole("button", { name: "Kill" })).toBeVisible();
-    await page.getByRole("button", { name: "Kill" }).click();
+    await expect(page.getByRole("button", { name: "Kill", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Kill", exact: true }).click();
     await expect(page.getByText("kill shell?")).toBeVisible();
     await expect(page.getByRole("button", { name: "Confirm" })).toBeVisible();
     await page.getByRole("button", { name: "Cancel" }).click();
     await expect(page.getByText("kill shell?")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Kill" })).toBeVisible(); // reverted to the armed button
+    await expect(page.getByRole("button", { name: "Kill", exact: true })).toBeVisible(); // reverted to the armed button
 
     // EXERCISE #2 — Maximize: the base's ⤢ swaps the tile for the full-viewport overlay (Restore appears),
     // Esc restores it (a clean, reversible before/after — the shell keeps running through it).
@@ -226,7 +226,7 @@ test.describe("ShellTile (shells lane)", () => {
 
     // EXERCISE #4 — actually Kill it: Kill → Confirm removes the tile (the lane returns to empty-state for
     // this project), proving the confirm path drives the real DELETE /api/terminals lifecycle.
-    await page.getByRole("button", { name: "Kill" }).click();
+    await page.getByRole("button", { name: "Kill", exact: true }).click();
     await page.getByRole("button", { name: "Confirm" }).click();
     await expect(page.getByText(new RegExp(`shell · ${shortShell}`))).toHaveCount(0);
     await expect(page.getByText(/No shells\. Open one in a project's repo/)).toBeVisible();

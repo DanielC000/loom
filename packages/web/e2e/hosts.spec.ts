@@ -78,7 +78,7 @@ test("register a compute host, run the doctor, enable it for a project", async (
     const listed = await fetch(`${base}/api/hosts`).then((r) => r.text());
     expect(listed).toContain(name);
     expect(listed, "the API never returns key material").not.toMatch(/PRIVATE KEY|openssh-key-v1|secretBlob/);
-    await page.getByRole("button", { name: "Done" }).click();
+    await page.getByRole("button", { name: "Done", exact: true }).click();
 
     // 3. Doctor against a server that accepts no key: an honest FAIL with its fix.
     const row = page.getByTestId(`host-row-${name}`);
