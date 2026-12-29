@@ -97,7 +97,7 @@ test("card 351e89af: the Chat WS still connects through the loopback guard, and 
 
   const box = page.getByRole("textbox", { name: "Message" });
   await box.fill("hello from a real browser session");
-  await page.getByRole("button", { name: "Send" }).click();
+  await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(chat.getByText("hello from a real browser session")).toBeVisible();
 });
 

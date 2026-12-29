@@ -271,7 +271,7 @@ test.describe("Atlas agents (card c6160c7d)", () => {
     await menu.locator("button.loom-btn-ghost").filter({ hasText: "Manager" }).click();
     await expect(menu).toHaveCount(0);
     await expect.poll(() => spawns.bodies.length, { message: "the override never reached the network" }).toBe(2);
-    expect(spawns.bodies[1], "the 'Manager' item must send role:manager").toEqual({ role: "manager" });
+    expect(spawns.bodies[1], "the 'Manager' item must send role:manager").toEqual({ role: "manager", origin: "ui" });
   });
 
   test("the Agents node is a real address, with the roster and the worker rigs", async ({ page, loomDaemon }) => {

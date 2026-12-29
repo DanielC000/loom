@@ -148,7 +148,7 @@ test("Keys & Endpoints: a key allowlisting a since-un-flagged agent is still sav
 
   // EXERCISE — open the editor, rename the key, save. The ineligible grant has no checkbox to untick, so
   // before the fix this save 400'd on `validateEndpointAllowlist` and the key could never be edited again.
-  await page.getByRole("button", { name: "Edit" }).first().click();
+  await page.getByRole("button", { name: "Edit", exact: true }).first().click();
   await expect(page.getByText(/no longer\s+an endpoint agent/)).toBeVisible();
   await expect(page.getByText(agentName, { exact: false }).first()).toBeVisible();
   const renamedKey = uniq("prod-key-renamed");
@@ -220,7 +220,7 @@ test("Keys & Endpoints: an UNLOADED endpoint-agent list blocks the save instead 
   await page.getByRole("radio", { name: "Keys & Endpoints" }).click();
   await expect(page.getByText(keyName, { exact: false }).first()).toBeVisible();
 
-  await page.getByRole("button", { name: "Edit" }).first().click();
+  await page.getByRole("button", { name: "Edit", exact: true }).first().click();
 
   // The editor must say the list is unavailable, and REFUSE to save — not quietly offer a smaller grant.
   await expect(page.getByText(/Endpoint agents could not be loaded/)).toBeVisible();
@@ -243,7 +243,7 @@ test("Keys & Endpoints: an UNLOADED endpoint-agent list blocks the save instead 
   await page.unroute("**/api/projects/*/agents");
   await page.reload();
   await page.getByRole("radio", { name: "Keys & Endpoints" }).click();
-  await page.getByRole("button", { name: "Edit" }).first().click();
+  await page.getByRole("button", { name: "Edit", exact: true }).first().click();
   await expect(page.getByText(/Endpoint agents could not be loaded/)).toHaveCount(0);
   const renamed = uniq("renamed-when-loaded");
   await page.getByPlaceholder("e.g. Invest app — prod").fill(renamed);

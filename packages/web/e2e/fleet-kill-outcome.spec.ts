@@ -363,7 +363,7 @@ test.describe("Kill all says what it did (card aae153f4)", () => {
     expect((await post("pause")).status()).toBe(200);
     try {
       await page.goto(`${loomDaemon.baseURL}/archive`);
-      await page.getByRole("button", { name: /delete/i }).first().click();
+      await page.getByRole("button", { name: "Delete", exact: true }).first().click();
       expect(asked[0]).toContain("A manager is paused: deleting the last session of that manager also lifts its pause.");
     } finally {
       await post("resume");

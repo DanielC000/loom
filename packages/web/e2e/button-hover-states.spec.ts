@@ -563,5 +563,5 @@ test("the SpawnControls spawn-role menu items hover (SpawnControls.tsx)", async 
   );
   await plain.click();
   await expect(items).toHaveCount(0);
-  expect(spawnBody, "the 'Plain' item must send role:plain, not the profile default").toEqual({ role: "plain" });
+  expect(spawnBody, "the 'Plain' item must send role:plain, not the profile default").toEqual({ role: "plain", origin: "ui" });
 });

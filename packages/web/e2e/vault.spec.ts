@@ -110,8 +110,8 @@ test("lists a seeded root note and RENDERS its markdown (not raw source)", async
   //  (b) `**bold**` became a <strong>…
   await expect(page.locator("strong", { hasText: boldWord })).toBeVisible();
   //  (c) `- one/- two` became real list items…
-  await expect(page.getByRole("listitem").filter({ hasText: "one" })).toBeVisible();
-  await expect(page.getByRole("listitem").filter({ hasText: "two" })).toBeVisible();
+  await expect(page.getByTestId("vault-body").getByRole("listitem").filter({ hasText: "one" })).toBeVisible();
+  await expect(page.getByTestId("vault-body").getByRole("listitem").filter({ hasText: "two" })).toBeVisible();
   //  (d) and the raw markdown tokens are NOWHERE on the page (if the viewer showed source, `# <heading>`
   //      and `**bold**` would appear verbatim — the rendered DOM strips them).
   await expect(page.getByText(`# ${heading}`)).toHaveCount(0);
