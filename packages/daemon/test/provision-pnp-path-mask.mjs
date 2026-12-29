@@ -279,8 +279,10 @@ for (const [label, sign] of [["a line separator", "\u2028"], ["a bidi override",
   // no colon: NTFS has none in a name
   link(path.join(around, "out"), path.join(dir, `x${sign}${NAMED}`, "node_modules"));
   const reason = await linkedInstallReason(dir);
+  // ESC, "[" and the "w" behind it are one terminal code, so all three go.
+  const left = sign === "\u001b" ? NAMED.slice("[w".length) : NAMED;
   check(`a link name holding ${label} reaches the reason without it`,
-    reason !== null && !reason.includes(sign) && reason.includes(`x${NAMED}/node_modules`), reason);
+    reason !== null && !reason.includes(sign) && reason.includes(`x${left}/node_modules`), reason);
 }
 const failing = async (reason) => (await run(worktree().dir, { provision: async () => ({ ok: false, reason }) })).log;
 {

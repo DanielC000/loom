@@ -1134,6 +1134,10 @@ for (const [what, text] of [["empty", ""], ["zero-filled", "\0\0\0\0"], ["cut of
       set("own", "not marked");
       registerWorktreeIdentityStore(store);
       recordWorktreeIdentity(at.wt, w.repo, "cut");
+      // The recorded file is moved away, not removed: ext4 gives a freed inode to the next new file, which would then
+      // pass for the recorded one.
+      const recorded = path.join(root, `recorded-${++n}`);
+      fs.renameSync(w.pointer, recorded);
       set(dot, marking);
       const known = await both(marking);
       if (!known.done.ok && /identity/.test(known.done.why) && !noRecipe(known.done.why)) recipes.push(`identity / .git ${dot} / ${marking}`);
