@@ -1101,6 +1101,11 @@ function foreignVaultGit(why: string): VaultGitRefusal {
   return { kind: "foreign-git-dir", cause: `foreign ${why}`, message: `${why}. Loom does not commit there.` };
 }
 
+/** A linked worktree at `root` whose HEAD is lost; `remedy` is {@link lostWorktreeHead}'s text. */
+function lostHeadRefusal(root: string, remedy: string): VaultGitRefusal {
+  return { kind: "redirected", cause: `damaged ${root}`, message: `git cannot use the .git in ${quoteInertPath(root)}. ${remedy}` };
+}
+
 /** Is `<root>/.git` a repo folder whose HEAD git cannot use? An empty `.git` folder is not: nothing to lose. */
 function damagedHead(root: string): boolean {
   const gitDir = path.join(root, ".git");
@@ -1227,9 +1232,7 @@ function* discoverySteps(dir: string, isRepo: boolean, gitRoot: string | null, c
     return { kind: "redirected", cause: `damaged ${found}`, message: `git cannot use the .git in ${quoteInertPath(found)}. ${redirectRemedy(found)}` };
   }
   const lostHead = found === null ? null : lostWorktreeHead(found);
-  if (lostHead !== null) {
-    return { kind: "redirected", cause: `damaged ${found}`, message: `git cannot use the .git in ${quoteInertPath(found!)}. ${lostHead}` };
-  }
+  if (lostHead !== null) return lostHeadRefusal(found!, lostHead);
   const dot = found === null ? null : yield* dotGitSteps(found);
   if (dot?.kind === "unchecked") return uncheckedVaultGit(dir, dot.why);
   if (dot?.kind === "foreign") return foreignVaultGit(dot.why);
@@ -1274,6 +1277,9 @@ function* discoverySteps(dir: string, isRepo: boolean, gitRoot: string | null, c
 function* diskRefusalSteps(dir: string): Judging<VaultGitRefusal | null> {
   const walk = findDotGitRoot(dir);
   if (walk.kind === "unchecked") return uncheckedVaultGit(dir, walk.why);
+  // git 2.55 or later throws for a lost linked-worktree HEAD in words no classifier takes: ask the disk, as below.
+  const lostHead = walk.kind === "found" ? lostWorktreeHead(walk.root) : null;
+  if (walk.kind === "found" && lostHead !== null) return lostHeadRefusal(walk.root, lostHead);
   const dot = walk.kind === "found" ? yield* dotGitSteps(walk.root) : null;
   if (dot?.kind === "unchecked") return uncheckedVaultGit(dir, dot.why);
   return dot?.kind === "foreign" ? foreignVaultGit(dot.why) : null;
