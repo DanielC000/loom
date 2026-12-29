@@ -221,6 +221,8 @@ try {
     fs.writeFileSync(path.join(wt, "edited.txt"), lines("bbbbbbbbb"));
     put(wt, "sp ace.txt", 410, "s"); put(wt, "g[a].txt", 510, "g");
     put(wt, "added.txt", 600, "d"); put(wt, "n[a].txt", 700, "n");
+    // The file on disk needs the bit too where git reads modes from it (POSIX), or the live diff has no mode change.
+    fs.chmodSync(path.join(wt, "mode.sh"), 0o755);
     git(wt, "add -A");
     git(wt, "update-index --chmod=+x mode.sh");
     const sha2 = git(repo2, "rev-parse HEAD");
@@ -386,6 +388,7 @@ try {
       bin(dir, "blob.bin", 6000);
       fs.renameSync(path.join(dir, "moved.txt"), path.join(dir, "renamed.txt"));
       text(dir, "one.txt", 6);
+      fs.chmodSync(path.join(dir, "mode.sh"), 0o755);
       git(dir, "add -A");
       git(dir, "update-index --chmod=+x mode.sh");
       git(dir, "commit -qm change");

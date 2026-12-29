@@ -101,6 +101,33 @@ const gitDir = (s) => git(s.wt, "rev-parse --absolute-git-dir");
     check("(link compare) an unchanged marked symlink is not reported", !isSafeOnly(prompt));
   }
 }
+// The same on every host: a junction (Windows) or symlink where the index holds a link whose blob is its own text.
+{
+  const outside = mkdtempManaged("lm-ln-"); const elsewhere = mkdtempManaged("lm-ln2-");
+  const probe = path.join(mkdtempManaged("lm-lp-"), "l"); fs.symlinkSync(outside, probe, "junction");
+  const text = fs.readlinkSync(probe).replace(/\\/g, "/"); fs.unlinkSync(probe);
+  const record = (repo, body) => {
+    put(repo, "ln", body);
+    git(repo, `update-index --add --cacheinfo 120000,${git(repo, "hash-object -w --no-filters ln")},ln`);
+    git(repo, "commit -qm ln");
+  };
+  const marked = async (target) => {
+    const s = await setup({ seed: (repo) => { git(repo, "config core.symlinks false"); record(repo, text); } });
+    fs.rmSync(path.join(s.wt, "ln")); fs.symlinkSync(target, path.join(s.wt, "ln"), "junction");
+    git(s.wt, "update-index --skip-worktree ln"); put(s.wt, "w.txt", "edit\n");
+    return s;
+  };
+  const listed = async (s) => sections((await start(s)).prompt).link;
+  const same = await marked(outside);
+  const { prompt } = await start(same);
+  check("(link content) a marked link that reads as the index holds it is not reported", !isSafeOnly(prompt));
+  const retargeted = await listed(await marked(elsewhere));
+  check("(link content, control) one pointed elsewhere is reported", retargeted.includes("ln"));
+  const s = await marked(outside);
+  record(s.repo, `${text}-from-main`);
+  const written = await listed(s);
+  check("(link content, control) one the merge of main writes is reported", written.includes("ln"));
+}
 
 // One pick left plus own staged work: neither.
 {

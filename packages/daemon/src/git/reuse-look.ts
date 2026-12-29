@@ -140,6 +140,7 @@ export async function lookForUnprotected(input: LookInput): Promise<Unprotected 
   }
 
   // Hidden edits: a marked file whose content is not what the index holds, wherever it is.
+  const written = new Set(changes.map((c) => c.path));
   let looked = 0;
   for (const p of marked) {
     if (++looked % YIELD_EVERY === 0) await new Promise<void>((resolve) => setImmediate(resolve));
@@ -162,8 +163,11 @@ export async function lookForUnprotected(input: LookInput): Promise<Unprotected 
       continue;
     }
     let same = false;
-    if (st.isSymbolicLink()) same = entry.mode === LINK_MODE && blobId(Buffer.from(linkTarget(at(p))), entry.sha) === entry.sha;
-    else if (st.isFile() && st.size <= MARK_HASH_MAX_BYTES) {
+    if (st.isSymbolicLink()) {
+      same = entry.mode === LINK_MODE && blobId(Buffer.from(linkTarget(at(p))), entry.sha) === entry.sha;
+      // `findAtTracked` named it for its mark alone. It goes by content, and never for a path the next step writes.
+      if (same && !written.has(p)) found.link.delete(p);
+    } else if (st.isFile() && st.size <= MARK_HASH_MAX_BYTES) {
       const body = fs.readFileSync(at(p));
       same = blobId(body, entry.sha) === entry.sha || (autocrlf && blobId(withLf(body), entry.sha) === entry.sha);
     } else if (!st.isFile()) continue; // a folder or the like: named by `findAtTracked`
