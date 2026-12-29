@@ -70,6 +70,15 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 const read = (file) => { try { return fs.readFileSync(file, "utf8"); } catch { return ""; } };
 const started = [];
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+// On POSIX the pipes close when a killed process lets go of them, and it may then still be exiting, or a zombie nobody
+// has reaped yet: kill(pid, 0) answers for both. So "gone" is waited for, briefly; the sleeper lives 60 s, so one that
+// was not killed still fails. Windows stays strict.
+const GONE_WITHIN_MS = process.platform === "win32" ? 0 : 2_000;
+async function gone(pid) {
+  const until = Date.now() + GONE_WITHIN_MS;
+  while (alive(pid) && Date.now() < until) await new Promise((resolve) => setTimeout(resolve, 25));
+  return !alive(pid);
+}
 
 const LOCKFILE = { pnpm: "pnpm-lock.yaml", npm: "package-lock.json", yarn: "yarn.lock" };
 async function run(manager, mode, deps) {
@@ -105,7 +114,7 @@ try {
   ]) {
     const { log, calls, pids } = await run(manager, mode, deps);
     check(`${manager} ${mode}: the grandchild started (control)`, pids.length === 1);
-    check(`${manager} ${mode}: it is dead when provisioning returns`, pids.length === 1 && !alive(pids[0]));
+    check(`${manager} ${mode}: it is dead when provisioning returns`, pids.length === 1 && await gone(pids[0]));
     check(`${manager} ${mode}: logged as timed out with the tree killed`, log.includes("process tree killed"));
     // for npm this also says the `npm install` fallback never started
     check(`${manager} ${mode}: nothing else was run (${calls.join(", ")})`, calls.join("|") === command);
