@@ -47,7 +47,8 @@ const faults = {
     fs.renameSync(store, store + ".away");
     return () => {
       fs.renameSync(store + ".away", store);
-      for (const d of dirs) { fs.rmdirSync(path.join(projects, d)); fs.renameSync(path.join(store, d), path.join(projects, d)); }
+      // unlink removes the link itself; rmdir refuses a symlink on POSIX.
+      for (const d of dirs) { fs.unlinkSync(path.join(projects, d)); fs.renameSync(path.join(store, d), path.join(projects, d)); }
     };
   },
 };

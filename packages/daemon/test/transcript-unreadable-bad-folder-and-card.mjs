@@ -160,7 +160,7 @@ for (const bootPath of ["crash", "intent"]) {
     check(`(2) ${name}: one that is not is unreadable, never absent`, look.of(row(world, "cx-lost")).state === "unreadable", look.of(row(world, "cx-lost")));
   }
   check("(2) the sweep marks neither", (await sweepDeadSessions(world.db)) === 0 && row(world, "cx-lost").resumability !== "dead", lost);
-  fs.rmdirSync(path.join(sessionsRoot, "2026", "01", "01"));
+  fs.unlinkSync(path.join(sessionsRoot, "2026", "01", "01")); // the link itself: rmdir refuses a symlink on POSIX
   check("(2) with every folder readable the lost one is absent", new TranscriptLook(known).of(row(world, "cx-lost")).state === "absent");
 }
 

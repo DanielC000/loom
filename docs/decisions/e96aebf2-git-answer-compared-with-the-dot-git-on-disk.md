@@ -48,6 +48,7 @@ Sibling of `2bc8a1e5` (the canonical merge path). This one covers the non-canoni
 - An `unchecked` versioner retries by itself. A vault only unchecked, then and now, still gets its shutdown commit.
 - Episodes are per vault and per cause, survive a restart, and a good answer clears the vault's spellings and every episode under the same governing root.
 - A recovery is judged like a boot (`vaultWatchBar`). One watcher per governing root.
+- git 2.55 or later words a gitfile whose git dir it refuses `gitfile does not point to a valid repository: <.git file>` (up to 2.54: `not a git repository: <dir>`). The message lists do not take the new words as a "no"; the lost-`HEAD` remedy is read off the disk when git throws.
 - On POSIX the walk stops at a mount boundary as git's does, unless `GIT_DISCOVERY_ACROSS_FILESYSTEM` is set.
 
 ## What was wrong (measured through the real functions, Windows, git 2.47)
